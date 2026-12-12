@@ -5,7 +5,7 @@ the scale of a world where a unit is a metre.
 
 The ground is one brush whose top face tiles a photo-scanned texture at its real-world size. The
 walls and the ceiling are sky. A grid of concrete towers marks the distance, and a box the size
-of a Sopwith Camel stands beside the spawn point.
+of a Sopwith Camel stands beside the spawn point, which faces a tower. A sun lights the field.
 
 Usage: python3 scripts/aces/aces_box.py [target/aces/maps/aces-box.map]
 """
@@ -31,7 +31,15 @@ TOWER_SIZE = (10, 10, 50)
 # a Sopwith Camel: 5.7 m long, 8.5 m in span, 2.6 m high
 CAMEL_SIZE = (5.7, 8.5, 2.6)
 
-SPAWN_HEIGHT = 100
+# the spawn point faces the tower at (4000, 0) from 500 m, so that its size, and its shadow, can
+# be judged at once
+SPAWN = (3600, -300, 100)
+SPAWN_YAW = 37
+
+# the sun shines down at 55 degrees, across the spawn point's view of the tower
+SUN_ANGLES = (55, -60)
+SUN_COLOR = (1.0, 0.95, 0.85)
+SUN_INTENSITY = 0.9
 
 # quemap halves any node larger than the block size, and MAX_BSP_BLOCKS is 0x400
 BLOCK_SIZES = (512, 1024, 2048, 4096, 8192, 16384)
@@ -39,7 +47,7 @@ MAX_BLOCKS = 512
 
 
 def fmt(v):
-    return ('%.4f' % v).rstrip('0').rstrip('.')
+    return ('%.6f' % v).rstrip('0').rstrip('.')
 
 
 def face(p0, p1, p2, material, u, v, scale):
@@ -103,8 +111,9 @@ def main():
                                LANDMARK_SCALE))
 
     length, span, height = CAMEL_SIZE
-    brushes.append(box((30 - length / 2, -span / 2, ground), (30 + length / 2, span / 2, ground + height), landmark,
-                       LANDMARK_SCALE))
+    x, y = SPAWN[0] + 30, SPAWN[1]
+    brushes.append(box((x - length / 2, y - span / 2, ground), (x + length / 2, y + span / 2, ground + height),
+                       landmark, LANDMARK_SCALE))
 
     root = (2 * EXTENT + 2, 2 * EXTENT + 2, CEILING + THICKNESS - (ground - THICKNESS) + 2)
     block_size = next(s for s in BLOCK_SIZES if block_count(root, s) <= MAX_BLOCKS)
@@ -115,7 +124,10 @@ def main():
              '"message" "Aces Box"',
              '"games" "aces"',
              '"sky" "miramar"',
-             '"ambient" "0.1"',
+             '"ambient" "0.05"',
+             '"sun_angles" "%s"' % ' '.join(fmt(a) for a in SUN_ANGLES),
+             '"sun_color" "%s"' % ' '.join(fmt(c) for c in SUN_COLOR),
+             '"sun_intensity" "%s"' % fmt(SUN_INTENSITY),
              '"voxels" "0"',
              '"block_size" "%d"' % block_size]
 
@@ -127,8 +139,8 @@ def main():
     for classname in ('info_player_start', 'info_player_deathmatch'):
         lines += ['// entity %d' % entity, '{',
                   '"classname" "%s"' % classname,
-                  '"origin" "0 0 %d"' % SPAWN_HEIGHT,
-                  '"angle" "0"',
+                  '"origin" "%s"' % ' '.join(fmt(c) for c in SPAWN),
+                  '"angle" "%d"' % SPAWN_YAW,
                   '}']
         entity += 1
 
