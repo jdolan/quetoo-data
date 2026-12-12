@@ -4,9 +4,9 @@ Generates maps/aces-box.map for the aces game: a flat field of ground, 16 km acr
 of sky 6 km high, to judge the scale of a world where a unit is a metre.
 
 The ground is one brush whose top face tiles a photo-scanned texture at its real-world size. The
-walls and the ceiling are sky. Four thousand trees of five species, in woods and on their own,
-mark the distance, and a box the size of a Sopwith Camel stands beside the spawn point, which faces
-a wood. A sun lights the field.
+walls and the ceiling are sky. Six thousand pines, in woods and on their own, mark the distance,
+and a box the size of a Sopwith Camel stands beside the spawn point, which faces a wood. A sun
+lights the field.
 
 Usage: python3 scripts/aces/aces_box.py [target/aces/maps/aces-box.map]
 """
@@ -35,13 +35,10 @@ LANDMARK_SCALE = 1.0 / 32.0
 # each species grows to its own range of heights, in metres; its model is scaled from its height,
 # which is read from the model itself
 TREE_SPECIES = (
-    ('tree', (12.0, 20.0)),
-    ('oak', (15.0, 22.0)),
-    ('tree2', (12.0, 18.0)),
     ('pine', (15.0, 25.0)),
     ('pine2', (15.0, 25.0)),
 )
-TREES = 4000
+TREES = 6000
 
 # most trees stand in woods, of a few hundred metres across and of one species; the rest stand on
 # their own
