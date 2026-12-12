@@ -4,14 +4,15 @@ Generates maps/aces-box.map for the aces game: a flat field of ground, 16 km acr
 of sky 6 km high, to judge the scale of a world where a unit is a metre.
 
 The ground is one brush whose top face tiles a photo-scanned texture at its real-world size. The
-walls and the ceiling are sky. Four thousand trees, in woods and on their own, mark the distance,
-and a box the size of a Sopwith Camel stands beside the spawn point, which faces a wood. A sun
-lights the field.
+walls and the ceiling are sky. Four thousand trees of five species, in woods and on their own,
+mark the distance, and a box the size of a Sopwith Camel stands beside the spawn point, which faces
+a wood. A sun lights the field.
 
 Usage: python3 scripts/aces/aces_box.py [target/aces/maps/aces-box.map]
 """
 
 import math
+import os
 import random
 import sys
 
@@ -31,13 +32,19 @@ GROUND_SCALE = 15.0 / 8192.0
 LANDMARK_MATERIAL = 'quake2/concret1'
 LANDMARK_SCALE = 1.0 / 32.0
 
-# the tree model is 10.38 m high; broadleaf trees grow to 12 to 20 m
-TREE_MODEL = 'models/mapobjects/tree/tree.obj'
-TREE_HEIGHT = 10.38
-TREE_HEIGHTS = (12.0, 20.0)
+# each species grows to its own range of heights, in metres; its model is scaled from its height,
+# which is read from the model itself
+TREE_SPECIES = (
+    ('tree', (12.0, 20.0)),
+    ('oak', (15.0, 22.0)),
+    ('tree2', (12.0, 18.0)),
+    ('pine', (15.0, 25.0)),
+    ('pine2', (15.0, 25.0)),
+)
 TREES = 4000
 
-# most trees stand in woods, of a few hundred metres across; the rest stand on their own
+# most trees stand in woods, of a few hundred metres across and of one species; the rest stand on
+# their own
 WOODS = 30
 WOOD_RADII = (100.0, 400.0)
 WOOD_SHARE = 0.7
@@ -101,6 +108,12 @@ def block_count(size, block_size):
     return count
 
 
+def model_height(game, model):
+    """Returns the height of an OBJ model, which stands on 0 with its Y up."""
+    with open(os.path.join(game, model)) as f:
+        return max(float(line.split()[2]) for line in f if line.startswith('v '))
+
+
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else 'target/aces/maps/aces-box.map'
 
@@ -152,28 +165,35 @@ def main():
         inside = max(abs(x), abs(y)) <= EXTENT - THICKNESS - TREE_MARGIN
         return inside and math.hypot(x - SPAWN[0], y - SPAWN[1]) > SPAWN_CLEARANCE
 
+    game = os.path.dirname(os.path.dirname(path))
+    species = []
+    for name, heights in TREE_SPECIES:
+        model = 'models/mapobjects/%s/%s.obj' % (name, name)
+        species.append((model, heights, model_height(game, model)))
+
     yaw = math.radians(SPAWN_YAW)
     woods = [(SPAWN[0] + math.cos(yaw) * SPAWN_WOOD_DISTANCE, SPAWN[1] + math.sin(yaw) * SPAWN_WOOD_DISTANCE,
-              WOOD_RADII[1])]
+              WOOD_RADII[1], rng.choice(species))]
     while len(woods) < WOODS:
         x, y = (rng.uniform(-EXTENT, EXTENT) for _ in range(2))
         if clear(x, y):
-            woods.append((x, y, rng.uniform(*WOOD_RADII)))
+            woods.append((x, y, rng.uniform(*WOOD_RADII), rng.choice(species)))
 
     trees = []
     while len(trees) < TREES:
         if rng.random() < WOOD_SHARE:
-            cx, cy, radius = rng.choice(woods)
+            cx, cy, radius, (model, heights, height) = rng.choice(woods)
             x, y = rng.gauss(cx, radius / 2), rng.gauss(cy, radius / 2)
         else:
+            model, heights, height = rng.choice(species)
             x, y = rng.uniform(-EXTENT, EXTENT), rng.uniform(-EXTENT, EXTENT)
         if clear(x, y):
-            trees.append((x, y, rng.uniform(0, 360), rng.uniform(*TREE_HEIGHTS) / TREE_HEIGHT))
+            trees.append((model, x, y, rng.uniform(0, 360), rng.uniform(*heights) / height))
 
-    for x, y, angle, scale in trees:
+    for model, x, y, angle, scale in trees:
         lines += ['{',
                   '"classname" "misc_model"',
-                  '"model" "%s"' % TREE_MODEL,
+                  '"model" "%s"' % model,
                   '"origin" "%d %d %d"' % (x, y, ground),
                   '"angles" "0 %d 0"' % angle,
                   '"scale" "%.2f"' % scale,
