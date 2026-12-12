@@ -1,0 +1,38 @@
+Fokker Dr.I, the 3D model of FlightGear's Fokker Dr.1 by Erik Hofman, from FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/fkdr1/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/fkdr1, revision 21878
+
+dr1.obj, 6345 triangles, is Models/dr1.ac (r6573) with its sub-models placed as Models/dr1-base.xml
+places them: the two machine guns, Models/MG-ver6.ac (r6533), and the cockpit's floor, walls and seat
+from Models/Cockpit/cockpit.ac (r6539). propeller.obj, 164 triangles, is the propeller of
+Models/propulsion.ac (r2565), its hub at the origin. In dr1.obj's coordinates (x toward the nose,
+y toward the left wing, z up, in metres) the hub is at 2.834 0.003 0.073, and the propeller spins
+about x. The whole aircraft measures 5.73 m long, 7.19 m in span and 2.96 m high.
+
+Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
+Aircraft/fkdr1/Models with Q the quetoo-data checkout:
+
+    python3 $Q/scripts/aces/ac2obj.py dr1.ac $Q/target/aces/models/aircraft/dr1 dr1 \
+        --add propulsion.ac@0,0,0 \
+        --add MG-ver6.ac@0.535,-0.15,0.149 --add MG-ver6.ac@0.535,0.15,0.149 \
+        --add Cockpit/cockpit.ac@0,0,0 \
+        --propeller '^propulsion/propeller$' --hub=-0.88,0,-0.40 \
+        --drop '^propulsion/(engine|propeller_disk|engine_disk)$' \
+        --drop '^MG-ver6[^/]*/machinegun/metal/(rivets|mechanism|cover-spring|cylinder#[3567]|object#[23]|box)$' \
+        --drop '^cockpit/(?!(object#[234]|seat)$)' \
+        --one-sided '^MG-ver6' \
+        --decimate-open '^MG-ver6[^/]*/machinegun/metal/poly$=0.08' \
+        --decimate '^MG-ver6[^/]*/machinegun$=0.2' \
+        --decimate '^dr1/wings$=0.3' --decimate '/tire$=0.3'
+
+Left out: the rotary engine (3606 triangles, hidden in the cowling) and the propeller and engine
+blur discs from propulsion.ac; the guns' rivets, cocking mechanism, cover spring, side fittings and
+front sight; the rest of the cockpit (instruments, controls, pedals, ammunition box, 4891
+triangles); the pilot, which is FGData's generic WWI pilot and has no stated licence; and the
+shadow and chocks models. The wings, tyres and guns are decimated by quadric edge collapse, which
+keeps the UVs; the objects kept came to 14,467 triangles before.
+
+The textures are dr1.rgb and dr1trans.rgb (r997), and Cockpit/dirtmap.rgb, leather.rgb and
+wood1.rgb (r997), converted to PNG. dirtmap_*.png and wood1_*.png are those textures multiplied by
+the colour of the AC3D material over them, as FlightGear draws them: the guns, tyres, fittings and
+skids.
