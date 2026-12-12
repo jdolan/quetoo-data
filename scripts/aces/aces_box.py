@@ -4,7 +4,7 @@ Generates maps/aces-box.map for the aces game: a flat field of ground, 16 km acr
 of sky 6 km high, to judge the scale of a world where a unit is a metre.
 
 The ground is one brush whose top face tiles a photo-scanned texture at its real-world size. The
-walls and the ceiling are sky. Two thousand trees, in woods and on their own, mark the distance,
+walls and the ceiling are sky. Four thousand trees, in woods and on their own, mark the distance,
 and a box the size of a Sopwith Camel stands beside the spawn point, which faces a wood. A sun
 lights the field.
 
@@ -35,7 +35,7 @@ LANDMARK_SCALE = 1.0 / 32.0
 TREE_MODEL = 'models/mapobjects/tree/tree.obj'
 TREE_HEIGHT = 10.38
 TREE_HEIGHTS = (12.0, 20.0)
-TREES = 2000
+TREES = 4000
 
 # most trees stand in woods, of a few hundred metres across; the rest stand on their own
 WOODS = 30
