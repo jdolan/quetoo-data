@@ -1,0 +1,9 @@
+Tree, by musdasch, with Yughues, from OpenGameArt:
+https://opengameart.org/content/tree-24
+
+The mesh, 15400 triangles, is tree.glb: the trunk (14112) and the leaves (1288), converted to OBJ.
+glTF's axes are already those Blender's OBJ exporter writes, so positions and normals pass through.
+v is flipped, because glTF puts the texture origin at the top left. The base is moved to 0.
+trunk.png, trunk_norm.png and leaves.png are the diffuse, normal and leaves images embedded in
+tree.glb, unmodified. The first two match diffuse.tga and normal.tga in the download.
+specular.tga is not used.
