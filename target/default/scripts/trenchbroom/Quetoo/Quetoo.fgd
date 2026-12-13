@@ -352,6 +352,12 @@
 	angles(string) : "The pitch yaw roll angles for the camera (e.g. 20 270 0)."
 ]
 
+@PointClass base(Target) color(255 240 160) size(-16 -16 -16, 16 16 16) = light_sun : "A sun: a directional light that shines from here toward its target, typically an info_null, so that it is aimed in the editor. A map may have more than one; the first 2 shine."
+[
+	color(string) : "Light color as 3 decimal values from 0.0 - 1.0" : "1 1 1"
+	intensity(float) : "Light intensity as a positive scalar value" : "1"
+]
+
 @PointClass base(Target) color(255 212 63) size(-8 -8 -8, 8 8 8) = light : "Point light source."
 [
 	radius(integer) : "Light radius" : 300

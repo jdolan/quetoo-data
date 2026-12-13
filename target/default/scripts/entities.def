@@ -482,7 +482,7 @@
 */
 
 /*QUAKED info_null (.2 .3 .2) (-4 -4 -4) (4 4 4)
- A positional target for spotlights, etc. These are inhibited in the game and are only useful to the editor and BSP compiler.
+ A positional target for spotlights, suns, etc. These are inhibited in the game and are only useful to the editor, the BSP compiler and the client game.
 
  -------- Keys --------
  targetname : The target name of this entity.
@@ -954,6 +954,15 @@
   -------- Radiant config --------
   model="models/powerups/invisibility/tris.obj"
   */
+
+/*QUAKED light_sun (1 .95 .6) (-16 -16 -16) (16 16 16)
+ A sun: a directional light that shines from here toward its target, typically an info_null, so that it is aimed in the editor. Only the direction from this entity to its target matters, not the distance. A map may have more than one; the first 2 shine. Without a target, it shines straight down.
+
+ -------- Keys --------
+ color : Light color as 3 decimal values from 0.0 - 1.0 (default 1 1 1).
+ intensity : Light intensity as a positive scalar value (default 1).
+ target : The entity it shines toward, typically an info_null.
+*/
 
 /*QUAKED light (0 1 0) (-8 -8 -8) (8 8 8)
  Point light source.
