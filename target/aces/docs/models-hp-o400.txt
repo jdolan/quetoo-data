@@ -1,0 +1,95 @@
+Handley Page O/400, the 3D model of FlightGear's Handley-Page-O-400 by Emmanuel Baranger, from
+FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Handley-Page-O-400/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Handley-Page-O-400,
+revision 21878, as packaged at
+https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Handley-Page-O-400.zip
+
+It models the O/400 as a transport after the war: a closed cabin with windows and a door behind
+the cockpit, ten passenger seats, one pilot's seat, on the right, and the nose gunner's opening
+but no guns and no bomb racks. Its texture.png is marked "Vickers Vimy : 2008", and its Read-Me is
+the Vimy's: the model is built on the author's Vimy.
+
+hp-o400.obj, 9924 triangles, is Models/hpO400.ac (r8266) with its sub-models placed as
+Models/hpO400.xml (r9169) and Models/Interior/interior.xml place them: the cockpit and cabin's
+walls, floor and frames from Models/Interior/interior.ac (r8267), and the instrument panel,
+Panel/panel.ac (r8268), with its airspeed indicator, altimeter, turn indicator, rudder pedals and
+control wheel (Instruments/asi, alt, turn, Pedals and Yoke, r8270). propeller-left.obj and
+propeller-right.obj, 156 triangles each, are the propellers and spinners of hpO400.ac (heliceG and
+bolG, heliceD and bolD), each about its hub at the origin. In hp-o400.obj's coordinates (x toward
+the nose, y toward the left wing, z up, in metres) the hubs are at 6.952 2.380 -0.245 and
+6.952 -2.380 -0.245, and both propellers spin about x the same way, clockwise seen from the
+cockpit. The whole aircraft measures 19.13 m long, 29.87 m in span and 6.68 m high, level.
+
+All three were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run
+in Aircraft/Handley-Page-O-400/Models with Q the quetoo-data checkout. ac2obj.py writes one
+propeller.obj, so it runs three times with the same options, the propellers kept in every run so
+that the airframe's centre is the same: with both propellers as --propeller, for hp-o400.obj,
+which then has neither; and with each alone, its propeller.obj renamed propeller-left.obj or
+propeller-right.obj:
+
+    python3 $Q/scripts/aces/ac2obj.py hpO400.ac OUT hp-o400 \
+        --add Interior/interior.ac@0,0,0 \
+        --add Interior/Panel/panel.ac@-8.34718,0,-0.32498 \
+        --add Interior/Panel/Instruments/asi/asi.ac@-8.32718,0.2,-0.23498 \
+        --add Interior/Panel/Instruments/alt/alt.ac@-8.34618,-0.21,-0.24498 \
+        --add Interior/Panel/Instruments/turn/turn.ac@-8.34818,0,-0.31498 \
+        --add Interior/Panel/Instruments/Pedals/pedals.ac@-8.45887,0.2292,-1.0425 \
+        --add Interior/Panel/Instruments/Yoke/yoke.ac@-8.13768,0.24457,-1.08949 \
+        --propeller "$PROPELLER" --hub=$HUB \
+        --drop '^hpO400/(propdisc|propblur)[GD]$' \
+        --decimate-open '^interior/barres$=0.3' \
+        --decimate '^hpO400/aile(H|B)[GD]?$=0.7' --decimate '^hpO400/aileron[GD]$=0.6' \
+        --decimate-open '^hpO400/montants[GD]?$=0.12' \
+        --decimate '^hpO400/essieus[GD]0$=0.08' --decimate '^hpO400/essieus[GD]3[12]$=0.15' \
+        --decimate '^hpO400/roue[GD][12]$=0.12' --decimate-open '^hpO400/echappe$=0.08' \
+        --decimate '^hpO400/(moteurs|pate|antenne)$=0.3' --decimate-open '^hpO400/tourtrous$=0.3' \
+        --decimate '^hpO400/(profondeur[HB]|derive)$=0.5' \
+        --decimate '^hpO400/(helice|bol)[GD]$=0.5' \
+        --decimate-open '^yoke$=0.1' --decimate-open '^pedals$=0.1' \
+        --decimate-open '^(asi|alt|turn)$=0.2'
+
+    hp-o400.obj:         PROPELLER='^hpO400/(helice|bol)[GD]$'  HUB=-6.9511,0,-0.252028
+    propeller-left.obj:  PROPELLER='^hpO400/(heliceG|bolG)$'    HUB=-6.9511,-2.37966,-0.252028
+    propeller-right.obj: PROPELLER='^hpO400/(heliceD|bolD)$'    HUB=-6.9511,2.37966,-0.252028
+
+Left out: the propellers' blur and discs; the windows and the cockpit's and instruments' glass, of
+a transparent material; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated
+licence; the seats, whose texture, Interior/Seat/seat.png (r8268), is a stock photograph that
+bears 123RF's watermark, so not the author's to license; and the effects. The ten cabin seats
+would also need the 180 degree headings of some, which ac2obj.py does not apply. The wings are
+modelled unfolded: the outer panels fold back about a vertical hinge in FlightGear. The objects
+kept came to 40,164 triangles, and are decimated by quadric edge collapse, which keeps the UVs;
+the wings with their outlines kept, the struts, exhausts and the nose's rims with theirs free.
+
+The textures are Models/texture.png (r8266), Models/Interior/interior.png (r8267),
+Models/Interior/Panel/panel.png (r8268) and the instruments' asi.png, alt.png, turn.png,
+pedals.png and yoke.png (r8270).
+
+Each is upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn), 4x with test-time
+augmentation (-x), then down by Lanczos to at most 2048 px, the most an aircraft texture takes in
+video memory, padded by wrapping before and cropped after so that the tiling ones stay seamless:
+texture.png, already 2048 px, is kept as it is; interior.png and the dials, asi.png, alt.png and
+turn.png, from 512 to 2048 px, by upscayl-standard-4x, which keeps lettering crisp and the wood
+clean; panel.png from 128 to 512, and pedals.png and yoke.png from 256 to 1024, wood and metal, by
+ultramix-balanced-4x, which keeps their grain.
+
+texture_norm.png, interior_norm.png, panel_norm.png, pedals_norm.png, yoke_norm.png and
+alt_norm.png are tangent-space normal maps, the size of their diffuse maps, in Quetoo's
+convention: red along +u, green down the image (Quetoo's OBJ loader negates v), and no heightmap
+in alpha, which meshes do not use. Their materials are rough (roughness 1) so that they apply.
+Each is confined to the texels that faces use, and is of two kinds:
+
+- Fine detail, from the diffuse: its luminance less a guided (edge-preserving) blur of itself, at
+  radii of 2 and 8 px (3 and 8 on the cockpit's wood, 2 and 6 on the panel, pedals, yoke and
+  altimeter), with what step remains at a strong colour edge faded out. The dials' printed faces,
+  and interior.png's floor, a smooth gradient with a blocky light patch, are left flat; asi.png's
+  faces use little but its dial, and turn.png is plain, so neither has one.
+- Rib tapes on texture.png, drawn in metres from each texel's place on the model, since the
+  diffuse shows none: about 0.33 m apart on the wings (an estimate), the upper wing's from its
+  centre line and the lower wing's from the fuselage's sides, and 0.25 m on the tailplanes, the
+  fins and the rudders. Each is a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the
+  fabric sagging 4 mm between ribs, its slopes taken on the model and projected on each face's own
+  tangent frame.
+
+These derivatives stay under the GPL, version 2, as their sources are.
