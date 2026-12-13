@@ -1,0 +1,113 @@
+Gotha G.V, the 3D model of FlightGear's Gotha G.V by Emmanuel Baranger, from FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Gotha-G-V/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Gotha-G-V, revision 21878
+Converted from FlightGear's 2024 aircraft package, whose GV.ac and GV.xml match revision 21878:
+https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Gotha-G-V.zip
+
+gotha-g5.obj, 12,379 triangles, is Models/GV.ac (r19735) with its sub-models placed as GV.xml and
+its includes place them: the two Mercedes engines, Models/Engine/mercedes.ac; the cockpit's tub,
+rim and floor, Models/Interior/interior.ac (r19735); the instrument panel, its instruments, the
+pilot's seat and his control wheel, from Models/Interior/Panel and Seats; and the nose and rear
+machine guns, Models/Effects/Weapons/3D/guns.ac, in their rest positions. propeller-left.obj and
+propeller-right.obj, 172 triangles each, are the pusher propellers and spinners of GV.ac (heliceG
+and bolG, heliceD and bolD), each about its own hub. In gotha-g5.obj's coordinates (x toward the
+nose, y toward the left wing, z up, in metres) the hubs are at 1.621 2.155 0.249 (left) and
+1.621 -2.155 0.249 (right), and the propellers spin about x, the left one about +x and the right
+one about -x, as GV.xml spins them. The whole aircraft measures 12.61 m long, gun muzzle to rudder,
+23.65 m in span and 4.42 m high, level.
+
+They were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
+Aircraft/Gotha-G-V/Models with Q the quetoo-data checkout, three times over the same objects. The
+first writes both propellers apart, and its gotha-g5.obj, textures and .mat files are kept; the
+second and third each write one propeller about its hub, kept as propeller-left.obj and
+propeller-right.obj. Every run keeps both propellers, so the airframe's origin, the middle of the
+whole aircraft's bounds, is the same in each:
+
+    I=Interior/Panel/Instruments
+    run() {
+        python3 $Q/scripts/aces/ac2obj.py GV.ac "$1" gotha-g5 \
+            --add Engine/mercedes.ac@-2.90,-2.16,0.31978 \
+            --add Engine/mercedes.ac@-2.90,2.16,0.31978 \
+            --add Interior/interior.ac@0,0,0 \
+            --add Interior/Panel/panel.ac@-4.45341,-0.28450,0.38773 \
+            --add Interior/Seats/seat.ac@-3.83147,-0.20659,0.02923 \
+            --add $I/yoke/yoke.ac@-4.25422,-0.20815,-0.31153 \
+            --add $I/compass/compass.ac@-4.16100,-0.54200,0.25600 \
+            --add $I/selector/selector.ac@-4.46111,-0.01533,0.37193 \
+            --add $I/selector/selector.ac@-4.46111,-0.01533,0.26193 \
+            --add $I/selector/selector.ac@-4.46111,-0.12533,0.26193 \
+            --add $I/selector/selector.ac@-4.46111,-0.37533,0.26193 \
+            --add $I/selector/selector.ac@-4.46111,-0.48533,0.26193 \
+            --add $I/air-temp/airtemp.ac@-4.45941,-0.12450,0.37193 \
+            --add $I/mag-switch/mag-switch.ac@-4.45468,-0.49546,0.35420 \
+            --add $I/rpm/rpm.ac@-4.45491,-0.28450,0.41773 \
+            --add $I/man/man.ac@-4.45141,-0.41350,0.43373 \
+            --add $I/man/man.ac@-4.45141,-0.49950,0.43373 \
+            --add $I/bank/bank.ac@-4.45469,-0.40942,0.35577 \
+            --add Effects/Weapons/3D/guns.ac@-5.888,0,0.710 \
+            --add Effects/Weapons/3D/guns.ac@-1.288,0,0.710 \
+            --propeller "$2" --hub=$3 \
+            --drop '^GV/(propdisc|propblur)[GD]$' --drop '^GV/(HDRvitre|vitre)$' \
+            --drop '^interior/(HDRintvitre|intvitre)$' \
+            --decimate-open '^GV/montants$=0.1' --decimate '^GV/roues[GD]$=0.06' \
+            --decimate '^GV/supportbombes$=0.06' --decimate '^GV/axesprof$=0.08' \
+            --decimate-open '^GV/(cables|cablescontrole|supportcables)$=0.25' \
+            --decimate '^GV/supports$=0.15' --decimate '^GV/(reservoir|patte)$=0.35' \
+            --decimate-open '^GV/tiges$=0.3' --decimate-open '^GV/trous\.002$=0.25' \
+            --decimate-open '^mercedes(#2)?$=0.012' \
+            --decimate '^interior/contour$=0.15' --decimate-open '^interior/cuve$=0.2' \
+            --decimate-open '^yoke$=0.12' --decimate-open '^compass$=0.06' \
+            --decimate-open '^(selector(#\d)?|airtemp|rpm|man(#2)?|bank)$=0.12' \
+            --decimate-open '^mag-switch$=0.08' \
+            --decimate-open '^guns(#2)?$=0.2' --decimate '^seat$=0.35' \
+            --decimate '^GV/(bol[GD])$=0.5'
+    }
+    D=$Q/target/aces/models/aircraft/gotha-g5
+    run $D '^GV/(heliceG|bolG|heliceD|bolD)$' -1.72894,0,0.23544
+    run /tmp/gotha-left '^GV/(heliceG|bolG)$' -1.72894,-2.15470,0.23544
+    run /tmp/gotha-right '^GV/(heliceD|bolD)$' -1.72894,2.15470,0.23544
+    mv /tmp/gotha-left/propeller.obj $D/propeller-left.obj
+    mv /tmp/gotha-right/propeller.obj $D/propeller-right.obj
+    rm $D/propeller.obj
+
+The instruments' offsets are the panel's plus each instrument's own, from panel.xml. Left out: the
+propeller blurs and discs; the windscreen and its inner pane (vitre, HDRvitre, intvitre,
+HDRintvitre, of a transparent material, and their HDR variants); the airspeed indicator and the fuel
+pump, which panel.xml turns (heading 90, pitch 70), as ac2obj.py places sub-models only by
+translation; the magneto switch, whose texture has the selectors' name, selector.png; the pilot and
+the two standing gunners, from Bertrand Augras's X-Plane pilots, which have no stated licence; the
+seven bombs, Effects/Weapons/3D/bomb.ac, which FlightGear shows only when loaded (their racks,
+supportbombes, are kept); and the effects. Every part but the fuselage, the wings, the tail and the
+control surfaces is decimated by quadric edge collapse, which keeps the UVs: the objects kept came
+to 110,704 triangles, 54,914 of them the engines. The struts, wires, radiators and small parts
+collapse their open edges too, and keep their places and widths; the fuselage is left whole, since
+its cockpit openings would be bridged.
+
+texture.png is Models/texture.png from the 2024 package, which differs from revision 19735's, kept
+at its 2048 px. The others are upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn), 4x up
+to 2048 px, the most an aircraft texture takes in video memory (a material is four RGBA8 layers at
+its diffuse's size), with test-time augmentation (-x), each padded by wrapping before and cropped
+after so that its edges match as the GPU samples them: engine.png and the instruments' airtemp.png,
+man.png, rpm.png and selector.png from 512 to 2048, and bank.png, compass.png, mag-switch.png and
+yoke.png from 256 to 1024, by upscayl-standard-4x, which keeps the dials' figures crisp; and the
+photographic interior.png from 512x256 to 2048x1024, guns.png from 512x128 to 2048x512, and
+panel.png and seat.png from 256 to 1024, by ultramix-balanced-4x, which keeps their grain where the
+standard model smooths it away.
+
+texture_norm.png, interior_norm.png, panel_norm.png, seat_norm.png and guns_norm.png are
+tangent-space normal maps, the size of their diffuse maps, in Quetoo's convention: red along +u,
+green down the image (Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do not
+use. Their materials are rough (roughness 1) so that the normal maps apply. The relief is the
+diffuse's own luminance less a guided (edge-preserving) blur of itself, at radii of 2 and 8 px on
+texture.png and the guns and 2 and 6 px on the wood, so that grain and detail stand up while the
+flat steps of painted markings stay out; what step remains at a strong colour edge is faded out, so
+the crosses, the snakes and the printed lozenge fabric do not emboss. On texture.png it is confined
+to the texels that faces use, and rib tapes are added, drawn in metres from each texel's place on
+the model, since the diffuse shows none: 0.35 m apart on both wings and their ailerons, from the
+centre line, and 0.25 m on the tailplane and elevator and, horizontal, on the rudder. Each is a
+tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs,
+its slopes taken on the model and projected on each face's own tangent frame, so they run straight
+across the decimation's UV seams. The engine's and the instruments' textures, flat colours and
+dials, have none.
+
+These derivatives stay under the GPL, version 2, as their sources are.
