@@ -1,0 +1,209 @@
+"""
+Seats a WWI pilot in each of aces' aircraft, as pilot.obj beside the aircraft's own OBJ, in the
+aircraft's own coordinates, so the client game can draw it at the aircraft's pose in external views.
+
+The figure is the seated pilot of FlightGear's ww1_pilot_old, without its control stick (manche) and
+goggle glass (lunettesTr). Its origin is the seat. Every aircraft's FlightGear Models/Pilot/
+all-pilots.xml places it, as x-m aft, y-m right and z-m up from the aircraft model's origin, which
+is what ac2obj.py's --add takes. This script reruns each aircraft's conversion with the figure
+added at each seated crew position (standing gunners are left out), so that the figure lands in the
+same frame, with the same centring, as the aircraft's own OBJ, and then takes the figure's faces
+out of the result: they are the faces of its material. The rest of the result is compared with the
+aircraft's shipped OBJ, triangle for triangle, to prove that the frame did not move; adding a figure
+could move it, if the figure stuck out of the aircraft's bounding box.
+
+The Camel's own pilot is a group in camel.ac, which the Camel's conversion drops, and the Dr.I's is
+FGData's generic pilot, so neither has a ww1_pilot_old placement. The Camel's figure is seated where
+the Camel's own pilot sits, by torso, and the Dr.I's where dr1-base.xml puts the generic pilot, whose
+torso and head are ww1_pilot_old's, at the same origin.
+
+Every pilot.obj uses one material, aircraft/pilot/ww1_pilot_old, whose texture and .mat are in
+target/aces/models/aircraft/pilot/.
+
+Usage: python3 scripts/aces/pilots.py WORK [name ...]
+  WORK  a scratch directory; each aircraft is converted into WORK/<name>/. With no names, all 15.
+The conversion commands are each aircraft's own, kept with the sources (SOURCES/glass/<name>/), and
+read the inputs they were written against, so this runs where they do. Needs Pillow, for ac2obj.py.
+"""
+import os, re, shlex, shutil, subprocess, sys
+
+SOURCES = '/Users/jdolan/Coding/aces-sources'
+SCRATCH = '/private/tmp/claude-1082/-Users-jdolan-Coding-quetoo/9e2fd0f5-788a-4d63-971b-e03e97c40e6a/scratchpad'
+PYTHON = SCRATCH + '/venv/bin/python3.12'
+DATA = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+AIRCRAFT = DATA + '/target/aces/models/aircraft'
+FIGURE = SOURCES + '/aircraft/fg/Aircraft/SPAD-VII/Models/Pilot/ww1_pilot_old.ac'
+DROP = r'^ww1_pilot_old(#[0-9]+)?/(manche|lunettesTr)$'
+MATERIAL = 'ww1_pilot_old'
+SHARED = 'aircraft/pilot/' + MATERIAL
+
+# Seated crew, in FlightGear's model frame: x aft, y right, z up, metres.
+CREW = {
+    'albatros': [(-2.04, 0.0, 0.0)],
+    'breguet14': [(-1.390, 0.010, 0.140)],
+    'ca3': [(-3.95982, -0.28849, -0.18502), (-3.95982, 0.28849, -0.18502)],
+    'camel': [(0.276, 0.02, -0.20)],
+    'caudron-g3': [(-1.010, 0.0, 0.085)],
+    'caudron-g4': [(-1.567, 0.0, 0.080)],
+    'dh2': [(-2.813, 0.016, -0.123)],
+    'dr1': [(1.0, 0.04, -0.57)],
+    'fokker-e3': [(-1.780, 0.0, 0.090)],
+    'gotha-g5': [(-4.04435, -0.17981, -0.09947)],
+    'hp-o400': [(-8.010, 0.270, -0.780)],
+    'nieuport11': [(-1.317, 0.016, -0.106)],
+    'se5a': [(-0.269, 0.016, -0.106)],
+    'spad7': [(-1.348, 0.0, -0.117)],
+    'sva5': [(-0.920, 0.030, 0.190)],
+}
+
+# Where each aircraft's conversion lives. 'wrapper' names the script that runs it with its
+# arguments; 'script' the script that holds the ac2obj.py command, when that is another.
+GLASS = SCRATCH + '/glass'
+DR1 = SCRATCH + '/restore/dr1/work/convert.sh'
+
+
+def add_figure(text, crew):
+    """Returns the conversion script with the figure added to every ac2obj.py command."""
+    extra = ''.join(' --add %s@%s' % (shlex.quote(FIGURE), ','.join('%g' % c for c in at)) for at in crew)
+    extra += ' --drop ' + shlex.quote(DROP)
+    lines, found = text.split('\n'), 0
+    for i, line in enumerate(lines):
+        if 'ac2obj.py' in line and not line.lstrip().startswith('#'):
+            if not line.endswith(' \\'):
+                sys.exit('an ac2obj.py command that does not continue on the next line: ' + line)
+            lines[i] = line[:-2] + extra + ' \\'
+            found += 1
+    if found != 1:
+        sys.exit('%d ac2obj.py commands, not 1' % found)
+    return '\n'.join(lines)
+
+
+def convert(name, work):
+    """Converts the aircraft with the figure in WORK/<name>/out and returns that directory."""
+    where = '%s/%s' % (work, name)
+    out = where + '/out'
+    shutil.rmtree(where, ignore_errors=True)
+    os.makedirs(where)
+    crew = CREW[name]
+    if name == 'dr1':
+        script = where + '/convert.sh'
+        open(script, 'w').write(add_figure(open(DR1).read(), crew))
+        cmd = ['bash', script, out]
+    else:
+        wrapper = open('%s/%s/convert.sh' % (GLASS, name)).read()
+        orig = '%s/%s/convert-orig.sh' % (GLASS, name)
+        if os.path.exists(orig):
+            script = where + '/convert-orig.sh'
+            open(script, 'w').write(add_figure(open(orig).read(), crew))
+            call = [l for l in wrapper.split('\n') if 'convert-orig.sh' in l]
+            if len(call) != 1:
+                sys.exit('%s: no single call of convert-orig.sh' % name)
+            call = call[0].replace(orig, script).replace('"$OUT"', shlex.quote(out))
+            cmd = ['bash', '-c', 'set -euo pipefail; ' + call]
+        else:                                                           # ca3 and gotha-g5
+            script = where + '/convert.sh'
+            text = re.sub(r'^OUT=.*$', 'OUT=' + shlex.quote(out), add_figure(wrapper, crew), flags=re.M)
+            open(script, 'w').write(text)
+            cmd = ['bash', script]
+    log = open(where + '/convert.log', 'w')
+    subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
+    return out
+
+
+def read_obj(path):
+    v, vt, vn, groups, mat = [], [], [], {}, None
+    for line in open(path):
+        k, _, rest = line.rstrip('\n').partition(' ')
+        if k == 'v': v.append(rest)
+        elif k == 'vt': vt.append(rest)
+        elif k == 'vn': vn.append(rest)
+        elif k == 'usemtl': mat = rest; groups.setdefault(mat, [])
+        elif k == 'f': groups[mat].append([tuple(int(i) - 1 for i in c.split('/')) for c in rest.split()])
+    return v, vt, vn, groups
+
+
+def triangle_keys(obj, skip=(), delta=(0, 0, 0)):
+    v, vt, vn, groups = obj
+    keys = set()
+    for mat, faces in groups.items():
+        if mat in skip:
+            continue
+        for f in faces:
+            keys.add(tuple(sorted(tuple(round(float(x) - delta[i], 2) for i, x in enumerate(v[c[0]].split())) for c in f)))
+    return keys
+
+
+def bounds(positions):
+    pts = [tuple(float(x) for x in p.split()) for p in positions]
+    return [(min(p[k] for p in pts), max(p[k] for p in pts)) for k in range(3)]
+
+
+def shift(obj, shipped):
+    """Returns how far the conversion's airframe lies from the shipped one, along each axis. A
+    conversion is centred on its whole aircraft's bounds, which the shipped OBJ's, made in an earlier
+    run, differ from by a few millimetres, so the figure moves by the same to land in the shipped one.
+    The airframe's own bounds are used: the figure is not in them."""
+    v, vt, vn, groups = obj
+    used = {c[0] for m, faces in groups.items() if not m.endswith('/' + MATERIAL) for f in faces for c in f}
+    a, b = bounds([v[i] for i in sorted(used)]), bounds(shipped[0])
+    lo = [a[k][0] - b[k][0] for k in range(3)]
+    hi = [a[k][1] - b[k][1] for k in range(3)]
+    if any(abs(lo[k] - hi[k]) > 0.002 or abs(lo[k]) > 0.02 for k in range(3)):
+        sys.exit('the conversion is not the shipped airframe moved: its bounds differ by %s at the low end, %s at the high' % (lo, hi))
+    return [(lo[k] + hi[k]) / 2 for k in range(3)]
+
+
+def extract(name, out, comment, delta):
+    """Writes the figure's faces out of the conversion as pilot.obj, moved by delta, and returns its triangles."""
+    obj = read_obj('%s/%s.obj' % (out, name))
+    v, vt, vn, groups = obj
+    mats = [m for m in groups if m.endswith('/' + MATERIAL)]
+    if len(mats) != 1:
+        sys.exit('%s: the figure is in %d materials, not 1: %s' % (name, len(mats), mats))
+    faces = groups[mats[0]]
+    if any(len(f) != 3 or len(f[0]) != 3 for f in faces):
+        sys.exit('%s: a face that is not a v/vt/vn triangle' % name)
+    maps = ({}, {}, {})
+    lists = ([], [], [])
+    src = (v, vt, vn)
+    lines = []
+    for f in faces:
+        corner = []
+        for c in f:
+            idx = []
+            for k in range(3):
+                if c[k] not in maps[k]:
+                    maps[k][c[k]] = len(lists[k])
+                    lists[k].append(src[k][c[k]] if k else ' '.join('%.5f' % (float(x) - delta[i]) for i, x in enumerate(src[0][c[0]].split())))
+                idx.append(maps[k][c[k]] + 1)
+            corner.append('%d/%d/%d' % tuple(idx))
+        lines.append('f ' + ' '.join(corner))
+    text = ['# ' + comment] + ['v ' + x for x in lists[0]] + ['vt ' + x for x in lists[1]] + \
+           ['vn ' + x for x in lists[2]] + ['usemtl ' + SHARED] + lines
+    open('%s/%s/pilot.obj' % (AIRCRAFT, name), 'w').write('\n'.join(text) + '\n')
+    return len(faces), mats[0]
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    work, names = sys.argv[1], sys.argv[2:] or sorted(CREW)
+    for name in names:
+        out = convert(name, work)
+        obj = read_obj('%s/%s.obj' % (out, name))
+        shipped_obj = read_obj('%s/%s/%s.obj' % (AIRCRAFT, name, name))
+        delta = shift(obj, shipped_obj)
+        n, mat = extract(name, out, 'the ww1_pilot_old figure seated in %s, by scripts/aces/pilots.py' % name, delta)
+        shipped = triangle_keys(shipped_obj)
+        rest = triangle_keys(obj, skip=(mat,), delta=delta)
+        print('%-11s shifted %s; %d seats, %5d pilot triangles; the rest vs shipped: %d / %d triangles match, %d only here, %d only shipped' % (
+            name, ['%.4f' % d for d in delta], len(CREW[name]), n, len(rest & shipped), len(shipped), len(rest - shipped), len(shipped - rest)))
+        if name == 'spad7' or not os.path.exists(AIRCRAFT + '/pilot/' + MATERIAL + '.png'):
+            os.makedirs(AIRCRAFT + '/pilot', exist_ok=True)
+            shutil.copy('%s/%s.png' % (out, MATERIAL), AIRCRAFT + '/pilot/')
+            mat_text = open('%s/%s.mat' % (out, MATERIAL)).read().replace(mat, SHARED)
+            open('%s/pilot/%s.mat' % (AIRCRAFT, MATERIAL), 'w').write(mat_text)
+
+
+if __name__ == '__main__':
+    main()
