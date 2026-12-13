@@ -9,14 +9,14 @@ fokker-e3.obj, 24,518 triangles, is Models/eiii.ac (r8232) with its sub-models p
 Models/eiii.xml and Models/Interior/interior.xml place them: the cockpit's walls, floor, bracing,
 seat and stick from Models/Interior/interior.ac (r8232); the instrument panel, Panel/panel.ac (r3),
 with its turn indicator, altimeter, airspeed indicator and tachometer (Instruments/turn, alt, asi
-and rpm, r3 and r8232) and its compass (Instruments/compass, r3). propeller.obj, 74,064 triangles,
-is the propeller of eiii.ac (helice) with the Oberursel U.I rotary, which FlightGear spins with it
-(Engine/engine.xml, r15697): the engine's high-detail crankcase and nose cap
-(Models/Engine/Oberursel-UI.ac, r3) and its nine cylinder blocks (Engine/blocpiston.ac, r3), its hub
-at the origin. In fokker-e3.obj's coordinates (x toward the nose, y toward the left wing, z up, in
-metres) the hub is at 3.504 0.000 0.141, and the propeller spins about x. The whole aircraft
-measures 7.17 m long, 9.45 m in span and 2.68 m high, level, with a blade upright (2.38 m without
-the propeller).
+and rpm, r3 and r8232) and its compass (Instruments/compass, r3). propeller.obj, 368 triangles, is
+the propeller's blades (helice of eiii.ac), and propeller-hub.obj, 73,696 triangles, all else that
+spins with them: the Oberursel U.I rotary, which FlightGear spins with the propeller
+(Engine/engine.xml, r15697), its high-detail crankcase and nose cap (Models/Engine/Oberursel-UI.ac,
+r3) and its nine cylinder blocks (Engine/blocpiston.ac, r3). Both have the hub at their origin. In
+fokker-e3.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub is
+at 3.504 0.000 0.141, and the propeller spins about x. The whole aircraft measures 7.17 m long, 9.45
+m in span and 2.68 m high, level, with a blade upright (2.38 m without the propeller).
 
 ac2obj.py only translates the files it adds, so two kinds were first written turned, by acturn.py (a
 turned copy of each, its objects' locations baked in, turned in FlightGear's frame), into a
@@ -40,6 +40,11 @@ panel.xml turns it, as P/compass.ac. All were then converted with scripts/aces/a
         --drop '^eiii/(propblur|propdisc|vitres|HDRvitres)$' \
         --drop '^interior/(intvitres|HDRintvitres)$' \
         --drop '/vitre$' --drop '^Oberursel-UI/moteurlow$'
+
+That writes the propeller and everything that spins with it into propeller.obj. To part the blades
+from the rest, the same command was run again with --propeller '^eiii/helice$', whose propeller.obj
+is the blades alone; propeller-hub.obj is the first propeller.obj's faces less those, matched on
+their corners, so the two add up to it face for face.
 
 The instruments' offsets are the panel's, in Interior/Panel/all-panels.xml, plus their own, in
 Interior/Panel/panel.xml; the engine's is in Engine/all-engines.xml, on the propeller's axis. Left

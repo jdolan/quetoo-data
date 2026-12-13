@@ -7,15 +7,17 @@ caudron-g4.obj, 61,834 triangles, is Models/g4.ac (r8328), with the nacelle's in
 Models/Interior/interior.ac (r8328), its two seats from Models/Interior/Seat/seat.ac (r8329) placed
 as Interior/Seat/all-seats.xml places them, and the engines placed as Engine/all-engines.xml places
 them. The pilot flies from the rear seat, as FlightGear's cockpit view does, and the observer sits
-in front. propeller-left.obj, 183,347 triangles, is the left propeller and its hub (heliceG, bolG)
-with the left engine, which turns with them, as a rotary does and as g4.xml spins them
-(HeliceCompleteGauche): the engine's crankcase (bloc of Models/Engine/rhone.ac, r4540) and its nine
-cylinder blocks (Models/Engine/blocpiston.ac, r4540), as Engine/engine.xml (r8328) places them, each
-rolled 40 degrees from the last. propeller-right.obj, 183,347 triangles, is the right one (heliceD,
-bolD and the right engine). Each has its hub at its origin. In caudron-g4.obj's coordinates (x
-toward the nose, y toward the left wing, z up, in metres) the hubs are at 3.552 1.562 0.269 (left)
-and 3.552 -1.562 0.269 (right), and both propellers spin about x, the same way. The whole aircraft
-measures 7.23 m long, 17.00 m in span and 3.18 m high, with a blade upright.
+in front. The left propeller and its hub (heliceG, bolG) turn with the left engine, as a rotary does
+and as g4.xml spins them (HeliceCompleteGauche): the engine's crankcase (bloc of
+Models/Engine/rhone.ac, r4540) and its nine cylinder blocks (Models/Engine/blocpiston.ac, r4540), as
+Engine/engine.xml (r8328) places them, each rolled 40 degrees from the last; the right ones do the
+same (HeliceCompleteDroite). propeller-left.obj and propeller-right.obj hold the blades only
+(heliceG, heliceD, 1036 triangles each), and propeller-left-hub.obj and propeller-right-hub.obj
+everything else that spins with them: the hub (bolG, bolD) and the engine, 182,311 triangles each.
+Each has its hub at its origin. In caudron-g4.obj's coordinates (x toward the nose, y toward the
+left wing, z up, in metres) the hubs are at 3.552 1.562 0.269 (left) and 3.552 -1.562 0.269 (right),
+and both propellers spin about x, the same way. The whole aircraft measures 7.23 m long, 17.00 m in
+span and 3.18 m high, with a blade upright.
 
 ac2obj.py leaves out transparent materials, and g4.ac's fabric is of one, "Tissus", whose trans of
 0.01 leaves it opaque in effect, so the fabric is converted from a copy of g4.ac with that trans set
@@ -23,10 +25,10 @@ to 0, beside a copy of its texture. ac2obj.py places an added file by translatio
 cylinder blocks, which engine.xml rolls 0 to 320 degrees about the engine's axis, are copies of
 blocpiston.ac rolled so by acturn.py, a scratch tool beside ac2obj.py that is not in the repository:
 each of its vertices turned about x by that angle, in FlightGear's frame. ac2obj.py writes one
-propeller, so it runs three times, with the same rules and both propellers kept, which gives each
-run the same origin: once for the airframe, with both propellers out of it, and once for each
-propeller. All were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
-Aircraft/Caudron-G4/Models with Q the quetoo-data checkout:
+propeller, so it runs five times, with the same rules and both propellers kept, which gives each run
+the same origin: once for the airframe, with both propellers out of it, and once for each propeller,
+and once more for each propeller's blades alone. All were converted with scripts/aces/ac2obj.py
+(Python 3.12, with pillow), run in Aircraft/Caudron-G4/Models with Q the quetoo-data checkout:
 
     mkdir opaque blocs && cp texture.png opaque/
     sed 's/^\(MATERIAL "Tissus" .* trans \)0\.01$/\10/' g4.ac > opaque/g4.ac
@@ -50,9 +52,13 @@ Aircraft/Caudron-G4/Models with Q the quetoo-data checkout:
     convert "^($L|$R)(/|\$)" -3.550,0,0.231 airframe
     convert "^($L)(/|\$)" -3.550,-1.562,0.231 left
     convert "^($R)(/|\$)" -3.550,1.562,0.231 right
+    convert '^g4/heliceG$' -3.550,-1.562,0.231 blades-left
+    convert '^g4/heliceD$' -3.550,1.562,0.231 blades-right
 
-caudron-g4.obj and the textures are airframe's; propeller-left.obj and propeller-right.obj are the
-propeller.obj of left and of right.
+caudron-g4.obj and the textures are airframe's. propeller-left.obj and propeller-right.obj are the
+propeller.obj of blades-left and of blades-right; propeller-left-hub.obj and propeller-right-hub.obj
+are the faces of left's and right's propeller.obj that are not in those, the same hub at their
+origin.
 
 Left out: the wings' internal ribs and spars (aileH, aileB, 6510 triangles), hidden under the opaque
 fabric; the windows, the propeller discs and blur, all of a transparent material; the chocks

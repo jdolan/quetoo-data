@@ -9,26 +9,29 @@ its includes place them: the two Mercedes engines, Models/Engine/mercedes.ac; th
 and floor, Models/Interior/interior.ac (r19735); the instrument panel and all its instruments, the
 pilot's seat and his control wheel, from Models/Interior/Panel and Seats; and the nose and rear
 machine guns, Models/Effects/Weapons/3D/guns.ac, in their rest positions. propeller-left.obj and
-propeller-right.obj, 236 triangles each, are the pusher propellers and spinners of GV.ac (heliceG
-and bolG, heliceD and bolD), each about its own hub. In gotha-g5.obj's coordinates (x toward the
-nose, y toward the left wing, z up, in metres) the hubs are at 1.621 2.155 0.249 (left) and 1.621
--2.155 0.249 (right), and the propellers spin about x, the left one about +x and the right one about
--x, as GV.xml spins them. The whole aircraft measures 12.61 m long, gun muzzle to rudder, 23.65 m in
-span and 4.43 m high, level.
+propeller-right.obj, 108 triangles each, are the blades of the pusher propellers of GV.ac (heliceG,
+heliceD), and propeller-left-hub.obj and propeller-right-hub.obj, 128 triangles each, their spinners
+(bolG, bolD), which GV.xml spins with them; each blades and hub pair is about its own hub. The
+Mercedes engines, inline, stay in gotha-g5.obj. In gotha-g5.obj's coordinates (x toward the nose, y
+toward the left wing, z up, in metres) the hubs are at 1.621 2.155 0.249 (left) and 1.621 -2.155
+0.249 (right), and the propellers spin about x, the left one about +x and the right one about -x, as
+GV.xml spins them. The whole aircraft measures 12.61 m long, gun muzzle to rudder, 23.65 m in span
+and 4.43 m high, level.
 
 They were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/Gotha-G-V/Models with Q the quetoo-data checkout, three times over the same objects. The
+Aircraft/Gotha-G-V/Models with Q the quetoo-data checkout, five times over the same objects. The
 first writes both propellers apart, and its gotha-g5.obj, textures and .mat files are kept; the
-second and third each write one propeller about its hub, kept as propeller-left.obj and
-propeller-right.obj. Every run keeps both propellers, so the airframe's origin, the middle of the
-whole aircraft's bounds, is the same in each. panel.xml turns the airspeed indicator 90 degrees in
-heading and the fuel pump 70 in pitch, about their own origins, which --add does not; so each is
-first written turned, by a script that bakes the turn into its vertices (FlightGear's frame: heading
-about z, pitch about y, nose up), to $P/asi/asi.ac and $P/fuel-pump/fuel-pump.ac. The fuel pump's
-texture, fuel-pump.png, and the magneto switch's, magnetos/selector.png, are byte for byte the
-mag-switch instrument's mag-switch.png, so in those copies, and in a copy of magnetos.ac,
-$P/magnetos/magnetos.ac, they are pointed at it: all three share its material, and the magneto
-switch's no longer takes the selectors' name, selector.png:
+second and third each write one whole propeller, blades and spinner, about its hub, and the fourth
+and fifth its blades alone, kept as propeller-left.obj and propeller-right.obj. Every run keeps both
+propellers, so the airframe's origin, the middle of the whole aircraft's bounds, is the same in
+each. panel.xml turns the airspeed indicator 90 degrees in heading and the fuel pump 70 in pitch,
+about their own origins, which --add does not; so each is first written turned, by a script that
+bakes the turn into its vertices (FlightGear's frame: heading about z, pitch about y, nose up), to
+$P/asi/asi.ac and $P/fuel-pump/fuel-pump.ac. The fuel pump's texture, fuel-pump.png, and the magneto
+switch's, magnetos/selector.png, are byte for byte the mag-switch instrument's mag-switch.png, so in
+those copies, and in a copy of magnetos.ac, $P/magnetos/magnetos.ac, they are pointed at it: all
+three share its material, and the magneto switch's no longer takes the selectors' name,
+selector.png:
 
     I=Interior/Panel/Instruments
     P=/tmp/gotha-prep
@@ -65,9 +68,15 @@ switch's no longer takes the selectors' name, selector.png:
     run $D '^GV/(heliceG|bolG|heliceD|bolD)$' -1.72894,0,0.23544
     run /tmp/gotha-left '^GV/(heliceG|bolG)$' -1.72894,-2.15470,0.23544
     run /tmp/gotha-right '^GV/(heliceD|bolD)$' -1.72894,2.15470,0.23544
-    mv /tmp/gotha-left/propeller.obj $D/propeller-left.obj
-    mv /tmp/gotha-right/propeller.obj $D/propeller-right.obj
+    run /tmp/gotha-left-blades '^GV/heliceG$' -1.72894,-2.15470,0.23544
+    run /tmp/gotha-right-blades '^GV/heliceD$' -1.72894,2.15470,0.23544
+    mv /tmp/gotha-left-blades/propeller.obj $D/propeller-left.obj
+    mv /tmp/gotha-right-blades/propeller.obj $D/propeller-right.obj
     rm $D/propeller.obj
+
+propeller-left-hub.obj and propeller-right-hub.obj are the faces of the second and third runs' whole
+propellers (/tmp/gotha-left and /tmp/gotha-right) less those of their blades: blades and hub
+together are the whole propeller, triangle for triangle.
 
 The instruments' offsets are the panel's plus each instrument's own, from panel.xml; the airspeed
 indicator's is at 0.13415 -0.24583 -0.03506 from the panel, the fuel pump's at 0.13711 0.30218

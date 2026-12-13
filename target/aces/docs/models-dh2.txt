@@ -7,22 +7,26 @@ dh2.obj, 40,555 triangles, is Models/dh2.ac (r8258), with the nacelle's lacing (
 sub-models placed as Models/dh2.xml (r18715) and its includes place them: the nacelle's lining, rim
 and bars, Interior/interior.ac (r3); the instrument panel, Interior/Panel/panel.ac (r8258), with its
 altimeter, airspeed indicator and rev counter (Instruments/alt, asi and rpm, r8259); and the seat,
-Interior/Seat/seat.ac (r8259). propeller.obj, 74,432 triangles, is the propeller of dh2.ac (helice),
-with the Gnome Monosoupape's high-detail engine, which FlightGear spins with the propeller about the
-same axis: its crankcase and boss, Models/Engine/gnome.ac (r8258, moteur and bol), and its nine
-cylinder blocks, Engine/blocpiston.ac (r8258); its hub at the origin. The propeller is a pusher's,
-behind the engine at the back of the nacelle. In dh2.obj's coordinates (x toward the nose, y toward
-the left wing, z up, in metres) the hub is at 0.701 0.000 0.204, and the propeller spins about x:
-FlightGear turns it about its own x, which points aft, so in dh2.obj it turns clockwise seen from
-ahead, counter-clockwise seen from behind. The whole aircraft measures 7.81 m long, 8.59 m in span
-and 2.96 m high, level, with a blade upright.
+Interior/Seat/seat.ac (r8259). propeller.obj, 736 triangles, is the propeller's blades, dh2.ac's
+helice, its hub at the origin. propeller-hub.obj, 73,696 triangles, is everything FlightGear spins
+with them, about the same hub: the Gnome Monosoupape's high-detail engine, its crankcase and boss
+from Models/Engine/gnome.ac (r8258, moteur and bol) and its nine cylinder blocks,
+Engine/blocpiston.ac (r8258). The propeller is a pusher's, behind the engine at the back of the
+nacelle. In dh2.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres) the
+hub is at 0.701 0.000 0.204, and the propeller spins about x: FlightGear turns it about its own x,
+which points aft, so in dh2.obj it turns clockwise seen from ahead, counter-clockwise seen from
+behind. The whole aircraft measures 7.81 m long, 8.59 m in span and 2.96 m high, level, with a blade
+upright.
 
 Interior/Panel/panel.xml turns the rev counter by -90 degrees of heading, and Engine/engine.xml
 rolls the nine cylinder blocks 40 degrees apart about x, which --add cannot do, so those were first
 written turned about their own origins, with their textures' paths made absolute: the rev counter to
 $P/rpm/rpm.ac, and the blocks to $P/blocK/blocpiston.ac, K from 1 to 9, rolled (K - 1) x 40 degrees.
 Then all were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
-Aircraft/Airco-DH2/Models with Q the quetoo-data checkout:
+Aircraft/Airco-DH2/Models with Q the quetoo-data checkout, twice: once with everything that spins
+with the propeller as --propeller, as below, for dh2.obj; and once with the blades alone,
+--propeller '^dh2/helice$', for propeller.obj. propeller-hub.obj is the first run's propeller less
+the second's, face for face:
 
     python3 $Q/scripts/aces/ac2obj.py dh2.ac $Q/target/aces/models/aircraft/dh2 dh2 \
         --add Engine/gnome.ac@-1.000,0,0.232 \

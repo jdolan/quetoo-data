@@ -10,11 +10,11 @@ Models/Interior/interior.xml places: the walls, floors and frames of both, Inter
 (r9013); the pilot's instrument panel, Interior/Panel/panel.ac (r6286), and its nine instruments
 (r9013); a seat in each cockpit, Interior/Seat/seat.ac (r6286); and the pilot's control column and
 rudder bar, Interior/Panel/Instruments/pedals-yoke/pedals-yoke.ac (r6288). The pilot sits in front,
-the observer behind. propeller.obj, 1374 triangles, is the propeller and spinner of breguet14.ac
-(helice and bol), its hub at the origin. In breguet14.obj's coordinates (x toward the nose, y toward
-the left wing, z up, in metres) the hub is at 4.274 0.000 0.134, and the propeller spins about x.
-The whole aircraft measures 8.75 m long, 14.31 m in span and 3.29 m high, level, with a blade
-upright.
+the observer behind. propeller.obj, 368 triangles, is the propeller of breguet14.ac (helice), and
+propeller-hub.obj, 1006 triangles, its spinner (bol), which turns with it: both about the hub at the
+origin. In breguet14.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres)
+the hub is at 4.274 0.000 0.134, and the propeller spins about x. The whole aircraft measures 8.75 m
+long, 14.31 m in span and 3.29 m high, level, with a blade upright.
 
 Interior/Panel/panel.xml scales the instruments, which ac2obj.py does not: alt by 0.81, compass
 0.848, controleur 0.6, oilpress 0.85, oiltemp 0.86, press 0.85, tach 0.5 and temp 0.85, fuel not
@@ -42,6 +42,10 @@ with Q the quetoo-data checkout:
         --drop '^interior/intcachefentres$' \
         --drop '/vitre$' \
 '(fond|Ball|cache|tour|tube|molette|knob|ball|needle)$=0.04'
+
+That run's propeller.obj holds both: propeller.obj is the blades alone, from one more run with
+--propeller '^breguet14/helice$' and the rest the same, and propeller-hub.obj is the rest of the
+first run's, the spinner, which FlightGear spins with the blades. Both keep the hub at their origin.
 
 The panel is where all-panels.xml puts it, and each instrument is the panel's place plus its own
 offset in panel.xml; the seats and the control column are where all-seats.xml and

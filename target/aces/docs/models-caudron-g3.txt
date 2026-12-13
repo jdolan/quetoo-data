@@ -8,13 +8,13 @@ caudron-g3.obj, 58,160 triangles, is Models/g3.ac (r9774) with its sub-models pl
 Interior/interior.xml, Panel/all-panels.xml, Panel/panel.xml and Seat/all-seats.xml place them: the
 nacelle's lining (Interior/interior.ac, r9774), the instrument panel (Interior/Panel/panel.ac,
 r9775) with its altimeter, airspeed indicator and tachometer (Panel/Instruments/*, r9777), and the
-two seats (Interior/Seat/seat.ac, r9775). propeller.obj, 183,344 triangles, is the propeller and
-spinner of g3.ac (helice and bol) and the high-detail Le Rhone 9C, Engine/rhone.ac's crankcase
-(bloc, r4536) with its nine cylinder blocks (Engine/blocpiston.ac, r4536), which turn with them, as
-a rotary engine does and as g3.xml spins it; its hub is at the origin. In caudron-g3.obj's
-coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub is at 3.318 0.000
-0.269, and the propeller spins about x. The whole aircraft measures 6.74 m long, 13.08 m in span and
-3.18 m high, with a blade upright.
+two seats (Interior/Seat/seat.ac, r9775). propeller.obj, 1036 triangles, is the propeller's blades
+(helice of g3.ac). propeller-hub.obj, 182,308 triangles, is what spins with them, as g3.xml spins
+it: the spinner (bol of g3.ac) and the high-detail Le Rhone 9C, Engine/rhone.ac's crankcase (bloc,
+r4536) with its nine cylinder blocks (Engine/blocpiston.ac, r4536), a rotary engine. Both have the
+hub at their origin. In caudron-g3.obj's coordinates (x toward the nose, y toward the left wing, z
+up, in metres) the hub is at 3.318 0.000 0.269, and the propeller spins about x. The whole aircraft
+measures 6.74 m long, 13.08 m in span and 3.18 m high, with a blade upright.
 
 ac2obj.py read prepared copies of four of the files, in a directory W at the same relative paths,
 and nine turned copies of a fifth:
@@ -50,6 +50,10 @@ Aircraft/Caudron-G3/Models with Q the quetoo-data checkout:
         --propeller '^(g3/(helice|bol)|rhone/bloc|bloc[1-9](/.*)?)$' --hub=-3.281,0,0.231 \
         --drop '^g3/(propblur|propdisc|freins|vitres|HDRvitres|aileH|aileB)$' \
         --drop '^rhone/moteurlow$'
+
+That command writes the propeller whole, everything HeliceComplete spins. A second run, the same but
+with --propeller '^g3/helice$', writes the blades alone as propeller.obj, and propeller-hub.obj is
+the whole propeller less those blades, face for face.
 
 Left out: the propeller blur and disc (propblur, propdisc); the windscreen glass (vitres, HDRvitres,
 intvitres, HDRintvitres and the dials' glass, of a transparent material); the wheel chocks (freins);

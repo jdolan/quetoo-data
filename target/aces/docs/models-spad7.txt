@@ -7,15 +7,17 @@ Models/Interior/interior.xml (r11848) and its includes place it: the walls, the 
 the windscreen's inner rim, Interior/interior.ac (r8218); the instrument panel,
 Interior/Panel/panel.ac (r3), with its altimeter, turn indicator, fuel selector, pump selector and
 placard (Instruments/alt, turn, fuelselector, pump and divers, r3); and the seat,
-Interior/Seat/seat.ac (r5130). propeller.obj, 1374 triangles, is the propeller and spinner of
-spadvii.ac (helice and bol), its hub at the origin. In spad7.obj's coordinates (x toward the nose, y
-toward the left wing, z up, in metres) the hub is at 2.953 0.000 0.129, and the propeller spins
-about x. The whole aircraft measures 6.04 m long, 7.80 m in span and 2.64 m high, level, with a
-blade upright.
+Interior/Seat/seat.ac (r5130). propeller.obj, 368 triangles, is the propeller's blades (helice of
+spadvii.ac), and propeller-hub.obj, 1006 triangles, its spinner (bol), which FlightGear spins with
+them (HeliceComplete); each has the hub at its origin. In spad7.obj's coordinates (x toward the
+nose, y toward the left wing, z up, in metres) the hub is at 2.953 0.000 0.129, and the propeller
+spins about x. The whole aircraft measures 6.04 m long, 7.80 m in span and 2.64 m high, level, with
+a blade upright.
 
 Each instrument's offset is the panel's, in Interior/Panel/all-panels.xml, plus its own, in
-Interior/Panel/panel.xml; none is turned. Both were converted with scripts/aces/ac2obj.py (Python
-3.12, with pillow and pymeshlab), run in Aircraft/SPAD-VII/Models with Q the quetoo-data checkout:
+Interior/Panel/panel.xml; none is turned. All three were converted with scripts/aces/ac2obj.py
+(Python 3.12, with pillow and pymeshlab), run in Aircraft/SPAD-VII/Models with Q the quetoo-data
+checkout:
 
     python3 $Q/scripts/aces/ac2obj.py spadvii.ac $Q/target/aces/models/aircraft/spad7 spad7 \
         --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-1.284,0,0.562 \
@@ -27,6 +29,10 @@ Interior/Panel/panel.xml; none is turned. Both were converted with scripts/aces/
         --add Interior/Seat/seat.ac@-1.080,0,0.070 \
         --propeller '^spadvii/(helice|bol)$' --hub=-2.941,0,0.127 \
         --drop '^spadvii/(propblur|propdisc)$'
+
+The propeller's two files come from two runs of that command: as given, whose propeller.obj holds
+the blades and the spinner, and with --propeller '^spadvii/helice$', whose propeller.obj holds the
+blades alone; propeller-hub.obj is the first less the second.
 
 Left out: the propeller blur and disc (propblur, propdisc); the glass of the windscreen, inside and
 out, and of the altimeter and the turn indicator (vitres, HDRvitres, intvitres, HDRintvitres, vitre,

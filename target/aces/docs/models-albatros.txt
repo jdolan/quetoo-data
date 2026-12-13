@@ -8,10 +8,11 @@ Models/albatrosbII.xml and Models/Interior/*.xml place them: the cockpits' walls
 from Interior/interior.ac (r8325), the instrument panel, Interior/Panel/panel.ac (r6778), with its
 altimeter, airspeed indicator, tachometer, turn indicator and compass (Instruments/*/*.ac, r8325)
 and its three fuel and pressure taps (r3), and a seat in each cockpit, Interior/Seat/seat.ac
-(r8326). propeller.obj, 1374 triangles, is the propeller and spinner of albatrosbII.ac (helice and
-bol), its hub at the origin. In albatros.obj's coordinates (x toward the nose, y toward the left
-wing, z up, in metres) the hub is at 3.745 0.000 0.213, and the propeller spins about x. The whole
-aircraft measures 7.65 m long, 12.76 m in span and 3.09 m high, with a blade upright.
+(r8326). propeller.obj, 368 triangles, is the propeller's blades (helice), and propeller-hub.obj,
+1006 triangles, its spinner (bol), which FlightGear spins with them; both have the hub at the
+origin. In albatros.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres)
+the hub is at 3.745 0.000 0.213, and the propeller spins about x. The whole aircraft measures 7.65 m
+long, 12.76 m in span and 3.09 m high, with a blade upright.
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
 Aircraft/Albatros-BII/Models with Q the quetoo-data checkout, I its Interior/Panel/Instruments, and
@@ -33,6 +34,10 @@ only by translation:
         --drop '^albatrosbII/(propblur|propdisc|vitres|HDRvitres)$' \
         --drop '^interior/(intvitres|HDRintvitres)$' \
         --drop '/vitre$'
+
+That run writes albatros.obj, with neither the blades nor the spinner, and a propeller.obj with
+both. It is run again with --propeller '^albatrosbII/helice$', whose propeller.obj, the blades
+alone, is kept; propeller-hub.obj is the first run's propeller.obj less those blades' triangles.
 
 Left out: the propeller blur and disc (propblur, propdisc); the glass of the windscreen, inside and
 out, and of the instruments (vitres, HDRvitres, intvitres, HDRintvitres, vitre), all of a

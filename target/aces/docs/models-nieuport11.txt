@@ -8,22 +8,26 @@ Models/nieuport11.xml (r21681) and its children place them: the cockpit's walls,
 gun sight from Models/Interior/interior.ac (r21681); the instrument panel, Panel/panel.ac (r4816),
 with its airspeed, fuel and turn indicators (Instruments/asi, fuel and turn, r4817) and its
 altimeter (Instruments/alt, r4816). It carries the Lewis gun on the upper wing's centre section
-(gun, in nieuport11.ac). propeller.obj, 74,096 triangles, is the propeller of nieuport11.ac (helice)
-and the detailed Le Rhône rotary, which FlightGear spins with it about the same axis:
-Models/Engine/rhone9C.ac's crankcase and spinner (moteur.001 and bol, r3), and its nine cylinder
-blocks, Models/Engine/blocpiston.ac (r3) rolled as Engine/engine.xml (r7240) rolls them; its hub at
-the origin. In nieuport11.obj's coordinates (x toward the nose, y toward the left wing, z up, in
-metres) the hub is at 2.842 0.000 0.077, and the propeller spins about x, clockwise seen from the
-cockpit. The whole aircraft measures 5.80 m long, 7.54 m in span and 2.58 m high, level (5.67 m long
-without the propeller).
+(gun, in nieuport11.ac). propeller.obj, 368 triangles, is the propeller's blades (helice of
+nieuport11.ac), and propeller-hub.obj, 73,728 triangles, is what spins with them: the detailed Le
+Rhône rotary, which FlightGear spins about the same axis and the same way,
+Models/Engine/rhone9C.ac's crankcase and spinner (moteur.001 and bol, r3) and its nine cylinder
+blocks, Models/Engine/blocpiston.ac (r3) rolled as Engine/engine.xml (r7240) rolls them. Both have
+their hub at the origin. In nieuport11.obj's coordinates (x toward the nose, y toward the left wing,
+z up, in metres) the hub is at 2.842 0.000 0.077, and the propeller spins about x, clockwise seen
+from the cockpit. The whole aircraft measures 5.80 m long, 7.54 m in span and 2.58 m high, level
+(5.67 m long without the propeller).
 
-ac2obj.py only translates the files it adds, so the altimeter and the cylinder blocks come from
-turned copies, in a directory W, with FlightGear's rotation baked into their vertices: alt.ac,
-Interior/Panel/Instruments/alt/alt.ac turned -20 degrees in heading, as Panel/panel.xml turns it,
-which toes it in toward the pilot; and bloc0.ac to bloc8.ac, Engine/blocpiston.ac rolled 0, 40 ...
-320 degrees about x, as engine.xml rolls Bloc1 to Bloc9 about the engine's origin. Both OBJs were
-then converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
-Aircraft/Nieuport-11/Models with Q the quetoo-data checkout:
+ac2obj.py writes one propeller.obj, so it runs twice with the same options: with the blades and the
+engine as --propeller, as below, for nieuport11.obj and the whole of what spins; and with
+--propeller '^nieuport11/helice$' for the blades alone. propeller-hub.obj is the first run's
+propeller less the second's, face for face. ac2obj.py only translates the files it adds, so the
+altimeter and the cylinder blocks come from turned copies, in a directory W, with FlightGear's
+rotation baked into their vertices: alt.ac, Interior/Panel/Instruments/alt/alt.ac turned -20 degrees
+in heading, as Panel/panel.xml turns it, which toes it in toward the pilot; and bloc0.ac to
+bloc8.ac, Engine/blocpiston.ac rolled 0, 40 ... 320 degrees about x, as engine.xml rolls Bloc1 to
+Bloc9 about the engine's origin. Both OBJs were then converted with scripts/aces/ac2obj.py (Python
+3.12, with pillow), run in Aircraft/Nieuport-11/Models with Q the quetoo-data checkout:
 
     python3 $Q/scripts/aces/ac2obj.py nieuport11.ac $Q/target/aces/models/aircraft/nieuport11 \
         nieuport11 \

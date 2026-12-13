@@ -8,11 +8,12 @@ sva5.obj, 38,817 triangles, is Models/sva5.ac (r9793) with its sub-models placed
 frame from Models/Interior/interior.ac (r9794); the instrument panel, Interior/Panel/panel.ac
 (r9795), with its altimeter, oil pressure gauge and tachometer (Instruments/alt, oilpress and rpm,
 r9797); the seat, Interior/Seat/seat.ac (r9795); and the control column and rudder bar,
-Instruments/yoke/yoke.ac (r9797). propeller.obj, 1502 triangles, is the propeller and spinner of
-sva5.ac (helice and bol), its hub at the origin. In sva5.obj's coordinates (x toward the nose, y
-toward the left wing, z up, in metres) the hub is at 3.955 0.000 0.136, and the propeller spins
-about x, clockwise seen from the cockpit. The whole aircraft measures 8.08 m long, 9.09 m in span
-and 3.38 m high, level, with a blade upright (7.91 m long and 3.00 m high without the propeller).
+Instruments/yoke/yoke.ac (r9797). propeller.obj, 368 triangles, is the propeller of sva5.ac
+(helice), and propeller-hub.obj, 1134 triangles, its spinner (bol), which turns with it: both about
+the hub at the origin. In sva5.obj's coordinates (x toward the nose, y toward the left wing, z up,
+in metres) the hub is at 3.955 0.000 0.136, and the propeller spins about x, clockwise seen from the
+cockpit. The whole aircraft measures 8.08 m long, 9.09 m in span and 3.38 m high, level, with a
+blade upright (7.91 m long and 3.00 m high without the propeller).
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/Ansaldo-SVA5/Models with Q the quetoo-data checkout:
@@ -25,6 +26,10 @@ Aircraft/Ansaldo-SVA5/Models with Q the quetoo-data checkout:
         --add Interior/Seat/seat.ac@-0.63,0,0.34 --add $I/yoke/yoke.ac@-0.99,0,0.06 \
         --propeller '^sva5/(helice|bol)$' --hub=-3.95206,0,0.32441 \
         --drop '^sva5/(propblur|propdisc)$'
+
+That run's propeller.obj holds both: propeller.obj is the blades alone, from one more run with
+--propeller '^sva5/helice$' and the rest the same, and propeller-hub.obj is the rest of the first
+run's, the spinner, which FlightGear spins with the blades. Both keep the hub at their origin.
 
 The panel's offset is in Interior/Panel/all-panels.xml and the instruments' are added to it from
 Interior/Panel/panel.xml; the seat's is in Interior/Seat/all-seats.xml and the column's in

@@ -8,12 +8,13 @@ se5a.obj, 24,995 triangles, is Models/se5.ac (r12036) with its sub-models placed
 (r19792) places them: the cockpit's walls, floor, frames and coaming from
 Models/Interior/interior.ac (r12036); the instrument panel, Interior/Panel/panel.ac (r1657), with
 its five instruments (Instruments/ai, tach, asi, alt and vsi, r12036); and the Lewis gun on its
-Foster mount over the upper wing, Models/Effects/Weapons/3D/gun.ac (r12039). propeller.obj, 1214
-triangles, is the propeller and spinner of se5.ac (helice and bol), its hub at the origin. In
-se5a.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub is at
-3.101 0.000 0.035, and the propeller spins about x, counter-clockwise seen from the cockpit (as
-se5.xml spins it). The whole aircraft measures 6.35 m long, 8.06 m in span and 2.97 m high, level,
-with a blade upright and the Lewis gun on top.
+Foster mount over the upper wing, Models/Effects/Weapons/3D/gun.ac (r12039). propeller.obj, 368
+triangles, is the propeller of se5.ac (helice), and propeller-hub.obj, 846 triangles, its spinner
+(bol), which turns with it: both about the hub at the origin. In se5a.obj's coordinates (x toward
+the nose, y toward the left wing, z up, in metres) the hub is at 3.101 0.000 0.035, and the
+propeller spins about x, counter-clockwise seen from the cockpit (as se5.xml spins it). The whole
+aircraft measures 6.35 m long, 8.06 m in span and 2.97 m high, level, with a blade upright and the
+Lewis gun on top.
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/RAF-S-E-5/Models with Q the quetoo-data checkout:
@@ -25,6 +26,10 @@ Aircraft/RAF-S-E-5/Models with Q the quetoo-data checkout:
         --add $I/asi/asi.ac@-0.522,0.073,0.583 --add $I/alt/alt.ac@-0.520,0.120,0.528 \
         --add $I/vsi/vsi.ac@-0.520,0.034,0.523 --add Effects/Weapons/3D/gun.ac@-1.08,0,1.38455 \
         --propeller '^se5/(helice|bol)$' --hub=-3.089,0,0.079 --drop '^se5/(propblur|propdisc)$'
+
+That run's propeller.obj holds both: propeller.obj is the blades alone, from one more run with
+--propeller '^se5/helice$' and the rest the same, and propeller-hub.obj is the rest of the first
+run's, the spinner, which FlightGear spins with the blades. Both keep the hub at their origin.
 
 The instruments' offsets are the panel's, in Interior/Panel/all-panels.xml, plus their own, in
 Interior/Panel/panel.xml; the gun's are Models/Effects/Weapons/3D/all-guns.xml's. Left out: the

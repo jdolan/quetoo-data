@@ -8,11 +8,13 @@ Models/MG-ver6.ac (r6533); the cockpit, Models/Cockpit/cockpit.ac (r6539), with 
 seat, controls, pedals and ammunition box; and the cockpit's instruments, the ignition switch
 (entzundung.ac) and the fuel gauge (benzin.ac, r6539), the altimeter (hohe.ac), the rev counter
 (umlaufe.ac), the clock (uhr.ac), the compass (kompass.ac) and the airspeed indicator on the left
-interplane strut (geschwindigkeit.ac, r8186). propeller.obj, 5354 triangles, is the propeller and
-the rotary engine of Models/propulsion.ac (r2565), which Models/propulsion.xml (r6533) spins
-together, its hub at the origin. In dr1.obj's coordinates (x toward the nose, y toward the left
-wing, z up, in metres) the hub is at 2.834 0.003 0.073, and the propeller spins about x. The whole
-aircraft measures 5.73 m long, 7.19 m in span and 2.96 m high.
+interplane strut (geschwindigkeit.ac, r8186). propeller.obj, 164 triangles, is the propeller of
+Models/propulsion.ac (r2565), its blades with their boss, and propeller-hub.obj, 5190 triangles, is
+the rotary engine beside it, which Models/propulsion.xml (r6533) spins with the propeller: both
+about the hub, at the origin, so that the blades can fade at speed while the engine stays opaque. In
+dr1.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub is at
+2.834 0.003 0.073, and the propeller spins about x. The whole aircraft measures 5.73 m long, 7.19 m
+in span and 2.96 m high.
 
 ac2obj.py reads copies of the files it converts, each made with its textures' paths absolute and
 each AC3D material named by its colour in 8 bits and set to exactly that colour: the same grey is
@@ -21,8 +23,11 @@ each AC3D material named by its colour in 8 bits and set to exactly that colour:
 cockpit.xml turns five of the instruments, as ac2obj.py does not: their copies are turned as it
 turns them, by pitch, then roll, then heading (osg::Matrix::makeRotate's order), in degrees: the
 altimeter -12, 14, -47.5; the rev counter -20, 0, 0; the clock -20, 0, -10; the compass 0, 0, -90;
-and the airspeed indicator 0, 0, 60. Then both were converted with scripts/aces/ac2obj.py
-(Python 3.12, with pillow), run in the directory of those copies with Q the quetoo-data checkout:
+and the airspeed indicator 0, 0, 60. Then all three were converted with scripts/aces/ac2obj.py
+(Python 3.12, with pillow), run in the directory of those copies with Q the quetoo-data checkout,
+the propeller and engine together, and once more with --propeller '^propulsion/propeller$', whose
+propeller.obj is the blades: propeller-hub.obj is the faces of the first propeller.obj not in the
+second.
 
     python3 $Q/scripts/aces/ac2obj.py dr1.ac $Q/target/aces/models/aircraft/dr1 dr1 \
         --add propulsion.ac@0,0,0 \

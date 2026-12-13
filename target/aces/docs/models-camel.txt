@@ -8,12 +8,15 @@ camel.obj, 129,553 triangles, is Models/camel.ac (r373) with its sub-models plac
 Models/sopwithCamel-model-Y.xml (r490) places them: the instruments (tacho, asi, type259compass,
 elliot_clinometer, markVAaltimeter, MkV30hrWatch, pulsometer, fuel_pressure and two mag_switch),
 fakepanel, the photograph behind them, the stick, the throttle quadrant (fuel_controls) and the two
-Vickers guns (vickersMG-ver6), all r373. propeller.obj, 36,093 triangles, is what
-Models/clerget.ac's (r373) spin animation turns: complete_engine, the Clerget rotary with its
-propeller, its hub at the origin. In camel.obj's coordinates (x toward the nose, y toward the left
-wing, z up, in metres) the hub is at 2.781 -0.002 0.055, and the propeller spins about x, clockwise
-seen from the cockpit. The whole aircraft measures 5.80 m long, 8.48 m in span and 2.96 m high,
-level, with a blade upright; 5.57 m long and 2.79 m high without the propeller and engine.
+Vickers guns (vickersMG-ver6), all r373. propeller.obj, 144 triangles, is the propeller's two blades
+(complete_engine/Propeller/Blade-1 and Blade-2 of Models/clerget.ac, r373), its hub at the origin;
+propeller-hub.obj, 35,949 triangles, is everything else that clerget.ac's spin animation turns with
+them, about the same origin: the Clerget rotary (complete_engine) and the propeller's wooden hub,
+plate and bolts. The client fades the blades at speed and spins the hub opaque. In camel.obj's
+coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub is at 2.781 -0.002
+0.055, and the propeller spins about x, clockwise seen from the cockpit. The whole aircraft measures
+5.80 m long, 8.48 m in span and 2.96 m high, level, with a blade upright; 5.57 m long and 2.79 m
+high without the propeller and engine.
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/sopwithCamel/Models with Q the quetoo-data checkout:
@@ -32,6 +35,10 @@ Aircraft/sopwithCamel/Models with Q the quetoo-data checkout:
         --drop '^camel/(nose-textured|pilot|pennants-flight-commander|chocks|fuselage|perspex-panel)$' \
         --drop '^camel/aeroscreen/glass$' --drop '^clerget/(Propeller-Disk|construction)$' \
         --drop '^vickersMG-ver6[^/]*/(cooling-jacket-low|construction)$'
+
+propeller.obj is the same command's with --propeller
+'^clerget/complete_engine/Propeller/Blade-[12]$'; propeller-hub.obj is the first's propeller.obj
+less those blades, face for face.
 
 Left out: the pilot, which FlightGear hides in the cockpit view; the propeller disc; nose-textured,
 a livery's alternative to nose; camel/fuselage, a copy of nose/fuselage; the flight commander's

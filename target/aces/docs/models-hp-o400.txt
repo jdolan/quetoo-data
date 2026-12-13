@@ -15,8 +15,9 @@ Models/hpO400.xml (r9169) and Models/Interior/interior.xml place them: the cockp
 walls, floor and frames from Models/Interior/interior.ac (r8267), and the instrument panel,
 Panel/panel.ac (r8268), with its airspeed indicator, altimeter, turn indicator, rudder pedals and
 control wheel (Instruments/asi, alt, turn, Pedals and Yoke, r8270). propeller-left.obj and
-propeller-right.obj, 312 triangles each, are the propellers and spinners of hpO400.ac (heliceG and
-bolG, heliceD and bolD), each about its hub at the origin. In hp-o400.obj's coordinates (x toward
+propeller-right.obj, 216 triangles each, are the propellers of hpO400.ac (heliceG, heliceD), and
+propeller-left-hub.obj and propeller-right-hub.obj, 96 triangles each, their spinners (bolG, bolD),
+which turn with them: each pair about its hub at the origin. In hp-o400.obj's coordinates (x toward
 the nose, y toward the left wing, z up, in metres) the hubs are at 6.952 2.380 -0.245 and 6.952
 -2.380 -0.245, and both propellers spin about x the same way, clockwise seen from the cockpit. The
 whole aircraft measures 19.13 m long, 29.87 m in span and 6.69 m high, level.
@@ -42,6 +43,12 @@ propeller-right.obj:
     hp-o400.obj:         PROPELLER='^hpO400/(helice|bol)[GD]$'  HUB=-6.9511,0,-0.252028
     propeller-left.obj:  PROPELLER='^hpO400/(heliceG|bolG)$'    HUB=-6.9511,-2.37966,-0.252028
     propeller-right.obj: PROPELLER='^hpO400/(heliceD|bolD)$'    HUB=-6.9511,2.37966,-0.252028
+
+Those two runs' propeller.obj each hold a propeller and its spinner: propeller-left.obj and
+propeller-right.obj are the blades alone, from two more runs with PROPELLER='^hpO400/heliceG$' and
+'^hpO400/heliceD$' and the rest the same, and propeller-left-hub.obj and propeller-right-hub.obj are
+the rest of the first runs', the spinners, which FlightGear spins with the blades. Each keeps its
+hub at its origin.
 
 Left out: the propellers' blur and discs; the windows and the cockpit's and instruments' glass, of a
 transparent material; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence;

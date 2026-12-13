@@ -12,14 +12,16 @@ the three engines, Engine/Isotta-Fraschini-V4-B.ac on the booms and
 Engine/Isotta-Fraschini-V4-B-C.ac in the nacelle (r7617); and the nose and tail guns,
 Effects/Weapons/3D/gun.ac (r19765).
 
-The Ca.3 has three propellers, so ca3.xml's three spins have a file each, every one with its hub at
-its origin and spinning about x: propeller.obj, 204 triangles, the pusher behind the nacelle
-(heliceC and bolC), its hub at -0.329 0.000 -0.104 in ca3.obj's coordinates (x toward the nose, y
-toward the left wing, z up, in metres); propeller-left.obj, the left boom's tractor (heliceG, bolG),
-at 2.849 2.090 -0.112; and propeller-right.obj, the right boom's (heliceD, bolD), at 2.849 -2.090
--0.112. FlightGear spins all three the same way about its forward axis. The whole aircraft measures
-11.83 m long with the nose gun's barrel (11.03 m without), 22.72 m in span and 3.92 m high from the
-wheels to the tail gun.
+The Ca.3 has three propellers, and ca3.xml spins each with its spinner. Each is two files with the
+same hub at their origin, spinning about x: the blades (helice, 108 triangles), and a -hub file with
+the spinner (bol, 96 triangles), which spins with them. propeller.obj and propeller-hub.obj are the
+pusher behind the nacelle (heliceC, bolC), its hub at -0.329 0.000 -0.104 in ca3.obj's coordinates
+(x toward the nose, y toward the left wing, z up, in metres); propeller-left.obj and
+propeller-left-hub.obj the left boom's tractor (heliceG, bolG), at 2.849 2.090 -0.112; and
+propeller-right.obj and propeller-right-hub.obj the right boom's (heliceD, bolD), at 2.849 -2.090
+-0.112. The engines are inline, so they stay in ca3.obj. FlightGear spins all three the same way
+about its forward axis. The whole aircraft measures 11.83 m long with the nose gun's barrel (11.03 m
+without), 22.72 m in span and 3.92 m high from the wheels to the tail gun.
 
 ac2obj.py only translates the files it adds, and four of these are turned where they are placed,
 so they were first written as AC3D copies, turned and with each object's loc baked in:
@@ -34,7 +36,7 @@ All were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pym
 Aircraft/Caproni-Ca3/Models with Q the quetoo-data checkout and the four copies beside ca3.ac, three
 times, once for each propeller: each run keeps its own propeller and leaves out the other two, which
 lie within the aircraft's bounds, so that ca3.obj and its centre come out the same from all three.
-The pusher's run, whose propeller.obj is kept as it is:
+The pusher's run, whose ca3.obj is kept:
 
     python3 $Q/scripts/aces/ac2obj.py ca3.ac $Q/target/aces/models/aircraft/ca3 ca3 \
         --add Interior/interior.ac@0,0,0 --add tailrail-aft.ac@0,0,0 \
@@ -53,10 +55,12 @@ The pusher's run, whose propeller.obj is kept as it is:
         --drop '^interior/tailgardefou2$' --drop '/vitre$'
 
 The left boom's run, into another directory, whose propeller.obj becomes propeller-left.obj, is the
-same with --propeller '^ca3/(heliceG|bolG)$' --hub=-3.25399,-2.09044,-0.00766 and
---drop '^ca3/(helice|bol)[CD]$'; the right boom's, for propeller-right.obj, has
---propeller '^ca3/(heliceD|bolD)$' --hub=-3.25399,2.09044,-0.00766 and
---drop '^ca3/(helice|bol)[CG]$'.
+same with --propeller '^ca3/(heliceG|bolG)$' --hub=-3.25399,-2.09044,-0.00766 and --drop
+'^ca3/(helice|bol)[CD]$'; the right boom's, for propeller-right.obj, has --propeller
+'^ca3/(heliceD|bolD)$' --hub=-3.25399,2.09044,-0.00766 and --drop '^ca3/(helice|bol)[CG]$'. Each of
+the three runs is made once more with --propeller matching the blades alone ('^ca3/heliceC$',
+'^ca3/heliceG$' or '^ca3/heliceD$'): its propeller.obj is the blades' file, and the faces of the
+first run's propeller.obj that it lacks, the spinner's, are the -hub file.
 
 Left out: the propellers' blur and discs (propdisc, propblur); the rev counters' glass (vitre); the
 pilots and gunners, from Bertrand Augras's X-Plane pilots, which have no stated licence; the bombs,
