@@ -1,0 +1,109 @@
+Sopwith Camel F.1, the 3D model of FlightGear's Sopwith Camel by AJ MacLeod and Vivian Meazza, from
+FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/sopwithCamel/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/sopwithCamel, revision 21878
+Downloaded as https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/sopwithCamel.zip
+
+camel.obj, 9703 triangles, is Models/camel.ac (r373) with its sub-models placed as
+Models/sopwithCamel-model-Y.xml (r490) places them: the instruments (tacho, asi, type259compass,
+elliot_clinometer, markVAaltimeter, MkV30hrWatch, pulsometer, fuel_pressure and two mag_switch),
+fakepanel, the photograph behind them, the stick, the throttle quadrant (fuel_controls) and the two
+Vickers guns (vickersMG-ver6), all r373. propeller.obj, 298 triangles, is the propeller of
+Models/clerget.ac (r373), complete_engine/Propeller, its hub at the origin. In camel.obj's
+coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub is at
+2.781 -0.002 0.055, and the propeller spins about x, clockwise seen from the cockpit. The whole
+aircraft measures 5.80 m long, 8.47 m in span and 2.94 m high, level, with a blade upright; 5.57 m
+long and 2.78 m high without the propeller.
+
+Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
+Aircraft/sopwithCamel/Models with Q the quetoo-data checkout:
+
+    python3 $Q/scripts/aces/ac2obj.py camel.ac $Q/target/aces/models/aircraft/camel camel \
+        --add clerget.ac@-0.70,0,-0.05 --add stick.ac@0.09,0,-0.44 \
+        --add fuel_controls.ac@0.1374,0,-0.2069 --add fakepanel.ac@-0.0775,0,0.04 \
+        --add tacho.ac@-0.0782,-0.1386,0.3611 --add asi.ac@-0.0782,0.1386,0.3611 \
+        --add type259compass.ac@-0.0782,0,0.425 --add elliot_clinometer.ac@-0.0782,0,0.3325 \
+        --add markVAaltimeter.ac@-0.0782,0,0.2648 --add MkV30hrWatch.ac@-0.0782,0.1168,0.2437 \
+        --add pulsometer.ac@-0.0782,-0.2462,0.2440 --add fuel_pressure.ac@-0.0782,0.2331,0.2868 \
+        --add mag_switch.ac@-0.0782,-0.1797,0.2423 --add mag_switch.ac@-0.0782,-0.1066,0.2423 \
+        --add vickersMG-ver6.ac@-0.2896,-0.1426,0.5130 \
+        --add vickersMG-ver6.ac@-0.2896,0.1426,0.5130 \
+        --propeller '^clerget/complete_engine/Propeller(/|$)' --hub=-1.085,0,-0.05 \
+        --drop '^camel/(nose-textured|pilot|pennants-flight-commander|chocks|fuselage|perspex-panel)$' \
+        --drop '^camel/cockpit/(rigging-wires|screw-heads-brass)$' \
+        --drop '^camel/aeroscreen/(screw-heads|glass)$' \
+        --drop '^clerget/(Propeller-Disk|construction)$' \
+        --drop '^clerget/complete_engine/(?!Propeller(/|$))' \
+        --drop '^vickersMG-ver6[^/]*/(rivets|mechanism|cooling-jacket-high|cover-spring|cylinder#[3-7])$' \
+        --drop '/(screws|screws#2|screwhead(#\d+)?|glass|outer_glass|inner_glass|pipes|rect)$' \
+        --drop '^tacho/(object|nut)$' \
+        --drop '^type259compass/(?!(main_housing|inner_front_bezel|dial)(/|$))' \
+        --drop '^stick/(?!main_stick(/|$))' \
+        --drop '^stick/main_stick/(elevator_collar(_bolt)?|rivets|main_pivot)$' \
+        --drop '^fuel_controls/(?!(mount|quadrant|throttle-lever|mixture_lever)(/|$))' \
+        --drop '/(mixture_pushrod|throttle_pushrod)$' \
+        --drop '^fuel_pressure/(?!(base|face|bezel|needle)(#\d)?$)' \
+        --drop '^pulsometer/(?!(main_body|mount|locking_ring)$)' \
+        --drop '^MkV30hrWatch/(knob|ellipse|mount)$' --drop '^markVAaltimeter/knob$' \
+        --decimate '^camel/wing-upper$=0.04' --decimate '^camel/wing-upper-top$=0.04' \
+        --decimate '^camel/wing-lower$=0.04' \
+        --decimate '^camel/wing-upper/aileron-upper-(port|stbd)$=0.3' \
+        --decimate '^camel/wing-lower/aileron-lower-(port|stbd)$=0.3' \
+        --decimate '^camel/(elevator|horizontal_stabiliser_fixed)$=0.15' \
+        --decimate '^camel/(rudder|tail)$=0.3' --decimate '^camel/nose$=0.12' \
+        --decimate '^camel/fuselage-mid$=0.6' \
+        --decimate '^camel/(fuselage-duct|cartridge-chute)$=0.2' \
+        --decimate '^camel/(engine-air-intake|bullet-fairing)$=0.06' \
+        --decimate-open '^camel/pitot$=0.1' --decimate '^camel/cockpit$=0.1' \
+        --decimate '^camel/cockpit#2$=0.08' --decimate '^camel/aeroscreen$=0.35' \
+        --decimate '^camel/undercarriage-assmbly$=0.1' \
+        --decimate '^camel/wheel-assmbly-(port|stbd)$=0.03' \
+        --decimate '^camel/(inner_spar-forward(#\d)?|inner_spar-rear|outer_spar-(forward|rear))$=0.18' \
+        --decimate '^camel/(gun-mounting|TailGear|rudder_bar|rudder_pivot)$=0.15' \
+        --decimate-open '^(tacho|asi|type259compass|elliot_clinometer|markVAaltimeter|MkV30hrWatch|pulsometer|fuel_pressure)$=0.15' \
+        --decimate-open '^mag_switch(#2)?$=0.06' --decimate-open '^vickersMG-ver6(#2)?$=0.12' \
+        --decimate-open '^stick$=0.2' --decimate-open '^fuel_controls$=0.2' \
+        --decimate '^clerget/complete_engine/Propeller$=0.4'
+
+Left out: the pilot, which FlightGear hides in the cockpit view; the Clerget rotary (20,109
+triangles, inside the cowling, as the Dr.I's is left out); the propeller disc; nose-textured, a
+livery's alternative to nose; camel/fuselage, a copy of nose/fuselage; the flight commander's
+pennants and the chocks, both optional; the cockpit's rigging wires, links and turnbuckles (11,024
+triangles) and its screw heads; the aeroscreen's glass and screws and the other transparent parts;
+the instruments' screws, glass, pipes, knobs and small fittings, and the compass's mounts; the
+stick's control links and rod, and the quadrant's hand pump; and the guns' rivets, mechanism, cover
+spring and fittings, and the detailed cooling jacket, for the plain one beside it.
+
+The objects kept came to 48,561 triangles, and are decimated by quadric edge collapse, which keeps
+the UVs. camel.obj is heavier than the SPAD and the Dr.I: its cockpit, panel and seat are kept for
+the view from inside; the wings, decimated with their outlines kept, stop at 1758 triangles, where
+--decimate-open would shrink them; and fuselage-aft and top-deck are kept whole, and fuselage-mid
+nearly so, because a closer collapse bridges the cockpit's opening and the guns' troughs.
+top-deck's faces are authored facing both ways, so it stays two-sided.
+
+The textures are Models/Liveries/camel_plan.png, camel_side.png and camel_side_brown.png (r997),
+and Models/Textures/*.rgb (r997) converted to PNG; the *_rrggbb.png are those textures multiplied by
+the colour of the AC3D material over them, as FlightGear draws them. palette.png holds the colours
+of the untextured parts.
+
+Each texture but palette.png is upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn),
+4x with test-time augmentation (-x), then down by Lanczos to at most 2048 px, the most an aircraft
+texture takes in video memory, padded by wrapping before and cropped after so that the tiling ones
+stay seamless. The liveries (1024 to 2048 px), the instruments' faces (512 to 2048), comp (128x256
+to 512x1024), panel-shot (512x256 to 2048x1024) and quadrant (32x256 to 128x1024) are upscaled by
+upscayl-standard-4x, which keeps markings and lettering crisp without inking outlines around them;
+the photographic metal, wood, leather, wicker, cord and thread textures (32 to 256 px, to 128 to
+1024) by ultramix-balanced-4x, which keeps their grain.
+
+The *_norm.png are tangent-space normal maps, the size of their diffuse maps, in Quetoo's
+convention: red along +u, green down the image (Quetoo's OBJ loader negates v), and no heightmap in
+alpha, which meshes do not use. The tinted textures take their base's by their materials'
+normalmap key, since a tint changes only the colour, and every material with one is rough
+(roughness 1) so that it applies. The relief is the diffuse's own luminance less a guided
+(edge-preserving) blur of itself, at radii of 2, 8 and 16 px on the liveries, whose rib tapes,
+stitching and panel lines are painted on, and of 2 and 6 px on the metal, wood, leather, wicker
+and cord. On the liveries it is confined to the texels that faces use, and what step remains at a
+strong colour edge is faded out, so the roundels, letters and numbers do not emboss. The
+instruments' faces, panel-shot, quadrant, thread and palette.png have none.
+
+These derivatives stay under the GPL, version 2 or later, as their sources are.
