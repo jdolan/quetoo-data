@@ -1,0 +1,19 @@
+Ruined Farmhouse, by bobjh, from OpenGameArt:
+https://opengameart.org/content/ruined-farmhouse
+
+The mesh, 1,017 triangles with its foundations, is ruined_farmhouse.blend from ruined_farmhouse.7z,
+read with assimp, without the backdrop around it, and scaled by 1.3 to metres. It is not turned: a
+long side faces +X. It stands on z = 0, its footprint centred on the origin. Each wall that meets
+the ground is carried 0.75 m below it by a skirt that repeats the texels just above its foot, so
+that it does not float on sloping ground. Normals are faceted across edges sharper than 40 degrees
+and smooth within them.
+
+skin.png is ruined_farmhouseColor.png, resized from 2048 x 2048 to 512 x 512, without its alpha
+channel, which is opaque where the model samples it. The ambient occlusion and normal maps are not
+included. Its walls are a photograph by Andreas F. Borchert, Three Castle Head Dunlough Tower House
+2009 09 10.jpg, under CC BY-SA 3.0, and the rest CC0 textures:
+https://commons.wikimedia.org/wiki/File:Three_Castle_Head_Dunlough_Tower_House_2009_09_10.jpg
+
+Credit: bobjh for the model; Andreas F. Borchert for the photograph in skin.png.
+
+It measures 6.2 m by 9.1 m and stands 5.1 m high.
