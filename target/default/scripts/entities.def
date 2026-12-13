@@ -2685,6 +2685,10 @@
  games : Space-delimited games this map is made for, one or more of dm, tdm, duel, ctf, instagib, race (default dm). Shown and filtered in the Create Server map browser.
  sky : The sky environment map (default template).
  ambient : The ambient light level, as one scalar or as three to tint it (e.g. 0.14 0.11 0.12).
+ fog_color : The fog's color, as three components from 0 to 1 (e.g. 0.72 0.76 0.82); unset, white.
+ fog_near : The distance at which the fog begins; unset, 0.
+ fog_far : The distance at which the fog hides everything; unset, no fog.
+ fog_haze : The elevation, in degrees, to which the fog hazes the sky above the horizon, so that the fogged distance meets the sky in its color; unset, 8.
  gravity : Gravity for the level; unset, the movement's applies, 800 for most.
  gameplay : The gameplay mode, one of deathmatch, team_deathmatch, instagib, team_instagib, arena, team_arena (default deathmatch).
  movement : The player movement, one of quetoo, race, quake, quake2, quake3 (default quetoo, or race in the race module).
