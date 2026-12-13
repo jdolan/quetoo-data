@@ -77,6 +77,30 @@ Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
                        figure's pilot.obj, in another aircraft's frame, and --figure-origin X,Y,Z, the
                        seat that figure is moved from there, pilot.obj is written with the figure's
                        head where the author's pilot's head is, by the centroid of the topmost 0.15 m
+  --offset FILE=X,Y,Z  where the aircraft's .acf places this --object, in X-Plane's frame (x right, y up,
+                       z aft) in metres, which the .acf gives in feet: the Albatros D.Va's is several
+                       objects, each placed from the aircraft's origin. Its hinges move with it.
+                       Repeatable. An object with none is at the origin.
+  --lift-together      lift the --lift objects in one pass, so that a surface in one object (the
+                       Albatros's elevator, in its fuselage) has followers in another (its ribs, in the
+                       engine's object), and the two ailerons, which are in a wing each, are found
+                       together
+  --surface-triangles N   the fewest triangles that a surface has (default 200: the Albatros's rudder
+                       has 142)
+  --hinge-tolerance M  how far, in metres, a follower's hinge may be from its surface's (default 0.001:
+                       the Albatros's elevator ribs hinge 0.08 m from its elevator's)
+  --travel SURFACE=DEG   the surface's full deflection, in degrees, for a driver named elevator,
+                       rudder or aileron: the aircraft's own, in its .acf, where it has been read
+  --atlas NAME=WxH     a material NAME, W by H px, made of the textures --pack puts in it
+  --pack MATERIAL=NAME:X,Y,SIZE   the texture of MATERIAL, taken to SIZE px square by Lanczos, in the
+                       atlas NAME at X,Y from its top left; MATERIAL's faces are NAME's, with their UVs
+                       moved to its cell (a UV a little beyond 0 or 1 is held at the edge, and counted)
+  --normal MATERIAL=PNG   the material's normal map, written as MATERIAL_norm.png, which the material
+                       resolves by its suffix: the author's OpenGL map, in RGB at the diffuse map's
+                       size by bicubic interpolation and renormalized, without its alpha
+  --alias MATERIAL=OTHER   MATERIAL has no texture of its own, but OTHER's: its .mat is a copy of
+                       OTHER's, so that its faces can be told apart by name (an internal face) while
+                       the texture is loaded once
 """
 import argparse, collections, importlib.util, math, os, re, sys
 import numpy as np
@@ -101,11 +125,13 @@ DRIVERS = [
 ]
 SURFACE_DRIVERS = [
     ('elevator', re.compile(r'wing/elevator\d*_deg\[\d+\]$'), 15.0, False),
-    ('rudder', re.compile(r'wing/rudder\d*_deg\[\d+\]$'), 25.0, False),
+    ('rudder', re.compile(r'(wing/rudder\d*_deg\[\d+\]|controls/vstab\d*_rud\d*def)$'), 25.0, False),
     ('aileron', re.compile(r'wing/aileron\d*_deg\[\d+\]$'), 15.0, False),
     ('elevator', re.compile(r'joystick/FC_ptch$'), 1.0, True),
 ]
 SURFACE_TRIANGLES = 200
+HINGE_TOLERANCE = 1e-3
+PACK_MARGIN = 0.1
 TARGET = {'elevator': (0, 0, 1), 'rudder': (0, -1, 0), 'aileron-right': (0, 0, 1), 'aileron-left': (0, 0, -1)}
 WELD = 1e-5
 
@@ -136,13 +162,13 @@ class Op:
 
 class Draw:
     """A TRIS command: its triangles, as indices of the VTs, and what stands over them."""
-    def __init__(self, tris, cull, cockpit, ops):
-        self.tris, self.cull, self.cockpit, self.ops = tris, cull, cockpit, ops
+    def __init__(self, tris, cull, cockpit, ops, offset):
+        self.tris, self.cull, self.cockpit, self.ops, self.offset = tris, cull, cockpit, ops, offset
 
 
 class Obj8:
-    def __init__(self, path):
-        self.path, self.texture = path, None
+    def __init__(self, path, offset=(0.0, 0.0, 0.0)):
+        self.path, self.texture, self.offset = path, None, np.array(offset, dtype=float)
         self.vt, self.draws, self.skipped = [], [], collections.Counter()
         idx = []
         cull, cockpit = True, False
@@ -192,10 +218,11 @@ class Obj8:
             elif k == 'TRIS':
                 offset, count = int(t[1]), int(t[2])
                 ops = [op for scope in stack for op in scope]
-                self.draws.append(Draw((offset, count), cull, cockpit, ops))
+                self.draws.append(Draw((offset, count), cull, cockpit, ops, self.offset))
         if stack != [[]]:
             fail('%s: ANIM_begin and ANIM_end do not pair' % path)
         self.vt = np.array(self.vt)
+        self.vt[:, :3] += self.offset
         idx = np.array(idx)
         for d in self.draws:
             offset, count = d.tris
@@ -343,7 +370,7 @@ def lift(obj, pairs, stats):
         chain = []
         for i, op in enumerate(d.ops):
             if op.kind == 'rotate':
-                art = arts.setdefault(id(op), Art(op, hinge(d.ops, i)))
+                art = arts.setdefault(id(op), Art(op, tuple(np.add(hinge(d.ops, i), d.offset))))
                 art.tris.append(tri)
                 chain.append(art)
         # a nonzero net of the static translations would be a mesh placed away from where it is modelled
@@ -358,7 +385,7 @@ def lift(obj, pairs, stats):
                          (a.driver != 'aileron' or abs(a.axis[1]) > 0.9)), key=lambda a: -extent(a))
 
     def on_hinge(a, b):
-        return a.driver == b.driver and np.linalg.norm(np.subtract(a.centre, b.centre)) < 1e-3 \
+        return a.driver == b.driver and np.linalg.norm(np.subtract(a.centre, b.centre)) < HINGE_TOLERANCE \
             and abs(np.dot(a.axis, b.axis)) > 0.999
 
     # a surface's own rotations that stand on one hinge are one surface (the Pfalz's rudder is two), and
@@ -566,9 +593,32 @@ def main():
     ap.add_argument('--glass-object', action='append', default=[])
     ap.add_argument('--figure')
     ap.add_argument('--figure-origin')
+    ap.add_argument('--offset', action='append', default=[])
+    ap.add_argument('--lift-together', action='store_true')
+    ap.add_argument('--surface-triangles', type=int)
+    ap.add_argument('--hinge-tolerance', type=float)
+    ap.add_argument('--travel', action='append', default=[])
+    ap.add_argument('--atlas', action='append', default=[])
+    ap.add_argument('--pack', action='append', default=[])
+    ap.add_argument('--normal', action='append', default=[])
+    ap.add_argument('--alias', action='append', default=[])
     args = ap.parse_args()
+    global SURFACE_TRIANGLES, HINGE_TOLERANCE
     if args.surface_datarefs:
         DRIVERS[:] = SURFACE_DRIVERS
+    if args.surface_triangles:
+        SURFACE_TRIANGLES = args.surface_triangles
+    if args.hinge_tolerance:
+        HINGE_TOLERANCE = args.hinge_tolerance
+    for spec_ in args.travel:
+        name_, _, deg = spec_.partition('=')
+        if name_ not in {d[0] for d in DRIVERS}:
+            fail('--travel: no driver named %s' % name_)
+        DRIVERS[:] = [(n, pat, float(deg) if n == name_ else full, f) for n, pat, full, f in DRIVERS]
+    offsets = {}
+    for spec_ in args.offset:
+        path, _, xyz = spec_.partition('=')
+        offsets[path] = [float(x) for x in xyz.split(',')]
 
     stats = collections.Counter()
     textures = {}                                                       # material: source PNG
@@ -583,14 +633,14 @@ def main():
     MATERIALS, loaded = {}, []
     for spec_ in args.object:
         path, _, mat = spec_.partition('=')
-        obj = Obj8(os.path.join(args.src, path))
+        obj = Obj8(os.path.join(args.src, path), offsets.get(path, (0.0, 0.0, 0.0)))
         MATERIALS[obj.path] = mat or stem(obj)
         textures.setdefault(MATERIALS[obj.path], os.path.join(os.path.dirname(obj.path), obj.texture))
         loaded.append((path, obj))
     if args.panel:
         textures['panel'] = args.panel
 
-    every, parts, spinner = [], [], []
+    every, parts, spinner, together = [], [], [], []
     for path, obj in loaded:
         tris = triangles(obj, material_of, stats)
         # a no_cull triangle of a closed solid is written once, any other facing each way
@@ -606,8 +656,13 @@ def main():
             tris = [(t, d) for t, d in tris if not any(t is u for u, e in spun)]
             stats['triangles of the spinner, of ' + os.path.basename(path)] = len(spun)
         if path in args.lift:
-            parts += lift(obj, tris, stats)
+            if args.lift_together:
+                together += tris
+            else:
+                parts += lift(obj, tris, stats)
         every += [t for t, d in tris]
+    if together:
+        parts += lift(argparse.Namespace(path=', '.join(args.lift)), together, stats)
     if args.lift and not parts:
         fail('no surfaces found in %s' % args.lift)
 
@@ -649,6 +704,32 @@ def main():
             t.material, t.two_sided = m + '_glass', False
             t.uvs = [((u - u0) / (u1 - u0), (v - v0) / (v1 - v0)) for u, v in t.uvs]
         stats['triangles of glass of ' + m] = len(panes)
+
+    # atlases: the packed materials' textures side by side in one square, their faces' UVs moved to their cells
+    atlases = {}
+    for spec_ in args.atlas:
+        name_, _, size = spec_.partition('=')
+        atlases[name_] = tuple(int(c) for c in size.split('x'))
+    packs = {}
+    for spec_ in args.pack:
+        m, _, rest = spec_.partition('=')
+        name_, _, cell = rest.partition(':')
+        x, y, size = (int(c) for c in cell.split(','))
+        if name_ not in atlases or x < 0 or y < 0 or x + size > atlases[name_][0] or y + size > atlases[name_][1]:
+            fail('--pack %s: not inside an atlas' % spec_)
+        packs[m] = (name_, x, y, size)
+    for t in every:
+        if t.material in packs:
+            name_, x, y, size = packs[t.material]
+            width, height = atlases[name_]
+            if any(not (-PACK_MARGIN <= u <= 1 + PACK_MARGIN and -PACK_MARGIN <= v <= 1 + PACK_MARGIN) for u, v in t.uvs):
+                fail('%s: packed faces whose UVs wrap' % t.material)
+            if any(not (0 <= u <= 1 and 0 <= v <= 1) for u, v in t.uvs):
+                stats['packed faces with a UV a little beyond its texture, clamped to its edge: ' + t.material] += 1
+                t.uvs = [(min(1.0, max(0.0, u)), min(1.0, max(0.0, v))) for u, v in t.uvs]
+            t.uvs = [((x + u * size) / width, 1 - (y + (1 - v) * size) / height) for u, v in t.uvs]
+            t.material = name_
+    normals = dict(spec_.split('=', 1) for spec_ in args.normal)
 
     # the propeller
     blades, hub, pivot = [], [], None
@@ -751,7 +832,10 @@ def main():
     used = collections.defaultdict(list)
     for t in every + blades + hub:
         used[t.material] += [t.uvs]
+    aliased = {spec_.split('=')[0] for spec_ in args.alias}
     for material in sorted(used):
+        if material in aliased:
+            continue
         if material in crops:
             base, (u0, v0, u1, v1) = crops[material]
             src = over.get(base) or textures[base]
@@ -762,8 +846,16 @@ def main():
             open('%s/%s.mat' % (args.out, material), 'w').write(ac2obj.GLASS_MAT % name_of(material))
             print('wrote %s.png %dx%d: glass cropped from %s, blended' % (material, image.size[0], image.size[1], os.path.basename(src)))
             continue
-        src = over.get(material) or textures[material]
-        image = ac2obj.load_texture(src)
+        if material in atlases:
+            image = ac2obj.Image.new('RGBA', atlases[material], (0, 0, 0, 0))
+            for m, (name_, x, y, size) in sorted(packs.items()):
+                if name_ == material:
+                    cell = ac2obj.load_texture(over.get(m) or textures[m])
+                    image.paste(cell.resize((size, size), ac2obj.Image.LANCZOS) if cell.size != (size, size) else cell, (x, y))
+            src = 'the packed textures'
+        else:
+            src = over.get(material) or textures[material]
+            image = ac2obj.load_texture(src)
         covered, clear = ac2obj.clear_coverage(image, used[material])
         alpha = clear > 0.01 * covered
         (image if alpha else image.convert('RGB')).save('%s/%s.png' % (args.out, material))
@@ -771,6 +863,24 @@ def main():
             name_of(material), '\tsurface "alpha_test"\n\talpha_test 0.5\n' if alpha else ''))
         print('wrote %s.png %dx%d from %s: %d texels covered, %d clear%s' % (
             material, image.size[0], image.size[1], os.path.basename(src), covered, clear, ', so alpha_test' if alpha else ''))
+        if material in normals:
+            # the author's OpenGL normal map, as the _norm map the material resolves by suffix, taken to the
+            # diffuse map's size by bicubic interpolation (not by a network, which would bend its vectors) and
+            # renormalized; its alpha, X-Plane's specular, is dropped
+            n = ac2obj.Image.open(normals[material]).convert('RGB')
+            if n.size != image.size:
+                n = n.resize(image.size, ac2obj.Image.BICUBIC)
+            v = np.asarray(n, dtype=np.float64) / 127.5 - 1
+            v /= np.maximum(np.linalg.norm(v, axis=2, keepdims=True), 1e-6)
+            ac2obj.Image.fromarray(np.rint((v + 1) * 127.5).astype(np.uint8)).save('%s/%s_norm.png' % (args.out, material))
+            print('wrote %s_norm.png %dx%d from %s' % (material, image.size[0], image.size[1], os.path.basename(normals[material])))
+    # a material that shares another's texture, so that its faces can be told apart by their material
+    for spec_ in args.alias:
+        material, _, other = spec_.partition('=')
+        if material not in used or other not in used:
+            fail('--alias %s: both materials must be used' % spec_)
+        open('%s/%s.mat' % (args.out, material), 'w').write(open('%s/%s.mat' % (args.out, other)).read())
+        print('wrote %s.mat: the texture of %s' % (material, other))
     for n, c in report:
         print('wrote %s: %d triangles' % (n, c))
     for kname, n in sorted(stats.items()):
