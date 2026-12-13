@@ -1,0 +1,18 @@
+Big church, from FlightGear's FGData:
+https://gitlab.com/flightgear/fgdata/-/blob/54618c379d7837a70140aee0dfa1019c9b96aa77/Models/Buildings/big-church.ac
+
+The mesh, 39 triangles with its foundations, is big-church.ac, which faces +X with its door as it
+is, at its own scale, which is metres. The spire reaches 30.8 m. The hull that aircraft strike is
+the nave and the annex, up to the ridge, 17.5 m, and does not take in the spire. It was read with
+scripts/aces/ac2obj.py, which turns its y-up AC3D into OBJ. It stands on z = 0, its footprint
+centred on the origin. Each wall that meets the ground is carried 0.75 m below it by a skirt that
+repeats the texels just above its foot, so that it does not float on sloping ground. Normals are
+faceted across edges sharper than 40 degrees and smooth within them.
+
+skin.png is big-church.rgb, an SGI image of 64 x 64, converted to PNG.
+
+FlightGear's history holds it from the 2015 re-import of its Models directory, so its author is not
+recorded there. It is under the GPL, version 2, with the rest of FGData.
+
+It is a stone church with a spire and a low annex. It measures 30.0 m by 26.0 m and stands 30.8 m
+high.
