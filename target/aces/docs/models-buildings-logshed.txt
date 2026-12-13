@@ -1,0 +1,18 @@
+Log shed, from FlightGear's FGData:
+https://gitlab.com/flightgear/fgdata/-/blob/54618c379d7837a70140aee0dfa1019c9b96aa77/Models/Agriculture/brick-shed.ac
+
+The mesh, 102 triangles with its foundations, is brick-shed.ac, turned to face +X with its barn
+door, so that the open side is on +Y, and used at its own scale, which is metres. It was read with
+scripts/aces/ac2obj.py, which turns its y-up AC3D into OBJ. It stands on z = 0, its footprint
+centred on the origin. Each wall that meets the ground is carried 0.75 m below it by a skirt that
+repeats the texels just above its foot, so that it does not float on sloping ground. Normals are
+faceted across edges sharper than 40 degrees and smooth within them.
+
+walls.png is farmhouse1.png, 64 x 32, roof.png is red-farmroof-tiles.png, 32 x 32, and logs.png is
+hay.png, 256 x 64, which the model uses for its store.
+
+FlightGear's history names Erik Hofman as the one who added it, in 2021; its first author is not
+recorded there. It is under the GPL, version 2, with the rest of FGData.
+
+It is a brick shed under red tiles, open along one side on posts, with a store of logs. It measures
+9.8 m by 4.3 m and stands 2.7 m high.
