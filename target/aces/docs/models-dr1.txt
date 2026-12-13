@@ -57,4 +57,10 @@ and the wood. On dr1.png it is confined to the texels that faces use, and what s
 strong colour edge is faded out, so the crosses and the colour boundaries do not emboss.
 dr1trans.png, only a painted cross, and the dirtmaps, grime rather than relief, have none.
 
+propeller-disc.obj, 336 triangles (two-sided), is Models/propulsion.ac's propeller_disk (r2565), the
+disc FlightGear draws in place of the blades at speed, about the same hub as propeller.obj and in
+the same frame, its radius 1.15 m. Its texture, propeller-disc.png, is the disc's 128 px corner of
+dr1trans.rgb (r997), whose alpha makes it translucent, and propeller-disc.mat blends by that alpha
+(surface "blend_100"). The engine's blur, engine_disk, is left out.
+
 These derivatives stay under the GPL, version 2 or later, as their sources are.

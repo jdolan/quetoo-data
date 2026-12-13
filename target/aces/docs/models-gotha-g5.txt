@@ -110,4 +110,13 @@ its slopes taken on the model and projected on each face's own tangent frame, so
 across the decimation's UV seams. The engine's and the instruments' textures, flat colours and
 dials, have none.
 
+propeller-left-disc.obj and propeller-right-disc.obj are the propellers' discs, to draw in place of
+the blades once they spin too fast to show, each about the same hub as its propeller and in the same
+frame. FlightGear's, in Models/GV.ac (r19735): propdiscG for propeller-left-disc.obj, propdiscD for
+propeller-right-disc.obj, are pairs of translucent wedges on texture.png, which it spins with the
+propellers; here each is the round disc a spinning eye sees: a flat, two-sided fan of 96 triangles
+at its wedges' plane and radius (1.577 m), whose 128 px texture is the wedges' texture and coverage
+averaged around each radius, at their material's opacity of 0.30, so about 0.12 opaque. Each disc's
+material, of its own name, blends by that alpha (surface "blend_100").
+
 These derivatives stay under the GPL, version 2, as their sources are.

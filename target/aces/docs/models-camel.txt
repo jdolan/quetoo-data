@@ -106,4 +106,9 @@ and cord. On the liveries it is confined to the texels that faces use, and what 
 strong colour edge is faded out, so the roundels, letters and numbers do not emboss. The
 instruments' faces, panel-shot, quadrant, thread and palette.png have none.
 
+propeller-disc.obj, 24 triangles, is Models/clerget.ac's Propeller-Disk (r373), the disc FlightGear
+draws in place of the blades at speed, about the same hub as propeller.obj and in the same frame,
+its radius 1.422 m. Its texture, propeller-disc.png, is Textures/prop-disk.rgb (r997), 128 px, whose
+alpha makes it translucent, and propeller-disc.mat blends by that alpha (surface "blend_100").
+
 These derivatives stay under the GPL, version 2 or later, as their sources are.

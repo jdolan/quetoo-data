@@ -79,4 +79,12 @@ faces use, is of two kinds:
 interior_norm.png and panel_norm.png carry the wood's grain, the diffuse's luminance less a guided
 blur of itself at radii of 2 and 6 px. The dials and the engine have no normal map.
 
+propeller-disc.obj is the propeller's disc, to draw in place of the blades once they spin too fast
+to show, about the same hub as propeller.obj and in the same frame. FlightGear's, propdisc of
+Models/nieuport11.ac (r21681), is a pair of translucent wedges on texture.png, which it spins with
+the propeller; here it is the round disc a spinning eye sees: a flat, two-sided fan of 96 triangles
+at the wedges' plane and radius (1.037 m), whose 128 px texture, propeller-disc.png, is the wedges'
+texture and coverage averaged around each radius, at their material's opacity of 0.30, so about 0.12
+opaque. propeller-disc.mat blends by that alpha (surface "blend_100").
+
 These derivatives stay under the GPL, version 2, as their sources are.
