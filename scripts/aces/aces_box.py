@@ -35,7 +35,9 @@ CEILING = 6000
 # 88 cells across use 94% of it, and leave the rest for other brushwork
 TERRAIN_SIZE = (2 * (EXTENT - THICKNESS),) * 2
 TERRAIN_CELL = 184
-TERRAIN_HEIGHTS = (0, 160)
+# the heightmap's black and white, in metres: hills and valleys deep enough to fly among, under the
+# spawn points
+TERRAIN_HEIGHTS = (0, 800)
 TERRAIN_BASE = -THICKNESS
 
 # the ground texture is 8192 pixels across 15 metres
