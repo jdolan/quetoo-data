@@ -445,6 +445,24 @@
 	model(string) : "The static model name, e.g. trees/mytree"
 ]
 
+@PointClass color(50 150 80) size(-16 -16 -16, 16 16 16) = misc_scatter : "Client-side scattering of one static model over the ground, such as a species of tree, as the level loads, in place of thousands of misc_models. Each player may thin or thicken it with cg_scatterDensity, and every player sees the same models. Each stands on the ground beneath its try, traced down from this entity's height, so place it above the highest ground it covers. Models keep clear of misc_models, such as buildings, and do not collide."
+[
+	model(string) : "The static model name, e.g. models/mapobjects/pine/pine.obj"
+	count(integer) : "How many to place at cg_scatterDensity 1"
+	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the scatter and its mask cover"
+	height(string) : "The least and greatest heights the models stand (default the model's own height)"
+	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a model stands at each point"
+	channel(choices) : "The mask's channel" : "g" =
+	[
+		"r" : "Red"
+		"g" : "Green"
+		"b" : "Blue"
+	]
+	max_slope(float) : "The steepest ground, in degrees, a model stands on" : "90"
+	keep_out(string) : "Circles, as X Y RADIUS one after another, up to 16, in which none stands"
+	seed(integer) : "The seed of the tries" : 0
+]
+
 @SolidClass base(Phong) color(0 128 204) = misc_portal : "A brush entity showing the world as seen from the point it names. Give the face the player looks at a material declaring surface portal; the remaining faces are drawn normally. The portal is not solid: to let players travel through it, place a trigger_teleporter behind the portal face, so that they cross the face before the trigger fires."
 [
 	portal(target_destination) : "The info_null or misc_teleporter_dest this portal views the world from. A misc_teleporter_dest is viewed from its origin and angles, raised to standing eye height, so a portal beside a teleporter shows where it leads. Named portal rather than target so that a portal face may be put on an entity that already owes target to its own class, such as a func_train or a func_button"
