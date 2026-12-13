@@ -36,6 +36,8 @@ parts.cfg is a list of blocks, as model.cfg is, one per part:
   axis     the hinge line's direction, there
   table    pairs of the deflection and the degrees it turns by, piecewise linear, held beyond its ends
   parent   the part it is nested in, which turns it about its own pivot as well
+  fixed    1 for a part that stays on when its control is shot away, and goes slack: a warping wing's,
+           which is the wing itself (FIXED)
 
 Usage: python3 scripts/aces/acparts.py WORK [name ...]
   WORK  a scratch directory; each aircraft is staged in WORK/<name>/ and, once proved, its *.obj and
@@ -527,7 +529,12 @@ def name_parts(nodes, centre):
     return [p for p in parts if p['faces'] or any(q['parent'] == p['name'] for q in parts)]
 
 
-def cfg_text(parts):
+# the drivers whose parts are no control surface, but the aircraft itself, which the game must not
+# shed when their control is shot away: the wings that the E.III warps, as it has no ailerons
+FIXED = {'fokker-e3': {'aileron'}}
+
+
+def cfg_text(parts, fixed=()):
     blocks = []
     for p in parts:
         lines = ['"part" "%s"' % p['name']]
@@ -539,6 +546,8 @@ def cfg_text(parts):
                   '"table" "%s"' % ' '.join('%s %s' % (fmt(x), fmt(y)) for x, y in p['table'])]
         if p['parent']:
             lines.append('"parent" "%s"' % p['parent'])
+        if p['driver'] in fixed:
+            lines.append('"fixed" "1"')
         blocks.append('{\n' + '\n'.join(lines) + '\n}\n')
     return ''.join(blocks)
 
@@ -595,7 +604,7 @@ def stage(name, work):
             write_obj('%s/%s.obj' % (where, p['name']), original, [original.faces[k] for k in p['faces']], comment % (p['name'], name))
     write_obj('%s/%s.obj' % (where, name), original, [f for k, f in enumerate(original.faces) if k not in owner],
               '%s from %s, less its control surfaces, by scripts/aces/acparts.py' % (name, os.path.basename(MODELS[name][0])))
-    open(where + '/parts.cfg', 'w').write(cfg_text(parts))
+    open(where + '/parts.cfg', 'w').write(cfg_text(parts, FIXED.get(name, ())))
 
     # proof: the airframe and its parts, read back, hold the original's faces, corner for corner
     before = collections.Counter(face_key(original, f) for f in original.faces)
