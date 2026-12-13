@@ -45,8 +45,23 @@ The airframe's origin is the centre of the whole aircraft's bounding box, propel
 propeller's two files have the hub at their origin, and the hub's position in the airframe's
 coordinates is printed.
 
+An aircraft whose meshes were exported from SketchUp (the Sopwith Triplane's, split into many objects
+that its .acf places) keeps each component's vertices in a frame of its own, which the mesh's
+ANIM_begin scopes put in place: --flatten reads them so, with every dataref at zero (--neutral says
+where it is not), and --acf and --place move each object to where the .acf puts it. A surface's scope
+is then a rotation about its hinge, which the script finds as the net turn of the scope between a
+dataref of -1 and 1 (Obj8Placed). --unit-slopes takes each such turn, if within a quarter to four
+times a degree per degree, as one. A surface's pieces are on one hinge if their hinge lines are
+within 0.15 m; --lift FILE=TAG names the surfaces of that object with TAG after the kind.
+
 Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
   SRC                  the aircraft's directory; --object's paths are relative to it
+  --flatten            read the meshes as above, from SketchUp2XPlane's component frames
+  --acf FILE           with --flatten, place each object where this .acf's _obja entries put it
+  --place FILE=X,Y,Z   with --flatten, place this object at X,Y,Z (metres, X-Plane's frame) also
+  --neutral DATAREF=V  with --flatten, a dataref's value where it is not zero (hide ranges, tables)
+  --unit-slopes        with --flatten, a surface turns a degree per degree of its dataref
+  --drop-cockpit       with --flatten, leave out the ATTR_cockpit triangles (a panel drawn by X-Plane)
   --object FILE[=MATERIAL]   an OBJ8 mesh of the airframe; its material is MATERIAL (default its
                        TEXTURE's stem, lower case). Repeatable.
   --surface-datarefs   take the control surfaces to turn by the surface datarefs (wing/elevator1_deg and so on)
@@ -247,6 +262,218 @@ def table_at(keys, v, extrapolate):
     return keys[-1][1]
 
 
+# ---------------------------------------------------------------------------------------------------
+# Meshes whose vertices are in the frames of their own components (SketchUp2XPlane's)
+
+FLATTEN = False
+DROP_COCKPIT = False
+PLACE = {}                                                              # an object's file name: where the .acf places it, in metres
+FEET = 0.3048
+NEUTRAL = {}                                                            # a dataref, and the value it is taken at, where not zero
+UNIT_SLOPES = False
+HINGE_AXIS = {'elevator': 1, 'aileron': 1, 'rudder': 2}               # a surface's hinge, by the game's axis it lies along
+FLATTEN_HINGE_TOLERANCE = 0.15                                          # how far apart two pieces of a flattened surface's hinge lines may be
+
+
+def turn_matrix(axis, degrees):
+    """The 4x4 right-handed turn about an axis through the origin."""
+    a = unit(axis)
+    s, c = math.sin(math.radians(degrees)), math.cos(math.radians(degrees))
+    k = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]])
+    m = np.eye(4)
+    m[:3, :3] = np.eye(3) * c + s * k + (1 - c) * np.outer(a, a)
+    return m
+
+
+def move_matrix(p):
+    m = np.eye(4)
+    m[:3, 3] = p
+    return m
+
+
+def keyed(keys, v, line):
+    """A table's value at v: linear between its keys and held beyond them, or, if the table is two keys
+    and line is set, as far as the line goes (the author's tables of -1 to 1 for a dataref that is in
+    degrees, which are read as a degree per degree and not as one degree of travel)."""
+    if line and len(keys) == 2:
+        (v1, r1), (v2, r2) = keys
+        return np.array(r1, dtype=float) + (np.array(r2, dtype=float) - r1) * ((v - v1) / (v2 - v1))
+    if v <= keys[0][0]:
+        return np.array(keys[0][1], dtype=float)
+    for (v0, r0), (v1, r1) in zip(keys, keys[1:]):
+        if v <= v1:
+            return np.array(r0, dtype=float) + (np.array(r1, dtype=float) - r0) * ((v - v0) / (v1 - v0))
+    return np.array(keys[-1][1], dtype=float)
+
+
+class Block:
+    """An ANIM_begin ... ANIM_end scope: the translations and rotations it makes, in order, each of a
+    table of a dataref ('none' for a fixed one), and whether a hide or show cuts it away at zero."""
+    def __init__(self, line):
+        self.line, self.ops, self.hidden = line, [], False
+
+    def drivers(self):
+        patterns = [p for n, p, f, fo in DRIVERS] + [re.compile(r'prop_rotation')]
+        return {op[-1] for op in self.ops if op[-1] != 'none' and any(p.search(op[-1]) for p in patterns)}
+
+    def matrix(self, values=None, line=False):
+        """The block's transformation with each dataref at its value in values (zero if not there)."""
+        m = np.eye(4)
+        for op in self.ops:
+            v = (values or {}).get(op[-1], NEUTRAL.get(op[-1], 0.0))
+            if op[0] == 'trans':
+                m = m @ move_matrix(keyed(op[1], v, False))
+            else:
+                m = m @ turn_matrix(op[1], float(keyed(op[2], v, line)))
+        return m
+
+
+class Obj8Placed(Obj8):
+    """An OBJ8 mesh whose vertices are in the frames of its components, as SketchUp2XPlane writes them:
+    the translations and rotations of each ANIM_begin scope, which X-Plane applies to what is in it, are
+    applied here with every dataref at zero, and the mesh is moved to where its aircraft's .acf places
+    it (PLACE), so that it is in the aircraft's frame, as Obj8 has it. A rotation of a surface's
+    dataref (see DRIVERS) is read as the hinge, a translation to it, the rotation and the translation
+    back, of an axis in that frame, with a table of degrees per unit of the dataref: the scope's net
+    turn between a dataref of -1 and 1, which SketchUp2XPlane keys a component's pose at, over 2. What
+    a hide or show cuts away at zero is not drawn."""
+
+    def __init__(self, path):
+        self.path, self.texture = path, None
+        self.vt, self.draws, self.skipped = [], [], collections.Counter()
+        idx, cull, cockpit = [], True, False
+        stack, raw = [Block(0)], []
+        for n, line in enumerate(open(path), 1):
+            t = line.split()
+            if not t:
+                continue
+            k = t[0]
+            if k == 'TEXTURE':
+                self.texture = line.split(None, 1)[1].strip()
+            elif k == 'VT':
+                self.vt.append([float(x) for x in t[1:9]])
+            elif k == 'IDX10':
+                idx += [int(x) for x in t[1:]]
+            elif k == 'IDX':
+                idx.append(int(t[1]))
+            elif k == 'ATTR_cull':
+                cull = True
+            elif k == 'ATTR_no_cull':
+                cull = False
+            elif k == 'ATTR_cockpit':
+                cockpit = True
+            elif k == 'ATTR_no_cockpit':
+                cockpit = False
+            elif k == 'ATTR_reset':
+                cull, cockpit = True, False
+            elif k == 'ANIM_begin':
+                stack.append(Block(n))
+            elif k == 'ANIM_end':
+                stack.pop()
+            elif k == 'ANIM_trans':
+                f = [float(x) for x in t[1:9]]
+                stack[-1].ops.append(['trans', [(f[6], f[0:3]), (f[7], f[3:6])] if f[6] != f[7] else [(0.0, f[0:3])], t[9]])
+            elif k == 'ANIM_trans_begin':
+                stack[-1].ops.append(['trans', [], t[1]])
+            elif k == 'ANIM_trans_key':
+                stack[-1].ops[-1][1].append((float(t[1]), [float(x) for x in t[2:5]]))
+            elif k == 'ANIM_rotate':
+                f = [float(x) for x in t[1:8]]
+                stack[-1].ops.append(['rotate', f[:3], [(f[5], f[3]), (f[6], f[4])] if f[5] != f[6] else [(0.0, f[3])], t[8]])
+            elif k == 'ANIM_rotate_begin':
+                stack[-1].ops.append(['rotate', [float(x) for x in t[1:4]], [], t[4]])
+            elif k == 'ANIM_rotate_key':
+                stack[-1].ops[-1][2].append((float(t[1]), float(t[2])))
+            elif k in ('ANIM_trans_end', 'ANIM_rotate_end'):
+                pass
+            elif k in ('ANIM_hide', 'ANIM_show'):
+                if (float(t[1]) <= NEUTRAL.get(t[3], 0.0) <= float(t[2])) == (k == 'ANIM_hide'):
+                    stack[-1].hidden = True
+            elif k.startswith('ANIM_'):
+                self.skipped[k] += 1
+            elif k == 'TRIS':
+                raw.append((list(stack), cull, cockpit, int(t[1]), int(t[2])))
+        if len(stack) != 1:
+            fail('%s: ANIM_begin and ANIM_end do not pair' % path)
+        if not self.texture:
+            fail('%s has no TEXTURE' % path)
+        directory = os.path.dirname(path)
+        if not os.path.exists(os.path.join(directory, self.texture)):    # the author's .PNG for a .png
+            for name in os.listdir(directory):
+                if name.lower() == self.texture.lower():
+                    self.texture = name
+        vt, idx = np.array(self.vt), np.array(idx)
+        place = PLACE.get(os.path.basename(path), (0.0, 0.0, 0.0))
+        moved, count, arts = [], 0, {}
+        for blocks, cull, cockpit, offset, size in raw:
+            if size % 3 or offset + size > len(idx):
+                fail('%s: a TRIS %d %d beyond its %d indices, or not of triangles' % (path, offset, size, len(idx)))
+            if any(b.hidden for b in blocks):
+                self.skipped['TRIS hidden at a dataref of zero'] += size // 3
+                continue
+            if cockpit and DROP_COCKPIT:
+                self.skipped['TRIS under ATTR_cockpit, dropped'] += size // 3
+                continue
+            m, ops = move_matrix(place), []
+            for b in blocks:
+                if b.drivers():
+                    if id(b) not in arts:
+                        arts[id(b)] = self.surface(b, m)
+                    ops += arts[id(b)] or []
+                m = m @ b.matrix()
+            used, inverse = np.unique(idx[offset:offset + size], return_inverse=True)
+            v = vt[used]
+            moved.append(np.hstack([v[:, :3] @ m[:3, :3].T + m[:3, 3], v[:, 3:6] @ m[:3, :3].T, v[:, 6:8]]))
+            self.draws.append(Draw(inverse.reshape(-1, 3) + count, cull, cockpit, ops, np.zeros(3)))
+            count += len(used)
+        self.vt = np.vstack(moved) if moved else np.zeros((0, 8))
+
+    def surface(self, block, before):
+        """Returns the ops of a rotation of the block's surface dataref, in the aircraft's frame (before is
+        the transformation of what the block is in): its hinge, the rotation and the hinge back. None if
+        the block does not turn, only moves."""
+        drivers = block.drivers()
+        if len(drivers) != 1:
+            fail('line %d: a scope turned by %s, which are not one surface dataref' % (block.line, ', '.join(sorted(drivers))))
+        dataref = next(iter(drivers))
+        rest, outer = np.linalg.inv(block.matrix()), np.linalg.inv(before)
+
+        def pose(d):
+            return before @ block.matrix({dataref: d}, line=True) @ rest @ outer
+
+        y = pose(1.0) @ np.linalg.inv(pose(-1.0))
+        q = y[:3, :3]
+        angle = math.acos(max(-1.0, min(1.0, (np.trace(q) - 1) / 2)))
+        if angle < 1e-6:
+            return None
+        axis = unit([q[2, 1] - q[1, 2], q[0, 2] - q[2, 0], q[1, 0] - q[0, 1]])
+        # the point of the hinge nearest the scope's own origin, which SketchUp2XPlane puts on it
+        p = np.linalg.pinv(np.eye(3) - q) @ y[:3, 3]
+        p = p + axis * np.dot((before @ block.matrix())[:3, 3] - p, axis)
+        slope = math.degrees(angle) / 2
+        if UNIT_SLOPES and 0.25 <= slope <= 4:
+            slope = 1.0
+        return [Op('trans', block.line, at=list(p), static=True, dataref='none'),
+                Op('rotate', block.line, axis=list(axis), keys=[(0.0, 0.0), (1.0, slope)], extrapolate=True, dataref=dataref),
+                Op('trans', block.line, at=list(-p), static=True, dataref='none')]
+
+
+def load_obj8(path, offset=(0.0, 0.0, 0.0)):
+    return Obj8Placed(path) if FLATTEN else Obj8(path, offset)
+
+
+def read_placements(acf):
+    """Where an .acf places its objects, in metres, by the object's file name: the _obja entries'
+    offsets from the aircraft's origin, in feet, x to the right, y up and z aft. Their turns are not read."""
+    found = collections.defaultdict(dict)
+    for line in open(acf, errors='replace'):
+        m = re.match(r'P _obja/(\d+)/_(\S+) (.*)', line.rstrip())
+        if m:
+            found[int(m[1])][m[2]] = m[3]
+    return {o['v10_att_file_stl']: tuple(float(o['v10_att_%s_acf_prt_ref' % k]) * FEET for k in 'xyz')
+            for o in found.values() if 'v10_att_file_stl' in o}
+
+
 def hinge(ops, i):
     """Returns the hinge a rotate stands in, the ANIM_trans before it and its reverse after: the point."""
     if i == 0 or i + 1 >= len(ops) or ops[i - 1].kind != 'trans' or ops[i + 1].kind != 'trans' \
@@ -361,7 +588,7 @@ def mean_y(art):
     return np.mean([p[1] for t in art.tris for p in t.ps])
 
 
-def lift(obj, pairs, stats):
+def lift(obj, pairs, stats, tag=''):
     """Lifts the surfaces of one object's triangles: sets each lifted triangle's part to the name of the
     innermost lifted rotation that turns it, and returns the parts, parents first, as dicts of the
     name, driver, pivot, axis, table and parent."""
@@ -382,11 +609,14 @@ def lift(obj, pairs, stats):
     # the surfaces: a rotation of a driver's dataref that turns many triangles, and, of the ailerons',
     # about the span, since the cables and struts of the same dataref turn about the chord or the height
     candidates = sorted((a for a in arts.values() if a.driver and not a.follower and len(a.tris) >= SURFACE_TRIANGLES and
-                         (a.driver != 'aileron' or abs(a.axis[1]) > 0.9)), key=lambda a: -extent(a))
+                         (a.driver != 'aileron' or abs(a.axis[1]) > 0.9) and
+                         (not FLATTEN or abs(a.axis[HINGE_AXIS[a.driver]]) > 0.9)), key=lambda a: -extent(a))
 
     def on_hinge(a, b):
-        return a.driver == b.driver and np.linalg.norm(np.subtract(a.centre, b.centre)) < HINGE_TOLERANCE \
-            and abs(np.dot(a.axis, b.axis)) > 0.999
+        # a flattened mesh gives each hinge as a point of its line, so the lines are what are compared
+        gap = np.linalg.norm(np.cross(np.subtract(a.centre, b.centre), a.axis)) if FLATTEN \
+            else np.linalg.norm(np.subtract(a.centre, b.centre))
+        return a.driver == b.driver and gap < (FLATTEN_HINGE_TOLERANCE if FLATTEN else HINGE_TOLERANCE) and abs(np.dot(a.axis, b.axis)) > 0.999
 
     # a surface's own rotations that stand on one hinge are one surface (the Pfalz's rudder is two), and
     # so are the followers, a rotation of a follower's dataref on the hinge of a surface of its driver:
@@ -421,10 +651,10 @@ def lift(obj, pairs, stats):
     for a in order:
         if a.parent is None and id(a) not in followers:
             kind = a.driver if a.driver != 'aileron' else 'aileron-' + ('left' if mean_y(a) > 0 else 'right')
-            if kind in names:
+            if kind + tag in names:
                 fail('%s: two %s surfaces' % (obj.path, kind))
-            names.add(kind)
-            a.name = kind
+            names.add(kind + tag)
+            a.name = kind + tag
             d = deflection(a, [p for t in a.tris for p in t.ps], kind)
             up = a.angle(a.full) - a.angle(0.0)
             if abs(d) < 1e-6 or abs(up) < 1e-6:
@@ -602,14 +832,27 @@ def main():
     ap.add_argument('--pack', action='append', default=[])
     ap.add_argument('--normal', action='append', default=[])
     ap.add_argument('--alias', action='append', default=[])
+    ap.add_argument('--flatten', action='store_true')
+    ap.add_argument('--acf')
+    ap.add_argument('--drop-cockpit', action='store_true')
+    ap.add_argument('--unit-slopes', action='store_true')
+    ap.add_argument('--place', action='append', default=[])
+    ap.add_argument('--neutral', action='append', default=[])
     args = ap.parse_args()
-    global SURFACE_TRIANGLES, HINGE_TOLERANCE
+    global SURFACE_TRIANGLES, HINGE_TOLERANCE, FLATTEN_HINGE_TOLERANCE, FLATTEN, DROP_COCKPIT, UNIT_SLOPES
+    FLATTEN, DROP_COCKPIT, UNIT_SLOPES = args.flatten, args.drop_cockpit, args.unit_slopes
+    NEUTRAL.update({k: float(v) for k, _, v in (n.partition('=') for n in args.neutral)})
+    if args.acf:
+        PLACE.update(read_placements(args.acf))
+    for spec_ in args.place:
+        name, _, at = spec_.partition('=')
+        PLACE[os.path.basename(name)] = tuple(float(x) for x in at.split(','))
     if args.surface_datarefs:
         DRIVERS[:] = SURFACE_DRIVERS
     if args.surface_triangles:
         SURFACE_TRIANGLES = args.surface_triangles
     if args.hinge_tolerance:
-        HINGE_TOLERANCE = args.hinge_tolerance
+        HINGE_TOLERANCE = FLATTEN_HINGE_TOLERANCE = args.hinge_tolerance
     for spec_ in args.travel:
         name_, _, deg = spec_.partition('=')
         if name_ not in {d[0] for d in DRIVERS}:
@@ -630,10 +873,14 @@ def main():
     def material_of(obj, d):
         return 'panel' if d.cockpit else MATERIALS[obj.path]
 
+    lifts = {}                                                          # a lifted object's path, and the tag its surfaces' names take
+    for spec_ in args.lift:
+        path, _, tag = spec_.partition('=')
+        lifts[path] = '-' + tag if tag else ''
     MATERIALS, loaded = {}, []
     for spec_ in args.object:
         path, _, mat = spec_.partition('=')
-        obj = Obj8(os.path.join(args.src, path), offsets.get(path, (0.0, 0.0, 0.0)))
+        obj = load_obj8(os.path.join(args.src, path), offsets.get(path, (0.0, 0.0, 0.0)))
         MATERIALS[obj.path] = mat or stem(obj)
         textures.setdefault(MATERIALS[obj.path], os.path.join(os.path.dirname(obj.path), obj.texture))
         loaded.append((path, obj))
@@ -655,21 +902,21 @@ def main():
             spinner += [t for t, d in spun]
             tris = [(t, d) for t, d in tris if not any(t is u for u, e in spun)]
             stats['triangles of the spinner, of ' + os.path.basename(path)] = len(spun)
-        if path in args.lift:
+        if path in lifts:
             if args.lift_together:
                 together += tris
             else:
-                parts += lift(obj, tris, stats)
+                parts += lift(obj, tris, stats, lifts[path])
         every += [t for t, d in tris]
     if together:
-        parts += lift(argparse.Namespace(path=', '.join(args.lift)), together, stats)
-    if args.lift and not parts:
-        fail('no surfaces found in %s' % args.lift)
+        parts += lift(argparse.Namespace(path=', '.join(lifts)), together, stats)
+    if lifts and not parts:
+        fail('no surfaces found in %s' % list(lifts))
 
     crops = {}
     for spec_ in args.glass_object:
         path, _, m = spec_.partition('=')
-        obj = Obj8(os.path.join(args.src, path))
+        obj = load_obj8(os.path.join(args.src, path))
         textures[m] = os.path.join(os.path.dirname(obj.path), obj.texture)
         panes = [t for t, d in triangles(obj, lambda o, d: m + '_glass', stats)]
         us, vs = [uv[0] for t in panes for uv in t.uvs], [uv[1] for t in panes for uv in t.uvs]
@@ -734,7 +981,7 @@ def main():
     # the propeller
     blades, hub, pivot = [], [], None
     if args.propeller:
-        obj = Obj8(os.path.join(args.src, args.propeller))
+        obj = load_obj8(os.path.join(args.src, args.propeller))
         MATERIALS[obj.path] = 'propeller'
         textures['propeller'] = os.path.join(os.path.dirname(obj.path), obj.texture)
         tris = triangles(obj, material_of, stats)
@@ -825,7 +1072,7 @@ def main():
     if args.pilot:
         if not args.figure or not args.figure_origin:
             fail('--pilot takes --figure and --figure-origin')
-        seat_pilot(Obj8(os.path.join(args.src, args.pilot)), args.figure, [float(x) for x in args.figure_origin.split(',')],
+        seat_pilot(load_obj8(os.path.join(args.src, args.pilot)), args.figure, [float(x) for x in args.figure_origin.split(',')],
                    centre, args.out + '/pilot.obj', args.name, np.array([float(x) for x in args.pilot_at.split(',')]))
 
     # the textures and their .mat
