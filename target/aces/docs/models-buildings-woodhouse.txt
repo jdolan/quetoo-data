@@ -1,0 +1,17 @@
+medieval buildings, by sandsound, from OpenGameArt:
+https://opengameart.org/content/medieval-buildings
+
+woodhouse1 to woodhouse4 are the four houses of houses_all.blend, read with assimp and parted by
+where they stand along its x axis, in that order: 452, 262, 352, 254 triangles with their
+foundations. Each is turned to face +X with its door, and scaled by 0.11 to metres. It stands on z =
+0, its footprint centred on the origin. Each wall that meets the ground is carried 0.75 m below it
+by a skirt that repeats the texels just above its foot, so that it does not float on sloping ground.
+Normals are faceted across edges sharper than 40 degrees and smooth within them.
+
+They share woodhouse1/skin.png, which is house_1_v2.png, the shingled texture that the author added
+to the page, resized from 1024 x 1024 to 512 x 512, without its alpha channel, which is opaque.
+
+Credit: sandsound.
+
+They measure 5.5 m by 10.7 m, 5.5 m by 6.8 m, 5.5 m by 7.1 m, 5.5 m by 6.8 m, and stand 8.2, 5.8,
+8.2, 5.8 m high.
