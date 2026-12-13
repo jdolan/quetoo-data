@@ -1,0 +1,11 @@
+{
+	diffusemap aces/aces-box-ground
+	hardness 0.1
+	footsteps grass
+	{
+		texture aces/aerial_grass_detail
+		blend zero one_minus_src_color
+		scale.s 1081.6
+		scale.t 1081.6
+	}
+}
