@@ -85,9 +85,8 @@ two kinds, and on texture.png and pedals-yoke.png it is confined to the texels t
   shows none: 0.30 m apart on both wings and the upper wing's ailerons, the upper wing's from its
   centre line and the lower wing's from its roots; 0.25 m on the tailplane and elevator; 0.25 m,
   horizontal, on the fin and rudder. Each is a tape 36 mm wide, raised 1.2 mm and stitched every 65
-  mm, with the fabric sagging 4 mm between ribs. Their slopes were taken on the model as first
-  converted, decimated, and projected on each face's own tangent frame; where decimation had shifted
-  the UVs, a tape may jog slightly on the full model.
+  mm, with the fabric sagging 4 mm between ribs. Their slopes are taken on the model, at full
+  detail, and projected on each face's own tangent frame, so they run straight across its UV seams.
 
 The instruments' dials, painted faces under glass, have none.
 

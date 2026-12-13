@@ -72,9 +72,10 @@ tachometer's small print, illegible at 256 px, stays so.
 
 texture_norm.png, interior_norm.png and panel_norm.png are tangent-space normal maps, the size of
 their diffuse maps, in Quetoo's convention: red along +u, green down the image (Quetoo's OBJ loader
-negates v), and no heightmap in alpha, which meshes do not use. Their materials are rough
-(roughness 1) so that the normal maps apply. The relief is of two kinds, and on texture.png and
-interior.png it is confined to the texels that faces use:
+negates v), and no heightmap in alpha, which meshes do not use. They are made from the full meshes,
+the airframe and both propeller files. Their materials are rough (roughness 1) so that the normal
+maps apply. The relief is of two kinds, and on texture.png and interior.png it is confined to the
+texels that faces use:
 
 - Fine detail, from the diffuse: its luminance less a guided (edge-preserving) blur of itself, at
   radii of 2 and 8 px on texture.png and of 3 and 8 on the wood and the panel, so that grain,
@@ -85,9 +86,8 @@ interior.png it is confined to the texels that faces use:
   0.30 m apart on the wing, from its roots at the fuselage's sides (an estimate, as for the period);
   0.22 m on the all-moving elevator, from its centre line; 0.2 m, horizontal, on the all-moving
   rudder. Each is a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging
-  4 mm between ribs. Their slopes were taken on the model as first converted, decimated, and
-  projected on each face's own tangent frame; where decimation had shifted the UVs, a tape may jog
-  slightly on the full model.
+  4 mm between ribs. Their slopes are taken on the full model and projected on each face's own
+  tangent frame, so they run straight across its UV seams.
 
 The dials, the compass, the engine and the glassless instrument cases have no normal map.
 

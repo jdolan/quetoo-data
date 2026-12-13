@@ -80,11 +80,11 @@ Each is confined to the texels that faces use, and is of two kinds:
   altimeter), with what step remains at a strong colour edge faded out. The dials' printed faces,
   and interior.png's floor, a smooth gradient with a blocky light patch, are left flat; asi.png's
   faces use little but its dial, and turn.png is plain, so neither has one.
-- Rib tapes on texture.png, drawn in metres from each texel's place on the model, since the
-  diffuse shows none: about 0.33 m apart on the wings (an estimate), the upper wing's from its
-  centre line and the lower wing's from the fuselage's sides, and 0.25 m on the tailplanes, the
-  fins and the rudders. Each is a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the
-  fabric sagging 4 mm between ribs, its slopes taken on the model and projected on each face's own
-  tangent frame.
+- Rib tapes on texture.png, drawn in metres from each texel's place on the model, since the diffuse
+  shows none: about 0.33 m apart on the wings (an estimate), the upper wing's from its centre line
+  and the lower wing's from the fuselage's sides, and 0.25 m on the tailplanes, the fins and the
+  rudders. Each is a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric
+  sagging 4 mm between ribs, its slopes taken on the model, at full detail, and projected on each
+  face's own tangent frame.
 
 These derivatives stay under the GPL, version 2, as their sources are.

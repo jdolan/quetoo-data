@@ -70,9 +70,8 @@ texture.png it is confined to the texels that faces use:
   0.29 m apart on both wings (53 ribs in all), the upper wing's from its centre line and the lower
   wing's from its roots; 0.22 m on the tailplane; 0.2 m, horizontal, on the fin and rudder. Each is
   a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between
-  ribs. Their slopes were taken on the model as first converted, decimated, and projected on each
-  face's own tangent frame; where decimation had shifted the UVs, a tape may jog slightly on the
-  full model.
+  ribs. Their slopes are taken on the full model and projected on each face's own tangent frame, so
+  the tapes run straight across its UV seams.
 
 panel_norm.png and seat_norm.png are the wood's own grain, the diffuse's luminance less a guided
 blur of itself at radii of 2 and 6 px on the panel and 3 and 8 px on the seat, over the whole

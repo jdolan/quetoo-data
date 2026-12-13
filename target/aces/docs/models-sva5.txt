@@ -64,9 +64,9 @@ kinds, and on texture.png it is confined to the texels that faces use:
   0.30 m apart on both wings (an estimate, as for the period), the upper wing's from its centre line
   and the lower wing's from its roots at the fuselage's sides; 0.22 m on the tailplane and elevator;
   0.2 m, horizontal, on the fin and rudder. Each is a tape 36 mm wide, raised 1.2 mm and stitched
-  every 65 mm, with the fabric sagging 4 mm between ribs. Their slopes were taken on the model as
-  first converted, decimated, and projected on each face's own tangent frame; where decimation had
-  shifted the UVs, a tape may jog slightly on the full model.
+  every 65 mm, with the fabric sagging 4 mm between ribs. Their slopes are taken on the model, at
+  full detail, and projected on each face's own tangent frame, so they run straight across its UV
+  seams.
 
 The dials have no normal map.
 

@@ -80,22 +80,22 @@ interior.png (Interior/interior.png, r1772) from 512x256 to 2048x1024, panel.png
 to 1024 and seat.png (r1773) from 128 to 512, by ultramix-balanced-4x, which keeps the wood's and
 the metal's grain where the standard model smooths it away.
 
-texture_norm.png, interior_norm.png, panel_norm.png and seat_norm.png are tangent-space normal
-maps, the size of their diffuse maps, in Quetoo's convention: red along +u, green down the image
-(Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do not use. Their materials
-are rough (roughness 1) so that the normal maps apply. The relief is confined to the texels that
-faces use, and is of two kinds:
+texture_norm.png, interior_norm.png, panel_norm.png and seat_norm.png are tangent-space normal maps,
+the size of their diffuse maps, in Quetoo's convention: red along +u, green down the image (Quetoo's
+OBJ loader negates v), and no heightmap in alpha, which meshes do not use. Their materials are rough
+(roughness 1) so that the normal maps apply. They are drawn from the full model, its UVs and the
+texels its faces use, to which the relief is confined. It is of two kinds:
 
 - Fine detail, from the upscaled diffuse: its luminance less a guided (edge-preserving) blur of
   itself, at radii of 2 and 8 px on texture.png and of 2 and 6 px on the wood and metal, so that
-  grain and weave stand up while the flat steps of painted markings stay out; what step remains at
-  a strong colour edge is faded out, so the rudders' tricolour and the wings' colours do not emboss.
+  grain and weave stand up while the flat steps of painted markings stay out; what step remains at a
+  strong colour edge is faded out, so the rudders' tricolour and the wings' colours do not emboss.
 - Rib tapes on texture.png, drawn in metres from each texel's place on the model, since the diffuse
   shows none: 0.38 m apart on both wings, from their centre line, an estimate for a 2.2 m chord; 0.3
   m on the tailplane and elevator; 0.25 m, horizontal, on the three rudders. Each is a tape 36 mm
   wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs. Their
-  slopes were taken on the model as first converted, decimated, and projected on each face's own
-  tangent frame; where decimation had shifted the UVs, a tape may jog slightly on the full model.
+  slopes are taken on the full model and projected on each face's own tangent frame, so they run
+  straight across its UV seams.
 
 engine.png and gun.png, flat paint, and rpm.png, the dials under glass, have none.
 

@@ -66,12 +66,12 @@ materials are rough (roughness 1) so that the normal maps apply.
 - texture_norm.png, confined to the texels that faces use: the diffuse's fine luminance less a
   guided (edge-preserving) blur of itself, at radii of 2 and 8 px, with what step remains at a
   strong colour edge faded out, so the roundels and the rudder's colours do not emboss; and rib
-  tapes drawn in metres from each texel's place on the model. The wings' ribs are painted on as
-  thin dark lines, which a luminance relief would sink, so the tapes are drawn on them: 0.2575 m
-  apart from 0.155 m off the centre line, as the lines lie, on both wings. The tail shows none, so
-  the tapes there are spaced as is usual: 0.22 m on the tailplane and the elevator, 0.2 m,
-  horizontal, on the rudder. Each is 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the
-  fabric sagging 4 mm between ribs.
+  tapes drawn in metres from each texel's place on the full model, through its own UVs (dh2.obj,
+  propeller.obj and propeller-hub.obj). The wings' ribs are painted on as thin dark lines, which a
+  luminance relief would sink, so the tapes are drawn on them: 0.2575 m apart from 0.155 m off the
+  centre line, as the lines lie, on both wings. The tail shows none, so the tapes there are spaced
+  as is usual: 0.22 m on the tailplane and the elevator, 0.2 m, horizontal, on the rudder. Each is
+  36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs.
 - interior_norm.png, panel_norm.png and seat_norm.png: the wood's and the leather's grain, at radii
   of 3 and 8 px.
 

@@ -110,8 +110,8 @@ to the texels that faces use, and rib tapes are added, drawn in metres from each
 the model, since the diffuse shows none: 0.35 m apart on both wings and their ailerons, from the
 centre line, and 0.25 m on the tailplane and elevator and, horizontal, on the rudder. Each is a tape
 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs, its
-slopes taken on the model as first converted, decimated, and projected on each face's own tangent
-frame; where decimation had shifted the UVs, a tape may jog slightly on the full model. The engine's
-and the instruments' textures, flat colours and dials, have none.
+slopes taken on the full-detail model, through its own UVs, and projected on each face's own tangent
+frame, so that the tapes run straight across UV seams. The engine's and the instruments' textures,
+flat colours and dials, have none.
 
 These derivatives stay under the GPL, version 2, as their sources are.

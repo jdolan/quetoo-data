@@ -92,8 +92,7 @@ the texels that faces use:
   and elevator; 0.2 m, horizontal, on the four rudders. Each is a tape 36 mm wide, raised 1.2 mm and
   stitched every 65 mm, with the fabric sagging 4 mm across each bay. They are drawn only on the
   fabric's own UV islands, at its own texel density, so the struts mapped into those islands stay
-  smooth. Their slopes were taken on the model as first converted, decimated, and projected on each
-  face's own tangent frame; where decimation had shifted the UVs, a tape may jog slightly on the
-  full model.
+  smooth. Their slopes are taken on the full model and projected on each face's own tangent frame,
+  so they run straight across its UV seams.
 
 These derivatives stay under the GPL, version 2, as their sources are.

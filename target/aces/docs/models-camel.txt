@@ -75,8 +75,8 @@ key, since a tint changes only the colour, and every material with one is rough 
 that it applies. The relief is the diffuse's own luminance less a guided (edge-preserving) blur of
 itself, at radii of 2, 8 and 16 px on the liveries, whose rib tapes, stitching and panel lines are
 painted on, and of 2 and 6 px on the metal, wood, leather, wicker, horsehair, cord, screws and
-rivets. On the liveries it is confined to the texels that faces use, and what step remains at a
-strong colour edge is faded out, so the roundels, letters and numbers do not emboss. The
-instruments' faces, panel-shot, quadrant, thread and palette.png have none.
+rivets. On the liveries it is confined to the texels that the full meshes' faces use, and what step
+remains at a strong colour edge is faded out, so the roundels, letters and numbers do not emboss.
+The instruments' faces, panel-shot, quadrant, thread and palette.png have none.
 
 These derivatives stay under the GPL, version 2 or later, as their sources are.

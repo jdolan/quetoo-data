@@ -81,9 +81,9 @@ faces use, is of two kinds:
   m apart on both wings, the upper wing's (and its ailerons') from its centre line and the lower
   wing's from its roots; 0.2 m on the tailplane; 0.18 m, horizontal, on the rudder. Each is a tape
   36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs. The
-  spacing is a period-typical estimate, not measured from a reference. Their slopes were taken on
-  the model as first converted, decimated, and projected on each face's own tangent frame; where
-  decimation had shifted the UVs, a tape may jog slightly on the full model.
+  spacing is a period-typical estimate, not measured from a reference. Their slopes are taken on the
+  full model, through its own UVs, and projected on each face's own tangent frame, so they run
+  straight across its UV seams.
 
 interior_norm.png and panel_norm.png carry the wood's grain, the diffuse's luminance less a guided
 blur of itself at radii of 2 and 6 px. The dials and the engine have no normal map.

@@ -87,8 +87,8 @@ texels that faces use, and is of two kinds:
   only above the nacelle's coaming, the lower wing's only outboard of the nacelle); 0.25 m on the
   tailplane and elevator; 0.2 m, horizontal, on the two fins and rudders. Each is a tape 36 mm wide,
   raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs. Their slopes
-  were taken on the model as first converted, decimated, and projected on each face's own tangent
-  frame; where decimation had shifted the UVs, a tape may jog slightly on the full model.
+  are taken on the full model and projected on each face's own tangent frame, so they run
+  straight across its UV seams.
 
 The dials, under glass, and the engine, which spins, have none.
 
