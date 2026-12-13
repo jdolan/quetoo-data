@@ -3,7 +3,7 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Nieuport-1
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Nieuport-11, revision 21878,
 as packaged at https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Nieuport-11.zip
 
-nieuport11.obj, 14,795 triangles, is Models/nieuport11.ac (r21681) with its sub-models placed as
+nieuport11.obj, 14,663 triangles, is Models/nieuport11.ac (r21681) with its sub-models placed as
 Models/nieuport11.xml (r21681) and its children place them: the cockpit's walls, floor, frame and
 gun sight from Models/Interior/interior.ac (r21681); the instrument panel, Panel/panel.ac (r4816),
 with its airspeed, fuel and turn indicators (Instruments/asi, fuel and turn, r4817) and its
@@ -57,14 +57,15 @@ FlightGear's HDR renderer (HDRvitres, HDRintvitres), which would draw each pane 
 only from afar; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence; and
 the effects. Nothing is decimated.
 
-Glass, 264 triangles of nieuport11.obj: the windscreen, outside (vitres, alpha 0.30, under
+Glass, 132 triangles of nieuport11.obj: the windscreen, outside (vitres, alpha 0.30, under
 FlightGear's grey-blue tint) and in (intvitres, 0.15), and the glass of the airspeed indicator, the
 fuel gauge, the altimeter and the turn indicator (vitre), at 0.30. ac2obj.py writes a transparent
-material's surfaces as glass: facing both ways, blended (surface "blend_100") at alpha 1 - trans,
-with a glint (hardness 3.0, specularity 6.0), no normal map and no shadow. texture_8c9098_glass.png
-and interior_glass.png are the patches of the tinted Models/texture.png and of
-Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is a 16 px swatch of the
-dials' glass.
+material's surfaces as glass, blended (surface "blend_100") at alpha 1 - trans, with a glint
+(hardness 3.0, specularity 6.0), no normal map and no shadow, and once: facing as authored, or
+outward where it closes a volume, since Quetoo draws a blended face from both sides.
+texture_8c9098_glass.png and interior_glass.png are the patches of the tinted Models/texture.png and
+of Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is a 16 px swatch of
+the dials' glass.
 
 The textures are Models/texture.png (r21681), the default livery; Models/Interior/interior.png
 (r21681) and Panel/panel.png (r997); the instruments' asi.png, fuel.png and turn.png (r4817) and

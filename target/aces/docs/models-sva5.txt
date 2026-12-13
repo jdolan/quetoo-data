@@ -3,7 +3,7 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Ansaldo-SV
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Ansaldo-SVA5, revision
 21878, as packaged at https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Ansaldo-SVA5.zip
 
-sva5.obj, 39,129 triangles, is Models/sva5.ac (r9793) with its sub-models placed as Models/sva5.xml
+sva5.obj, 38,973 triangles, is Models/sva5.ac (r9793) with its sub-models placed as Models/sva5.xml
 (r9793) and Models/Interior/interior.xml place them: the cockpit's walls, coaming and windscreen
 frame from Models/Interior/interior.ac (r9794); the instrument panel, Interior/Panel/panel.ac
 (r9795), with its altimeter, oil pressure gauge and tachometer (Instruments/alt, oilpress and rpm,
@@ -39,11 +39,12 @@ renderer (HDRvitres, HDRintvitres), which would draw each pane twice; the pilot,
 Augras's X-Plane pilots, which has no stated licence; and the effects. The model has no guns:
 FlightGear's SVA.5 carries neither of its two Vickers. Nothing is decimated.
 
-Glass, 312 triangles of sva5.obj: the windscreen, outside (vitres, alpha 0.15) and in (intvitres,
+Glass, 156 triangles of sva5.obj: the windscreen, outside (vitres, alpha 0.15) and in (intvitres,
 0.30), and the glass of the altimeter, the oil pressure gauge and the tachometer (vitre), at 0.15.
-ac2obj.py writes a transparent material's surfaces as glass: facing both ways, blended (surface
-"blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal map and no
-shadow. texture_glass.png and interior_glass.png are the patches of Models/texture.png and
+ac2obj.py writes a transparent material's surfaces as glass, blended (surface "blend_100") at alpha
+1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal map and no shadow, and once:
+facing as authored, or outward where it closes a volume, since Quetoo draws a blended face from both
+sides. texture_glass.png and interior_glass.png are the patches of Models/texture.png and
 Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is a 16 px swatch of the
 dials' glass.
 

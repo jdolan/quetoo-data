@@ -4,7 +4,7 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Gotha-G-
 Converted from FlightGear's 2024 aircraft package, whose GV.ac and GV.xml match revision 21878:
 https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Gotha-G-V.zip
 
-gotha-g5.obj, 114,533 triangles, is Models/GV.ac (r19735) with its sub-models placed as GV.xml and
+gotha-g5.obj, 114,149 triangles, is Models/GV.ac (r19735) with its sub-models placed as GV.xml and
 its includes place them: the two Mercedes engines, Models/Engine/mercedes.ac; the cockpit's tub, rim
 and floor, Models/Interior/interior.ac (r19735); the instrument panel and all its instruments, the
 pilot's seat and his control wheel, from Models/Interior/Panel and Seats; and the nose and rear
@@ -86,12 +86,13 @@ pilots, which have no stated licence; the seven bombs, Effects/Weapons/3D/bomb.a
 shows only when loaded (their racks, supportbombes, are kept); and the effects. Nothing is
 decimated.
 
-Glass, 768 triangles of gotha-g5.obj: the nose windows below the instrument panel, outside (vitre,
+Glass, 384 triangles of gotha-g5.obj: the nose windows below the instrument panel, outside (vitre,
 alpha 0.30) and in (intvitre, 0.15); the glass of the air temperature gauge, the airspeed indicator,
 the compass, the two manifold pressure gauges and the rev counter (vitre); and the bank indicator's
-two tubes (tubes), all at 0.15. ac2obj.py writes a transparent material's surfaces as glass: facing
-both ways, blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity
-6.0), no normal map and no shadow. texture_glass.png and interior_glass.png are the patches of
+two tubes (tubes), all at 0.15. ac2obj.py writes a transparent material's surfaces as glass, blended
+(surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal
+map and no shadow, and once: facing as authored, or outward where it closes a volume, since Quetoo
+draws a blended face from both sides. texture_glass.png and interior_glass.png are the patches of
 Models/texture.png and Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is
 a 16 px swatch of the dials' glass.
 

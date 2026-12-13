@@ -5,7 +5,7 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Fokker-E
 revision 21878, as packaged at
 https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Fokker-Eindecker-EIII.zip
 
-fokker-e3.obj, 24,998 triangles, is Models/eiii.ac (r8232) with its sub-models placed as
+fokker-e3.obj, 24,758 triangles, is Models/eiii.ac (r8232) with its sub-models placed as
 Models/eiii.xml and Models/Interior/interior.xml place them: the cockpit's walls, floor, bracing,
 seat and stick from Models/Interior/interior.ac (r8232); the instrument panel, Panel/panel.ac (r3),
 with its turn indicator, altimeter, airspeed indicator and tachometer (Instruments/turn, alt, asi
@@ -53,11 +53,12 @@ whole (moteurlow), which FlightGear shows in place of the high-detail engine fro
 from Bertrand Augras's X-Plane pilots, which has no stated licence; and the effects. Nothing is
 decimated.
 
-Glass, 480 triangles of fokker-e3.obj: the windscreen, outside and in (vitres, intvitres), and the
+Glass, 240 triangles of fokker-e3.obj: the windscreen, outside and in (vitres, intvitres), and the
 glass of the altimeter, the airspeed indicator, the compass, the tachometer and the turn indicator
-(vitre), all at alpha 0.15. ac2obj.py writes a transparent material's surfaces as glass: facing both
-ways, blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity
-6.0), no normal map and no shadow. texture_glass.png and interior_glass.png are the patches of
+(vitre), all at alpha 0.15. ac2obj.py writes a transparent material's surfaces as glass, blended
+(surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal
+map and no shadow, and once: facing as authored, or outward where it closes a volume, since Quetoo
+draws a blended face from both sides. texture_glass.png and interior_glass.png are the patches of
 Models/texture.png and Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is
 a 16 px swatch of the dials' glass.
 

@@ -4,7 +4,7 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Caudron-
 Downloaded as https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Caudron-G3.zip, whose files
 match those revisions (its texture.png is recompressed, pixel for pixel the same).
 
-caudron-g3.obj, 58,448 triangles, is Models/g3.ac (r9774) with its sub-models placed as g3.xml,
+caudron-g3.obj, 58,280 triangles, is Models/g3.ac (r9774) with its sub-models placed as g3.xml,
 Interior/interior.xml, Panel/all-panels.xml, Panel/panel.xml and Seat/all-seats.xml place them: the
 nacelle's lining (Interior/interior.ac, r9774), the instrument panel (Interior/Panel/panel.ac,
 r9775) with its altimeter, airspeed indicator and tachometer (Panel/Instruments/*, r9777), and the
@@ -20,8 +20,8 @@ ac2obj.py read prepared copies of four of the files, in a directory W at the sam
 and nine turned copies of a fifth:
 
 - g3.ac, with its "Tissus" material, the fabric of the wings, the ailerons and the tail, made
-  opaque (trans 0): it is translucent by 0.01, and ac2obj.py writes every surface of a
-  transparent material as glass, blended and casting no shadow.
+  opaque (trans 0): it is translucent by 0.01. ac2obj.py would once have written it as glass;
+  it now writes a material less than 0.1 transparent as opaque by itself.
 - Interior/Panel/Instruments/{alt,asi,tach}/*.ac, each turned about its vertical axis by the
   heading of its <offsets> in panel.xml (20, -20 and -90 degrees, from aft toward the right), which
   --add cannot do: it toes the two dials in and faces the tachometer inboard. Each is placed at
@@ -49,28 +49,29 @@ Aircraft/Caudron-G3/Models with Q the quetoo-data checkout:
         --add $W/bloc9.ac@-3.02391,0,0.23041 \
         --propeller '^(g3/(helice|bol)|rhone/bloc|bloc[1-9](/.*)?)$' --hub=-3.281,0,0.231 \
         --drop '^g3/(propblur|propdisc|freins|aileH|aileB)$' --drop '^rhone/moteurlow$' \
-        --drop '/HDR[^/]*$'
+        --drop '/HDR[^/]*$' \
+        --drop '^interior/intvitres$'
 
 That command writes the propeller whole, everything HeliceComplete spins. A second run, the same but
 with --propeller '^g3/helice$', writes the blades alone as propeller.obj, and propeller-hub.obj is
 the whole propeller less those blades, face for face.
 
-Left out: the propeller blur and disc (propblur, propdisc); the windscreen's twin panes for
-FlightGear's HDR renderer (HDRvitres, HDRintvitres), which would draw each pane twice; the wheel
-chocks (freins); the wings' ribs and spars (aileH, aileB, 5718 triangles), hidden inside their
-fabric once it is opaque; the engine's low-detail model (moteurlow, 10,072 triangles), the far twin
-that engine.xml shows in place of the nine cylinder blocks; the pilot, from Bertrand Augras's
+Left out: the propeller blur and disc (propblur, propdisc); the windscreen's inner copy
+(interior/intvitres), in the same place as vitres and facing the other way, and both their twins for
+FlightGear's HDR renderer (HDRvitres, HDRintvitres), each of which would draw the windscreen again;
+the wheel chocks (freins); the wings' ribs and spars (aileH, aileB, 5718 triangles), hidden inside
+their fabric once it is opaque; the engine's low-detail model (moteurlow, 10,072 triangles), the far
+twin that engine.xml shows in place of the nine cylinder blocks; the pilot, from Bertrand Augras's
 X-Plane pilots, which has no stated licence; VonS's livery, for the default one; and the effects.
 Nothing is decimated.
 
-Glass, 288 triangles of caudron-g3.obj: the windscreen, outside (vitres, alpha 0.30) and in
-(intvitres, 0.15), both under FlightGear's grey-blue tint, and the glass of the altimeter, the
-airspeed indicator and the tachometer (vitre), at 0.15. ac2obj.py writes a transparent material's
-surfaces as glass: facing both ways, blended (surface "blend_100") at alpha 1 - trans, with a glint
-(hardness 3.0, specularity 6.0), no normal map and no shadow. texture_8c9098_glass.png and
-interior_8c9098_glass.png are the patches of the tinted Models/texture.png and
-Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is a 16 px swatch of the
-dials' glass.
+Glass, 120 triangles of caudron-g3.obj: the windscreen (vitres), at alpha 0.30, under FlightGear's
+grey-blue tint, and the glass of the altimeter, the airspeed indicator and the tachometer (vitre),
+at 0.15. ac2obj.py writes a transparent material's surfaces as glass, blended (surface "blend_100")
+at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal map and no shadow, and
+once: facing as authored, or outward where it closes a volume, since Quetoo draws a blended face
+from both sides. texture_8c9098_glass.png is the patch of the tinted Models/texture.png that the
+windscreen uses, cropped; glass_ffffff.png is a 16 px swatch of the dials' glass.
 
 texture.png, Models/texture.png (r9774), is unchanged at 2048 px, the most an aircraft texture
 takes in video memory (a material is four RGBA8 layers at its diffuse's size). The cockpit's

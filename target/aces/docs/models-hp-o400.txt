@@ -10,7 +10,7 @@ the cockpit, ten passenger seats, one pilot's seat, on the right, and the nose g
 but no guns and no bomb racks. Its texture.png is marked "Vickers Vimy : 2008", and its Read-Me is
 the Vimy's: the model is built on the author's Vimy.
 
-hp-o400.obj, 39,964 triangles, is Models/hpO400.ac (r8266) with its sub-models placed as
+hp-o400.obj, 39,752 triangles, is Models/hpO400.ac (r8266) with its sub-models placed as
 Models/hpO400.xml (r9169) and Models/Interior/interior.xml place them: the cockpit and cabin's
 walls, floor and frames from Models/Interior/interior.ac (r8267), and the instrument panel,
 Panel/panel.ac (r8268), with its airspeed indicator, altimeter, turn indicator, rudder pedals and
@@ -58,11 +58,12 @@ author's to license; and the effects. The ten cabin seats would also need the 18
 some, which ac2obj.py does not apply. The wings are modelled unfolded: the outer panels fold back
 about a vertical hinge in FlightGear. Nothing is decimated.
 
-Glass, 424 triangles of hp-o400.obj: the cabin's windows, outside (vitres, alpha 0.30) and in
+Glass, 212 triangles of hp-o400.obj: the cabin's windows, outside (vitres, alpha 0.30) and in
 (intvitres, 0.15), and the door's (vitreporte, intvitreporte); and the glass of the altimeter, the
 airspeed indicator and the turn indicator, at 0.15. ac2obj.py writes a transparent material's
-surfaces as glass: facing both ways, blended (surface "blend_100") at alpha 1 - trans, with a glint
-(hardness 3.0, specularity 6.0), no normal map and no shadow. texture_glass.png and
+surfaces as glass, blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0,
+specularity 6.0), no normal map and no shadow, and once: facing as authored, or outward where it
+closes a volume, since Quetoo draws a blended face from both sides. texture_glass.png and
 interior_glass.png are the patches of Models/texture.png and Models/Interior/interior.png that the
 panes use, cropped; glass_ffffff.png is a 16 px swatch of the dials' glass.
 

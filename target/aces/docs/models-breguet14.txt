@@ -5,7 +5,7 @@ It was downloaded as FlightGear's 2024 aircraft package, whose files match that 
 PNGs re-encoded, the same pixel for pixel):
 https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Breguet-14.zip
 
-breguet14.obj, 68,766 triangles, is Models/breguet14.ac (r9013) with the cockpits that
+breguet14.obj, 68,169 triangles, is Models/breguet14.ac (r9013) with the cockpits that
 Models/Interior/interior.xml places: the walls, floors and frames of both, Interior/interior.ac
 (r9013); the pilot's instrument panel, Interior/Panel/panel.ac (r6286), and its nine instruments
 (r9013); a seat in each cockpit, Interior/Seat/seat.ac (r6286); and the pilot's control column and
@@ -55,13 +55,14 @@ liveries take off (mode-windows); the pilot, from Bertrand Augras's X-Plane pilo
 stated licence; and the effects. The model has no guns, gun ring or bomb racks. Nothing is
 decimated.
 
-Glass, 1194 triangles of breguet14.obj: the windscreen, outside (parbrise, alpha 0.30) and in
+Glass, 597 triangles of breguet14.obj: the windscreen, outside (parbrise, alpha 0.30) and in
 (intparbrise, 0.15); the observer's side windows, outside (vitres, 0.30) and in (intvitres, 0.15),
 the outer panes under FlightGear's grey tint; the glass of the altimeter, the compass, the fuel, oil
 pressure, oil temperature, pressure, temperature and tachometer gauges and the fuel controller
 (vitre), at 0.15; and the fuel controller's yellow sight tube (tube), at 0.15. ac2obj.py writes a
-transparent material's surfaces as glass: facing both ways, blended (surface "blend_100") at alpha
-1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal map and no shadow.
+transparent material's surfaces as glass, blended (surface "blend_100") at alpha 1 - trans, with a
+glint (hardness 3.0, specularity 6.0), no normal map and no shadow, and once: facing as authored, or
+outward where it closes a volume, since Quetoo draws a blended face from both sides.
 texture_b2b2b2_glass.png and interior_glass.png are the patches of the tinted texture.png and of
 Models/Interior/interior.png that the panes use, cropped; the glass_rrggbb.png are 16 px swatches of
 the dials' glass and the tube's.

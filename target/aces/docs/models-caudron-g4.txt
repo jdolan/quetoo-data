@@ -3,7 +3,7 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Caudron-G4
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Caudron-G4, revision 21878
 Also packaged as https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Caudron-G4.zip
 
-caudron-g4.obj, 61,898 triangles, is Models/g4.ac (r8328), with the nacelle's interior from
+caudron-g4.obj, 61,866 triangles, is Models/g4.ac (r8328), with the nacelle's interior from
 Models/Interior/interior.ac (r8328), its two seats from Models/Interior/Seat/seat.ac (r8329) placed
 as Interior/Seat/all-seats.xml places them, and the engines placed as Engine/all-engines.xml places
 them. The pilot flies from the rear seat, as FlightGear's cockpit view does, and the observer sits
@@ -19,17 +19,17 @@ left wing, z up, in metres) the hubs are at 3.552 1.562 0.269 (left) and 3.552 -
 and both propellers spin about x, the same way. The whole aircraft measures 7.23 m long, 17.00 m in
 span and 3.18 m high, with a blade upright.
 
-ac2obj.py writes a transparent material's surfaces as glass, blended and casting no shadow, and
-g4.ac's fabric is of one, "Tissus", whose trans of 0.01 leaves it opaque in effect, so the fabric is
-converted from a copy of g4.ac with that trans set to 0, beside a copy of its texture. ac2obj.py
-places an added file by translation only, so the nine cylinder blocks, which engine.xml rolls 0 to
-320 degrees about the engine's axis, are copies of blocpiston.ac rolled so by acturn.py, a scratch
-tool beside ac2obj.py that is not in the repository: each of its vertices turned about x by that
-angle, in FlightGear's frame. ac2obj.py writes one propeller, so it runs five times, with the same
-rules and both propellers kept, which gives each run the same origin: once for the airframe, with
-both propellers out of it, and once for each propeller, and once more for each propeller's blades
-alone. All were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
-Aircraft/Caudron-G4/Models with Q the quetoo-data checkout:
+g4.ac's fabric, "Tissus", has a trans of 0.01, which leaves it opaque in effect, so the fabric is
+converted from a copy of g4.ac with that trans set to 0, beside a copy of its texture. ac2obj.py now
+writes a material less than 0.1 transparent as opaque by itself, so the copy only keeps the
+conversion as it was made. ac2obj.py places an added file by translation only, so the nine cylinder
+blocks, which engine.xml rolls 0 to 320 degrees about the engine's axis, are copies of blocpiston.ac
+rolled so by acturn.py, a scratch tool beside ac2obj.py that is not in the repository: each of its
+vertices turned about x by that angle, in FlightGear's frame. ac2obj.py writes one propeller, so it
+runs five times, with the same rules and both propellers kept, which gives each run the same origin:
+once for the airframe, with both propellers out of it, and once for each propeller, and once more
+for each propeller's blades alone. All were converted with scripts/aces/ac2obj.py (Python 3.12, with
+pillow), run in Aircraft/Caudron-G4/Models with Q the quetoo-data checkout:
 
     mkdir opaque blocs && cp texture.png opaque/
     sed 's/^\(MATERIAL "Tissus" .* trans \)0\.01$/\10/' g4.ac > opaque/g4.ac
@@ -70,10 +70,11 @@ the chocks (freins); each engine's low-detail twin, moteurlow, which FlightGear 
 the detailed range, in place of the nine cylinder blocks; the pilot, from Bertrand Augras's X-Plane
 pilots, which has no stated licence; and the effects. The model has no guns. Nothing is decimated.
 
-Glass, 64 triangles of caudron-g4.obj: the windscreens of both cockpits (vitres), at alpha 0.30,
-under FlightGear's grey-blue tint. ac2obj.py writes a transparent material's surfaces as glass:
-facing both ways, blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0,
-specularity 6.0), no normal map and no shadow. texture_8c9098_glass.png is the patch of the tinted
+Glass, 32 triangles of caudron-g4.obj: the windscreens of both cockpits (vitres), at alpha 0.30,
+under FlightGear's grey-blue tint. ac2obj.py writes a transparent material's surfaces as glass,
+blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no
+normal map and no shadow, and once: facing as authored, or outward where it closes a volume, since
+Quetoo draws a blended face from both sides. texture_8c9098_glass.png is the patch of the tinted
 texture.png that the panes use, cropped.
 
 texture.png (r8328, 2048 px) is kept as it is: 2048 px is the most an aircraft texture takes in

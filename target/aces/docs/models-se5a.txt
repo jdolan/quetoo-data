@@ -4,7 +4,7 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/RAF-S-E-
 as packaged, byte for byte, at
 https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/RAF-S-E-5.zip
 
-se5a.obj, 25,527 triangles, is Models/se5.ac (r12036) with its sub-models placed as Models/se5.xml
+se5a.obj, 25,261 triangles, is Models/se5.ac (r12036) with its sub-models placed as Models/se5.xml
 (r19792) places them: the cockpit's walls, floor, frames and coaming from
 Models/Interior/interior.ac (r12036); the instrument panel, Interior/Panel/panel.ac (r1657), with
 its five instruments (Instruments/ai, tach, asi, alt and vsi, r12036); and the Lewis gun on its
@@ -39,11 +39,12 @@ renderer (HDRvitres, HDRintvitres), which would draw each pane twice; the pilot,
 Augras's X-Plane pilots, which has no stated licence; and the effects. The model has no seat, and no
 Vickers: FlightGear fires only the Lewis. Nothing is decimated.
 
-Glass, 532 triangles of se5a.obj: the windscreen, outside and in (vitres, intvitres), and the glass
+Glass, 266 triangles of se5a.obj: the windscreen, outside and in (vitres, intvitres), and the glass
 of the artificial horizon, the altimeter, the airspeed indicator, the tachometer and the climb
-indicator (vitre), all at alpha 0.15. ac2obj.py writes a transparent material's surfaces as glass:
-facing both ways, blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0,
-specularity 6.0), no normal map and no shadow. texture_glass.png and interior_glass.png are the
+indicator (vitre), all at alpha 0.15. ac2obj.py writes a transparent material's surfaces as glass,
+blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no
+normal map and no shadow, and once: facing as authored, or outward where it closes a volume, since
+Quetoo draws a blended face from both sides. texture_glass.png and interior_glass.png are the
 patches of Models/texture.png and Models/Interior/interior.png that the panes use, cropped;
 glass_ffffff.png and glass_e6e6e6.png are 16 px swatches of the dials' glass, white and pale grey.
 

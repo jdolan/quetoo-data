@@ -18,15 +18,18 @@ their material's colour from a generated palette.png. FlightGear multiplies a te
 material colour, so a texture under a coloured material (a channel below 0.8) is written again,
 multiplied by that colour, as <texture>_<rrggbb>.png.
 
-Surfaces of a transparent material (trans > 0) are glass: windscreens, windows and the dials' glass.
-Glass is written facing each way, closed or not, because it is seen from both sides, under materials
-of its own, alpha blended (surface "blend_100") with a glint and no alpha_test. Textured glass takes
-a copy of its texture, tinted as above, whose alpha is (1 - trans) times the texture's own, as
-<texture>[_<rrggbb>]_glass.png, cropped to the texels its faces use, with a margin of a few, and its
-UVs moved to match, unless they wrap: a window takes a patch of a livery, and a material costs four
-layers at its texture's size in video memory. Untextured glass takes a 16x16 PNG of its material's colour, of alpha
-1 - trans, as glass_<rrggbb>.png. FlightGear models often carry each pane twice, once for its HDR
-renderer (HDRvitres beside vitres); --drop the alternates, or the pane is drawn twice in one place.
+Surfaces of a transparent material (trans of 0.1 or more) are glass: windscreens, windows and the
+dials' glass. A material less transparent than that is taken as opaque, as a slip of its author's.
+Glass takes materials of its own, alpha blended (surface "blend_100") with a glint and no alpha_test,
+and is written once: Quetoo draws blended faces from both sides, so a pane written facing each way
+would be blended twice. It faces as authored, or outward if it closes a volume, since lighting reads
+its normal. Textured glass takes a copy of its texture, tinted as above, whose alpha is (1 - trans)
+times the texture's own, as <texture>[_<rrggbb>]_glass.png, cropped to the texels its faces use,
+with a margin of a few, and its UVs moved to match, unless they wrap: a window takes a patch of a
+livery, and a material costs four layers at its texture's size in video memory. Untextured glass
+takes a 16x16 PNG of its material's colour, of alpha 1 - trans, as glass_<rrggbb>.png. FlightGear
+models often carry each pane twice, once for its HDR renderer (HDRvitres beside vitres); --drop the
+alternates, or the pane is drawn twice in one place.
 
 The airframe's origin is the centre of the whole aircraft's bounding box, propeller included.
 propeller.obj's origin is the propeller hub, and the hub's position in the airframe's coordinates is
@@ -79,7 +82,7 @@ GLASS_MAT = """{
 	surface "blend_100"
 }
 """
-GLASS_SIZE, GLASS_MARGIN = 16, 2
+GLASS_SIZE, GLASS_MARGIN, GLASS_TRANS = 16, 2, 0.1
 
 
 def fail(msg):
@@ -399,15 +402,16 @@ def decimate(tris, fraction, open_):
             for k, face in enumerate(m.face_matrix())]
 
 
-def finish(tris, smooth, two_sided, crease, stats, close=True):
+def finish(tris, smooth, two_sided, crease, stats, double=True):
     """Returns the triangles as (positions, uvs, normals). Smooth triangles average, at each position,
     the normals of those around it within the crease angle. A two-sided group that is closed is
-    turned outward and written once, if close; any other is written once facing each way."""
+    turned outward and written once; any other is written once facing each way if double, or once
+    as authored if not."""
     faces, n = weld(tris)
     normals = []
     for ps, uvs in tris:
         normals.append(normalize(cross(sub(ps[1], ps[0]), sub(ps[2], ps[0]))))
-    if two_sided and close:
+    if two_sided:
         edges = collections.Counter((f[k], f[(k + 1) % 3]) for f in faces for k in range(3))
         if all(edges[(b, a)] == count == 1 for (a, b), count in edges.items()):
             volume = sum(dot(ps[0], cross(ps[1], ps[2])) for ps, uvs in tris)
@@ -436,7 +440,7 @@ def finish(tris, smooth, two_sided, crease, stats, close=True):
         else:
             ns = [normals[k]] * 3
         out.append((ps, uvs, ns))
-        if two_sided:
+        if two_sided and double:
             out.append(([ps[0], ps[2], ps[1]], [uvs[0], uvs[2], uvs[1]], [tuple(-x for x in ns[c]) for c in (0, 2, 1)]))
             stats['two-sided triangles written twice'] += 1
     return out
@@ -506,7 +510,8 @@ def main():
             """Adds the object's surfaces, as triangles, to groups keyed by (texture, colour, smooth,
             two-sided, glass). The colour is the material's (name, rgb): the whole colour of an
             untextured surface, the tint of a textured one, or None for a texture under a white
-            material. Glass is the alpha of a transparent material's surfaces, 1 - trans, or None."""
+            material. Glass is the alpha of a transparent material's surfaces, 1 - trans, or None for
+            a material less than GLASS_TRANS transparent."""
             world_v = [apply(m, v) for v in o.verts]
             tex = os.path.normpath(os.path.join(base, o.texture)) if o.texture else None
             once = any(r.search(o.path) for r in one_sided)
@@ -522,7 +527,9 @@ def main():
                     continue
                 uvs = [(r[1] * o.texrep[0] + o.texoff[0], r[2] * o.texrep[1] + o.texoff[1]) for r in refs]
                 tint = (name, rgb) if not tex or min(rgb) < TINTED else None
-                glass = round(1 - trans, 6) if trans > 0 else None
+                glass = round(1 - trans, 6) if trans >= GLASS_TRANS else None
+                if 0 < trans < GLASS_TRANS:
+                    stats['surfaces of a material less than %g transparent written opaque' % GLASS_TRANS] += 1
                 key = (tex, tint, bool(flags & 0x10), glass is not None or (bool(flags & 0x20) and not once), glass)
                 for a, b, c in triangulate(pts, normalize(n)):
                     groups[key].append(([pts[a], pts[b], pts[c]], [uvs[a], uvs[b], uvs[c]]))
@@ -566,9 +573,9 @@ def main():
                     stats['triangles removed by decimation'] += before - len(tris)
                     print('  decimated %s (%s) from %d to %d triangles' % (
                         o.path, os.path.basename(t) if t else 'palette', before, len(tris)))
-                out = finish(tris, smooth, two, crease, stats, close=glass is None)
+                out = finish(tris, smooth, two, crease, stats, double=glass is None)
                 if glass is not None:
-                    stats['triangles of glass written, each facing each way'] += len(out)
+                    stats['triangles of glass written'] += len(out)
                 elif t is None:
                     stats['untextured triangles coloured from the palette'] += len(out)
                 elif tint:

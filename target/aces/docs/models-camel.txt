@@ -4,7 +4,7 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/sopwithCam
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/sopwithCamel, revision 21878
 Downloaded as https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/sopwithCamel.zip
 
-camel.obj, 131,607 triangles, is Models/camel.ac (r373) with its sub-models placed as
+camel.obj, 130,580 triangles, is Models/camel.ac (r373) with its sub-models placed as
 Models/sopwithCamel-model-Y.xml (r490) places them: the instruments (tacho, asi, type259compass,
 elliot_clinometer, markVAaltimeter, MkV30hrWatch, pulsometer, fuel_pressure and two mag_switch),
 fakepanel, the photograph behind them, the stick, the throttle quadrant (fuel_controls) and the two
@@ -51,16 +51,17 @@ and turnbuckles, every screw head, the instruments' pipes, knobs, mounts and fit
 and the quadrant's linkages and hand pump, and the guns' rivets, mechanism, cover springs, fittings
 and detailed cooling jackets are all kept.
 
-Glass, 2054 triangles of camel.obj: the aeroscreen's glass, at alpha 0.09; the perspex panel in the
+Glass, 987 triangles of camel.obj: the aeroscreen's glass, at alpha 0.09; the perspex panel in the
 upper wing's centre section, 0.25; the Mark VA altimeter's glass, 0.18, tinted blue-green; the
 pulsometer's outer and inner glass, 0.26; the Elliot clinometer's red tube, 0.46; and the compass's
-amber liquid, 0.52, under its clear face, 0.16. The fuel pressure gauge's black needle (needle#2)
-comes in with them at 0.94: its material is 6% transparent, so it is written as glass too. ac2obj.py
-writes a transparent material's surfaces as glass: facing both ways, blended (surface "blend_100")
-at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal map and no shadow. The
-glass_rrggbb.png are 16 px swatches of each glass's colour, and brushed_brass_000212_glass.png is
-the patch of Textures/brushed_brass.rgb, under the compass face's near-black tint, that the face
-uses, cropped.
+amber liquid, 0.52, under its clear face, 0.16. The fuel pressure gauge's black needle (needle#2),
+of a material 6% transparent, is written opaque, as ac2obj.py writes any material less than 0.1
+transparent. ac2obj.py writes a transparent material's surfaces as glass, blended (surface
+"blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal map and no
+shadow, and once: facing as authored, or outward where it closes a volume, since Quetoo draws a
+blended face from both sides. The glass_rrggbb.png are 16 px swatches of each glass's colour, and
+brushed_brass_000212_glass.png is the patch of Textures/brushed_brass.rgb, under the compass face's
+near-black tint, that the face uses, cropped.
 
 Nothing is decimated. top-deck's faces are authored facing both ways, so it stays two-sided. Each
 Vickers' muzzle, the front of its muzzle booster on the bore's axis, is at 2.629 0.141 0.618 and

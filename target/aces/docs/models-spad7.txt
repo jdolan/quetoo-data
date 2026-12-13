@@ -2,7 +2,7 @@ S.P.A.D. VII, the 3D model of FlightGear's SPAD-VII by Emmanuel Baranger, from F
 https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/SPAD-VII/
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/SPAD-VII, revision 21878
 
-spad7.obj, 59,889 triangles, is Models/spadvii.ac (r8218) with its cockpit placed as
+spad7.obj, 59,745 triangles, is Models/spadvii.ac (r8218) with its cockpit placed as
 Models/Interior/interior.xml (r11848) and its includes place it: the walls, the floor, the frame and
 the windscreen's inner rim, Interior/interior.ac (r8218); the instrument panel,
 Interior/Panel/panel.ac (r3), with its altimeter, turn indicator, fuel selector, pump selector and
@@ -39,10 +39,11 @@ FlightGear's HDR renderer (HDRvitres, HDRintvitres), which would draw each pane 
 from Bertrand Augras's X-Plane pilots, which has no stated licence; and the effects. Nothing is
 decimated.
 
-Glass, 288 triangles of spad7.obj: the windscreen, outside and in (vitres, intvitres), and the
+Glass, 144 triangles of spad7.obj: the windscreen, outside and in (vitres, intvitres), and the
 altimeter's and the turn indicator's glass (vitre), all at alpha 0.15. ac2obj.py writes a
-transparent material's surfaces as glass: facing both ways, blended (surface "blend_100") at alpha
-1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal map and no shadow.
+transparent material's surfaces as glass, blended (surface "blend_100") at alpha 1 - trans, with a
+glint (hardness 3.0, specularity 6.0), no normal map and no shadow, and once: facing as authored, or
+outward where it closes a volume, since Quetoo draws a blended face from both sides.
 texture_glass.png and interior_glass.png are the patches of Models/texture.png and
 Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is a 16 px swatch of the
 dials' glass.

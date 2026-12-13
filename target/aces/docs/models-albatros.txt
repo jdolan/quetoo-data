@@ -3,7 +3,7 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Albatros-B
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Albatros-BII, revision 21878
 Its release, as converted: https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Albatros-BII.zip
 
-albatros.obj, 64,619 triangles, is Models/albatrosbII.ac (r8325), with its sub-models placed as
+albatros.obj, 64,363 triangles, is Models/albatrosbII.ac (r8325), with its sub-models placed as
 Models/albatrosbII.xml and Models/Interior/*.xml place them: the cockpits' walls, coaming and floor
 from Interior/interior.ac (r8325), the instrument panel, Interior/Panel/panel.ac (r6778), with its
 altimeter, airspeed indicator, tachometer, turn indicator and compass (Instruments/*/*.ac, r8325)
@@ -43,14 +43,15 @@ from Bertrand Augras's X-Plane pilots, which has no stated licence; and the effe
 tachometer's screws (visses, 966 triangles) are kept, and the turn indicator's ball (480), which
 FlightGear rolls by the slip, is at its rest pose, centred. Nothing is decimated.
 
-Glass, 512 triangles of albatros.obj: the windscreen, outside and in (vitres, intvitres), each at
+Glass, 256 triangles of albatros.obj: the windscreen, outside and in (vitres, intvitres), each at
 alpha 0.30, so that the two together take about half the light, as in FlightGear; and the glass of
 the altimeter, the airspeed indicator, the compass, the tachometer and the turn indicator (vitre),
-at 0.15. ac2obj.py writes a transparent material's surfaces as glass: facing both ways, blended
-(surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal
-map and no shadow. texture_glass.png and interior_glass.png are the patches of Models/texture.png
-and Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is a 16 px swatch of
-the dials' glass.
+at 0.15. ac2obj.py writes a transparent material's surfaces as glass, blended (surface "blend_100")
+at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal map and no shadow, and
+once: facing as authored, or outward where it closes a volume, since Quetoo draws a blended face
+from both sides. texture_glass.png and interior_glass.png are the patches of Models/texture.png and
+Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is a 16 px swatch of the
+dials' glass.
 
 The model seats its pilot in the front cockpit, before the instrument panel, where its cockpit view
 (Systems/views.xml) and its pilot figure are: model.cfg's eye is there, 0.18 m ahead of the
