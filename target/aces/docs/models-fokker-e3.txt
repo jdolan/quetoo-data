@@ -1,0 +1,91 @@
+Fokker E.III Eindecker, the 3D model of FlightGear's Fokker-Eindecker-EIII by Emmanuel Baranger,
+from FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Fokker-Eindecker-EIII/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Fokker-Eindecker-EIII,
+revision 21878, as packaged at
+https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Fokker-Eindecker-EIII.zip
+
+fokker-e3.obj, 5468 triangles, is Models/eiii.ac (r8232) with its sub-models placed as
+Models/eiii.xml and Models/Interior/interior.xml place them: the cockpit's walls, floor, bracing,
+seat and stick from Models/Interior/interior.ac (r8232); the instrument panel, Panel/panel.ac (r3),
+with its turn indicator, altimeter, airspeed indicator and tachometer (Instruments/turn, alt, asi
+and rpm, r3 and r8232); and the low-detail Oberursel U.I rotary, Models/Engine/Oberursel-UI.ac
+(r3), in the cowling. propeller.obj, 184 triangles, is the propeller of eiii.ac (helice), its hub
+at the origin. In fokker-e3.obj's coordinates (x toward the nose, y toward the left wing, z up, in
+metres) the hub is at 3.504 0.000 0.141, and the propeller spins about x. The whole aircraft
+measures 7.17 m long, 9.45 m in span and 2.68 m high, level, with a blade upright (2.36 m without
+the propeller).
+
+Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
+Aircraft/Fokker-Eindecker-EIII/Models with Q the quetoo-data checkout:
+
+    I=Interior/Panel/Instruments
+    python3 $Q/scripts/aces/ac2obj.py eiii.ac $Q/target/aces/models/aircraft/fokker-e3 fokker-e3 \
+        --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-2.073,0.060,0.673 \
+        --add $I/turn/turn.ac@-2.132,0.000,0.743 --add $I/alt/alt.ac@-2.128,-0.103,0.708 \
+        --add $I/asi/asi.ac@-2.118,0.107,0.708 --add $I/rpm/tach.ac@-2.138,0.000,0.609 \
+        --add Engine/Oberursel-UI.ac@-3.218,0,0.281 \
+        --propeller '^eiii/helice$' --hub=-3.506,0,0.281 \
+        --drop '^eiii/(propblur|propdisc|vitres|HDRvitres)$' \
+        --drop '^interior/(intvitres|HDRintvitres)$' \
+        --drop '/(vitre|visses)$' --drop '^Oberursel-UI/moteur$' \
+        --decimate '^eiii/ailes$=0.5' --decimate '^eiii/ailes[GD][123]$=0.5' \
+        --decimate '^eiii/profondeur$=0.15' --decimate '^eiii/direction$=0.3' \
+        --decimate '^eiii/capot$=0.3' --decimate-open '^eiii/trous$=0.15' \
+        --decimate-open '^eiii/structure$=0.1' --decimate-open '^eiii/cables$=0.5' \
+        --decimate '^eiii/(patte|poignees)$=0.15' --decimate '^eiii/axe[GD]$=0.2' \
+        --decimate '^eiii/roue[GD]$=0.1' --decimate '^eiii/gun$=0.2' \
+        --decimate '^eiii/protection$=0.2' --decimate '^eiii/helice$=0.5' \
+        --decimate '^interior/seat$=0.1' --decimate '^interior/manche$=0.1' \
+        --decimate-open '^interior/aubans$=0.5' \
+        --decimate-open '^(turn|alt|asi|tach)$=0.25' \
+        --decimate '^Oberursel-UI/moteurlow$=0.08' --decimate '^Oberursel-UI/bol$=0.2'
+
+The instruments' offsets are the panel's, in Interior/Panel/all-panels.xml, plus their own, in
+Interior/Panel/panel.xml. Left out: the propeller blur and disc (propblur, propdisc); the
+windscreen glass, outside and in (vitres, HDRvitres, intvitres, HDRintvitres, of a transparent
+material) and the instruments' glass (vitre); the tachometer's screws (visses, 966 triangles); the
+compass, which panel.xml turns 30 degrees in pitch and -50 in heading, as ac2obj.py does not; the
+engine's high-detail crankcase and cylinders (moteur, and blocpiston.ac, which engine.xml rolls
+into place nine times), in favour of its low-detail whole (moteurlow), which stays still; the
+pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence; and the effects. Every
+part is decimated by quadric edge collapse, which keeps the UVs: the objects kept came to 25,730
+triangles, and the propeller to 368.
+
+The wing warps for roll: eiii.xml turns the wing's trailing panels, ailesG1 to 3 on the left and
+ailesD1 to 3 on the right, about diagonal axes. They are written into fokker-e3.obj with the rest
+of the wing, by material, as ac2obj.py writes every object.
+
+texture.png is Models/texture.png (r8232), unchanged: at 2048 px it is already the most an
+aircraft texture takes in video memory (a material is four RGBA8 layers at its diffuse's size).
+The others are upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn), with test-time
+augmentation (-x), each padded by wrapping before and cropped after so that its edges match as the
+GPU samples them: Interior/interior.png (r8232) from 512 to 2048 px, the altimeter's and turn
+indicator's faces (alt.png, turn.png) from 512 to 2048, and the airspeed indicator's and
+tachometer's (asi.png, tach.png) from 256 to 1024, by the upscayl-standard-4x model, which keeps
+painted lines and dial figures crisp without inking or speckling them; and the photographic
+panel.png and oberursel-ui.png (Models/Engine/Oberursel-UI.png, r997) from 256 to 1024, by
+ultramix-balanced-4x, which keeps their grain where the standard model smooths it away. The
+tachometer's small print, illegible at 256 px, stays so.
+
+texture_norm.png, interior_norm.png and panel_norm.png are tangent-space normal maps, the size of
+their diffuse maps, in Quetoo's convention: red along +u, green down the image (Quetoo's OBJ loader
+negates v), and no heightmap in alpha, which meshes do not use. Their materials are rough
+(roughness 1) so that the normal maps apply. The relief is of two kinds, and on texture.png and
+interior.png it is confined to the texels that faces use:
+
+- Fine detail, from the diffuse: its luminance less a guided (edge-preserving) blur of itself, at
+  radii of 2 and 8 px on texture.png and of 3 and 8 on the wood and the panel, so that grain,
+  scratches and weave stand up while the flat steps of painted markings stay out; what step
+  remains at a strong colour edge is faded out, so the crosses and their white fields do not
+  emboss.
+- Rib tapes, drawn in metres from each texel's place on the model, since the diffuse shows none:
+  0.30 m apart on the wing, from its roots at the fuselage's sides (an estimate, as for the
+  period); 0.22 m on the all-moving elevator, from its centre line; 0.2 m, horizontal, on the
+  all-moving rudder. Each is a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the
+  fabric sagging 4 mm between ribs. Their slopes are taken on the model and projected on each
+  face's own tangent frame, so they run straight across the decimation's UV seams.
+
+The dials, the engine and the glassless instrument cases have no normal map.
+
+These derivatives stay under the GPL, version 2, as their sources are.
