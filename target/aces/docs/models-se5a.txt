@@ -79,3 +79,16 @@ loader negates v), and no heightmap in alpha, which meshes do not use. Their mat
 The dials and the gun, smooth painted metal, have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
+
+The control surfaces of se5a are lifted out of se5a.obj, by scripts/aces/acparts.py, into OBJs of
+their own: elevator (624 triangles); rudder (262 triangles); aileron-left (384 triangles); aileron-
+right (382 triangles); aileron-left-2 (384 triangles); aileron-right-2 (384 triangles). parts.cfg
+says what turns each, from the rotate animations of se5.xml that move the surface: the hinge and the
+travel are FlightGear's, and the sign of the turn is taken from the geometry, so that the elevator's
+trailing edge goes up, the right aileron's goes up and the left's down, and the rudder's goes to the
+right, for a stick aft, a stick right and a right rudder. Each part's faces are the airframe's own,
+unchanged, in its coordinates and materials, and the airframe is the same less them: the script
+proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
+linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
+with Q its path:
+    python3 $Q/scripts/aces/acparts.py WORK se5a

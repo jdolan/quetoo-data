@@ -98,3 +98,16 @@ Each is confined to the texels that faces use, and is of two kinds:
   face's own tangent frame.
 
 These derivatives stay under the GPL, version 2, as their sources are.
+
+The control surfaces of hp-o400 are lifted out of hp-o400.obj, by scripts/aces/acparts.py, into OBJs
+of their own: elevator (440 triangles); elevator-2 (440 triangles); rudder (104 triangles); rudder-2
+(104 triangles); aileron-left (642 triangles); aileron-right (642 triangles). parts.cfg says what
+turns each, from the rotate animations of hpO400.xml that move the surface: the hinge and the travel
+are FlightGear's, and the sign of the turn is taken from the geometry, so that the elevator's
+trailing edge goes up, the right aileron's goes up and the left's down, and the rudder's goes to the
+right, for a stick aft, a stick right and a right rudder. Each part's faces are the airframe's own,
+unchanged, in its coordinates and materials, and the airframe is the same less them: the script
+proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
+linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
+with Q its path:
+    python3 $Q/scripts/aces/acparts.py WORK hp-o400
