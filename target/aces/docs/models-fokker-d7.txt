@@ -1,0 +1,85 @@
+Fokker D.VII, the 3D model "Fokker D.VII biplane (game ready asset)" from CGTrader:
+https://www.cgtrader.com/3d-models/aircraft/historic/fokker-d-vii-biplane-game-ready-asset
+Its licence is not confirmed: see models-fokker-d7.license.txt.
+
+fokker-d7.obj, 134,993 triangles, is FokkerDVII_multiobject.fbx (169 nodes, 141,909 triangles, 6
+materials), less the parts below: the hull, the wings, the struts, the wheels, the Mercedes engine
+and its cylinders, the two Spandau guns with their ammunition belts, and the cockpit with its
+instruments, seat, belts, pipes, stick and Benzol tank (the node Nitro_hp is the high-altitude
+Benzol tank). assimp triangulates the FBX's 12,500 quads and larger polygons (`assimp dump -tri`)
+into 141,909 triangles; its OBJ export counted 141,917, eight more, which were not traced. 288 of
+the triangles have no area and are kept. Nothing is decimated, merged, moved or left out.
+
+propeller.obj, 800 triangles, is the blades (Propeller_hp), and propeller-hub.obj, 836 triangles,
+the spinner and its bolts (Propeller_Front_hp, Propeller_bolts_hp), which spin with them: both about
+the hub, at the origin. In fokker-d7.obj's coordinates (x toward the nose, y toward the left wing,
+z up, in metres) the hub is at 3.248 0.000 0.110, and the propeller spins about x. The whole
+aircraft measures 6.71 m long, 8.97 m in span (the ailerons overhang the upper wing, 8.41 m) and
+2.89 m high, with a blade upright.
+
+The FBX is in centimetres, y up, nose toward +z, and its +x is the left wing. The airframe's origin
+is the centre of the whole aircraft's bounds, propeller included, as ac2obj.py has it. Its
+elevator, rudder and ailerons are each a mesh of the FBX's own, fitted into the trailing edge of
+the wing or fin they hinge on, so they are lifted whole, as parts, with a parts.cfg that
+scripts/aces/fbx2obj.py measures from the mesh and writes in acparts.py's format:
+  elevator.obj        1,496 triangles (SideRead_fin_lp), both halves, hinged along y at x -2.534
+                      by its hinge fittings, 15 degrees either way
+  rudder.obj            800 triangles (Rear_Fin_hp), hinged on the vertical at x -2.834, the middle
+                      of its three hinge fittings (RearFin_holders_hp, which stay in the
+                      airframe), 15 degrees either way
+  aileron-left.obj    1,492 triangles, and aileron-right.obj, 1,492, the halves of
+                      TopSide_fin_lp, on the upper wing only, hinged along the line through the
+                      leading edge of their straight span, 1.129 3.111 1.123 (mirrored for the
+                      right), its direction 0.041 0.999 0, 15 degrees either way
+The airframe and the parts together hold every triangle converted, corner for corner, which the
+script proves each time it runs. Each aileron's mesh includes its wingtip bow, which reaches 0.29 m
+ahead of the hinge and so swings against the wing as the aileron turns; the biplane's lower wing has
+no ailerons. The fin and the tailplane that the rudder and the elevator fit into (Mid_Fin_hp, Side Fin_lp) stay
+in the airframe.
+
+pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure of the FlightGear aircraft, seated
+as pilots.py seats it, on the pillow of the cockpit's seat at 0.620 0.000 0.385 in the airframe's
+coordinates; its material is aircraft/pilot/ww1_pilot_old. model.cfg puts the pilot's eye at 0.5 0
+1.0, below the upper wing's trailing edge, which is at 1.07 to 1.28 in height.
+
+The model was converted with scripts/aces/fbx2obj.py (Python 3.12, with numpy and pillow, and
+assimp 6.0.0), with F the directory of the download, whose Fokker_DVII_Textures.rar is extracted
+into F/tex (macOS `tar -xf`), and Q the quetoo-data checkout:
+
+    python3 -I $Q/scripts/aces/fbx2obj.py $F/FokkerDVII_multiobject.fbx $F/tex \
+        $Q/target/aces/models/aircraft/fokker-d7 --work /tmp/fokker-d7
+
+The sources are in jdolan's aces-sources/fokker-d7: the FBX, the Blender file (not read), both
+.rar files and their extracted textures. The two other liveries, Black_and_white_var and
+Red_and_white_var, are in tex-extra/: BaseColor maps for Hull, Wings, Floaters and Cockpit, and
+the Cockpit's DirectX normal and Height maps. None is shipped.
+
+Materials. The FBX has six, each a set of 4096 (Hull, Wings, Cockpit) or 2048 (Engine, Gun,
+Floaters) pixel PBR maps in the Base_Blue_Checker livery: BaseColor, Normal (OpenGL and DirectX),
+Roughness, Metallic, AmbientOcclusion and Height. "Floaters" is not the floats of a seaplane: it
+is the unpainted metal outside the hull, the wheels and their axle, the struts, the rigging wires
+and fittings, the skid, and the propeller and its spinner. Each is written as <name>.png,
+<name>_norm.png and <name>_spec.png at no more than 2048 pixels (the most an aircraft texture
+takes in video memory, four layers of it to a material), with a <name>.mat: hull, wings, cockpit,
+engine, gun and floaters.
+  diffusemap   BaseColor, with 70% of the ambient occlusion multiplied in (the renderer has no
+               ambient occlusion), and halved where the surface is metal, whose colour is in the
+               specularmap
+  normalmap    Normal_OpenGL, resized
+  specularmap  (1 - Roughness) times 0.5 where the surface is not metal, and times its BaseColor
+               where it is (Metallic)
+Not mapped: the Height maps, which the renderer reads only for the world's surfaces, not a mesh's
+(its parallax is the BSP shader's); Roughness itself, since the renderer takes its gloss from the
+normalmap's variance and has one roughness for the whole material (roughness 1, hardness 1,
+specularity 1 are written); the DirectX normal maps, which are the same maps; and metallic as a
+separate quantity. The 2048-pixel maps of the three small materials are as supplied; the 4096 ones
+are Lanczos resampled.
+
+The windscreen's pane, 72 triangles (Glass_hp), is textured by the FBX as part of the cockpit and
+opaque. It is written as glass: aircraft/fokker-d7/glass, 16x16, (220, 235, 240) at alpha 0.3,
+blended (surface "blend_100") with a glint (hardness 3.0, specularity 6.0), as ac2obj.py writes
+glass. Its frame (Glass_base_hp) is the cockpit's.
+
+Left out: nothing of the model. The cockpit's instruments, pipes and controls are not listed as
+internal in model.cfg: they share a material with the seat and the coaming, which are seen from
+outside, and a second material would cost a second copy of the texture in video memory.
