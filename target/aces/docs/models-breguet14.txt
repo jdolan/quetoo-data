@@ -1,0 +1,105 @@
+Breguet 14, the 3D model of FlightGear's Breguet-14 by Emmanuel Baranger, from FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Breguet-14/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Breguet-14, revision 21878
+It was downloaded as FlightGear's 2024 aircraft package, whose files match that revision's (its
+PNGs re-encoded, the same pixel for pixel):
+https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Breguet-14.zip
+
+breguet14.obj, 8122 triangles, is Models/breguet14.ac (r9013) with the cockpits that
+Models/Interior/interior.xml places: the walls, floors and frames of both, Interior/interior.ac
+(r9013); the pilot's instrument panel, Interior/Panel/panel.ac (r6286), and its nine instruments
+(r9013); a seat in each cockpit, Interior/Seat/seat.ac (r6286); and the pilot's control column and
+rudder bar, Interior/Panel/Instruments/pedals-yoke/pedals-yoke.ac (r6288). The pilot sits in
+front, the observer behind. propeller.obj, 568 triangles, is the propeller and spinner of
+breguet14.ac (helice and bol), its hub at the origin. In breguet14.obj's coordinates (x toward the
+nose, y toward the left wing, z up, in metres) the hub is at 4.274 0.000 0.134, and the propeller
+spins about x. The whole aircraft measures 8.75 m long, 14.31 m in span and 3.29 m high, level,
+with a blade upright.
+
+Interior/Panel/panel.xml scales the instruments, which ac2obj.py does not: alt by 0.81, compass
+0.848, controleur 0.6, oilpress 0.85, oiltemp 0.86, press 0.85, tach 0.5 and temp 0.85, fuel not
+at all. Each was first copied with its vertices and its objects' locations multiplied by its
+factor, to $I/<name>/<name>.ac with its texture beside it. Then all were converted with
+scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in Aircraft/Breguet-14/Models
+with Q the quetoo-data checkout:
+
+    python3 $Q/scripts/aces/ac2obj.py breguet14.ac \
+        $Q/target/aces/models/aircraft/breguet14 breguet14 \
+        --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-1.8417,0,0.67996 \
+        --add $I/alt/alt.ac@-1.8417,-0.122,0.68196 \
+        --add $I/compass/compass.ac@-1.8367,0.122,0.68196 \
+        --add $I/controleur/controleur.ac@-1.8377,0,0.69996 \
+        --add $I/fuel/fuel.ac@-1.8417,-0.24,0.56996 \
+        --add $I/oilpress/oilpress.ac@-1.8417,-0.08,0.56996 \
+        --add $I/oiltemp/oiltemp.ac@-1.8417,0,0.56996 --add $I/press/press.ac@-1.8417,0.08,0.56996 \
+        --add $I/tach/tach.ac@-1.8407,-0.16,0.56996 --add $I/temp/temp.ac@-1.8417,0.16,0.56996 \
+        --add Interior/Seat/seat.ac@-1.050,0,0.300 --add Interior/Seat/seat.ac@0.080,0,0.300 \
+        --add Interior/Panel/Instruments/pedals-yoke/pedals-yoke.ac@-1.54966,0,-0.03681 \
+        --propeller '^breguet14/(helice|bol)$' --hub=-4.28632,0,0.127 \
+        --drop '^breguet14/(propblur|propdisc|parbrise|HDRparbrise|vitres|HDRvitres)$' \
+        --drop '^breguet14/cachesfenetres$' \
+        --drop '^interior/(intparbrise(\.001)?|HDRintparbrise|intvitres|HDRintvitres)$' \
+        --drop '^interior/intcachefentres$' \
+        --drop '/vitre$' \
+        --decimate '^breguet14/ailes[HB]$=0.08' --decimate '^breguet14/aileron[DG]$=0.12' \
+        --decimate '^breguet14/profondeur$=0.15' --decimate '^breguet14/(ailes2|direction)$=0.25' \
+        --decimate '^breguet14/fuselage$=0.35' --decimate '^breguet14/boudin$=0.06' \
+        --decimate-open '^breguet14/structure$=0.06' --decimate-open '^breguet14/echappe$=0.05' \
+        --decimate-open '^breguet14/trous$=0.15' \
+        --decimate '^breguet14/roue[DG]$=0.15' --decimate '^breguet14/bol$=0.2' \
+        --decimate-open '^breguet14/cables$=0.5' \
+        --decimate '^breguet14/(axes|pate|bouchon)$=0.3' \
+        --decimate-open '^interior/barres$=0.05' \
+        --decimate '^seat(#2)?$=0.3' --decimate '^pedals-yoke$=0.4' \
+        --decimate-open '^(alt|compass|controleur|fuel|oilpress|oiltemp|press|tach|temp)/'\
+'(fond|Ball|cache|tour|tube|molette|knob|ball|needle)$=0.04'
+
+The panel is where all-panels.xml puts it, and each instrument is the panel's place plus its own
+offset in panel.xml; the seats and the control column are where all-seats.xml and
+all-pedals-yokes.xml put them.
+
+Left out: the propeller blur and disc (propblur, propdisc); the windscreen and window glass
+(parbrise, vitres, their HDR and interior twins, and each instrument's vitre, of transparent
+materials); the window covers (cachesfenetres, intcachefentres), which the default and army
+liveries take off (mode-windows); the pilot, from Bertrand Augras's X-Plane pilots, which has no
+stated licence; and the effects. The model has no guns, gun ring or bomb racks. The larger parts
+are decimated by quadric edge collapse, which keeps the UVs: the objects kept came to 67,572
+triangles, and the propeller to 1374. The cables' and the struts' collapses are gentle, since
+harder ones fold the bracing wires into sheets; the wings, the fuselage and the cockpits' rims keep
+their outlines and openings.
+
+texture.png is Models/Liveries/2048x2048/army.png (r9013), the French army's livery, in place of
+the default Models/texture.png, the Latecoere airline's: a livery shares the model's UV layout, and
+the army's has the roundels and the camouflage of the war. It stays at 2048 px, the most an
+aircraft texture takes in video memory (a material is four RGBA8 layers at its diffuse's size).
+The rest are upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its
+upscayl-standard-4x model, with test-time augmentation (-x), each padded by wrapping before and
+cropped after so that its edges match as the GPU samples them: interior.png and controleur.png
+from 1024 to 2048 px (4x, then down by Lanczos); alt.png, tach.png, seat.png and pedals-yoke.png
+from 512 to 2048; compass.png from 1024x128 to 2048x256; and fuel.png, oilpress.png, oiltemp.png,
+press.png, temp.png and panel.png from 256 to 1024. The model keeps the dials' figures crisp
+without inking outlines around them, and the wood clean where ultramix-balanced-4x amplifies its
+JPEG blocks.
+
+texture_norm.png, interior_norm.png, panel_norm.png, seat_norm.png and pedals-yoke_norm.png are
+tangent-space normal maps, the size of their diffuse maps, in Quetoo's convention: red along +u,
+green down the image (Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do
+not use. Their materials are rough (roughness 1) so that the normal maps apply. The relief is of
+two kinds, and on texture.png and pedals-yoke.png it is confined to the texels that faces use:
+
+- Fine detail, from the diffuse: its luminance less a guided (edge-preserving) blur of itself, at
+  radii of 2 and 8 px on texture.png and 3 and 8 on the wood, so that grain, scratches and weave
+  stand up while the flat steps of painted markings stay out; what step remains at a strong colour
+  edge is faded out, so the roundels, the tricolour and the camouflage do not emboss. The floor's
+  quarter of interior.png, a smooth gradient with a blocky light patch, is left flat.
+- Rib tapes on texture.png, drawn in metres from each texel's place on the model, since the
+  diffuse shows none: 0.30 m apart on both wings and the upper wing's ailerons, the upper wing's
+  from its centre line and the lower wing's from its roots; 0.25 m on the tailplane and elevator;
+  0.25 m, horizontal, on the fin and rudder. Each is a tape 36 mm wide, raised 1.2 mm and stitched
+  every 65 mm, with the fabric sagging 4 mm between ribs. Their slopes are taken on the model and
+  projected on each face's own tangent frame, so they run straight across the decimation's UV
+  seams.
+
+The instruments' dials, painted faces under glass, have none.
+
+These derivatives stay under the GPL, version 2, as their sources are.
