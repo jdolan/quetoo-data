@@ -1,0 +1,13 @@
+Low poly medieval house, by _Creature_ (creature), from OpenGameArt:
+https://opengameart.org/content/low-poly-medieval-house
+
+The mesh, 210 triangles with its foundations, is House.obj from medievalhouse_0.zip, turned to face
++X with the door in its gable end. It is in metres as it is. It stands on z = 0, its footprint
+centred on the origin. Each wall that meets the ground is carried 0.75 m below it by a skirt that
+repeats the texels just above its foot, so that it does not float on sloping ground. Normals are
+faceted across edges sharper than 40 degrees and smooth within them.
+
+skin.png is houseTexture.png, 256 x 256, without its alpha channel: only parts of the atlas that the
+model does not use are clear.
+
+It measures 7.5 m by 4.2 m and stands 7.5 m high.
