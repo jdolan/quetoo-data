@@ -1,0 +1,16 @@
+Ruined House, by farrer (Farrer, DNTeam), from OpenGameArt:
+https://opengameart.org/content/ruined-house
+
+The mesh, 1,024 triangles with its foundations, is ruin_house8.blend from ruin_house8.tar.bz2, read
+with assimp, turned to face +X with the long side and its door, and scaled by 0.42 to metres. It is
+a ruin made for DNT, http://dnt.dnteam.org. It stands on z = 0, its footprint centred on the origin.
+Each wall that meets the ground is carried 0.75 m below it by a skirt that repeats the texels just
+above its foot, so that it does not float on sloping ground. Normals are faceted across edges
+sharper than 40 degrees and smooth within them.
+
+skin.png is texture.png, resized from 1024 x 1024 to 512 x 512. The GIMP source, texture.xcf, is not
+included.
+
+Credit: Farrer (http://dnt.dnteam.org).
+
+It measures 18.3 m by 9.3 m and stands 6.0 m high.
