@@ -3,18 +3,18 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Airco-DH2/
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Airco-DH2, revision 21878,
 as packaged at https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Airco-DH2.zip
 
-dh2.obj, 8100 triangles, is Models/dh2.ac (r8258) with its sub-models placed as Models/dh2.xml
-(r18715) and its includes place them: the nacelle's lining, rim and bars, Interior/interior.ac
-(r3); the instrument panel, Interior/Panel/panel.ac (r8258), with its altimeter, airspeed indicator
-and rev counter (Instruments/alt, asi and rpm, r8259); and the seat, Interior/Seat/seat.ac (r8259).
-propeller.obj, 834 triangles, is the propeller of dh2.ac (helice), with the Gnome Monosoupape's
+dh2.obj, 28,459 triangles, is Models/dh2.ac (r8258) with its sub-models placed as Models/dh2.xml
+(r18715) and its includes place them: the nacelle's lining, rim and bars, Interior/interior.ac (r3);
+the instrument panel, Interior/Panel/panel.ac (r8258), with its altimeter, airspeed indicator and
+rev counter (Instruments/alt, asi and rpm, r8259); and the seat, Interior/Seat/seat.ac (r8259).
+propeller.obj, 5180 triangles, is the propeller of dh2.ac (helice), with the Gnome Monosoupape's
 low-detail engine and boss from Models/Engine/gnome.ac (r8258, lowpoly and bol), which FlightGear
 spins with the propeller about the same axis, its hub at the origin. The propeller is a pusher's,
 behind the engine at the back of the nacelle. In dh2.obj's coordinates (x toward the nose, y toward
 the left wing, z up, in metres) the hub is at 0.701 0.000 0.204, and the propeller spins about x:
 FlightGear turns it about its own x, which points aft, so in dh2.obj it turns clockwise seen from
 ahead, counter-clockwise seen from behind. The whole aircraft measures 7.81 m long, 8.59 m in span
-and 2.95 m high, level, with a blade upright.
+and 2.96 m high, level, with a blade upright.
 
 Interior/Panel/panel.xml turns the rev counter by -90 degrees of heading, which --add cannot do, so
 it was first written turned about its own origin, to $P/rpm/rpm.ac with its texture's path made
@@ -29,29 +29,14 @@ pymeshlab), run in Aircraft/Airco-DH2/Models with Q the quetoo-data checkout:
         --add $P/rpm/rpm.ac@-3.127,0.263,0.298 --add Interior/Seat/seat.ac@-2.492,0,0.002 \
         --propeller '^(dh2/helice|gnome/(bol|lowpoly))$' --hub=-0.763,0,0.232 \
         --drop '^dh2/(propdisc|propblur|freins|coutures)$' --drop '^gnome/moteur$' \
-        --drop '^(alt|asi|rpm)/vitre$' \
-        --decimate-open '^dh2/gun$=0.1' --decimate-open '^dh2/portemunitions$=0.3' \
-        --decimate '^dh2/structure$=0.12' --decimate '^dh2/cables$=0.5' \
-        --decimate '^dh2/trous$=0.5' \
-        --decimate '^dh2/ailes[HB]$=0.25' --decimate '^dh2/aileron(GH|GB|DH|DB)$=0.4' \
-        --decimate '^dh2/(derive|profondeur|direction)$=0.4' \
-        --decimate '^dh2/roue[GD]$=0.12' --decimate '^dh2/patte$=0.25' \
-        --decimate '^interior/rebort$=0.15' --decimate '^interior/interieur$=0.5' \
-        --decimate '^dh2/fuselage$=0.6' \
-        --decimate-open '^(alt|asi|rpm)$=0.2' --decimate '^seat/seat$=0.5' \
-        --decimate '^dh2/helice$=0.4' --decimate-open '^gnome/lowpoly$=0.1' \
-        --decimate '^gnome/bol$=0.3'
+        --drop '^(alt|asi|rpm)/vitre$'
 
 Left out: the propeller's blur and disc (propblur, propdisc); the chocks (freins); the nacelle's
-lacing (coutures, 12,096 triangles of stitches, which decimation only scatters); the Gnome's
-detailed crankcase (moteur) and its nine cylinder blocks, Engine/blocpiston.ac, which engine.xml
-places by rolling them, as ac2obj.py does not, so its low-detail engine stands in; the instruments'
-glass; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence; and the
-effects. The objects kept came to 33,639 triangles, and are decimated by quadric edge collapse,
-which keeps the UVs. dh2.obj is heavier than a single-seat tractor's: the booms and struts
-(structure) stop at 1158 triangles, where an open collapse would thin them; the bracing wires keep
-their 672; and the Lewis gun and the cockpit sit right before the pilot's eye. The fuselage and the
-nacelle's rim are decimated only gently, so the cockpit's opening stays open.
+lacing (coutures, 12,096 triangles of stitches), left out for a triangle budget since given up; the
+Gnome's detailed crankcase (moteur) and its nine cylinder blocks, Engine/blocpiston.ac, which
+engine.xml places by rolling them, as ac2obj.py does not, so its low-detail engine stands in; the
+instruments' glass; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence;
+and the effects. Nothing is decimated.
 
 The textures are Models/texture.png (r18715), Models/Engine/gnome.png (r997), and
 Models/Interior/interior.png, Panel/panel.png (r997), Seat/seat.png (r18715) and the instruments'

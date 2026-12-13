@@ -3,17 +3,17 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Nieuport-1
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Nieuport-11, revision 21878,
 as packaged at https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Nieuport-11.zip
 
-nieuport11.obj, 5696 triangles, is Models/nieuport11.ac (r21681) with its sub-models placed as
+nieuport11.obj, 14,030 triangles, is Models/nieuport11.ac (r21681) with its sub-models placed as
 Models/nieuport11.xml (r21681) and its children place them: the cockpit's walls, floor, frame and
 gun sight from Models/Interior/interior.ac (r21681); the instrument panel, Panel/panel.ac (r4816),
 with its airspeed, fuel and turn indicators (Instruments/asi, fuel and turn, r4817). It carries the
-Lewis gun on the upper wing's centre section (gun, in nieuport11.ac). propeller.obj, 492 triangles,
+Lewis gun on the upper wing's centre section (gun, in nieuport11.ac). propeller.obj, 4232 triangles,
 is the propeller of nieuport11.ac (helice) and the low-detail Le Rhône rotary of
 Models/Engine/rhone9C.ac (moteurlow, r3), which FlightGear spins with it about the same axis, its
 hub at the origin. In nieuport11.obj's coordinates (x toward the nose, y toward the left wing, z up,
 in metres) the hub is at 2.842 0.000 0.077, and the propeller spins about x, clockwise seen from the
-cockpit. The whole aircraft measures 5.80 m long, 7.54 m in span and 2.57 m high, level (5.67 m
-long without the propeller).
+cockpit. The whole aircraft measures 5.80 m long, 7.54 m in span and 2.58 m high, level (5.67 m long
+without the propeller).
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/Nieuport-11/Models with Q the quetoo-data checkout:
@@ -27,15 +27,7 @@ Aircraft/Nieuport-11/Models with Q the quetoo-data checkout:
         --add Engine/rhone9C.ac@-2.659,0,0.087 \
         --propeller '^(nieuport11/helice|rhone9C/moteurlow)$' --hub=-2.845,0,0.087 \
         --drop '^nieuport11/(HDRvitres|vitres|propblur|propdisc|freins)$' \
-        --drop '^interior/(HDRintvitres|intvitres)$' --drop '^rhone9C/(moteur\.001|bol)$' \
-        --decimate '^nieuport11/ailes[HB]$=0.4' --decimate '^nieuport11/aileron[DG]$=0.35' \
-        --decimate '^nieuport11/(profondeur|direction)$=0.35' \
-        --decimate-open '^nieuport11/gun$=0.3' --decimate '^nieuport11/roue[DG]$=0.15' \
-        --decimate '^nieuport11/axe$=0.2' --decimate '^nieuport11/(pieds|montants)$=0.35' \
-        --decimate-open '^nieuport11/structure$=0.3' --decimate-open '^nieuport11/trous$=0.2' \
-        --decimate '^nieuport11/baguette$=0.4' --decimate '^nieuport11/tourvitres$=0.5' \
-        --decimate-open '^interior/crosshair$=0.25' --decimate-open '^(asi|fuel|turn)$=0.3' \
-        --decimate '^nieuport11/helice$=0.5' --decimate '^rhone9C/moteurlow$=0.08'
+        --drop '^interior/(HDRintvitres|intvitres)$' --drop '^rhone9C/(moteur\.001|bol)$'
 
 The instruments' places are the panel's offset plus their own, from Panel/panel.xml.
 
@@ -45,9 +37,7 @@ detailed engine (moteur and bol of rhone9C.ac, and the nine cylinder blocks of b
 engine.xml places by rolling each 40 degrees, a rotation ac2obj.py does not apply), for the
 low-detail one beside it; the altimeter, which panel.xml turns 20 degrees in heading, for the same
 reason; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence; and the
-effects. The objects kept came to 18,262 triangles, decimated by quadric edge collapse, which keeps
-the UVs. The cockpit's frame (renforts) and the fuselage are not decimated: a closer collapse
-bridges the cockpit's opening.
+effects. Nothing is decimated.
 
 The textures are Models/texture.png (r21681), the default livery; Models/Interior/interior.png
 (r21681) and Panel/panel.png (r997); the instruments' asi.png, fuel.png and turn.png (r4817); and
@@ -68,13 +58,13 @@ faces use, is of two kinds:
   radii of 2 and 8 px, so that grain and weave stand up while the flat steps of painted markings
   stay out; what step remains at a strong colour edge is faded out, so the roundels, the
   camouflage and the rudder's numbers do not emboss.
-- Rib tapes, drawn in metres from each texel's place on the model, since the diffuse shows none:
-  0.3 m apart on both wings, the upper wing's (and its ailerons') from its centre line and the
-  lower wing's from its roots; 0.2 m on the tailplane; 0.18 m, horizontal, on the rudder. Each is a
-  tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between
-  ribs. The spacing is a period-typical estimate, not measured from a reference. Their slopes are
-  taken on the model and projected on each face's own tangent frame, so they run straight across
-  the decimation's UV seams.
+- Rib tapes, drawn in metres from each texel's place on the model, since the diffuse shows none: 0.3
+  m apart on both wings, the upper wing's (and its ailerons') from its centre line and the lower
+  wing's from its roots; 0.2 m on the tailplane; 0.18 m, horizontal, on the rudder. Each is a tape
+  36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs. The
+  spacing is a period-typical estimate, not measured from a reference. Their slopes were taken on
+  the model as first converted, decimated, and projected on each face's own tangent frame; where
+  decimation had shifted the UVs, a tape may jog slightly on the full model.
 
 interior_norm.png and panel_norm.png carry the wood's grain, the diffuse's luminance less a guided
 blur of itself at radii of 2 and 6 px. The dials and the engine have no normal map.

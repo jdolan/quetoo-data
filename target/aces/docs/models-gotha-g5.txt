@@ -4,17 +4,17 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Gotha-G-
 Converted from FlightGear's 2024 aircraft package, whose GV.ac and GV.xml match revision 21878:
 https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Gotha-G-V.zip
 
-gotha-g5.obj, 12,379 triangles, is Models/GV.ac (r19735) with its sub-models placed as GV.xml and
-its includes place them: the two Mercedes engines, Models/Engine/mercedes.ac; the cockpit's tub,
-rim and floor, Models/Interior/interior.ac (r19735); the instrument panel, its instruments, the
-pilot's seat and his control wheel, from Models/Interior/Panel and Seats; and the nose and rear
-machine guns, Models/Effects/Weapons/3D/guns.ac, in their rest positions. propeller-left.obj and
-propeller-right.obj, 172 triangles each, are the pusher propellers and spinners of GV.ac (heliceG
+gotha-g5.obj, 110,232 triangles, is Models/GV.ac (r19735) with its sub-models placed as GV.xml and
+its includes place them: the two Mercedes engines, Models/Engine/mercedes.ac; the cockpit's tub, rim
+and floor, Models/Interior/interior.ac (r19735); the instrument panel, its instruments, the pilot's
+seat and his control wheel, from Models/Interior/Panel and Seats; and the nose and rear machine
+guns, Models/Effects/Weapons/3D/guns.ac, in their rest positions. propeller-left.obj and
+propeller-right.obj, 236 triangles each, are the pusher propellers and spinners of GV.ac (heliceG
 and bolG, heliceD and bolD), each about its own hub. In gotha-g5.obj's coordinates (x toward the
-nose, y toward the left wing, z up, in metres) the hubs are at 1.621 2.155 0.249 (left) and
-1.621 -2.155 0.249 (right), and the propellers spin about x, the left one about +x and the right
-one about -x, as GV.xml spins them. The whole aircraft measures 12.61 m long, gun muzzle to rudder,
-23.65 m in span and 4.42 m high, level.
+nose, y toward the left wing, z up, in metres) the hubs are at 1.621 2.155 0.249 (left) and 1.621
+-2.155 0.249 (right), and the propellers spin about x, the left one about +x and the right one about
+-x, as GV.xml spins them. The whole aircraft measures 12.61 m long, gun muzzle to rudder, 23.65 m in
+span and 4.43 m high, level.
 
 They were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/Gotha-G-V/Models with Q the quetoo-data checkout, three times over the same objects. The
@@ -49,18 +49,6 @@ whole aircraft's bounds, is the same in each:
             --propeller "$2" --hub=$3 \
             --drop '^GV/(propdisc|propblur)[GD]$' --drop '^GV/(HDRvitre|vitre)$' \
             --drop '^interior/(HDRintvitre|intvitre)$' \
-            --decimate-open '^GV/montants$=0.1' --decimate '^GV/roues[GD]$=0.06' \
-            --decimate '^GV/supportbombes$=0.06' --decimate '^GV/axesprof$=0.08' \
-            --decimate-open '^GV/(cables|cablescontrole|supportcables)$=0.25' \
-            --decimate '^GV/supports$=0.15' --decimate '^GV/(reservoir|patte)$=0.35' \
-            --decimate-open '^GV/tiges$=0.3' --decimate-open '^GV/trous\.002$=0.25' \
-            --decimate-open '^mercedes(#2)?$=0.012' \
-            --decimate '^interior/contour$=0.15' --decimate-open '^interior/cuve$=0.2' \
-            --decimate-open '^yoke$=0.12' --decimate-open '^compass$=0.06' \
-            --decimate-open '^(selector(#\d)?|airtemp|rpm|man(#2)?|bank)$=0.12' \
-            --decimate-open '^mag-switch$=0.08' \
-            --decimate-open '^guns(#2)?$=0.2' --decimate '^seat$=0.35' \
-            --decimate '^GV/(bol[GD])$=0.5'
     }
     D=$Q/target/aces/models/aircraft/gotha-g5
     run $D '^GV/(heliceG|bolG|heliceD|bolD)$' -1.72894,0,0.23544
@@ -77,11 +65,7 @@ pump, which panel.xml turns (heading 90, pitch 70), as ac2obj.py places sub-mode
 translation; the magneto switch, whose texture has the selectors' name, selector.png; the pilot and
 the two standing gunners, from Bertrand Augras's X-Plane pilots, which have no stated licence; the
 seven bombs, Effects/Weapons/3D/bomb.ac, which FlightGear shows only when loaded (their racks,
-supportbombes, are kept); and the effects. Every part but the fuselage, the wings, the tail and the
-control surfaces is decimated by quadric edge collapse, which keeps the UVs: the objects kept came
-to 110,704 triangles, 54,914 of them the engines. The struts, wires, radiators and small parts
-collapse their open edges too, and keep their places and widths; the fuselage is left whole, since
-its cockpit openings would be bridged.
+supportbombes, are kept); and the effects. Nothing is decimated.
 
 texture.png is Models/texture.png from the 2024 package, which differs from revision 19735's, kept
 at its 2048 px. The others are upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn), 4x up
@@ -104,11 +88,11 @@ flat steps of painted markings stay out; what step remains at a strong colour ed
 the crosses, the snakes and the printed lozenge fabric do not emboss. On texture.png it is confined
 to the texels that faces use, and rib tapes are added, drawn in metres from each texel's place on
 the model, since the diffuse shows none: 0.35 m apart on both wings and their ailerons, from the
-centre line, and 0.25 m on the tailplane and elevator and, horizontal, on the rudder. Each is a
-tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs,
-its slopes taken on the model and projected on each face's own tangent frame, so they run straight
-across the decimation's UV seams. The engine's and the instruments' textures, flat colours and
-dials, have none.
+centre line, and 0.25 m on the tailplane and elevator and, horizontal, on the rudder. Each is a tape
+36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs, its
+slopes taken on the model as first converted, decimated, and projected on each face's own tangent
+frame; where decimation had shifted the UVs, a tape may jog slightly on the full model. The engine's
+and the instruments' textures, flat colours and dials, have none.
 
 propeller-left-disc.obj and propeller-right-disc.obj are the propellers' discs, to draw in place of
 the blades once they spin too fast to show, each about the same hub as its propeller and in the same

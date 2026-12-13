@@ -3,16 +3,16 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Ansaldo-SV
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Ansaldo-SVA5, revision
 21878, as packaged at https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Ansaldo-SVA5.zip
 
-sva5.obj, 7437 triangles, is Models/sva5.ac (r9793) with its sub-models placed as Models/sva5.xml
+sva5.obj, 38,817 triangles, is Models/sva5.ac (r9793) with its sub-models placed as Models/sva5.xml
 (r9793) and Models/Interior/interior.xml place them: the cockpit's walls, coaming and windscreen
 frame from Models/Interior/interior.ac (r9794); the instrument panel, Interior/Panel/panel.ac
 (r9795), with its altimeter, oil pressure gauge and tachometer (Instruments/alt, oilpress and rpm,
 r9797); the seat, Interior/Seat/seat.ac (r9795); and the control column and rudder bar,
-Instruments/yoke/yoke.ac (r9797). propeller.obj, 594 triangles, is the propeller and spinner of
+Instruments/yoke/yoke.ac (r9797). propeller.obj, 1502 triangles, is the propeller and spinner of
 sva5.ac (helice and bol), its hub at the origin. In sva5.obj's coordinates (x toward the nose, y
 toward the left wing, z up, in metres) the hub is at 3.955 0.000 0.136, and the propeller spins
 about x, clockwise seen from the cockpit. The whole aircraft measures 8.08 m long, 9.09 m in span
-and 3.37 m high, level, with a blade upright (7.90 m long and 3.00 m high without the propeller).
+and 3.38 m high, level, with a blade upright (7.91 m long and 3.00 m high without the propeller).
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/Ansaldo-SVA5/Models with Q the quetoo-data checkout:
@@ -24,17 +24,7 @@ Aircraft/Ansaldo-SVA5/Models with Q the quetoo-data checkout:
         --add $I/rpm/tach.ac@-1.2609,-0.065,0.78017 \
         --add Interior/Seat/seat.ac@-0.63,0,0.34 --add $I/yoke/yoke.ac@-0.99,0,0.06 \
         --propeller '^sva5/(helice|bol)$' --hub=-3.95206,0,0.32441 \
-        --drop '^sva5/(propblur|propdisc)$' \
-        --decimate '^sva5/ailes[HB]$=0.12' --decimate '^sva5/aileron[GD]$=0.2' \
-        --decimate '^sva5/profondeur$=0.15' --decimate '^sva5/ailes2$=0.25' \
-        --decimate '^sva5/direction$=0.2' --decimate '^sva5/derive$=0.3' \
-        --decimate '^sva5/fuselage$=0.35' --decimate '^sva5/bord$=0.25' \
-        --decimate-open '^sva5/attaches$=0.08' --decimate-open '^sva5/echappes$=0.06' \
-        --decimate-open '^sva5/structure$=0.1' --decimate-open '^sva5/trous$=0.2' \
-        --decimate-open '^sva5/cables$=0.5' --decimate '^sva5/roue[GD]$=0.15' \
-        --decimate '^sva5/oil$=0.2' --decimate '^sva5/oil\.001$=0.2' --decimate '^sva5/bol$=0.2' \
-        --decimate '^seat/Cube$=0.4' --decimate-open '^yoke/(base|yoke|pedals)$=0.25' \
-        --decimate-open '^(alt|oilpress|tach)/fond$=0.2'
+        --drop '^sva5/(propblur|propdisc)$'
 
 The panel's offset is in Interior/Panel/all-panels.xml and the instruments' are added to it from
 Interior/Panel/panel.xml; the seat's is in Interior/Seat/all-seats.xml and the column's in
@@ -42,9 +32,7 @@ Interior/Panel/Instruments/yoke/all-yokes.xml. None of them is turned or scaled.
 propeller blur and disc (propblur, propdisc); the windscreen glass, outside and in, and the
 instruments' glass, all of a transparent material, which ac2obj.py leaves out; the pilot, from
 Bertrand Augras's X-Plane pilots, which has no stated licence; and the effects. The model has no
-guns: FlightGear's SVA.5 carries neither of its two Vickers. Every part is decimated by quadric
-edge collapse, which keeps the UVs: the objects kept came to 40,319 triangles. The coaming (bord)
-and the fuselage keep the cockpit's opening, which renders confirm.
+guns: FlightGear's SVA.5 carries neither of its two Vickers. Nothing is decimated.
 
 texture.png is Models/texture.png (r9793), unchanged: at 2048 px it is already the most an
 aircraft texture takes in video memory (a material is four RGBA8 layers at its diffuse's size).
@@ -68,12 +56,12 @@ kinds, and on texture.png it is confined to the texels that faces use:
   edge is faded out, so the roundels, the tricolours, the lettering and the lion of St Mark do not
   emboss.
 - Rib tapes, drawn in metres from each texel's place on the model, since the diffuse shows none:
-  0.30 m apart on both wings (an estimate, as for the period), the upper wing's from its centre
-  line and the lower wing's from its roots at the fuselage's sides; 0.22 m on the tailplane and
-  elevator; 0.2 m, horizontal, on the fin and rudder. Each is a tape 36 mm wide, raised 1.2 mm and
-  stitched every 65 mm, with the fabric sagging 4 mm between ribs. Their slopes are taken on the
-  model and projected on each face's own tangent frame, so they run straight across the
-  decimation's UV seams.
+  0.30 m apart on both wings (an estimate, as for the period), the upper wing's from its centre line
+  and the lower wing's from its roots at the fuselage's sides; 0.22 m on the tailplane and elevator;
+  0.2 m, horizontal, on the fin and rudder. Each is a tape 36 mm wide, raised 1.2 mm and stitched
+  every 65 mm, with the fabric sagging 4 mm between ribs. Their slopes were taken on the model as
+  first converted, decimated, and projected on each face's own tangent frame; where decimation had
+  shifted the UVs, a tape may jog slightly on the full model.
 
 The dials have no normal map.
 

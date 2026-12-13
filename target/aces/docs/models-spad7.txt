@@ -2,10 +2,10 @@ S.P.A.D. VII, the 3D model of FlightGear's SPAD-VII by Emmanuel Baranger, from F
 https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/SPAD-VII/
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/SPAD-VII, revision 21878
 
-spad7.obj, 6452 triangles, is Models/spadvii.ac (r8218), with the cockpit's walls and floor from
-Models/Interior/interior.ac (r8218). propeller.obj, 568 triangles, is the propeller and spinner of
-spadvii.ac (helice and bol), its hub at the origin. In spad7.obj's coordinates (x toward the nose,
-y toward the left wing, z up, in metres) the hub is at 2.953 0.000 0.129, and the propeller spins
+spad7.obj, 47,449 triangles, is Models/spadvii.ac (r8218), with the cockpit's walls and floor from
+Models/Interior/interior.ac (r8218). propeller.obj, 1374 triangles, is the propeller and spinner of
+spadvii.ac (helice and bol), its hub at the origin. In spad7.obj's coordinates (x toward the nose, y
+toward the left wing, z up, in metres) the hub is at 2.953 0.000 0.129, and the propeller spins
 about x. The whole aircraft measures 6.04 m long, 7.80 m in span and 2.64 m high, level, with a
 blade upright.
 
@@ -15,22 +15,12 @@ Aircraft/SPAD-VII/Models with Q the quetoo-data checkout:
     python3 $Q/scripts/aces/ac2obj.py spadvii.ac $Q/target/aces/models/aircraft/spad7 spad7 \
         --add Interior/interior.ac@0,0,0 \
         --propeller '^spadvii/(helice|bol)$' --hub=-2.941,0,0.127 \
-        --drop '^spadvii/(propblur|propdisc)$' --drop '^interior/(?!(interieur|planchet)$)' \
-        --decimate '^spadvii/ailes[HB]$=0.12' --decimate '^spadvii/aileron[DG]$=0.15' \
-        --decimate-open '^spadvii/(structure|echappes|guns)$=0.06' \
-        --decimate '^spadvii/fuselage$=0.35' --decimate-open '^spadvii/trous$=0.15' \
-        --decimate '^spadvii/roue[DG]$=0.2' --decimate '^spadvii/jambes$=0.15' \
-        --decimate '^spadvii/(profondeur|derive|direction)$=0.2' \
-        --decimate-open '^spadvii/cables$=0.5' \
-        --decimate '^spadvii/(tourvitres|axes|bequille)$=0.3' --decimate '^spadvii/bol$=0.2' \
-        --decimate '^interior/interieur$=0.3'
+        --drop '^spadvii/(propblur|propdisc)$' --drop '^interior/(?!(interieur|planchet)$)'
 
-Left out: the propeller blur and disc (propblur, propdisc); the windscreen glass (vitres,
-HDRvitres, of a transparent material); the rest of the interior (its frame, the windscreen's inner
-rim, the instrument panel and the seat); the pilot, from Bertrand Augras's X-Plane pilots, which
-has no stated licence; and the effects. Every part is decimated by quadric edge collapse, which
-keeps the UVs: the objects kept came to 47,449 triangles, and the propeller to 1374. Up close, the
-centre of the right upper wing's roundel is misshapen by it.
+Left out: the propeller blur and disc (propblur, propdisc); the windscreen glass (vitres, HDRvitres,
+of a transparent material); the rest of the interior (its frame, the windscreen's inner rim, the
+instrument panel and the seat); the pilot, from Bertrand Augras's X-Plane pilots, which has no
+stated licence; and the effects. Nothing is decimated.
 
 texture.png and interior.png are Models/texture.png and Models/Interior/interior.png (r19336),
 upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its upscayl-standard-4x model, 4x,
@@ -56,8 +46,9 @@ texture.png it is confined to the texels that faces use:
   0.29 m apart on both wings (53 ribs in all), the upper wing's from its centre line and the lower
   wing's from its roots; 0.22 m on the tailplane; 0.2 m, horizontal, on the fin and rudder. Each is
   a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between
-  ribs. Their slopes are taken on the model and projected on each face's own tangent frame, so they
-  run straight across the decimation's UV seams.
+  ribs. Their slopes were taken on the model as first converted, decimated, and projected on each
+  face's own tangent frame; where decimation had shifted the UVs, a tape may jog slightly on the
+  full model.
 
 propeller-disc.obj is the propeller's disc, to draw in place of the blades once they spin too fast
 to show, about the same hub as propeller.obj and in the same frame. FlightGear's, propdisc of

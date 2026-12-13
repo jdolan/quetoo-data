@@ -4,16 +4,16 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/sopwithCam
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/sopwithCamel, revision 21878
 Downloaded as https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/sopwithCamel.zip
 
-camel.obj, 9703 triangles, is Models/camel.ac (r373) with its sub-models placed as
+camel.obj, 50,925 triangles, is Models/camel.ac (r373) with its sub-models placed as
 Models/sopwithCamel-model-Y.xml (r490) places them: the instruments (tacho, asi, type259compass,
 elliot_clinometer, markVAaltimeter, MkV30hrWatch, pulsometer, fuel_pressure and two mag_switch),
 fakepanel, the photograph behind them, the stick, the throttle quadrant (fuel_controls) and the two
-Vickers guns (vickersMG-ver6), all r373. propeller.obj, 298 triangles, is the propeller of
+Vickers guns (vickersMG-ver6), all r373. propeller.obj, 752 triangles, is the propeller of
 Models/clerget.ac (r373), complete_engine/Propeller, its hub at the origin. In camel.obj's
-coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub is at
-2.781 -0.002 0.055, and the propeller spins about x, clockwise seen from the cockpit. The whole
-aircraft measures 5.80 m long, 8.47 m in span and 2.94 m high, level, with a blade upright; 5.57 m
-long and 2.78 m high without the propeller.
+coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub is at 2.781 -0.002
+0.055, and the propeller spins about x, clockwise seen from the cockpit. The whole aircraft measures
+5.80 m long, 8.48 m in span and 2.96 m high, level, with a blade upright; 5.57 m long and 2.79 m
+high without the propeller.
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/sopwithCamel/Models with Q the quetoo-data checkout:
@@ -44,26 +44,7 @@ Aircraft/sopwithCamel/Models with Q the quetoo-data checkout:
         --drop '/(mixture_pushrod|throttle_pushrod)$' \
         --drop '^fuel_pressure/(?!(base|face|bezel|needle)(#\d)?$)' \
         --drop '^pulsometer/(?!(main_body|mount|locking_ring)$)' \
-        --drop '^MkV30hrWatch/(knob|ellipse|mount)$' --drop '^markVAaltimeter/knob$' \
-        --decimate '^camel/wing-upper$=0.04' --decimate '^camel/wing-upper-top$=0.04' \
-        --decimate '^camel/wing-lower$=0.04' \
-        --decimate '^camel/wing-upper/aileron-upper-(port|stbd)$=0.3' \
-        --decimate '^camel/wing-lower/aileron-lower-(port|stbd)$=0.3' \
-        --decimate '^camel/(elevator|horizontal_stabiliser_fixed)$=0.15' \
-        --decimate '^camel/(rudder|tail)$=0.3' --decimate '^camel/nose$=0.12' \
-        --decimate '^camel/fuselage-mid$=0.6' \
-        --decimate '^camel/(fuselage-duct|cartridge-chute)$=0.2' \
-        --decimate '^camel/(engine-air-intake|bullet-fairing)$=0.06' \
-        --decimate-open '^camel/pitot$=0.1' --decimate '^camel/cockpit$=0.1' \
-        --decimate '^camel/cockpit#2$=0.08' --decimate '^camel/aeroscreen$=0.35' \
-        --decimate '^camel/undercarriage-assmbly$=0.1' \
-        --decimate '^camel/wheel-assmbly-(port|stbd)$=0.03' \
-        --decimate '^camel/(inner_spar-forward(#\d)?|inner_spar-rear|outer_spar-(forward|rear))$=0.18' \
-        --decimate '^camel/(gun-mounting|TailGear|rudder_bar|rudder_pivot)$=0.15' \
-        --decimate-open '^(tacho|asi|type259compass|elliot_clinometer|markVAaltimeter|MkV30hrWatch|pulsometer|fuel_pressure)$=0.15' \
-        --decimate-open '^mag_switch(#2)?$=0.06' --decimate-open '^vickersMG-ver6(#2)?$=0.12' \
-        --decimate-open '^stick$=0.2' --decimate-open '^fuel_controls$=0.2' \
-        --decimate '^clerget/complete_engine/Propeller$=0.4'
+        --drop '^MkV30hrWatch/(knob|ellipse|mount)$' --drop '^markVAaltimeter/knob$'
 
 Left out: the pilot, which FlightGear hides in the cockpit view; the Clerget rotary (20,109
 triangles, inside the cowling, as the Dr.I's is left out); the propeller disc; nose-textured, a
@@ -74,12 +55,8 @@ the instruments' screws, glass, pipes, knobs and small fittings, and the compass
 stick's control links and rod, and the quadrant's hand pump; and the guns' rivets, mechanism, cover
 spring and fittings, and the detailed cooling jacket, for the plain one beside it.
 
-The objects kept came to 48,561 triangles, and are decimated by quadric edge collapse, which keeps
-the UVs. camel.obj is heavier than the SPAD and the Dr.I: its cockpit, panel and seat are kept for
-the view from inside; the wings, decimated with their outlines kept, stop at 1758 triangles, where
---decimate-open would shrink them; and fuselage-aft and top-deck are kept whole, and fuselage-mid
-nearly so, because a closer collapse bridges the cockpit's opening and the guns' troughs.
-top-deck's faces are authored facing both ways, so it stays two-sided.
+Nothing is decimated. The cockpit, panel and seat are kept for the view from inside. top-deck's
+faces are authored facing both ways, so it stays two-sided.
 
 The textures are Models/Liveries/camel_plan.png, camel_side.png and camel_side_brown.png (r997),
 and Models/Textures/*.rgb (r997) converted to PNG; the *_rrggbb.png are those textures multiplied by

@@ -3,15 +3,15 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Albatros-B
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Albatros-BII, revision 21878
 Its release, as converted: https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Albatros-BII.zip
 
-albatros.obj, 7169 triangles, is Models/albatrosbII.ac (r8325), with its sub-models placed as
+albatros.obj, 60,107 triangles, is Models/albatrosbII.ac (r8325), with its sub-models placed as
 Models/albatrosbII.xml and Models/Interior/*.xml place them: the cockpits' walls, coaming and floor
 from Interior/interior.ac (r8325), the instrument panel, Interior/Panel/panel.ac (r6778), with its
 altimeter, airspeed indicator, tachometer and turn indicator (Instruments/*/*.ac, r8325) and its
 three fuel and pressure taps (r3), and a seat in each cockpit, Interior/Seat/seat.ac (r8326).
-propeller.obj, 384 triangles, is the propeller and spinner of albatrosbII.ac (helice and bol), its
+propeller.obj, 1374 triangles, is the propeller and spinner of albatrosbII.ac (helice and bol), its
 hub at the origin. In albatros.obj's coordinates (x toward the nose, y toward the left wing, z up,
 in metres) the hub is at 3.745 0.000 0.213, and the propeller spins about x. The whole aircraft
-measures 7.65 m long, 12.76 m in span and 3.08 m high, with a blade upright.
+measures 7.65 m long, 12.76 m in span and 3.09 m high, with a blade upright.
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/Albatros-BII/Models with Q the quetoo-data checkout, and I its Interior/Panel/Instruments:
@@ -28,28 +28,13 @@ Aircraft/Albatros-BII/Models with Q the quetoo-data checkout, and I its Interior
         --propeller '^albatrosbII/(helice|bol)$' --hub=-3.75892,0,0.20461 \
         --drop '^albatrosbII/(propblur|propdisc|vitres|HDRvitres)$' \
         --drop '^interior/(intvitres|HDRintvitres)$' \
-        --drop '/(vitre|visses)$' --drop '^turn/ball$' \
-        --decimate '^albatrosbII/ailes[HB]$=0.1' --decimate '^albatrosbII/aileron[DG]$=0.4' \
-        --decimate-open '^albatrosbII/structure$=0.05' --decimate '^albatrosbII/capot$=0.4' \
-        --decimate-open '^albatrosbII/moteur$=0.04' --decimate-open '^albatrosbII/radiateurs$=0.1' \
-        --decimate '^albatrosbII/reservoir$=0.15' --decimate '^albatrosbII/roue[DG]$=0.1' \
-        --decimate '^albatrosbII/axes$=0.15' \
-        --decimate '^albatrosbII/(profondeur|direction)$=0.2' \
-        --decimate-open '^albatrosbII/cables$=0.35' --decimate-open '^albatrosbII/trous$=0.15' \
-        --decimate '^albatrosbII/bol$=0.15' --decimate '^albatrosbII/helice$=0.6' \
-        --decimate '^interior/reservoir$=0.1' \
-        --decimate-open '^(alt|asi|tach|turn)$=0.25' \
-        --decimate-open '^(divers|fuelselector|pump)$=0.05' \
-        --decimate '^seat(#2)?$=0.2'
+        --drop '/(vitre|visses)$' --drop '^turn/ball$'
 
 Left out: the propeller blur and disc (propblur, propdisc); the glass of the windscreen, inside and
 out, and of the instruments (vitres, HDRvitres, intvitres, HDRintvitres, vitre); the tachometer's
 screws and the turn indicator's ball; the compass, which the panel pitches 30 degrees, a rotation
 ac2obj.py does not apply to a sub-model; the pilot, from Bertrand Augras's X-Plane pilots, which has
-no stated licence; and the effects. The objects kept came to 61,481 triangles, and are decimated by
-quadric edge collapse, which keeps the UVs; the engine, the radiators, the struts and the cables,
-each of many open pieces, with their open edges free to move. The cowling and the fuselage around
-the cockpits are decimated gently, or not at all, so that no face bridges an opening.
+no stated licence; and the effects. Nothing is decimated.
 
 The model seats its pilot in the front cockpit, before the instrument panel, where its cockpit view
 (Systems/views.xml) and its pilot figure are: model.cfg's eye is there, 0.18 m ahead of the
@@ -75,12 +60,13 @@ emboss, and turn.png have none.
   2048, confined to the texels that faces use. Its fine detail is the diffuse's luminance less a
   guided (edge-preserving) blur of itself, at radii of 2 and 8 of the 4096 px, with what step
   remains at a strong colour edge faded out, so the crosses do not emboss. Its rib tapes are drawn
-  in metres from each texel's place on the model, since the diffuse shows none: about 0.3 m apart
-  on both wings and the ailerons, the upper wing's from its centre line and the lower wing's from
-  its roots; 0.25 m on the tailplane, off the plywood fuselage; 0.22 m, horizontal, on the rudder.
-  Each is a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm
-  between ribs. Their slopes are taken on the model and projected on each face's own tangent frame,
-  so they run straight across the decimation's UV seams.
+  in metres from each texel's place on the model, since the diffuse shows none: about 0.3 m apart on
+  both wings and the ailerons, the upper wing's from its centre line and the lower wing's from its
+  roots; 0.25 m on the tailplane, off the plywood fuselage; 0.22 m, horizontal, on the rudder. Each
+  is a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between
+  ribs. Their slopes were taken on the model as first converted, decimated, and projected on each
+  face's own tangent frame; where decimation had shifted the UVs, a tape may jog slightly on the
+  full model.
 - interior_norm.png, panel_norm.png and seat_norm.png are the wood's grain, the diffuse's luminance
   less a guided blur of itself at radii of 3 and 8 px.
 

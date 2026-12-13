@@ -3,17 +3,17 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Caudron-G4
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Caudron-G4, revision 21878
 Also packaged as https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Caudron-G4.zip
 
-caudron-g4.obj, 8302 triangles, is Models/g4.ac (r8328), with the nacelle's interior from
+caudron-g4.obj, 61,834 triangles, is Models/g4.ac (r8328), with the nacelle's interior from
 Models/Interior/interior.ac (r8328), its two seats from Models/Interior/Seat/seat.ac (r8329) placed
 as Interior/Seat/all-seats.xml places them, and the engines from Models/Engine/rhone.ac (r4540)
 placed as Engine/all-engines.xml places them. The pilot flies from the rear seat, as FlightGear's
-cockpit view does, and the observer sits in front. propeller-left.obj, 947 triangles, is the left
+cockpit view does, and the observer sits in front. propeller-left.obj, 13,391 triangles, is the left
 propeller and its hub (heliceG, bolG) with the left engine (moteurlow), which turns with them, as a
-rotary does; propeller-right.obj, 945 triangles, is the right one (heliceD, bolD, moteurlow). Each
-has its hub at its origin. In caudron-g4.obj's coordinates (x toward the nose, y toward the left
-wing, z up, in metres) the hubs are at 3.552 1.562 0.269 (left) and 3.552 -1.562 0.269 (right),
-and both propellers spin about x, the same way. The whole aircraft measures 7.23 m long, 17.00 m
-in span and 3.17 m high, with a blade upright.
+rotary does; propeller-right.obj, 13,391 triangles, is the right one (heliceD, bolD, moteurlow).
+Each has its hub at its origin. In caudron-g4.obj's coordinates (x toward the nose, y toward the
+left wing, z up, in metres) the hubs are at 3.552 1.562 0.269 (left) and 3.552 -1.562 0.269 (right),
+and both propellers spin about x, the same way. The whole aircraft measures 7.23 m long, 17.00 m in
+span and 3.18 m high, with a blade upright.
 
 ac2obj.py leaves out transparent materials, and g4.ac's fabric is of one, "Tissus", whose trans of
 0.01 leaves it opaque in effect, so the fabric is converted from a copy of g4.ac with that trans
@@ -32,17 +32,6 @@ with Q the quetoo-data checkout:
             --add Engine/rhone.ac@-3.30156,-1.562,0.231 --add Engine/rhone.ac@-3.30156,1.562,0.231 \
             --propeller "$1" --hub=$2 \
             --drop '^g4/(freins|aileH|aileB)$' --drop '^rhone[^/]*/bloc$' \
-            --decimate-open '^g4/structure$=0.05' \
-            --decimate '^g4/ailetissus[HB]$=0.08' --decimate '^g4/aileron[GD](tissus)?$=0.3' \
-            --decimate '^g4/(profondeur|proftissus|derive|derivetissus)$=0.1' \
-            --decimate '^g4/(derivecouvre|direction(GE|GI|DI|DE))$=0.3' \
-            --decimate '^g4/roue[GD]$=0.05' --decimate-open '^g4/bol[GD]$=0.05' \
-            --decimate '^g4/helice[GD]$=0.3' --decimate-open '^rhone[^/]*/moteurlow$=0.03' \
-            --decimate '^g4/fuselage$=0.35' \
-            --decimate '^g4/caches$=0.3' --decimate '^g4/caches2$=0.4' \
-            --decimate-open '^g4/trous$=0.15' --decimate '^g4/cables$=0.3' \
-            --decimate '^g4/barreprof$=0.15' --decimate '^g4/axe[GD]$=0.3' \
-            --decimate '^interior/(interieur|inttour)$=0.35' --decimate '^seat(#2)?$=0.4'
     }
     convert '^(g4/(heliceG|bolG|heliceD|bolD)|rhone[^/]*/moteurlow)$' -3.550,0,0.231 airframe
     convert '^(g4/(heliceG|bolG)|rhone/moteurlow)$' -3.550,-1.562,0.231 left
@@ -51,15 +40,12 @@ with Q the quetoo-data checkout:
 caudron-g4.obj and the textures are airframe's; propeller-left.obj and propeller-right.obj are the
 propeller.obj of left and of right.
 
-Left out: the wings' internal ribs and spars (aileH, aileB, 6510 triangles), hidden under the
-opaque fabric; the windows, the propeller discs and blur, all of a transparent material; the chocks
+Left out: the wings' internal ribs and spars (aileH, aileB, 6510 triangles), hidden under the opaque
+fabric; the windows, the propeller discs and blur, all of a transparent material; the chocks
 (freins); each engine's detailed block (bloc) and its nine cylinders (Engine/blocpiston.ac), which
 engine.xml places by rotation, which ac2obj.py does not convert, so the engine's own low-detail
 model, moteurlow, stands in; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated
-licence; and the effects. The model has no guns. Every part is decimated by quadric edge collapse,
-which keeps the UVs: the objects kept came to 88,616 triangles. The open collapse that thins the
-structure's struts and booms would flatten the bracing wires into wedges, so the wires keep their
-boundaries and most of their triangles.
+licence; and the effects. The model has no guns. Nothing is decimated.
 
 texture.png (r8328, 2048 px) is kept as it is: 2048 px is the most an aircraft texture takes in
 video memory (a material is four RGBA8 layers at its diffuse's size). The zip's copy is only
@@ -82,13 +68,14 @@ the texels that faces use:
   while the flat steps of painted markings stay out; what step remains at a strong colour edge is
   faded out, so the roundels and the rudders' stripes and lettering do not emboss.
 - Rib tapes, drawn in metres from each texel's place on the model, since the clear-doped linen of
-  the diffuse shows none: on the wings, at the stations of the model's own ribs (aileH, aileB),
-  0.30 to 0.47 m apart on the upper wing and 0.24 to 0.54 m on the lower; 0.29 m apart on the
-  tailplane and elevator; 0.2 m, horizontal, on the four rudders. Each is a tape 36 mm wide,
-  raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm across each bay. They are
-  drawn only on the fabric's own UV islands, at its own texel density, so the struts mapped into
-  those islands stay smooth. Their slopes are taken on the model and projected on each face's own
-  tangent frame, so they run straight across the decimation's UV seams.
+  the diffuse shows none: on the wings, at the stations of the model's own ribs (aileH, aileB), 0.30
+  to 0.47 m apart on the upper wing and 0.24 to 0.54 m on the lower; 0.29 m apart on the tailplane
+  and elevator; 0.2 m, horizontal, on the four rudders. Each is a tape 36 mm wide, raised 1.2 mm and
+  stitched every 65 mm, with the fabric sagging 4 mm across each bay. They are drawn only on the
+  fabric's own UV islands, at its own texel density, so the struts mapped into those islands stay
+  smooth. Their slopes were taken on the model as first converted, decimated, and projected on each
+  face's own tangent frame; where decimation had shifted the UVs, a tape may jog slightly on the
+  full model.
 
 propeller-left-disc.obj and propeller-right-disc.obj are the propellers' discs, to draw in place of
 the blades once they spin too fast to show, each about the same hub as its propeller and in the same

@@ -4,16 +4,16 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Caudron-
 Downloaded as https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Caudron-G3.zip, whose files
 match those revisions (its texture.png is recompressed, pixel for pixel the same).
 
-caudron-g3.obj, 9935 triangles, is Models/g3.ac (r9774) with its sub-models placed as g3.xml,
+caudron-g3.obj, 58,160 triangles, is Models/g3.ac (r9774) with its sub-models placed as g3.xml,
 Interior/interior.xml, Panel/all-panels.xml, Panel/panel.xml and Seat/all-seats.xml place them: the
 nacelle's lining (Interior/interior.ac, r9774), the instrument panel (Interior/Panel/panel.ac,
 r9775) with its altimeter, airspeed indicator and tachometer (Panel/Instruments/*, r9777), and the
-two seats (Interior/Seat/seat.ac, r9775). propeller.obj, 942 triangles, is the propeller and
+two seats (Interior/Seat/seat.ac, r9775). propeller.obj, 13,388 triangles, is the propeller and
 spinner of g3.ac (helice and bol) and the low-detail Le Rhone 9C of Engine/rhone.ac (moteurlow,
 r4536), which turns with them, as a rotary engine does and as g3.xml spins it; its hub is at the
-origin. In caudron-g3.obj's coordinates (x toward the nose, y toward the left wing, z up, in
-metres) the hub is at 3.318 0.000 0.269, and the propeller spins about x. The whole aircraft
-measures 6.74 m long, 13.08 m in span and 3.17 m high, with a blade upright.
+origin. In caudron-g3.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres)
+the hub is at 3.318 0.000 0.269, and the propeller spins about x. The whole aircraft measures 6.74 m
+long, 13.08 m in span and 3.18 m high, with a blade upright.
 
 ac2obj.py read prepared copies of four of the files, in a directory W at the same relative paths:
 
@@ -39,31 +39,15 @@ Aircraft/Caudron-G3/Models with Q the quetoo-data checkout:
         --add Engine/rhone.ac@-3.02391,0,0.23041 \
         --propeller '^(g3/(helice|bol)|rhone/moteurlow)$' --hub=-3.281,0,0.231 \
         --drop '^g3/(propblur|propdisc|freins|vitres|HDRvitres|aileH|aileB)$' \
-        --drop '^rhone/bloc$' \
-        --decimate '^g3/structure$=0.18' \
-        --decimate '^g3/ailetissusH$=0.1' --decimate '^g3/ailetissusB$=0.07' \
-        --decimate '^g3/cables$=0.5' --decimate '^g3/aileron[GD](tissus)?$=0.12' \
-        --decimate '^g3/(derive|derivetissus|profondeur|proftissus)$=0.1' \
-        --decimate '^g3/(direction[GD]|derivecouvre|dir[GD]couvre)$=0.3' \
-        --decimate '^g3/roue[GD]$=0.04' --decimate-open '^g3/bol$=0.06' \
-        --decimate '^g3/helice$=0.3' --decimate-open '^g3/trous$=0.15' \
-        --decimate '^g3/fuselage$=0.6' --decimate '^g3/capot$=0.7' --decimate '^g3/axe[GD]$=0.4' \
-        --decimate '^g3/barreprof$=0.15' \
-        --decimate '^panel/bord$=0.2' --decimate '^seat(#2)?$=0.6' \
-        --decimate-open '^(alt|asi|tach)$=0.08' --decimate-open '^rhone/moteurlow$=0.03'
+        --drop '^rhone/bloc$'
 
-Left out: the propeller blur and disc (propblur, propdisc); the windscreen glass (vitres,
-HDRvitres, intvitres, HDRintvitres and the dials' glass, of a transparent material); the wheel
-chocks (freins); the wings' ribs and spars (aileH, aileB, 5718 triangles), hidden inside their
-fabric once it is opaque; the engine's crankcase and its nine cylinders, which engine.xml places
-turned by roll (bloc and Engine/blocpiston.ac), for its single low-detail model; the pilot, from
-Bertrand Augras's X-Plane pilots, which has no stated licence; VonS's livery, for the default one;
-and the effects. Every part is decimated by quadric edge collapse, which keeps the UVs: the objects
-kept came to 58,160 triangles, and the propeller to 13,388. The struts and booms (structure) keep
-the most, 3700 triangles: below about a fifth, the decimation fills between a skid and its struts.
-The cables are decimated with their boundaries kept, since an open collapse joins one wire to
-another. The upper wing's cut-out over the front cockpit comes out pointed rather than round, and
-the fabric's scalloped trailing edges straight.
+Left out: the propeller blur and disc (propblur, propdisc); the windscreen glass (vitres, HDRvitres,
+intvitres, HDRintvitres and the dials' glass, of a transparent material); the wheel chocks (freins);
+the wings' ribs and spars (aileH, aileB, 5718 triangles), hidden inside their fabric once it is
+opaque; the engine's crankcase and its nine cylinders, which engine.xml places turned by roll (bloc
+and Engine/blocpiston.ac), for its single low-detail model; the pilot, from Bertrand Augras's
+X-Plane pilots, which has no stated licence; VonS's livery, for the default one; and the effects.
+Nothing is decimated.
 
 texture.png, Models/texture.png (r9774), is unchanged at 2048 px, the most an aircraft texture
 takes in video memory (a material is four RGBA8 layers at its diffuse's size). The cockpit's
@@ -88,10 +72,10 @@ texels that faces use, and is of two kinds:
 - Rib tapes on texture.png, drawn in metres from each texel's place on the model, since the diffuse
   shows none: 0.3 m apart on both wings and the ailerons, from the centre line (the upper wing's
   only above the nacelle's coaming, the lower wing's only outboard of the nacelle); 0.25 m on the
-  tailplane and elevator; 0.2 m, horizontal, on the two fins and rudders. Each is a tape 36 mm
-  wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs. Their
-  slopes are taken on the model and projected on each face's own tangent frame, so they run
-  straight across the decimation's UV seams.
+  tailplane and elevator; 0.2 m, horizontal, on the two fins and rudders. Each is a tape 36 mm wide,
+  raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs. Their slopes
+  were taken on the model as first converted, decimated, and projected on each face's own tangent
+  frame; where decimation had shifted the UVs, a tape may jog slightly on the full model.
 
 The dials, under glass, and the engine, which spins, have none.
 
