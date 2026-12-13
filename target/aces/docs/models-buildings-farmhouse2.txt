@@ -1,0 +1,19 @@
+Farmhouse 2, from FlightGear's FGData:
+https://gitlab.com/flightgear/fgdata/-/blob/54618c379d7837a70140aee0dfa1019c9b96aa77/Models/Agriculture/farmhouse2.ac
+
+The mesh, 43 triangles with its foundations, is farmhouse2.ac, turned to face +X with the side that
+has its door, and used at its own scale, which is metres. It was read with scripts/aces/ac2obj.py,
+which turns its y-up AC3D into OBJ. It stands on z = 0, its footprint centred on the origin. Each
+wall that meets the ground is carried 0.75 m below it by a skirt that repeats the texels just above
+its foot, so that it does not float on sloping ground. Normals are faceted across edges sharper than
+40 degrees and smooth within them.
+
+walls.png is farmhouse2.png and walls2.png is farmhouse3.png, each 64 x 32 and multiplied by the
+model's grey (0.675). roof.png is red-farmroof-tiles.png, 32 x 32, as it is: the model multiplies it
+by 0.267, which leaves it nearly black in Quetoo's lighting.
+
+FlightGear's history holds it from the 2015 re-import of its Models directory, so its author is not
+recorded there. It is under the GPL, version 2, with the rest of FGData.
+
+It is a two-storey brick farmhouse with a wing, under red tiles. It measures 10.3 m by 13.9 m and
+stands 6.4 m high.
