@@ -226,6 +226,13 @@
  model="models/ammo/slugs/tris.md3"
 */
 
+/*QUAKED func_aerodrome (0 .5 0) ?
+ Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team.
+
+ -------- Keys --------
+ name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
+*/
+
 /*QUAKED func_bob (0 .5 .8) ? start_off
  A solid brush that bobs continuously back and forth along a vector. Unlike func_train, no path_corners or triggers are required, making it cheap to place in quantity (e.g. an array of small ambient platforms).
 

@@ -117,6 +117,11 @@
 @PointClass base(Item) color(180 180 80) studio("") = item_quake2_adrenaline : "Quake II Adrenaline (health to 120%)" []
 @PointClass base(Item) color(180 180 80) studio("") = item_quake2_invulnerability : "Quake II Invulnerability (30 seconds)" []
 
+@SolidClass color(0 128 0) = func_aerodrome : "Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds; give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team."
+[
+	name(string) : "The aerodrome's name, for the waypoints that will show the way to it, e.g. Bertangles"
+]
+
 @SolidClass base(Phong, Targetname) color(0 255 255) = func_bob : "A solid brush that bobs continuously back and forth along a vector. Unlike func_train, no path_corners or triggers are required, making it cheap to place in quantity (e.g. an array of small ambient platforms)."
 [
 	spawnflags(Flags) =
