@@ -39,3 +39,68 @@
 "origin" "3600 -300 319"
 "targetname" "sun"
 }
+// entity 5
+{
+"classname" "misc_vegetation"
+"origin" "0 0 1000"
+"model" "models/mapobjects/pine/pine.obj"
+"count" "2061"
+"size" "16224 16224"
+"height" "15 25"
+"mask" "maps/cappy-scenery"
+"channel" "g"
+"keep_out" "3600 -300 80"
+"seed" "1"
+}
+// entity 6
+{
+"classname" "misc_vegetation"
+"origin" "0 0 1000"
+"model" "models/mapobjects/pine2/pine2.obj"
+"count" "1305"
+"size" "16224 16224"
+"height" "15 25"
+"mask" "maps/cappy-scenery"
+"channel" "g"
+"keep_out" "3600 -300 80"
+"seed" "2"
+}
+// entity 7
+{
+"classname" "misc_vegetation"
+"origin" "0 0 1000"
+"model" "models/mapobjects/oak2/oak2.obj"
+"count" "808"
+"size" "16224 16224"
+"height" "15 22"
+"mask" "maps/cappy-scenery"
+"channel" "g"
+"keep_out" "3600 -300 80"
+"seed" "3"
+}
+// entity 8
+{
+"classname" "misc_vegetation"
+"origin" "0 0 1000"
+"model" "models/mapobjects/beech/beech.obj"
+"count" "1022"
+"size" "16224 16224"
+"height" "15 25"
+"mask" "maps/cappy-scenery"
+"channel" "g"
+"keep_out" "3600 -300 80"
+"seed" "4"
+}
+// entity 9
+{
+"classname" "misc_vegetation"
+"origin" "0 0 1000"
+"model" "models/mapobjects/broadleaf/broadleaf.obj"
+"count" "804"
+"size" "16224 16224"
+"height" "10 16"
+"mask" "maps/cappy-scenery"
+"channel" "g"
+"keep_out" "3600 -300 80"
+"seed" "5"
+}
