@@ -2,55 +2,72 @@ Fokker Dr.I, the 3D model of FlightGear's Fokker Dr.1 by Erik Hofman, from FGAdd
 https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/fkdr1/
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/fkdr1, revision 21878
 
-dr1.obj, 14,467 triangles, is Models/dr1.ac (r6573) with its sub-models placed as
-Models/dr1-base.xml places them: the two machine guns, Models/MG-ver6.ac (r6533), and the cockpit's
-floor, walls and seat from Models/Cockpit/cockpit.ac (r6539). propeller.obj, 164 triangles, is the
-propeller of Models/propulsion.ac (r2565), its hub at the origin. In dr1.obj's coordinates (x toward
-the nose, y toward the left wing, z up, in metres) the hub is at 2.834 0.003 0.073, and the
-propeller spins about x. The whole aircraft measures 5.73 m long, 7.19 m in span and 2.96 m high.
+dr1.obj, 32,182 triangles, is Models/dr1.ac (r6573) with its sub-models placed as
+Models/dr1-base.xml (r6540) and Models/Cockpit/cockpit.xml (r6535) place them: the two machine guns,
+Models/MG-ver6.ac (r6533); the cockpit, Models/Cockpit/cockpit.ac (r6539), with its floor, walls,
+seat, controls, pedals and ammunition box; and the cockpit's instruments, the ignition switch
+(entzundung.ac) and the fuel gauge (benzin.ac, r6539), the altimeter (hohe.ac), the rev counter
+(umlaufe.ac), the clock (uhr.ac), the compass (kompass.ac) and the airspeed indicator on the left
+interplane strut (geschwindigkeit.ac, r8186). propeller.obj, 5354 triangles, is the propeller and
+the rotary engine of Models/propulsion.ac (r2565), which Models/propulsion.xml (r6533) spins
+together, its hub at the origin. In dr1.obj's coordinates (x toward the nose, y toward the left
+wing, z up, in metres) the hub is at 2.834 0.003 0.073, and the propeller spins about x. The whole
+aircraft measures 5.73 m long, 7.19 m in span and 2.96 m high.
 
-Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/fkdr1/Models with Q the quetoo-data checkout:
+ac2obj.py reads copies of the files it converts, each made with its textures' paths absolute and
+each AC3D material named by its colour in 8 bits and set to exactly that colour: the same grey is
+0.533 in one file and 0.533333 in another, and is named "metal" over a texture in cockpit.ac and
+"wood" over the same texture there, and ac2obj.py would otherwise write two textures of one name.
+cockpit.xml turns five of the instruments, as ac2obj.py does not: their copies are turned as it
+turns them, by pitch, then roll, then heading (osg::Matrix::makeRotate's order), in degrees: the
+altimeter -12, 14, -47.5; the rev counter -20, 0, 0; the clock -20, 0, -10; the compass 0, 0, -90;
+and the airspeed indicator 0, 0, 60. Then both were converted with scripts/aces/ac2obj.py
+(Python 3.12, with pillow), run in the directory of those copies with Q the quetoo-data checkout:
 
     python3 $Q/scripts/aces/ac2obj.py dr1.ac $Q/target/aces/models/aircraft/dr1 dr1 \
         --add propulsion.ac@0,0,0 \
         --add MG-ver6.ac@0.535,-0.15,0.149 --add MG-ver6.ac@0.535,0.15,0.149 \
-        --add Cockpit/cockpit.ac@0,0,0 \
-        --propeller '^propulsion/propeller$' --hub=-0.88,0,-0.40 \
-        --drop '^propulsion/(engine|propeller_disk|engine_disk)$' \
-        --drop '^MG-ver6[^/]*/machinegun/metal/(rivets|mechanism|cover-spring|cylinder#[3567]|object#[23]|box)$' \
-        --drop '^cockpit/(?!(object#[234]|seat)$)' \
+        --add cockpit.ac@0,0,0 \
+        --add entzundung.ac@1.05,-0.144,-0.0455 --add benzin.ac@0.04,0.0,0.145 \
+        --add hohe.ac@0.85,0.253,-0.095 --add umlaufe.ac@0.775,-0.028,-0.215 \
+        --add uhr.ac@0.83,0.19,-0.018 --add kompass.ac@0.856,0.29175,-0.470 \
+        --add geschwindigkeit.ac@0.10,-2.43,0.3 \
+        --propeller '^propulsion/(propeller|engine)(/|$)' --hub=-0.88,0,-0.40 \
+        --drop '^propulsion/(propeller_disk|engine_disk)$' \
         --one-sided '^MG-ver6'
 
-Left out: the rotary engine (3606 triangles, hidden in the cowling) and the propeller and engine
-blur discs from propulsion.ac; the guns' rivets, cocking mechanism, cover spring, side fittings and
-front sight; the rest of the cockpit (instruments, controls, pedals, ammunition box, 4891
-triangles); the pilot, which is FGData's generic WWI pilot and has no stated licence; and the shadow
-and chocks models. Nothing is decimated.
+Left out: the propeller's and the engine's blur discs (propeller_disk, engine_disk), which
+FlightGear draws in their place above 300 rpm; the pilot, which is FGData's generic WWI pilot and
+has no stated licence; and the shadow and chocks models. Nothing is decimated.
 
-The textures are dr1.rgb and dr1trans.rgb (r997), and Cockpit/dirtmap.rgb, leather.rgb and
-wood1.rgb (r997), converted to PNG. dirtmap_*.png and wood1_*.png are those textures multiplied by
-the colour of the AC3D material over them, as FlightGear draws them: the guns, tyres, fittings and
-skids.
+The textures are dr1.rgb and dr1trans.rgb (r997), cylinder.png (r15341), and Cockpit/dirtmap.rgb,
+leather.rgb, wood1.rgb, brushed_alloy.rgb and spring.rgba (r997) and benzin.rgb (r6535), converted
+to PNG. The *_rrggbb.png are those textures multiplied by the colour of the AC3D material over
+them, as FlightGear draws them: the guns, tyres, fittings, skids, controls and instruments.
+palette.png holds the colours of the untextured parts, among them most of the engine.
 
 Each is upscaled 4x by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn), with test-time
 augmentation (-x), padded by wrapping before and cropped after so that the tiling ones stay
 seamless: dr1.png from 1024 to 4096 px, then down to 2048 by Lanczos, the most an aircraft texture
-takes in video memory, and dr1trans.png from 256 to 1024 with its alpha, by the
-upscayl-standard-4x model, which keeps the crosses' edges crisp without inking outlines around
-them or speckling the fabric; the photographic dirtmap*.png and leather.png from 128 to 512, and
-wood1*.png from 256 to 1024, by ultramix-balanced-4x, which keeps their grain where the standard
-model smooths it away.
+takes in video memory, dr1trans.png from 256 to 1024 with its alpha, benzin.png, the fuel gauge's
+face, from 256 to 1024 and spring.png from 32x64 to 128x256, both with their alpha, by the
+upscayl-standard-4x model, which keeps the crosses' and the gauge's edges crisp without inking
+outlines around them or speckling the fabric; the photographic dirtmap*.png, leather.png and
+brushed_alloy*.png from 128 to 512, cylinder.png from 64 to 256, and wood1*.png from 256 to 1024,
+by ultramix-balanced-4x, which keeps their grain where the standard model smooths it away.
+palette.png, flat colours, is not upscaled.
 
-dr1_norm.png, leather_norm.png and wood1_norm.png are tangent-space normal maps, the size of their
-diffuse maps (dr1_norm.png made at 4096 px and averaged down), in Quetoo's convention: red along +u,
-green down the image (Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do not
-use. wood1_808080.mat and wood1_ee80ee.mat take wood1_norm.png by their normalmap key, since a tint
-changes only the colour. Their materials are rough (roughness 1) so that the normal maps apply. The
-relief is the diffuse's own luminance less a guided (edge-preserving) blur of itself, at radii of 2,
-8 and 16 of the 4096 px on dr1.png, whose rib tapes are painted on, and of 2 and 6 px on the leather
-and the wood. On dr1.png it is confined to the texels that faces use, and what step remains at a
-strong colour edge is faded out, so the crosses and the colour boundaries do not emboss.
-dr1trans.png, only a painted cross, and the dirtmaps, grime rather than relief, have none.
+dr1_norm.png, leather_norm.png, wood1_norm.png, brushed_alloy_norm.png and cylinder_norm.png are
+tangent-space normal maps, the size of their diffuse maps (dr1_norm.png made at 4096 px and
+averaged down), in Quetoo's convention: red along +u, green down the image (Quetoo's OBJ loader
+negates v), and no heightmap in alpha, which meshes do not use. The tinted woods and alloys take
+wood1_norm.png and brushed_alloy_norm.png by their normalmap key, since a tint changes only the
+colour. Their materials are rough (roughness 1) so that the normal maps apply. The relief is the
+diffuse's own luminance less a guided (edge-preserving) blur of itself, at radii of 2, 8 and 16 of
+the 4096 px on dr1.png, whose rib tapes are painted on, and of 2 and 6 px on the leather, the wood,
+the alloy and the cylinders' fins. On dr1.png it is confined to the texels that faces use, and what
+step remains at a strong colour edge is faded out, so the crosses and the colour boundaries do not
+emboss. dr1trans.png, only a painted cross, benzin.png, a printed dial, spring.png, and the
+dirtmaps, grime rather than relief, have none.
 
 These derivatives stay under the GPL, version 2 or later, as their sources are.

@@ -2,25 +2,36 @@ S.P.A.D. VII, the 3D model of FlightGear's SPAD-VII by Emmanuel Baranger, from F
 https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/SPAD-VII/
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/SPAD-VII, revision 21878
 
-spad7.obj, 47,449 triangles, is Models/spadvii.ac (r8218), with the cockpit's walls and floor from
-Models/Interior/interior.ac (r8218). propeller.obj, 1374 triangles, is the propeller and spinner of
+spad7.obj, 59,601 triangles, is Models/spadvii.ac (r8218) with its cockpit placed as
+Models/Interior/interior.xml (r11848) and its includes place it: the walls, the floor, the frame and
+the windscreen's inner rim, Interior/interior.ac (r8218); the instrument panel,
+Interior/Panel/panel.ac (r3), with its altimeter, turn indicator, fuel selector, pump selector and
+placard (Instruments/alt, turn, fuelselector, pump and divers, r3); and the seat,
+Interior/Seat/seat.ac (r5130). propeller.obj, 1374 triangles, is the propeller and spinner of
 spadvii.ac (helice and bol), its hub at the origin. In spad7.obj's coordinates (x toward the nose, y
 toward the left wing, z up, in metres) the hub is at 2.953 0.000 0.129, and the propeller spins
 about x. The whole aircraft measures 6.04 m long, 7.80 m in span and 2.64 m high, level, with a
 blade upright.
 
-Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/SPAD-VII/Models with Q the quetoo-data checkout:
+Each instrument's offset is the panel's, in Interior/Panel/all-panels.xml, plus its own, in
+Interior/Panel/panel.xml; none is turned. Both were converted with scripts/aces/ac2obj.py (Python
+3.12, with pillow and pymeshlab), run in Aircraft/SPAD-VII/Models with Q the quetoo-data checkout:
 
     python3 $Q/scripts/aces/ac2obj.py spadvii.ac $Q/target/aces/models/aircraft/spad7 spad7 \
-        --add Interior/interior.ac@0,0,0 \
+        --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-1.284,0,0.562 \
+        --add Interior/Panel/Instruments/alt/alt.ac@-1.611,0.130,0.562 \
+        --add Interior/Panel/Instruments/turn/turn.ac@-1.61524,0,0.53673 \
+        --add Interior/Panel/Instruments/fuelselector/fuelselector.ac@-1.620,-0.120,0.532 \
+        --add Interior/Panel/Instruments/pump/pump.ac@-1.620,-0.172,0.532 \
+        --add Interior/Panel/Instruments/divers/divers.ac@-1.620,-0.060,0.555 \
+        --add Interior/Seat/seat.ac@-1.080,0,0.070 \
         --propeller '^spadvii/(helice|bol)$' --hub=-2.941,0,0.127 \
-        --drop '^spadvii/(propblur|propdisc)$' --drop '^interior/(?!(interieur|planchet)$)'
+        --drop '^spadvii/(propblur|propdisc)$'
 
-Left out: the propeller blur and disc (propblur, propdisc); the windscreen glass (vitres, HDRvitres,
-of a transparent material); the rest of the interior (its frame, the windscreen's inner rim, the
-instrument panel and the seat); the pilot, from Bertrand Augras's X-Plane pilots, which has no
-stated licence; and the effects. Nothing is decimated.
+Left out: the propeller blur and disc (propblur, propdisc); the glass of the windscreen, inside and
+out, and of the altimeter and the turn indicator (vitres, HDRvitres, intvitres, HDRintvitres, vitre,
+of a transparent material); the pilot, from Bertrand Augras's X-Plane pilots, which has no stated
+licence; and the effects. Nothing is decimated.
 
 texture.png and interior.png are Models/texture.png and Models/Interior/interior.png (r19336),
 upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its upscayl-standard-4x model, 4x,
@@ -30,6 +41,13 @@ material is four RGBA8 layers at its diffuse's size). Each was padded by wrappin
 cropped after, so that its edges match as the GPU samples them. The model suits painted textures: it
 keeps the roundels' and the insignia's edges crisp without inking outlines around them, as
 digital-art-4x does, or speckling flat fabric, as remacri-4x and ultrasharp-4x do.
+
+panel.png, seat.png, alt.png, turn.png, fuelselector.png, pump.png and divers.png are the cockpit's,
+from Models/Interior (panel.png and the instruments' r997, seat.png r19336). They are upscaled the
+same way, 4x by upscayl-standard-4x, which keeps the dials' and the brass placards' lettering crisp
+and smooths the blocky source wood: seat.png and alt.png from 512 to 2048 px, fuelselector.png,
+pump.png and divers.png from 256 to 1024, and panel.png from 128 to 512. turn.png, two flat colours,
+is kept at its 512 px.
 
 texture_norm.png and interior_norm.png are tangent-space normal maps, made at 4096 px and averaged
 down to the size of their diffuse maps, in Quetoo's convention: red along +u, green down the image
@@ -49,5 +67,10 @@ texture.png it is confined to the texels that faces use:
   ribs. Their slopes were taken on the model as first converted, decimated, and projected on each
   face's own tangent frame; where decimation had shifted the UVs, a tape may jog slightly on the
   full model.
+
+panel_norm.png and seat_norm.png are the wood's own grain, the diffuse's luminance less a guided
+blur of itself at radii of 2 and 6 px on the panel and 3 and 8 px on the seat, over the whole
+texture, at their diffuse maps' sizes; their materials are rough too. The dials and the placards,
+whose lettering would emboss, have none.
 
 These derivatives stay under the GPL, version 2, as their sources are.

@@ -5,47 +5,60 @@ Also packaged as https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Caudro
 
 caudron-g4.obj, 61,834 triangles, is Models/g4.ac (r8328), with the nacelle's interior from
 Models/Interior/interior.ac (r8328), its two seats from Models/Interior/Seat/seat.ac (r8329) placed
-as Interior/Seat/all-seats.xml places them, and the engines from Models/Engine/rhone.ac (r4540)
-placed as Engine/all-engines.xml places them. The pilot flies from the rear seat, as FlightGear's
-cockpit view does, and the observer sits in front. propeller-left.obj, 13,391 triangles, is the left
-propeller and its hub (heliceG, bolG) with the left engine (moteurlow), which turns with them, as a
-rotary does; propeller-right.obj, 13,391 triangles, is the right one (heliceD, bolD, moteurlow).
-Each has its hub at its origin. In caudron-g4.obj's coordinates (x toward the nose, y toward the
-left wing, z up, in metres) the hubs are at 3.552 1.562 0.269 (left) and 3.552 -1.562 0.269 (right),
-and both propellers spin about x, the same way. The whole aircraft measures 7.23 m long, 17.00 m in
-span and 3.18 m high, with a blade upright.
+as Interior/Seat/all-seats.xml places them, and the engines placed as Engine/all-engines.xml places
+them. The pilot flies from the rear seat, as FlightGear's cockpit view does, and the observer sits
+in front. propeller-left.obj, 183,347 triangles, is the left propeller and its hub (heliceG, bolG)
+with the left engine, which turns with them, as a rotary does and as g4.xml spins them
+(HeliceCompleteGauche): the engine's crankcase (bloc of Models/Engine/rhone.ac, r4540) and its nine
+cylinder blocks (Models/Engine/blocpiston.ac, r4540), as Engine/engine.xml (r8328) places them, each
+rolled 40 degrees from the last. propeller-right.obj, 183,347 triangles, is the right one (heliceD,
+bolD and the right engine). Each has its hub at its origin. In caudron-g4.obj's coordinates (x
+toward the nose, y toward the left wing, z up, in metres) the hubs are at 3.552 1.562 0.269 (left)
+and 3.552 -1.562 0.269 (right), and both propellers spin about x, the same way. The whole aircraft
+measures 7.23 m long, 17.00 m in span and 3.18 m high, with a blade upright.
 
 ac2obj.py leaves out transparent materials, and g4.ac's fabric is of one, "Tissus", whose trans of
-0.01 leaves it opaque in effect, so the fabric is converted from a copy of g4.ac with that trans
-set to 0, beside a copy of its texture. ac2obj.py writes one propeller, so it runs three times, with
-the same rules and both propellers kept, which gives each run the same origin: once for the
-airframe, with both propellers out of it, and once for each propeller. All were converted with
-scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in Aircraft/Caudron-G4/Models
-with Q the quetoo-data checkout:
+0.01 leaves it opaque in effect, so the fabric is converted from a copy of g4.ac with that trans set
+to 0, beside a copy of its texture. ac2obj.py places an added file by translation only, so the nine
+cylinder blocks, which engine.xml rolls 0 to 320 degrees about the engine's axis, are copies of
+blocpiston.ac rolled so by acturn.py, a scratch tool beside ac2obj.py that is not in the repository:
+each of its vertices turned about x by that angle, in FlightGear's frame. ac2obj.py writes one
+propeller, so it runs three times, with the same rules and both propellers kept, which gives each
+run the same origin: once for the airframe, with both propellers out of it, and once for each
+propeller. All were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
+Aircraft/Caudron-G4/Models with Q the quetoo-data checkout:
 
-    mkdir opaque && cp texture.png opaque/
+    mkdir opaque blocs && cp texture.png opaque/
     sed 's/^\(MATERIAL "Tissus" .* trans \)0\.01$/\10/' g4.ac > opaque/g4.ac
+    for a in 000 040 080 120 160 200 240 280 320; do
+        acturn.py Engine/blocpiston.ac blocs/bloc$a.ac --roll $a
+    done
+    blocs() {
+        for a in 000 040 080 120 160 200 240 280 320; do echo --add blocs/bloc$a.ac@$1; done
+    }
     convert() { # $1 the propeller's objects, $2 its hub, $3 the out dir
         python3 $Q/scripts/aces/ac2obj.py opaque/g4.ac $3 caudron-g4 \
             --add Interior/interior.ac@0,0,0 \
             --add Interior/Seat/seat.ac@-1.390,0,0.130 --add Interior/Seat/seat.ac@-2.290,0,0.130 \
             --add Engine/rhone.ac@-3.30156,-1.562,0.231 --add Engine/rhone.ac@-3.30156,1.562,0.231 \
+            $(blocs -3.30156,-1.562,0.231) $(blocs -3.30156,1.562,0.231) \
             --propeller "$1" --hub=$2 \
-            --drop '^g4/(freins|aileH|aileB)$' --drop '^rhone[^/]*/bloc$' \
+            --drop '^g4/(freins|aileH|aileB)$' --drop '^rhone[^/]*/moteurlow$'
     }
-    convert '^(g4/(heliceG|bolG|heliceD|bolD)|rhone[^/]*/moteurlow)$' -3.550,0,0.231 airframe
-    convert '^(g4/(heliceG|bolG)|rhone/moteurlow)$' -3.550,-1.562,0.231 left
-    convert '^(g4/(heliceD|bolD)|rhone#2/moteurlow)$' -3.550,1.562,0.231 right
+    L='g4/(heliceG|bolG)|rhone/bloc|bloc[0-9]{3}'
+    R='g4/(heliceD|bolD)|rhone#2/bloc|bloc[0-9]{3}#2'
+    convert "^($L|$R)(/|\$)" -3.550,0,0.231 airframe
+    convert "^($L)(/|\$)" -3.550,-1.562,0.231 left
+    convert "^($R)(/|\$)" -3.550,1.562,0.231 right
 
 caudron-g4.obj and the textures are airframe's; propeller-left.obj and propeller-right.obj are the
 propeller.obj of left and of right.
 
 Left out: the wings' internal ribs and spars (aileH, aileB, 6510 triangles), hidden under the opaque
 fabric; the windows, the propeller discs and blur, all of a transparent material; the chocks
-(freins); each engine's detailed block (bloc) and its nine cylinders (Engine/blocpiston.ac), which
-engine.xml places by rotation, which ac2obj.py does not convert, so the engine's own low-detail
-model, moteurlow, stands in; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated
-licence; and the effects. The model has no guns. Nothing is decimated.
+(freins); each engine's low-detail twin, moteurlow, which FlightGear draws only beyond the detailed
+range, in place of the nine cylinder blocks; the pilot, from Bertrand Augras's X-Plane pilots, which
+has no stated licence; and the effects. The model has no guns. Nothing is decimated.
 
 texture.png (r8328, 2048 px) is kept as it is: 2048 px is the most an aircraft texture takes in
 video memory (a material is four RGBA8 layers at its diffuse's size). The zip's copy is only

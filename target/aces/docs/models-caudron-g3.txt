@@ -8,14 +8,16 @@ caudron-g3.obj, 58,160 triangles, is Models/g3.ac (r9774) with its sub-models pl
 Interior/interior.xml, Panel/all-panels.xml, Panel/panel.xml and Seat/all-seats.xml place them: the
 nacelle's lining (Interior/interior.ac, r9774), the instrument panel (Interior/Panel/panel.ac,
 r9775) with its altimeter, airspeed indicator and tachometer (Panel/Instruments/*, r9777), and the
-two seats (Interior/Seat/seat.ac, r9775). propeller.obj, 13,388 triangles, is the propeller and
-spinner of g3.ac (helice and bol) and the low-detail Le Rhone 9C of Engine/rhone.ac (moteurlow,
-r4536), which turns with them, as a rotary engine does and as g3.xml spins it; its hub is at the
-origin. In caudron-g3.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres)
-the hub is at 3.318 0.000 0.269, and the propeller spins about x. The whole aircraft measures 6.74 m
-long, 13.08 m in span and 3.18 m high, with a blade upright.
+two seats (Interior/Seat/seat.ac, r9775). propeller.obj, 183,344 triangles, is the propeller and
+spinner of g3.ac (helice and bol) and the high-detail Le Rhone 9C, Engine/rhone.ac's crankcase
+(bloc, r4536) with its nine cylinder blocks (Engine/blocpiston.ac, r4536), which turn with them, as
+a rotary engine does and as g3.xml spins it; its hub is at the origin. In caudron-g3.obj's
+coordinates (x toward the nose, y toward the left wing, z up, in metres) the hub is at 3.318 0.000
+0.269, and the propeller spins about x. The whole aircraft measures 6.74 m long, 13.08 m in span and
+3.18 m high, with a blade upright.
 
-ac2obj.py read prepared copies of four of the files, in a directory W at the same relative paths:
+ac2obj.py read prepared copies of four of the files, in a directory W at the same relative paths,
+and nine turned copies of a fifth:
 
 - g3.ac, with its "Tissus" material, the fabric of the wings, the ailerons and the tail, made
   opaque (trans 0): it is translucent by 0.01, and ac2obj.py leaves out every surface of a
@@ -24,6 +26,9 @@ ac2obj.py read prepared copies of four of the files, in a directory W at the sam
   heading of its <offsets> in panel.xml (20, -20 and -90 degrees, from aft toward the right), which
   --add cannot do: it toes the two dials in and faces the tachometer inboard. Each is placed at
   panel.xml's offset added to all-panels.xml's.
+- Engine/blocpiston.ac, the cylinder block, rolled about x by 0, 40, 80 ... 320 degrees into
+  bloc1.ac to bloc9.ac, as engine.xml places it nine times (Bloc1 to Bloc9), which --add cannot do
+  either. Each is placed at the engine's offset in Engine/all-engines.xml, as rhone.ac is.
 
 Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
 Aircraft/Caudron-G3/Models with Q the quetoo-data checkout:
@@ -37,17 +42,21 @@ Aircraft/Caudron-G3/Models with Q the quetoo-data checkout:
         --add $W/Interior/Panel/Instruments/tach/tach.ac@-1.82572,0.368,0.38889 \
         --add Interior/Seat/seat.ac@-0.839,0,0.119 --add Interior/Seat/seat.ac@-1.639,0,0.119 \
         --add Engine/rhone.ac@-3.02391,0,0.23041 \
-        --propeller '^(g3/(helice|bol)|rhone/moteurlow)$' --hub=-3.281,0,0.231 \
+        --add $W/bloc1.ac@-3.02391,0,0.23041 --add $W/bloc2.ac@-3.02391,0,0.23041 \
+        --add $W/bloc3.ac@-3.02391,0,0.23041 --add $W/bloc4.ac@-3.02391,0,0.23041 \
+        --add $W/bloc5.ac@-3.02391,0,0.23041 --add $W/bloc6.ac@-3.02391,0,0.23041 \
+        --add $W/bloc7.ac@-3.02391,0,0.23041 --add $W/bloc8.ac@-3.02391,0,0.23041 \
+        --add $W/bloc9.ac@-3.02391,0,0.23041 \
+        --propeller '^(g3/(helice|bol)|rhone/bloc|bloc[1-9](/.*)?)$' --hub=-3.281,0,0.231 \
         --drop '^g3/(propblur|propdisc|freins|vitres|HDRvitres|aileH|aileB)$' \
-        --drop '^rhone/bloc$'
+        --drop '^rhone/moteurlow$'
 
 Left out: the propeller blur and disc (propblur, propdisc); the windscreen glass (vitres, HDRvitres,
 intvitres, HDRintvitres and the dials' glass, of a transparent material); the wheel chocks (freins);
 the wings' ribs and spars (aileH, aileB, 5718 triangles), hidden inside their fabric once it is
-opaque; the engine's crankcase and its nine cylinders, which engine.xml places turned by roll (bloc
-and Engine/blocpiston.ac), for its single low-detail model; the pilot, from Bertrand Augras's
-X-Plane pilots, which has no stated licence; VonS's livery, for the default one; and the effects.
-Nothing is decimated.
+opaque; the engine's low-detail model (moteurlow, 10,072 triangles), the far twin that engine.xml
+shows in place of the nine cylinder blocks; the pilot, from Bertrand Augras's X-Plane pilots, which
+has no stated licence; VonS's livery, for the default one; and the effects. Nothing is decimated.
 
 texture.png, Models/texture.png (r9774), is unchanged at 2048 px, the most an aircraft texture
 takes in video memory (a material is four RGBA8 layers at its diffuse's size). The cockpit's

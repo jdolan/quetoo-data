@@ -3,18 +3,21 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Albatros-B
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Albatros-BII, revision 21878
 Its release, as converted: https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Albatros-BII.zip
 
-albatros.obj, 60,107 triangles, is Models/albatrosbII.ac (r8325), with its sub-models placed as
+albatros.obj, 64,107 triangles, is Models/albatrosbII.ac (r8325), with its sub-models placed as
 Models/albatrosbII.xml and Models/Interior/*.xml place them: the cockpits' walls, coaming and floor
 from Interior/interior.ac (r8325), the instrument panel, Interior/Panel/panel.ac (r6778), with its
-altimeter, airspeed indicator, tachometer and turn indicator (Instruments/*/*.ac, r8325) and its
-three fuel and pressure taps (r3), and a seat in each cockpit, Interior/Seat/seat.ac (r8326).
-propeller.obj, 1374 triangles, is the propeller and spinner of albatrosbII.ac (helice and bol), its
-hub at the origin. In albatros.obj's coordinates (x toward the nose, y toward the left wing, z up,
-in metres) the hub is at 3.745 0.000 0.213, and the propeller spins about x. The whole aircraft
-measures 7.65 m long, 12.76 m in span and 3.09 m high, with a blade upright.
+altimeter, airspeed indicator, tachometer, turn indicator and compass (Instruments/*/*.ac, r8325)
+and its three fuel and pressure taps (r3), and a seat in each cockpit, Interior/Seat/seat.ac
+(r8326). propeller.obj, 1374 triangles, is the propeller and spinner of albatrosbII.ac (helice and
+bol), its hub at the origin. In albatros.obj's coordinates (x toward the nose, y toward the left
+wing, z up, in metres) the hub is at 3.745 0.000 0.213, and the propeller spins about x. The whole
+aircraft measures 7.65 m long, 12.76 m in span and 3.09 m high, with a blade upright.
 
-Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/Albatros-BII/Models with Q the quetoo-data checkout, and I its Interior/Panel/Instruments:
+Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
+Aircraft/Albatros-BII/Models with Q the quetoo-data checkout, I its Interior/Panel/Instruments, and
+C a copy of $I/compass/compass.ac turned 30 degrees in pitch about its origin, nose up, as panel.xml
+places it (each object's location baked into its vertices), since ac2obj.py places an added file
+only by translation:
 
     python3 $Q/scripts/aces/ac2obj.py albatrosbII.ac \
         $Q/target/aces/models/aircraft/albatros albatros \
@@ -25,16 +28,17 @@ Aircraft/Albatros-BII/Models with Q the quetoo-data checkout, and I its Interior
         --add $I/fuelselector/fuelselector.ac@-2.30201,0.330,0.31970 \
         --add $I/pump/pump.ac@-2.30201,0.370,0.41970 \
         --add Interior/Seat/seat.ac@-1.830,0,0.053 --add Interior/Seat/seat.ac@-0.630,0,0.053 \
+        --add $C/compass.ac@-2.24201,-0.275,0.14970 \
         --propeller '^albatrosbII/(helice|bol)$' --hub=-3.75892,0,0.20461 \
         --drop '^albatrosbII/(propblur|propdisc|vitres|HDRvitres)$' \
         --drop '^interior/(intvitres|HDRintvitres)$' \
-        --drop '/(vitre|visses)$' --drop '^turn/ball$'
+        --drop '/vitre$'
 
 Left out: the propeller blur and disc (propblur, propdisc); the glass of the windscreen, inside and
-out, and of the instruments (vitres, HDRvitres, intvitres, HDRintvitres, vitre); the tachometer's
-screws and the turn indicator's ball; the compass, which the panel pitches 30 degrees, a rotation
-ac2obj.py does not apply to a sub-model; the pilot, from Bertrand Augras's X-Plane pilots, which has
-no stated licence; and the effects. Nothing is decimated.
+out, and of the instruments (vitres, HDRvitres, intvitres, HDRintvitres, vitre), all of a
+transparent material; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence;
+and the effects. The tachometer's screws (visses, 966 triangles) are kept, and the turn indicator's
+ball (480), which FlightGear rolls by the slip, is at its rest pose, centred. Nothing is decimated.
 
 The model seats its pilot in the front cockpit, before the instrument panel, where its cockpit view
 (Systems/views.xml) and its pilot figure are: model.cfg's eye is there, 0.18 m ahead of the
@@ -44,17 +48,18 @@ texture.png is Models/texture.png (r8325), 2048 px, kept as it is: it is already
 an aircraft texture takes in video memory (a material is four RGBA8 layers at its diffuse's size).
 The others are upscaled 4x by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its
 upscayl-standard-4x model and test-time augmentation (-x), each padded by wrapping before and
-cropped after so that its edges match as the GPU samples them: interior.png (r8325) and alt.png
-from 512 to 2048 px; asi.png, tach.png, divers.png, fuelselector.png, pump.png and seat.png (r8326)
-from 256 to 1024; panel.png (r997) from 128 to 512. The standard model turns the blocky wood of
-interior.png into grain, where ultramix-balanced-4x keeps the blocks, and keeps the dials' and the
-placards' lettering crisp. turn.png, two flat colours, is kept as it is.
+cropped after so that its edges match as the GPU samples them: interior.png (r8325) and alt.png from
+512 to 2048 px; asi.png, tach.png, divers.png, fuelselector.png, pump.png and seat.png (r8326) from
+256 to 1024, and compass.png (r997), the compass's leather, brass and wood and its card, from 256 to
+1024; panel.png (r997) from 128 to 512. The standard model turns the blocky wood of interior.png
+into grain, where ultramix-balanced-4x keeps the blocks, and keeps the dials' and the placards'
+lettering crisp. turn.png, two flat colours, is kept as it is.
 
-texture_norm.png, interior_norm.png, panel_norm.png and seat_norm.png are tangent-space normal maps,
-the size of their diffuse maps, in Quetoo's convention: red along +u, green down the image (Quetoo's
-OBJ loader negates v), and no heightmap in alpha, which meshes do not use. Their materials are rough
-(roughness 1) so that the normal maps apply. The dials, the brass placards, whose lettering must not
-emboss, and turn.png have none.
+texture_norm.png, interior_norm.png, panel_norm.png, seat_norm.png and compass_norm.png are
+tangent-space normal maps, the size of their diffuse maps, in Quetoo's convention: red along +u,
+green down the image (Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do not
+use. Their materials are rough (roughness 1) so that the normal maps apply. The dials, the brass
+placards, whose lettering must not emboss, and turn.png have none.
 
 - texture_norm.png is made at 4096 px, from texture.png doubled by Lanczos, and averaged down to
   2048, confined to the texels that faces use. Its fine detail is the diffuse's luminance less a
@@ -69,5 +74,7 @@ emboss, and turn.png have none.
   full model.
 - interior_norm.png, panel_norm.png and seat_norm.png are the wood's grain, the diffuse's luminance
   less a guided blur of itself at radii of 3 and 8 px.
+- compass_norm.png is the same for the compass's leather, brass and wood; its card, the texture's
+  bottom right quarter, is left flat, as the other dials are.
 
 These derivatives stay under the GPL, version 2, as their sources are.

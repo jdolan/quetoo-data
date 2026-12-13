@@ -5,54 +5,64 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Fokker-E
 revision 21878, as packaged at
 https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Fokker-Eindecker-EIII.zip
 
-fokker-e3.obj, 25,362 triangles, is Models/eiii.ac (r8232) with its sub-models placed as
+fokker-e3.obj, 24,518 triangles, is Models/eiii.ac (r8232) with its sub-models placed as
 Models/eiii.xml and Models/Interior/interior.xml place them: the cockpit's walls, floor, bracing,
 seat and stick from Models/Interior/interior.ac (r8232); the instrument panel, Panel/panel.ac (r3),
 with its turn indicator, altimeter, airspeed indicator and tachometer (Instruments/turn, alt, asi
-and rpm, r3 and r8232); and the low-detail Oberursel U.I rotary, Models/Engine/Oberursel-UI.ac (r3),
-in the cowling. propeller.obj, 368 triangles, is the propeller of eiii.ac (helice), its hub at the
-origin. In fokker-e3.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres)
-the hub is at 3.504 0.000 0.141, and the propeller spins about x. The whole aircraft measures 7.17 m
-long, 9.45 m in span and 2.68 m high, level, with a blade upright (2.38 m without the propeller).
+and rpm, r3 and r8232) and its compass (Instruments/compass, r3). propeller.obj, 74,064 triangles,
+is the propeller of eiii.ac (helice) with the Oberursel U.I rotary, which FlightGear spins with it
+(Engine/engine.xml, r15697): the engine's high-detail crankcase and nose cap
+(Models/Engine/Oberursel-UI.ac, r3) and its nine cylinder blocks (Engine/blocpiston.ac, r3), its hub
+at the origin. In fokker-e3.obj's coordinates (x toward the nose, y toward the left wing, z up, in
+metres) the hub is at 3.504 0.000 0.141, and the propeller spins about x. The whole aircraft
+measures 7.17 m long, 9.45 m in span and 2.68 m high, level, with a blade upright (2.38 m without
+the propeller).
 
-Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
-Aircraft/Fokker-Eindecker-EIII/Models with Q the quetoo-data checkout:
+ac2obj.py only translates the files it adds, so two kinds were first written turned, by acturn.py (a
+turned copy of each, its objects' locations baked in, turned in FlightGear's frame), into a
+directory P: the nine cylinder blocks, Engine/blocpiston.ac rolled 0, 40, ..., 320 degrees about x,
+as engine.xml places Bloc1 to Bloc9, as P/bloc0.ac to P/bloc320.ac; and the compass,
+Interior/Panel/Instruments/compass/compass.ac turned 30 degrees in pitch and -50 in heading, as
+panel.xml turns it, as P/compass.ac. All were then converted with scripts/aces/ac2obj.py (Python
+3.12, with pillow), run in Aircraft/Fokker-Eindecker-EIII/Models with Q the quetoo-data checkout:
 
-    I=Interior/Panel/Instruments
+    I=Interior/Panel/Instruments E=-3.218,0,0.281
     python3 $Q/scripts/aces/ac2obj.py eiii.ac $Q/target/aces/models/aircraft/fokker-e3 fokker-e3 \
         --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-2.073,0.060,0.673 \
         --add $I/turn/turn.ac@-2.132,0.000,0.743 --add $I/alt/alt.ac@-2.128,-0.103,0.708 \
         --add $I/asi/asi.ac@-2.118,0.107,0.708 --add $I/rpm/tach.ac@-2.138,0.000,0.609 \
-        --add Engine/Oberursel-UI.ac@-3.218,0,0.281 \
-        --propeller '^eiii/helice$' --hub=-3.506,0,0.281 \
+        --add P/compass.ac@-2.025,0.179,0.643 --add Engine/Oberursel-UI.ac@$E \
+        --add P/bloc0.ac@$E --add P/bloc40.ac@$E --add P/bloc80.ac@$E --add P/bloc120.ac@$E \
+        --add P/bloc160.ac@$E --add P/bloc200.ac@$E --add P/bloc240.ac@$E \
+        --add P/bloc280.ac@$E --add P/bloc320.ac@$E \
+        --propeller '^(eiii/helice|Oberursel-UI/(moteur|bol)|bloc[0-9]+/piston)$' \
+        --hub=-3.506,0,0.281 \
         --drop '^eiii/(propblur|propdisc|vitres|HDRvitres)$' \
         --drop '^interior/(intvitres|HDRintvitres)$' \
-        --drop '/(vitre|visses)$' --drop '^Oberursel-UI/moteur$'
+        --drop '/vitre$' --drop '^Oberursel-UI/moteurlow$'
 
 The instruments' offsets are the panel's, in Interior/Panel/all-panels.xml, plus their own, in
-Interior/Panel/panel.xml. Left out: the propeller blur and disc (propblur, propdisc); the windscreen
-glass, outside and in (vitres, HDRvitres, intvitres, HDRintvitres, of a transparent material) and
-the instruments' glass (vitre); the tachometer's screws (visses, 966 triangles); the compass, which
-panel.xml turns 30 degrees in pitch and -50 in heading, as ac2obj.py does not; the engine's
-high-detail crankcase and cylinders (moteur, and blocpiston.ac, which engine.xml rolls into place
-nine times), in favour of its low-detail whole (moteurlow), which stays still; the pilot, from
-Bertrand Augras's X-Plane pilots, which has no stated licence; and the effects. Nothing is
-decimated.
+Interior/Panel/panel.xml; the engine's is in Engine/all-engines.xml, on the propeller's axis. Left
+out: the propeller blur and disc (propblur, propdisc); the windscreen glass, outside and in (vitres,
+HDRvitres, intvitres, HDRintvitres), and the instruments' glass (vitre), all of a transparent
+material; the engine's low-detail whole (moteurlow), which FlightGear shows in place of the
+high-detail engine from afar; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated
+licence; and the effects. Nothing is decimated.
 
 The wing warps for roll: eiii.xml turns the wing's trailing panels, ailesG1 to 3 on the left and
 ailesD1 to 3 on the right, about diagonal axes. They are written into fokker-e3.obj with the rest
 of the wing, by material, as ac2obj.py writes every object.
 
-texture.png is Models/texture.png (r8232), unchanged: at 2048 px it is already the most an
-aircraft texture takes in video memory (a material is four RGBA8 layers at its diffuse's size).
-The others are upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn), with test-time
-augmentation (-x), each padded by wrapping before and cropped after so that its edges match as the
-GPU samples them: Interior/interior.png (r8232) from 512 to 2048 px, the altimeter's and turn
-indicator's faces (alt.png, turn.png) from 512 to 2048, and the airspeed indicator's and
-tachometer's (asi.png, tach.png) from 256 to 1024, by the upscayl-standard-4x model, which keeps
-painted lines and dial figures crisp without inking or speckling them; and the photographic
-panel.png and oberursel-ui.png (Models/Engine/Oberursel-UI.png, r997) from 256 to 1024, by
-ultramix-balanced-4x, which keeps their grain where the standard model smooths it away. The
+texture.png is Models/texture.png (r8232), unchanged: at 2048 px it is already the most an aircraft
+texture takes in video memory (a material is four RGBA8 layers at its diffuse's size). The others
+are upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn), with test-time augmentation (-x),
+each padded by wrapping before and cropped after so that its edges match as the GPU samples them:
+Interior/interior.png (r8232) from 512 to 2048 px, the altimeter's and turn indicator's faces
+(alt.png, turn.png) from 512 to 2048, and the airspeed indicator's and tachometer's (asi.png,
+tach.png), and the compass's (compass.png, r997), from 256 to 1024, by the upscayl-standard-4x
+model, which keeps painted lines and dial figures crisp without inking or speckling them; and the
+photographic panel.png and oberursel-ui.png (Models/Engine/Oberursel-UI.png, r997) from 256 to 1024,
+by ultramix-balanced-4x, which keeps their grain where the standard model smooths it away. The
 tachometer's small print, illegible at 256 px, stays so.
 
 texture_norm.png, interior_norm.png and panel_norm.png are tangent-space normal maps, the size of
@@ -74,6 +84,6 @@ interior.png it is confined to the texels that faces use:
   projected on each face's own tangent frame; where decimation had shifted the UVs, a tape may jog
   slightly on the full model.
 
-The dials, the engine and the glassless instrument cases have no normal map.
+The dials, the compass, the engine and the glassless instrument cases have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.

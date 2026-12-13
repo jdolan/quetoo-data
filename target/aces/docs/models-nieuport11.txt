@@ -3,19 +3,26 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Nieuport-1
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Nieuport-11, revision 21878,
 as packaged at https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Nieuport-11.zip
 
-nieuport11.obj, 14,030 triangles, is Models/nieuport11.ac (r21681) with its sub-models placed as
+nieuport11.obj, 14,531 triangles, is Models/nieuport11.ac (r21681) with its sub-models placed as
 Models/nieuport11.xml (r21681) and its children place them: the cockpit's walls, floor, frame and
 gun sight from Models/Interior/interior.ac (r21681); the instrument panel, Panel/panel.ac (r4816),
-with its airspeed, fuel and turn indicators (Instruments/asi, fuel and turn, r4817). It carries the
-Lewis gun on the upper wing's centre section (gun, in nieuport11.ac). propeller.obj, 4232 triangles,
-is the propeller of nieuport11.ac (helice) and the low-detail Le Rhône rotary of
-Models/Engine/rhone9C.ac (moteurlow, r3), which FlightGear spins with it about the same axis, its
-hub at the origin. In nieuport11.obj's coordinates (x toward the nose, y toward the left wing, z up,
-in metres) the hub is at 2.842 0.000 0.077, and the propeller spins about x, clockwise seen from the
+with its airspeed, fuel and turn indicators (Instruments/asi, fuel and turn, r4817) and its
+altimeter (Instruments/alt, r4816). It carries the Lewis gun on the upper wing's centre section
+(gun, in nieuport11.ac). propeller.obj, 74,096 triangles, is the propeller of nieuport11.ac (helice)
+and the detailed Le Rhône rotary, which FlightGear spins with it about the same axis:
+Models/Engine/rhone9C.ac's crankcase and spinner (moteur.001 and bol, r3), and its nine cylinder
+blocks, Models/Engine/blocpiston.ac (r3) rolled as Engine/engine.xml (r7240) rolls them; its hub at
+the origin. In nieuport11.obj's coordinates (x toward the nose, y toward the left wing, z up, in
+metres) the hub is at 2.842 0.000 0.077, and the propeller spins about x, clockwise seen from the
 cockpit. The whole aircraft measures 5.80 m long, 7.54 m in span and 2.58 m high, level (5.67 m long
 without the propeller).
 
-Both were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
+ac2obj.py only translates the files it adds, so the altimeter and the cylinder blocks come from
+turned copies, in a directory W, with FlightGear's rotation baked into their vertices: alt.ac,
+Interior/Panel/Instruments/alt/alt.ac turned -20 degrees in heading, as Panel/panel.xml turns it,
+which toes it in toward the pilot; and bloc0.ac to bloc8.ac, Engine/blocpiston.ac rolled 0, 40 ...
+320 degrees about x, as engine.xml rolls Bloc1 to Bloc9 about the engine's origin. Both OBJs were
+then converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
 Aircraft/Nieuport-11/Models with Q the quetoo-data checkout:
 
     python3 $Q/scripts/aces/ac2obj.py nieuport11.ac $Q/target/aces/models/aircraft/nieuport11 \
@@ -24,29 +31,37 @@ Aircraft/Nieuport-11/Models with Q the quetoo-data checkout:
         --add Interior/Panel/Instruments/asi/asi.ac@-1.481,0.180,0.483 \
         --add Interior/Panel/Instruments/fuel/fuel.ac@-1.480,-0.090,0.513 \
         --add Interior/Panel/Instruments/turn/turn.ac@-1.480,0,0.503 \
+        --add $W/alt.ac@-1.460,0.240,0.393 \
         --add Engine/rhone9C.ac@-2.659,0,0.087 \
-        --propeller '^(nieuport11/helice|rhone9C/moteurlow)$' --hub=-2.845,0,0.087 \
+        --add $W/bloc0.ac@-2.659,0,0.087 --add $W/bloc1.ac@-2.659,0,0.087 \
+        --add $W/bloc2.ac@-2.659,0,0.087 --add $W/bloc3.ac@-2.659,0,0.087 \
+        --add $W/bloc4.ac@-2.659,0,0.087 --add $W/bloc5.ac@-2.659,0,0.087 \
+        --add $W/bloc6.ac@-2.659,0,0.087 --add $W/bloc7.ac@-2.659,0,0.087 \
+        --add $W/bloc8.ac@-2.659,0,0.087 \
+        --propeller '^(nieuport11/helice|rhone9C/(moteur\.001|bol)|bloc[0-8]/bloc)$' \
+        --hub=-2.845,0,0.087 \
         --drop '^nieuport11/(HDRvitres|vitres|propblur|propdisc|freins)$' \
-        --drop '^interior/(HDRintvitres|intvitres)$' --drop '^rhone9C/(moteur\.001|bol)$'
+        --drop '^interior/(HDRintvitres|intvitres)$' --drop '^rhone9C/moteurlow$'
 
-The instruments' places are the panel's offset plus their own, from Panel/panel.xml.
+The instruments' places are the panel's offset plus their own, from Panel/panel.xml. The cylinder
+blocks sit at the engine's offset, from Engine/all-engines.xml, and the engine's origin lies on the
+propeller's axis.
 
 Left out: the propeller blur and disc (propblur, propdisc); the windscreen glass, outside and in
 (vitres, HDRvitres, intvitres, HDRintvitres, of a transparent material); the chocks (freins); the
-detailed engine (moteur and bol of rhone9C.ac, and the nine cylinder blocks of blocpiston.ac, which
-engine.xml places by rolling each 40 degrees, a rotation ac2obj.py does not apply), for the
-low-detail one beside it; the altimeter, which panel.xml turns 20 degrees in heading, for the same
-reason; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence; and the
-effects. Nothing is decimated.
+low-detail engine (moteurlow), which FlightGear draws in place of the detailed one only from afar;
+the altimeter's glass (vitre, of a transparent material); the pilot, from Bertrand Augras's X-Plane
+pilots, which has no stated licence; and the effects. Nothing is decimated.
 
 The textures are Models/texture.png (r21681), the default livery; Models/Interior/interior.png
-(r21681) and Panel/panel.png (r997); the instruments' asi.png, fuel.png and turn.png (r4817); and
-Models/Engine/rhone9C.png (r997). texture.png, already 2048 px, the most an aircraft texture takes
-in video memory, is kept as it is. The others are upscaled 4x by Upscayl 2.15's upscayl-bin
-(Real-ESRGAN on ncnn), with test-time augmentation (-x), padded by wrapping before and cropped
-after: the dials (asi.png and turn.png from 512 to 2048 px, fuel.png from 256 to 1024) by the
-upscayl-standard-4x model, which keeps their lettering crisp, and the photographic interior.png,
-panel.png and rhone9c.png (256 to 1024) by ultramix-balanced-4x, which keeps their grain.
+(r21681) and Panel/panel.png (r997); the instruments' asi.png, fuel.png and turn.png (r4817) and
+alt.png (r4816); and Models/Engine/rhone9C.png (r997). texture.png, already 2048 px, the most an
+aircraft texture takes in video memory, is kept as it is. The others are upscaled 4x by Upscayl
+2.15's upscayl-bin (Real-ESRGAN on ncnn), with test-time augmentation (-x), padded by wrapping
+before and cropped after: the dials (asi.png, turn.png and alt.png from 512 to 2048 px, fuel.png
+from 256 to 1024) by the upscayl-standard-4x model, which keeps their lettering crisp, and the
+photographic interior.png, panel.png and rhone9c.png (256 to 1024) by ultramix-balanced-4x, which
+keeps their grain.
 
 texture_norm.png, interior_norm.png and panel_norm.png are tangent-space normal maps, the size of
 their diffuse maps, in Quetoo's convention: red along +u, green down the image (Quetoo's OBJ loader
