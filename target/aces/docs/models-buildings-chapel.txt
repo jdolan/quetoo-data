@@ -1,0 +1,19 @@
+Church, by yd, from OpenGameArt:
+https://opengameart.org/content/church
+
+The mesh, 1,286 triangles with its foundations, is Church2.blend, read with assimp: the church, the
+stone wall beside it, the bell and its bar, without the ground plane. It is turned to face +X with
+the gable that carries the bell, and scaled by 2.4 to metres. It stands on z = 0, its footprint
+centred on the origin. Each wall that meets the ground is carried 0.75 m below it by a skirt that
+repeats the texels just above its foot, so that it does not float on sloping ground. Normals are
+faceted across edges sharper than 40 degrees and smooth within them.
+
+skin.png is the 1024 x 1024 image packed in Church2.blend, resized to 512 x 512, without its alpha
+channel. 75 triangles of the back gable, whose texture coordinates fall on empty, transparent parts
+of that image, take stone.png instead, projected along their axes at 2.4 m to the tile. stone.png is
+the image's quarter of stone blocks, 512 x 512 from (0, 512). The bell and its bar have no texture
+coordinates, and take one texel each of skin.png: the door's brown and black. The stone wall's own
+texture, wall1.png, lies outside the .blend and was not published, so the wall takes stone.png too.
+The page says that the textures are CC0.
+
+It measures 7.7 m by 14.8 m and stands 9.1 m high.
