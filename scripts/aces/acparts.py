@@ -265,11 +265,11 @@ def write_obj(path, source, faces, comment):
         body.append('usemtl ' + mat)
         for corners in groups[mat]:
             ids = []
-            for a, b, c in corners:
-                ids.append('%d/%d/%d' % (v.setdefault(a, len(v) + 1), vt.setdefault(b, len(vt) + 1), vn.setdefault(c, len(vn) + 1)))
+            for a, b, c in corners:                                     # by text, so a line is written once
+                ids.append('%d/%d/%d' % (v.setdefault(source.v[a], len(v) + 1), vt.setdefault(source.vt[b], len(vt) + 1),
+                                         vn.setdefault(source.vn[c], len(vn) + 1)))
             body.append('f ' + ' '.join(ids))
-    text = ['# ' + comment] + ['v ' + source.v[i] for i in v] + ['vt ' + source.vt[i] for i in vt] + \
-           ['vn ' + source.vn[i] for i in vn] + body
+    text = ['# ' + comment] + ['v ' + t for t in v] + ['vt ' + t for t in vt] + ['vn ' + t for t in vn] + body
     open(path, 'w').write('\n'.join(text) + '\n')
 
 
@@ -357,12 +357,18 @@ def unit(v):
 
 
 def deflection(node):
-    """Returns how far the node's points move, on average, in the direction its trailing edge must go,
-    per radian of right-handed turn about its axis, which is of either sign: the sign says which way
-    FlightGear's table must be taken."""
+    """Returns how far the node's trailing edge, its most aft points, moves on average in the direction
+    that it must go, per radian of right-handed turn about its axis, which is of either sign: the sign
+    says which way FlightGear's table must be taken."""
     an = node.animation
     a, p = unit(to_game(an.axis)), np.array(to_game(an.center))
-    d = np.cross(a, np.array(node.points) - p)
+    points = np.array(node.points)
+
+    # the trailing edge is the aft end: a hinge may be anywhere along the chord, and a balanced surface
+    # has more of itself ahead of it
+    x = points[:, 0]
+    aft = points[x <= x.min() + 0.15 * (x.max() - x.min())]
+    d = np.cross(a, aft - p)
     return float(np.mean(d @ np.array(TARGET[node.kind], dtype=float)))
 
 
