@@ -1,0 +1,9 @@
+The S.P.A.D. VII's engine, from FlightGear's SPAD-VII by Emmanuel Baranger, in FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/SPAD-VII/Sounds/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/SPAD-VII, revision 21878
+
+sounds/aircraft/spad7/running.wav is Sounds/running.wav, and sounds/aircraft/spad7/slowrunning.wav
+is Sounds/slowrunning.wav, unmodified: mono, 16 bit, at 44.1 and 22.05 kHz.
+
+Each is looped, and pitched by the engine's speed as Sounds/spadvii-sound.xml pitches it: running
+at 0.00066 times the rpm, and slowrunning, below 1100 rpm, at 0.0006 times it.

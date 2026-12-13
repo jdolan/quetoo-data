@@ -1,0 +1,8 @@
+The Fokker Dr.I's engine, from FlightGear's fkdr1 by Erik Hofman, in FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/fkdr1/Sounds/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/fkdr1, revision 21878
+
+sounds/aircraft/dr1/engine.wav is Sounds/wasp.wav, unmodified: mono, 16 bit, at 44.1 kHz.
+
+It is looped, and pitched by the engine's speed as Sounds/fkdr1-sound.xml pitches it: at 0.4 plus
+0.0004 times the rpm, from 0.4 to 1.2.
