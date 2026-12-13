@@ -32,7 +32,8 @@ SHELL = /bin/bash
 MAPS = cappy
 
 .PHONY: all bsp heightmap scenery
-all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg)
+all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg) \
+	$(MAPS:%=$(GAME)/textures/aces/%-ground_norm.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground_spec.jpg)
 
 bsp: all
 	for map in $(MAPS); do $(QUEMAP) -g aces -p $(abspath $(GAME)/..) -bsp maps/$$map.map || exit 1; done
@@ -48,7 +49,8 @@ bsp: all
 # wall is 4.6 km from the spawn points.
 #
 # The ground is one texture over the whole terrain, painted from the heightmap and the scenery map:
-# fields, woods, roads and rivers. Its material lays the grain of grass over it, every 15 m.
+# fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
+# grain of grass over it, every 15 m.
 #
 # Six thousand trees of five species stand in the scenery map's thirty woods, a few hundred metres
 # across, and about a third of them stand alone in the fields. They keep clear of the walls, and of the
@@ -62,7 +64,8 @@ bsp: all
 # cappy-hand.map holds what is placed by hand: the spawn points, the sun, and the Camel box.
 CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
-CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell 184 --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
+CAPPY_CELL = 184
+CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
 	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS)
 CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_color "0.72 0.76 0.82" \
@@ -85,7 +88,11 @@ $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-scenery.png cappy-hand.map $(B
 	| $(SCENERYFU) --include cappy-hand.map -o $@
 
 $(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-scenery.png Makefile $(TOOLS)/groundfu.py
-	$(GROUNDFU) $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --scenery cappy-scenery.png --pixels $(GROUND_PIXELS)
+	$(GROUNDFU) $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --scenery cappy-scenery.png --pixels $(GROUND_PIXELS) \
+	--cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) --specularmap $(@:.jpg=_spec.jpg)
+
+# groundfu writes a ground's normal map and specular map with it
+$(GAME)/textures/aces/%-ground_norm.jpg $(GAME)/textures/aces/%-ground_spec.jpg: $(GAME)/textures/aces/%-ground.jpg ;
 
 # the committed heightmap is heightfu's farmland, as it was first made
 heightmap:
