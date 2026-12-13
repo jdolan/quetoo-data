@@ -33,24 +33,25 @@ keeps the UVs: the objects kept came to 47,449 triangles, and the propeller to 1
 centre of the right upper wing's roundel is misshapen by it.
 
 texture.png and interior.png are Models/texture.png and Models/Interior/interior.png (r19336),
-upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its upscayl-standard-4x model,
-4x, with test-time augmentation (-x): texture.png from 2048 to 8192 px, then down to 4096 by
-Lanczos, and interior.png from 1024 to 4096. Each was padded by wrapping before, and cropped after,
-so that its edges match as the GPU samples them. The model suits painted textures: it keeps the
-roundels' and the insignia's edges crisp without inking outlines around them, as digital-art-4x
-does, or speckling flat fabric, as remacri-4x and ultrasharp-4x do.
+upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its upscayl-standard-4x model, 4x,
+with test-time augmentation (-x): texture.png from 2048 to 8192 px and interior.png from 1024 to
+4096, then both down to 2048 by Lanczos, the most an aircraft texture takes in video memory (a
+material is four RGBA8 layers at its diffuse's size). Each was padded by wrapping before, and
+cropped after, so that its edges match as the GPU samples them. The model suits painted textures: it
+keeps the roundels' and the insignia's edges crisp without inking outlines around them, as
+digital-art-4x does, or speckling flat fabric, as remacri-4x and ultrasharp-4x do.
 
-texture_norm.png and interior_norm.png are tangent-space normal maps, the size of their diffuse
-maps, in Quetoo's convention: red along +u, green down the image (Quetoo's OBJ loader negates v),
-and no heightmap in alpha, which meshes do not use. Their materials are rough (roughness 1) so that
-the normal maps apply. The relief is of two kinds, and on texture.png it is confined to the texels
-that faces use:
+texture_norm.png and interior_norm.png are tangent-space normal maps, made at 4096 px and averaged
+down to the size of their diffuse maps, in Quetoo's convention: red along +u, green down the image
+(Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do not use. Their materials
+are rough (roughness 1) so that the normal maps apply. The relief is of two kinds, and on
+texture.png it is confined to the texels that faces use:
 
 - Fine detail, from the upscaled diffuse: its luminance less a guided (edge-preserving) blur of
-  itself, at radii of 2 and 8 px (3 and 8 on interior.png), so that grain, scratches and weave
-  stand up while the flat steps of painted markings stay out; what step remains at a strong colour
-  edge is faded out, so the roundels, the insignia and the camouflage do not emboss. The floor's
-  half of interior.png, a smooth gradient with a blocky light patch, is left flat.
+  itself, at radii of 2 and 8 of the 4096 px (3 and 8 on interior.png), so that grain, scratches
+  and weave stand up while the flat steps of painted markings stay out; what step remains at a
+  strong colour edge is faded out, so the roundels, the insignia and the camouflage do not emboss.
+  The floor's half of interior.png, a smooth gradient with a blocky light patch, is left flat.
 - Rib tapes, drawn in metres from each texel's place on the model, since the diffuse shows none:
   0.29 m apart on both wings (53 ribs in all), the upper wing's from its centre line and the lower
   wing's from its roots; 0.22 m on the tailplane; 0.2 m, horizontal, on the fin and rudder. Each is
