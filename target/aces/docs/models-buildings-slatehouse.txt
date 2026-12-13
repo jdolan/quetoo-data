@@ -1,0 +1,15 @@
+House lowpoly fbx, by knik1985, from OpenGameArt:
+https://opengameart.org/content/house-lowpoly-fbx-0
+
+The mesh, 278 triangles with its foundations, is house3.fbx from House 3_0.zip, read with assimp,
+turned to face +X with the long side and its door, and scaled by 0.0085 from centimetres to metres.
+It stands on z = 0, its footprint centred on the origin. Each wall that meets the ground is carried
+0.75 m below it by a skirt that repeats the texels just above its foot, so that it does not float on
+sloping ground. Normals are faceted across edges sharper than 40 degrees and smooth within them.
+
+skin.png is Hause3_Color.png, resized from 1024 x 1024 to 512 x 512, without its alpha channel,
+which is opaque. The ambient occlusion and normal maps are not included.
+
+Credit: knik1985.
+
+It measures 6.4 m by 11.8 m and stands 9.9 m high.
