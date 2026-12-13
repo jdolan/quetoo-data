@@ -4,7 +4,7 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Gotha-G-
 Converted from FlightGear's 2024 aircraft package, whose GV.ac and GV.xml match revision 21878:
 https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Gotha-G-V.zip
 
-gotha-g5.obj, 113,765 triangles, is Models/GV.ac (r19735) with its sub-models placed as GV.xml and
+gotha-g5.obj, 114,533 triangles, is Models/GV.ac (r19735) with its sub-models placed as GV.xml and
 its includes place them: the two Mercedes engines, Models/Engine/mercedes.ac; the cockpit's tub, rim
 and floor, Models/Interior/interior.ac (r19735); the instrument panel and all its instruments, the
 pilot's seat and his control wheel, from Models/Interior/Panel and Seats; and the nose and rear
@@ -61,8 +61,7 @@ selector.png:
             --add Effects/Weapons/3D/guns.ac@-5.888,0,0.710 \
             --add Effects/Weapons/3D/guns.ac@-1.288,0,0.710 \
             --propeller "$2" --hub=$3 \
-            --drop '^GV/(propdisc|propblur)[GD]$' --drop '^GV/(HDRvitre|vitre)$' \
-            --drop '^interior/(HDRintvitre|intvitre)$'
+            --drop '^GV/(propdisc|propblur)[GD]$' --drop '/HDR[^/]*$'
     }
     D=$Q/target/aces/models/aircraft/gotha-g5
     run $D '^GV/(heliceG|bolG|heliceD|bolD)$' -1.72894,0,0.23544
@@ -81,11 +80,20 @@ together are the whole propeller, triangle for triangle.
 The instruments' offsets are the panel's plus each instrument's own, from panel.xml; the airspeed
 indicator's is at 0.13415 -0.24583 -0.03506 from the panel, the fuel pump's at 0.13711 0.30218
 -0.17620 and the magneto switch's at -0.00127 0.03217 -0.12580. Left out: the propeller blurs and
-discs; the windscreen and its inner pane (vitre, HDRvitre, intvitre, HDRintvitre, of a transparent
-material, and their HDR variants); the pilot and the two standing gunners, from Bertrand Augras's
-X-Plane pilots, which have no stated licence; the seven bombs, Effects/Weapons/3D/bomb.ac, which
-FlightGear shows only when loaded (their racks, supportbombes, are kept); and the effects. Nothing
-is decimated.
+discs; the nose windows' twin panes for FlightGear's HDR renderer (HDRvitre, HDRintvitre), which
+would draw each pane twice; the pilot and the two standing gunners, from Bertrand Augras's X-Plane
+pilots, which have no stated licence; the seven bombs, Effects/Weapons/3D/bomb.ac, which FlightGear
+shows only when loaded (their racks, supportbombes, are kept); and the effects. Nothing is
+decimated.
+
+Glass, 768 triangles of gotha-g5.obj: the nose windows below the instrument panel, outside (vitre,
+alpha 0.30) and in (intvitre, 0.15); the glass of the air temperature gauge, the airspeed indicator,
+the compass, the two manifold pressure gauges and the rev counter (vitre); and the bank indicator's
+two tubes (tubes), all at 0.15. ac2obj.py writes a transparent material's surfaces as glass: facing
+both ways, blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity
+6.0), no normal map and no shadow. texture_glass.png and interior_glass.png are the patches of
+Models/texture.png and Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is
+a 16 px swatch of the dials' glass.
 
 texture.png is Models/texture.png from the 2024 package, which differs from revision 19735's, kept
 at its 2048 px. The others are upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn), 4x up

@@ -3,7 +3,7 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Ansaldo-SV
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Ansaldo-SVA5, revision
 21878, as packaged at https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Ansaldo-SVA5.zip
 
-sva5.obj, 38,817 triangles, is Models/sva5.ac (r9793) with its sub-models placed as Models/sva5.xml
+sva5.obj, 39,129 triangles, is Models/sva5.ac (r9793) with its sub-models placed as Models/sva5.xml
 (r9793) and Models/Interior/interior.xml place them: the cockpit's walls, coaming and windscreen
 frame from Models/Interior/interior.ac (r9794); the instrument panel, Interior/Panel/panel.ac
 (r9795), with its altimeter, oil pressure gauge and tachometer (Instruments/alt, oilpress and rpm,
@@ -25,7 +25,7 @@ Aircraft/Ansaldo-SVA5/Models with Q the quetoo-data checkout:
         --add $I/rpm/tach.ac@-1.2609,-0.065,0.78017 \
         --add Interior/Seat/seat.ac@-0.63,0,0.34 --add $I/yoke/yoke.ac@-0.99,0,0.06 \
         --propeller '^sva5/(helice|bol)$' --hub=-3.95206,0,0.32441 \
-        --drop '^sva5/(propblur|propdisc)$'
+        --drop '^sva5/(propblur|propdisc)$' --drop '/HDR[^/]*$'
 
 That run's propeller.obj holds both: propeller.obj is the blades alone, from one more run with
 --propeller '^sva5/helice$' and the rest the same, and propeller-hub.obj is the rest of the first
@@ -34,10 +34,18 @@ run's, the spinner, which FlightGear spins with the blades. Both keep the hub at
 The panel's offset is in Interior/Panel/all-panels.xml and the instruments' are added to it from
 Interior/Panel/panel.xml; the seat's is in Interior/Seat/all-seats.xml and the column's in
 Interior/Panel/Instruments/yoke/all-yokes.xml. None of them is turned or scaled. Left out: the
-propeller blur and disc (propblur, propdisc); the windscreen glass, outside and in, and the
-instruments' glass, all of a transparent material, which ac2obj.py leaves out; the pilot, from
-Bertrand Augras's X-Plane pilots, which has no stated licence; and the effects. The model has no
-guns: FlightGear's SVA.5 carries neither of its two Vickers. Nothing is decimated.
+propeller blur and disc (propblur, propdisc); the windscreen's twin panes for FlightGear's HDR
+renderer (HDRvitres, HDRintvitres), which would draw each pane twice; the pilot, from Bertrand
+Augras's X-Plane pilots, which has no stated licence; and the effects. The model has no guns:
+FlightGear's SVA.5 carries neither of its two Vickers. Nothing is decimated.
+
+Glass, 312 triangles of sva5.obj: the windscreen, outside (vitres, alpha 0.15) and in (intvitres,
+0.30), and the glass of the altimeter, the oil pressure gauge and the tachometer (vitre), at 0.15.
+ac2obj.py writes a transparent material's surfaces as glass: facing both ways, blended (surface
+"blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal map and no
+shadow. texture_glass.png and interior_glass.png are the patches of Models/texture.png and
+Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is a 16 px swatch of the
+dials' glass.
 
 texture.png is Models/texture.png (r9793), unchanged: at 2048 px it is already the most an
 aircraft texture takes in video memory (a material is four RGBA8 layers at its diffuse's size).

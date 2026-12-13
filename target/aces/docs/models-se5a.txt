@@ -4,7 +4,7 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/RAF-S-E-
 as packaged, byte for byte, at
 https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/RAF-S-E-5.zip
 
-se5a.obj, 24,995 triangles, is Models/se5.ac (r12036) with its sub-models placed as Models/se5.xml
+se5a.obj, 25,527 triangles, is Models/se5.ac (r12036) with its sub-models placed as Models/se5.xml
 (r19792) places them: the cockpit's walls, floor, frames and coaming from
 Models/Interior/interior.ac (r12036); the instrument panel, Interior/Panel/panel.ac (r1657), with
 its five instruments (Instruments/ai, tach, asi, alt and vsi, r12036); and the Lewis gun on its
@@ -25,7 +25,8 @@ Aircraft/RAF-S-E-5/Models with Q the quetoo-data checkout:
         --add $I/ai/ai.ac@-0.522,0,0.588 --add $I/tach/tach.ac@-0.520,-0.090,0.568 \
         --add $I/asi/asi.ac@-0.522,0.073,0.583 --add $I/alt/alt.ac@-0.520,0.120,0.528 \
         --add $I/vsi/vsi.ac@-0.520,0.034,0.523 --add Effects/Weapons/3D/gun.ac@-1.08,0,1.38455 \
-        --propeller '^se5/(helice|bol)$' --hub=-3.089,0,0.079 --drop '^se5/(propblur|propdisc)$'
+        --propeller '^se5/(helice|bol)$' --hub=-3.089,0,0.079 --drop '^se5/(propblur|propdisc)$' \
+        --drop '/HDR[^/]*$'
 
 That run's propeller.obj holds both: propeller.obj is the blades alone, from one more run with
 --propeller '^se5/helice$' and the rest the same, and propeller-hub.obj is the rest of the first
@@ -33,11 +34,18 @@ run's, the spinner, which FlightGear spins with the blades. Both keep the hub at
 
 The instruments' offsets are the panel's, in Interior/Panel/all-panels.xml, plus their own, in
 Interior/Panel/panel.xml; the gun's are Models/Effects/Weapons/3D/all-guns.xml's. Left out: the
-propeller blur and disc (propblur, propdisc); the windscreen glass, outside and in (vitres,
-HDRvitres, intvitres, HDRintvitres) and the instruments' glass (vitre), all of a transparent
-material; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence; and the
-effects. The model has no seat, and no Vickers: FlightGear fires only the Lewis. Nothing is
-decimated.
+propeller blur and disc (propblur, propdisc); the windscreen's twin panes for FlightGear's HDR
+renderer (HDRvitres, HDRintvitres), which would draw each pane twice; the pilot, from Bertrand
+Augras's X-Plane pilots, which has no stated licence; and the effects. The model has no seat, and no
+Vickers: FlightGear fires only the Lewis. Nothing is decimated.
+
+Glass, 532 triangles of se5a.obj: the windscreen, outside and in (vitres, intvitres), and the glass
+of the artificial horizon, the altimeter, the airspeed indicator, the tachometer and the climb
+indicator (vitre), all at alpha 0.15. ac2obj.py writes a transparent material's surfaces as glass:
+facing both ways, blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0,
+specularity 6.0), no normal map and no shadow. texture_glass.png and interior_glass.png are the
+patches of Models/texture.png and Models/Interior/interior.png that the panes use, cropped;
+glass_ffffff.png and glass_e6e6e6.png are 16 px swatches of the dials' glass, white and pale grey.
 
 texture.png is Models/texture.png (r19792), the default livery, unchanged: at 2048 px it is
 already the most an aircraft texture takes in video memory (a material is four RGBA8 layers at

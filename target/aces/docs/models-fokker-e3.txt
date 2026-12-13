@@ -5,7 +5,7 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Fokker-E
 revision 21878, as packaged at
 https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Fokker-Eindecker-EIII.zip
 
-fokker-e3.obj, 24,518 triangles, is Models/eiii.ac (r8232) with its sub-models placed as
+fokker-e3.obj, 24,998 triangles, is Models/eiii.ac (r8232) with its sub-models placed as
 Models/eiii.xml and Models/Interior/interior.xml place them: the cockpit's walls, floor, bracing,
 seat and stick from Models/Interior/interior.ac (r8232); the instrument panel, Panel/panel.ac (r3),
 with its turn indicator, altimeter, airspeed indicator and tachometer (Instruments/turn, alt, asi
@@ -37,9 +37,8 @@ panel.xml turns it, as P/compass.ac. All were then converted with scripts/aces/a
         --add P/bloc280.ac@$E --add P/bloc320.ac@$E \
         --propeller '^(eiii/helice|Oberursel-UI/(moteur|bol)|bloc[0-9]+/piston)$' \
         --hub=-3.506,0,0.281 \
-        --drop '^eiii/(propblur|propdisc|vitres|HDRvitres)$' \
-        --drop '^interior/(intvitres|HDRintvitres)$' \
-        --drop '/vitre$' --drop '^Oberursel-UI/moteurlow$'
+        --drop '^eiii/(propblur|propdisc)$' --drop '/HDR[^/]*$' \
+        --drop '^Oberursel-UI/moteurlow$'
 
 That writes the propeller and everything that spins with it into propeller.obj. To part the blades
 from the rest, the same command was run again with --propeller '^eiii/helice$', whose propeller.obj
@@ -48,11 +47,19 @@ their corners, so the two add up to it face for face.
 
 The instruments' offsets are the panel's, in Interior/Panel/all-panels.xml, plus their own, in
 Interior/Panel/panel.xml; the engine's is in Engine/all-engines.xml, on the propeller's axis. Left
-out: the propeller blur and disc (propblur, propdisc); the windscreen glass, outside and in (vitres,
-HDRvitres, intvitres, HDRintvitres), and the instruments' glass (vitre), all of a transparent
-material; the engine's low-detail whole (moteurlow), which FlightGear shows in place of the
-high-detail engine from afar; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated
-licence; and the effects. Nothing is decimated.
+out: the propeller blur and disc (propblur, propdisc); the windscreen's twin panes for FlightGear's
+HDR renderer (HDRvitres, HDRintvitres), which would draw each pane twice; the engine's low-detail
+whole (moteurlow), which FlightGear shows in place of the high-detail engine from afar; the pilot,
+from Bertrand Augras's X-Plane pilots, which has no stated licence; and the effects. Nothing is
+decimated.
+
+Glass, 480 triangles of fokker-e3.obj: the windscreen, outside and in (vitres, intvitres), and the
+glass of the altimeter, the airspeed indicator, the compass, the tachometer and the turn indicator
+(vitre), all at alpha 0.15. ac2obj.py writes a transparent material's surfaces as glass: facing both
+ways, blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity
+6.0), no normal map and no shadow. texture_glass.png and interior_glass.png are the patches of
+Models/texture.png and Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is
+a 16 px swatch of the dials' glass.
 
 The wing warps for roll: eiii.xml turns the wing's trailing panels, ailesG1 to 3 on the left and
 ailesD1 to 3 on the right, about diagonal axes. They are written into fokker-e3.obj with the rest

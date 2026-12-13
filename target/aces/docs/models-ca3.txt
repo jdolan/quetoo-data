@@ -4,7 +4,7 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Caproni-
 (the copy converted is Aircraft-2024/Caproni-Ca3.zip from FlightGear's download mirrors, whose
 files match these; its texture.png is re-encoded, pixel for pixel the same)
 
-ca3.obj, 158,426 triangles, is Models/ca3.ac (r19762) with its sub-models placed as Models/ca3.xml
+ca3.obj, 158,618 triangles, is Models/ca3.ac (r19762) with its sub-models placed as Models/ca3.xml
 and the files it includes place them: the nacelle's interior, Models/Interior/interior.ac (r19762);
 the instrument panel, Interior/Panel/panel.ac (r19762), and its three rev counters,
 Interior/Panel/Instruments/rpm/rpm.ac (r19762); the three seats, Interior/Seats/seat.ac (r19762);
@@ -52,7 +52,7 @@ The pusher's run, whose ca3.obj is kept:
         --add Effects/Weapons/3D/gun.ac@-5.39117,0,0.85383 --add gun-aft.ac@-0.02883,0,1.91083 \
         --propeller '^ca3/(heliceC|bolC)$' --hub=-0.07633,0,0 --drop '^ca3/(helice|bol)[GD]$' \
         --drop '^ca3/(propdisc|propblur)[GCD]$' \
-        --drop '^interior/tailgardefou2$' --drop '/vitre$'
+        --drop '^interior/tailgardefou2$'
 
 The left boom's run, into another directory, whose propeller.obj becomes propeller-left.obj, is the
 same with --propeller '^ca3/(heliceG|bolG)$' --hub=-3.25399,-2.09044,-0.00766 and --drop
@@ -62,13 +62,18 @@ the three runs is made once more with --propeller matching the blades alone ('^c
 '^ca3/heliceG$' or '^ca3/heliceD$'): its propeller.obj is the blades' file, and the faces of the
 first run's propeller.obj that it lacks, the spinner's, are the -hub file.
 
-Left out: the propellers' blur and discs (propdisc, propblur); the rev counters' glass (vitre); the
-pilots and gunners, from Bertrand Augras's X-Plane pilots, which have no stated licence; the bombs,
-which ca3.xml draws as sub-models to release (their racks, supportbombes, are kept); and the
-effects. Nothing is decimated: the coolant pipes (tuyeaux, 6070 triangles), the bomb racks
-(supportbombes, 3608), the bracing wires (cables, 3856), and each engine's spark plugs, ignition
-circuit, valve gear, camshafts, connectors and lower pistons (bougies, circuit, arceaux, cames,
-raccord1, raccord2, pistons, 18,633 triangles) are all kept.
+Left out: the propellers' blur and discs (propdisc, propblur); the pilots and gunners, from Bertrand
+Augras's X-Plane pilots, which have no stated licence; the bombs, which ca3.xml draws as sub-models
+to release (their racks, supportbombes, are kept); and the effects. Nothing is decimated: the
+coolant pipes (tuyeaux, 6070 triangles), the bomb racks (supportbombes, 3608), the bracing wires
+(cables, 3856), and each engine's spark plugs, ignition circuit, valve gear, camshafts, connectors
+and lower pistons (bougies, circuit, arceaux, cames, raccord1, raccord2, pistons, 18,633 triangles)
+are all kept.
+
+Glass, 192 triangles of ca3.obj: the three rev counters' glass (vitre), at alpha 0.15; the model has
+no windscreen. ac2obj.py writes a transparent material's surfaces as glass: facing both ways,
+blended (surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no
+normal map and no shadow. glass_ffffff.png is a 16 px swatch of its colour.
 
 texture.png is Models/texture.png (r19762), 2048 px, kept as it is: 2048 px is the most an
 aircraft texture takes in video memory (a material is four RGBA8 layers at its diffuse's size). The

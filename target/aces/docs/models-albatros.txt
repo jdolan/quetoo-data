@@ -3,7 +3,7 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Albatros-B
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Albatros-BII, revision 21878
 Its release, as converted: https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Albatros-BII.zip
 
-albatros.obj, 64,107 triangles, is Models/albatrosbII.ac (r8325), with its sub-models placed as
+albatros.obj, 64,619 triangles, is Models/albatrosbII.ac (r8325), with its sub-models placed as
 Models/albatrosbII.xml and Models/Interior/*.xml place them: the cockpits' walls, coaming and floor
 from Interior/interior.ac (r8325), the instrument panel, Interior/Panel/panel.ac (r6778), with its
 altimeter, airspeed indicator, tachometer, turn indicator and compass (Instruments/*/*.ac, r8325)
@@ -31,19 +31,26 @@ only by translation:
         --add Interior/Seat/seat.ac@-1.830,0,0.053 --add Interior/Seat/seat.ac@-0.630,0,0.053 \
         --add $C/compass.ac@-2.24201,-0.275,0.14970 \
         --propeller '^albatrosbII/(helice|bol)$' --hub=-3.75892,0,0.20461 \
-        --drop '^albatrosbII/(propblur|propdisc|vitres|HDRvitres)$' \
-        --drop '^interior/(intvitres|HDRintvitres)$' \
-        --drop '/vitre$'
+        --drop '^albatrosbII/(propblur|propdisc)$' --drop '/HDR[^/]*$'
 
 That run writes albatros.obj, with neither the blades nor the spinner, and a propeller.obj with
 both. It is run again with --propeller '^albatrosbII/helice$', whose propeller.obj, the blades
 alone, is kept; propeller-hub.obj is the first run's propeller.obj less those blades' triangles.
 
-Left out: the propeller blur and disc (propblur, propdisc); the glass of the windscreen, inside and
-out, and of the instruments (vitres, HDRvitres, intvitres, HDRintvitres, vitre), all of a
-transparent material; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence;
-and the effects. The tachometer's screws (visses, 966 triangles) are kept, and the turn indicator's
-ball (480), which FlightGear rolls by the slip, is at its rest pose, centred. Nothing is decimated.
+Left out: the propeller blur and disc (propblur, propdisc); the windscreen's twin panes for
+FlightGear's HDR renderer (HDRvitres, HDRintvitres), which would draw each pane twice; the pilot,
+from Bertrand Augras's X-Plane pilots, which has no stated licence; and the effects. The
+tachometer's screws (visses, 966 triangles) are kept, and the turn indicator's ball (480), which
+FlightGear rolls by the slip, is at its rest pose, centred. Nothing is decimated.
+
+Glass, 512 triangles of albatros.obj: the windscreen, outside and in (vitres, intvitres), each at
+alpha 0.30, so that the two together take about half the light, as in FlightGear; and the glass of
+the altimeter, the airspeed indicator, the compass, the tachometer and the turn indicator (vitre),
+at 0.15. ac2obj.py writes a transparent material's surfaces as glass: facing both ways, blended
+(surface "blend_100") at alpha 1 - trans, with a glint (hardness 3.0, specularity 6.0), no normal
+map and no shadow. texture_glass.png and interior_glass.png are the patches of Models/texture.png
+and Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is a 16 px swatch of
+the dials' glass.
 
 The model seats its pilot in the front cockpit, before the instrument panel, where its cockpit view
 (Systems/views.xml) and its pilot figure are: model.cfg's eye is there, 0.18 m ahead of the

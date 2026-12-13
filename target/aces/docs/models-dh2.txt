@@ -3,7 +3,7 @@ https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Airco-DH2/
 Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Airco-DH2, revision 21878,
 as packaged at https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Airco-DH2.zip
 
-dh2.obj, 40,555 triangles, is Models/dh2.ac (r8258), with the nacelle's lacing (coutures), and its
+dh2.obj, 40,747 triangles, is Models/dh2.ac (r8258), with the nacelle's lacing (coutures), and its
 sub-models placed as Models/dh2.xml (r18715) and its includes place them: the nacelle's lining, rim
 and bars, Interior/interior.ac (r3); the instrument panel, Interior/Panel/panel.ac (r8258), with its
 altimeter, airspeed indicator and rev counter (Instruments/alt, asi and rpm, r8259); and the seat,
@@ -41,13 +41,18 @@ the second's, face for face:
         --add $P/rpm/rpm.ac@-3.127,0.263,0.298 --add Interior/Seat/seat.ac@-2.492,0,0.002 \
         --propeller '^(dh2/helice|gnome/(bol|moteur)|blocpiston(#[0-9])?/blocpiston)$' \
         --hub=-0.763,0,0.232 \
-        --drop '^dh2/(propdisc|propblur|freins)$' --drop '^gnome/lowpoly$' \
-        --drop '^(alt|asi|rpm)/vitre$'
+        --drop '^dh2/(propdisc|propblur|freins)$' --drop '^gnome/lowpoly$'
 
 Left out: the propeller's blur and disc (propblur, propdisc); the chocks (freins); the Gnome's
 low-detail engine (lowpoly), which FlightGear shows only from afar, in place of the high-detail one
-kept; the instruments' glass; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated
-licence; and the effects. Nothing is decimated.
+kept; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence; and the
+effects. Nothing is decimated.
+
+Glass, 192 triangles of dh2.obj: the glass of the altimeter, the airspeed indicator and the rev
+counter (vitre), at alpha 0.15; the model has no windscreen. ac2obj.py writes a transparent
+material's surfaces as glass: facing both ways, blended (surface "blend_100") at alpha 1 - trans,
+with a glint (hardness 3.0, specularity 6.0), no normal map and no shadow. glass_ffffff.png is a 16
+px swatch of its colour.
 
 The textures are Models/texture.png (r18715), Models/Engine/gnome.png (r997), and
 Models/Interior/interior.png, Panel/panel.png (r997), Seat/seat.png (r18715) and the instruments'

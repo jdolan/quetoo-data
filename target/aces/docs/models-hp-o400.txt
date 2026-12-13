@@ -10,7 +10,7 @@ the cockpit, ten passenger seats, one pilot's seat, on the right, and the nose g
 but no guns and no bomb racks. Its texture.png is marked "Vickers Vimy : 2008", and its Read-Me is
 the Vimy's: the model is built on the author's Vimy.
 
-hp-o400.obj, 39,540 triangles, is Models/hpO400.ac (r8266) with its sub-models placed as
+hp-o400.obj, 39,964 triangles, is Models/hpO400.ac (r8266) with its sub-models placed as
 Models/hpO400.xml (r9169) and Models/Interior/interior.xml place them: the cockpit and cabin's
 walls, floor and frames from Models/Interior/interior.ac (r8267), and the instrument panel,
 Panel/panel.ac (r8268), with its airspeed indicator, altimeter, turn indicator, rudder pedals and
@@ -38,7 +38,7 @@ propeller-right.obj:
         --add Interior/Panel/Instruments/Pedals/pedals.ac@-8.45887,0.2292,-1.0425 \
         --add Interior/Panel/Instruments/Yoke/yoke.ac@-8.13768,0.24457,-1.08949 \
         --propeller "$PROPELLER" --hub=$HUB \
-        --drop '^hpO400/(propdisc|propblur)[GD]$'
+        --drop '^hpO400/(propdisc|propblur)[GD]$' --drop '/HDR[^/]*$'
 
     hp-o400.obj:         PROPELLER='^hpO400/(helice|bol)[GD]$'  HUB=-6.9511,0,-0.252028
     propeller-left.obj:  PROPELLER='^hpO400/(heliceG|bolG)$'    HUB=-6.9511,-2.37966,-0.252028
@@ -50,12 +50,21 @@ propeller-right.obj are the blades alone, from two more runs with PROPELLER='^hp
 the rest of the first runs', the spinners, which FlightGear spins with the blades. Each keeps its
 hub at its origin.
 
-Left out: the propellers' blur and discs; the windows and the cockpit's and instruments' glass, of a
-transparent material; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence;
-the seats, whose texture, Interior/Seat/seat.png (r8268), is a stock photograph that bears 123RF's
-watermark, so not the author's to license; and the effects. The ten cabin seats would also need the
-180 degree headings of some, which ac2obj.py does not apply. The wings are modelled unfolded: the
-outer panels fold back about a vertical hinge in FlightGear. Nothing is decimated.
+Left out: the propellers' blur and discs; the windows' twin panes for FlightGear's HDR renderer
+(HDRvitres, HDRvitreporte, HDRintvitres, HDRintvitreporte), which would draw each pane twice; the
+pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence; the seats, whose texture,
+Interior/Seat/seat.png (r8268), is a stock photograph that bears 123RF's watermark, so not the
+author's to license; and the effects. The ten cabin seats would also need the 180 degree headings of
+some, which ac2obj.py does not apply. The wings are modelled unfolded: the outer panels fold back
+about a vertical hinge in FlightGear. Nothing is decimated.
+
+Glass, 424 triangles of hp-o400.obj: the cabin's windows, outside (vitres, alpha 0.30) and in
+(intvitres, 0.15), and the door's (vitreporte, intvitreporte); and the glass of the altimeter, the
+airspeed indicator and the turn indicator, at 0.15. ac2obj.py writes a transparent material's
+surfaces as glass: facing both ways, blended (surface "blend_100") at alpha 1 - trans, with a glint
+(hardness 3.0, specularity 6.0), no normal map and no shadow. texture_glass.png and
+interior_glass.png are the patches of Models/texture.png and Models/Interior/interior.png that the
+panes use, cropped; glass_ffffff.png is a 16 px swatch of the dials' glass.
 
 The textures are Models/texture.png (r8266), Models/Interior/interior.png (r8267),
 Models/Interior/Panel/panel.png (r8268) and the instruments' asi.png, alt.png, turn.png,
