@@ -1,0 +1,152 @@
+{
+  "units": "metres",
+  "origin": "the centre of the footprint, at ground level",
+  "front": "+x",
+  "foundation": 0.75,
+  "buildings": [
+    {
+      "name": "chapel",
+      "model": "models/mapobjects/buildings/chapel/chapel.obj",
+      "category": "church",
+      "footprint": [7.65, 14.78],
+      "height": 9.12,
+      "triangles": 1286
+    },
+    {
+      "name": "cottage",
+      "model": "models/mapobjects/buildings/cottage/cottage.obj",
+      "category": "house",
+      "footprint": [5.74, 10.83],
+      "height": 6.33,
+      "triangles": 632
+    },
+    {
+      "name": "dovecote",
+      "model": "models/mapobjects/buildings/dovecote/dovecote.obj",
+      "category": "farm",
+      "footprint": [6.05, 6.05],
+      "height": 10.64,
+      "triangles": 2807
+    },
+    {
+      "name": "postmill",
+      "model": "models/mapobjects/buildings/postmill/postmill.obj",
+      "category": "mill",
+      "footprint": [14.9, 19.86],
+      "height": 20.02,
+      "triangles": 307
+    },
+    {
+      "name": "ruin_farmhouse",
+      "model": "models/mapobjects/buildings/ruin_farmhouse/ruin_farmhouse.obj",
+      "category": "ruin",
+      "footprint": [6.21, 9.09],
+      "height": 5.1,
+      "triangles": 1017
+    },
+    {
+      "name": "ruin_longhouse",
+      "model": "models/mapobjects/buildings/ruin_longhouse/ruin_longhouse.obj",
+      "category": "ruin",
+      "footprint": [18.29, 9.27],
+      "height": 6.04,
+      "triangles": 1024
+    },
+    {
+      "name": "ruin_stonehouse",
+      "model": "models/mapobjects/buildings/ruin_stonehouse/ruin_stonehouse.obj",
+      "category": "ruin",
+      "footprint": [3.88, 7.69],
+      "height": 10.16,
+      "triangles": 1318
+    },
+    {
+      "name": "shed",
+      "model": "models/mapobjects/buildings/shed/shed.obj",
+      "category": "barn",
+      "footprint": [5.31, 7.34],
+      "height": 5.37,
+      "triangles": 264
+    },
+    {
+      "name": "slatehouse",
+      "model": "models/mapobjects/buildings/slatehouse/slatehouse.obj",
+      "category": "house",
+      "footprint": [6.36, 11.85],
+      "height": 9.94,
+      "triangles": 278
+    },
+    {
+      "name": "stonehouse",
+      "model": "models/mapobjects/buildings/stonehouse/stonehouse.obj",
+      "category": "house",
+      "footprint": [5.25, 10.26],
+      "height": 9.1,
+      "triangles": 388
+    },
+    {
+      "name": "thatchcottage",
+      "model": "models/mapobjects/buildings/thatchcottage/thatchcottage.obj",
+      "category": "house",
+      "footprint": [5.36, 7.64],
+      "height": 4.94,
+      "triangles": 1386
+    },
+    {
+      "name": "timberhouse",
+      "model": "models/mapobjects/buildings/timberhouse/timberhouse.obj",
+      "category": "house",
+      "footprint": [6.98, 4.2],
+      "height": 7.55,
+      "triangles": 148
+    },
+    {
+      "name": "timberhouse2",
+      "model": "models/mapobjects/buildings/timberhouse2/timberhouse2.obj",
+      "category": "house",
+      "footprint": [7.48, 4.2],
+      "height": 7.55,
+      "triangles": 210
+    },
+    {
+      "name": "townhouse",
+      "model": "models/mapobjects/buildings/townhouse/townhouse.obj",
+      "category": "house",
+      "footprint": [10.21, 12.59],
+      "height": 11.75,
+      "triangles": 1779
+    },
+    {
+      "name": "woodhouse1",
+      "model": "models/mapobjects/buildings/woodhouse1/woodhouse1.obj",
+      "category": "house",
+      "footprint": [5.54, 10.74],
+      "height": 8.25,
+      "triangles": 452
+    },
+    {
+      "name": "woodhouse2",
+      "model": "models/mapobjects/buildings/woodhouse2/woodhouse2.obj",
+      "category": "house",
+      "footprint": [5.54, 6.84],
+      "height": 5.83,
+      "triangles": 262
+    },
+    {
+      "name": "woodhouse3",
+      "model": "models/mapobjects/buildings/woodhouse3/woodhouse3.obj",
+      "category": "house",
+      "footprint": [5.54, 7.08],
+      "height": 8.25,
+      "triangles": 352
+    },
+    {
+      "name": "woodhouse4",
+      "model": "models/mapobjects/buildings/woodhouse4/woodhouse4.obj",
+      "category": "house",
+      "footprint": [5.54, 6.84],
+      "height": 5.83,
+      "triangles": 254
+    }
+  ]
+}
