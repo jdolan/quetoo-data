@@ -36,3 +36,24 @@ The textures are dr1.rgb and dr1trans.rgb (r997), and Cockpit/dirtmap.rgb, leath
 wood1.rgb (r997), converted to PNG. dirtmap_*.png and wood1_*.png are those textures multiplied by
 the colour of the AC3D material over them, as FlightGear draws them: the guns, tyres, fittings and
 skids.
+
+Each is upscaled 4x by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn), with test-time
+augmentation (-x), padded by wrapping before and cropped after so that the tiling ones stay
+seamless: dr1.png from 1024 to 4096 px, and dr1trans.png from 256 to 1024 with its alpha, by the
+upscayl-standard-4x model, which keeps the crosses' edges crisp without inking outlines around
+them or speckling the fabric; the photographic dirtmap*.png and leather.png from 128 to 512, and
+wood1*.png from 256 to 1024, by ultramix-balanced-4x, which keeps their grain where the standard
+model smooths it away.
+
+dr1_norm.png, leather_norm.png and wood1_norm.png are tangent-space normal maps, the size of their
+diffuse maps, in Quetoo's convention: red along +u, green down the image (Quetoo's OBJ loader
+negates v), and no heightmap in alpha, which meshes do not use. wood1_808080.mat and
+wood1_ee80ee.mat take wood1_norm.png by their normalmap key, since a tint changes only the colour.
+Their materials are rough (roughness 1) so that the normal maps apply. The relief is the diffuse's
+own luminance less a guided (edge-preserving) blur of itself, at radii of 2, 8 and 16 px on
+dr1.png, whose rib tapes are painted on, and of 2 and 6 px on the leather and the wood. On dr1.png
+it is confined to the texels that faces use, and what step remains at a strong colour edge is faded
+out, so the crosses and the colour boundaries do not emboss. dr1trans.png, only a painted cross,
+and the dirtmaps, grime rather than relief, have none.
+
+These derivatives stay under the GPL, version 2 or later, as their sources are.
