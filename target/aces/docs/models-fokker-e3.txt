@@ -76,12 +76,4 @@ interior.png it is confined to the texels that faces use:
 
 The dials, the engine and the glassless instrument cases have no normal map.
 
-propeller-disc.obj is the propeller's disc, to draw in place of the blades once they spin too fast
-to show, about the same hub as propeller.obj and in the same frame. FlightGear's, propdisc of
-Models/eiii.ac (r8232), is a pair of translucent wedges on texture.png, which it spins with the
-propeller; here it is the round disc a spinning eye sees: a flat, two-sided fan of 96 triangles at
-the wedges' plane and radius (1.207 m), whose 128 px texture, propeller-disc.png, is the wedges'
-texture and coverage averaged around each radius, at their material's opacity of 0.15, so about 0.06
-opaque. propeller-disc.mat blends by that alpha (surface "blend_100").
-
 These derivatives stay under the GPL, version 2, as their sources are.
