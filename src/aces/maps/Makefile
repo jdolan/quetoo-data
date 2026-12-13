@@ -55,6 +55,10 @@ bsp: all
 # spawn points and the Camel box beside them. The spawn points face a wood 600 m away, so that the size
 # of the trees, and their shadows, can be judged at once.
 #
+# Buildings line the roads: houses, and a church or a mill, in the scenery map's six villages, and farms
+# and barns thinly between them. They clear the trees that stand where they go. The pass runs once the
+# buildings' manifest is there.
+#
 # cappy-hand.map holds what is placed by hand: the spawn points, the sun, and the Camel box.
 CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
@@ -65,8 +69,11 @@ CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" 
 	--key fog_near 1500 --key fog_far 4096 --key fog_haze 8 --key voxels 0
 CAPPY_TREES = --game $(GAME) --margin 50 --keep-out 3600 -300 80 --mask cappy-scenery.png --channel G
 TREE = --scatter models/mapobjects/$(1)/$(1).obj
+BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
+CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) --scenery cappy-scenery.png \
+	--max-slope 15 --margin 50 --keep-out 3600 -300 80 --seed 6)
 
-$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-scenery.png cappy-hand.map $(DEPENDS)
+$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-scenery.png cappy-hand.map $(BUILDINGS) $(DEPENDS)
 	set -o pipefail; \
 	$(TERRAINFU) $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
 	| $(SCENERYFU) $(call TREE,pine) $(CAPPY_TREES) --height 15 25 --count 2061 --seed 1 \
@@ -74,6 +81,7 @@ $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-scenery.png cappy-hand.map $(D
 	| $(SCENERYFU) $(call TREE,oak2) $(CAPPY_TREES) --height 15 22 --count 808 --seed 3 \
 	| $(SCENERYFU) $(call TREE,beech) $(CAPPY_TREES) --height 15 25 --count 1022 --seed 4 \
 	| $(SCENERYFU) $(call TREE,broadleaf) $(CAPPY_TREES) --height 10 16 --count 804 --seed 5 \
+	$(CAPPY_BUILDINGS) \
 	| $(SCENERYFU) --include cappy-hand.map -o $@
 
 $(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-scenery.png Makefile $(TOOLS)/groundfu.py
