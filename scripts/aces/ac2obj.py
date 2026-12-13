@@ -13,11 +13,20 @@ the identity) is refused, because no model here has one to check its row order. 
 is the editor's, and FlightGear draws hidden objects, so they are kept. Surfaces flagged smooth take
 normals averaged within the object's crease angle, the others their face's. Two-sided surfaces are
 written once facing each way, because Quetoo culls back faces, unless they close a volume, which is
-turned outward and written once. Lines, and surfaces of a transparent
-material (trans > 0), such as glass, are left out. Surfaces of an object with no texture take their
-material's colour from a generated palette.png. FlightGear multiplies a texture by its surface's
+turned outward and written once. Lines are left out. Surfaces of an object with no texture take
+their material's colour from a generated palette.png. FlightGear multiplies a texture by its surface's
 material colour, so a texture under a coloured material (a channel below 0.8) is written again,
 multiplied by that colour, as <texture>_<rrggbb>.png.
+
+Surfaces of a transparent material (trans > 0) are glass: windscreens, windows and the dials' glass.
+Glass is written facing each way, closed or not, because it is seen from both sides, under materials
+of its own, alpha blended (surface "blend_100") with a glint and no alpha_test. Textured glass takes
+a copy of its texture, tinted as above, whose alpha is (1 - trans) times the texture's own, as
+<texture>[_<rrggbb>]_glass.png, cropped to the texels its faces use, with a margin of a few, and its
+UVs moved to match, unless they wrap: a window takes a patch of a livery, and a material costs four
+layers at its texture's size in video memory. Untextured glass takes a 16x16 PNG of its material's colour, of alpha
+1 - trans, as glass_<rrggbb>.png. FlightGear models often carry each pane twice, once for its HDR
+renderer (HDRvitres beside vitres); --drop the alternates, or the pane is drawn twice in one place.
 
 The airframe's origin is the centre of the whole aircraft's bounding box, propeller included.
 propeller.obj's origin is the propeller hub, and the hub's position in the airframe's coordinates is
@@ -51,7 +60,7 @@ For example, the Fokker Dr.I's airframe and propeller, run in FGAddon's Aircraft
 The command for each aircraft converted is in its target/aces/docs/models-<name>.txt.
 """
 import argparse, collections, math, os, re, struct, sys
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageStat
 
 PALETTE_BLOCK, PALETTE_COLUMNS = 16, 8
 TINTED = 0.8
@@ -62,6 +71,15 @@ MAT = """{
 	specularity 0.163265
 %s}
 """
+GLASS_MAT = """{
+	diffusemap %s
+	roughness 0
+	hardness 3.0
+	specularity 6.0
+	surface "blend_100"
+}
+"""
+GLASS_SIZE, GLASS_MARGIN = 16, 2
 
 
 def fail(msg):
@@ -318,14 +336,21 @@ def load_texture(path):
         raise
 
 
-def clear_coverage(image, tris):
-    """Returns the texels the triangles' UVs cover, and how many of those are clear (alpha < 0.5)."""
+def coverage(image, tris):
+    """Returns a mask of the texels the triangles' UVs cover."""
     w, h = image.size
     mask = Image.new('L', (w, h), 0)
     draw = ImageDraw.Draw(mask)
     for uvs in tris:
         du, dv = math.floor(min(u for u, v in uvs)), math.floor(min(v for u, v in uvs))
         draw.polygon([((u - du) * w, (1 - (v - dv)) * h) for u, v in uvs], fill=255)
+    return mask
+
+
+def clear_coverage(image, tris):
+    """Returns the texels the triangles' UVs cover, and how many of those are clear (alpha < 0.5)."""
+    w, h = image.size
+    mask = coverage(image, tris)
     clear = image.getchannel('A').point(lambda a: 255 if a < 128 else 0)
     covered = mask.histogram()[255]
     both = Image.composite(clear, Image.new('L', (w, h), 0), mask).histogram()[255]
@@ -374,15 +399,15 @@ def decimate(tris, fraction, open_):
             for k, face in enumerate(m.face_matrix())]
 
 
-def finish(tris, smooth, two_sided, crease, stats):
+def finish(tris, smooth, two_sided, crease, stats, close=True):
     """Returns the triangles as (positions, uvs, normals). Smooth triangles average, at each position,
     the normals of those around it within the crease angle. A two-sided group that is closed is
-    turned outward and written once; any other is written once facing each way."""
+    turned outward and written once, if close; any other is written once facing each way."""
     faces, n = weld(tris)
     normals = []
     for ps, uvs in tris:
         normals.append(normalize(cross(sub(ps[1], ps[0]), sub(ps[2], ps[0]))))
-    if two_sided:
+    if two_sided and close:
         edges = collections.Counter((f[k], f[(k + 1) % 3]) for f in faces for k in range(3))
         if all(edges[(b, a)] == count == 1 for (a, b), count in edges.items()):
             volume = sum(dot(ps[0], cross(ps[1], ps[2])) for ps, uvs in tris)
@@ -471,16 +496,17 @@ def main():
         r, _, f = d.rpartition('=')
         decimations.append((re.compile(r), (float(f), open_)))
 
-    # Triangulate, decimate and finish every object into parts:
-    # (object path, propeller?, texture or None, colour or None, [(positions, uvs, normals)]).
+    # Triangulate, decimate and finish every object into parts: (object path, propeller?, texture or
+    # None, colour or None, glass alpha or None, [(positions, uvs, normals)]).
     parts, dropped, stats = [], {}, collections.Counter()
     for file, at, materials, world in files:
         base = os.path.dirname(file)
 
         def triangulate_object(o, m, groups):
             """Adds the object's surfaces, as triangles, to groups keyed by (texture, colour, smooth,
-            two-sided). The colour is the material's (name, rgb): the whole colour of an untextured
-            surface, the tint of a textured one, or None for a texture under a white material."""
+            two-sided, glass). The colour is the material's (name, rgb): the whole colour of an
+            untextured surface, the tint of a textured one, or None for a texture under a white
+            material. Glass is the alpha of a transparent material's surfaces, 1 - trans, or None."""
             world_v = [apply(m, v) for v in o.verts]
             tex = os.path.normpath(os.path.join(base, o.texture)) if o.texture else None
             once = any(r.search(o.path) for r in one_sided)
@@ -489,9 +515,6 @@ def main():
                     stats['line surfaces left out'] += 1
                     continue
                 name, rgb, trans = materials[mat]
-                if trans > 0:
-                    stats['triangles of transparent materials left out'] += len(refs) - 2
-                    continue
                 pts = [world_v[r[0]] for r in refs]
                 n = newell(pts) if len(refs) >= 3 else (0, 0, 0)
                 if dot(n, n) < 1e-24:
@@ -499,7 +522,8 @@ def main():
                     continue
                 uvs = [(r[1] * o.texrep[0] + o.texoff[0], r[2] * o.texrep[1] + o.texoff[1]) for r in refs]
                 tint = (name, rgb) if not tex or min(rgb) < TINTED else None
-                key = (tex, tint, bool(flags & 0x10), bool(flags & 0x20) and not once)
+                glass = round(1 - trans, 6) if trans > 0 else None
+                key = (tex, tint, bool(flags & 0x10), glass is not None or (bool(flags & 0x20) and not once), glass)
                 for a, b, c in triangulate(pts, normalize(n)):
                     groups[key].append(([pts[a], pts[b], pts[c]], [uvs[a], uvs[b], uvs[c]]))
 
@@ -535,19 +559,21 @@ def main():
                 gather(o, m)
                 crease = min(creases, default=o.crease)
             is_prop = bool(propeller and propeller.search(o.path))
-            for (t, tint, smooth, two), tris in groups.items():
+            for (t, tint, smooth, two, glass), tris in groups.items():
                 if fraction is not None:
                     before = len(tris)
                     tris = decimate(tris, *fraction)
                     stats['triangles removed by decimation'] += before - len(tris)
                     print('  decimated %s (%s) from %d to %d triangles' % (
                         o.path, os.path.basename(t) if t else 'palette', before, len(tris)))
-                out = finish(tris, smooth, two, crease, stats)
-                if t is None:
+                out = finish(tris, smooth, two, crease, stats, close=glass is None)
+                if glass is not None:
+                    stats['triangles of glass written, each facing each way'] += len(out)
+                elif t is None:
                     stats['untextured triangles coloured from the palette'] += len(out)
                 elif tint:
                     stats['triangles of tinted textures'] += len(out)
-                parts.append((o.path, is_prop, t, tint, out))
+                parts.append((o.path, is_prop, t, tint, glass, out))
             if fraction is None:
                 for kid in o.kids:
                     visit(kid, m)
@@ -561,11 +587,11 @@ def main():
     def game(p):
         return tuple(x * args.scale for x in ac_to_game(p))
 
-    every = [game(p) for part in parts for ps, uvs, ns in part[4] for p in ps]
+    every = [game(p) for part in parts for ps, uvs, ns in part[5] for p in ps]
     lo = [min(p[k] for p in every) for k in range(3)]
     hi = [max(p[k] for p in every) for k in range(3)]
     centre = tuple((lo[k] + hi[k]) / 2 for k in range(3))
-    prop_points = [game(p) for part in parts if part[1] for ps, uvs, ns in part[4] for p in ps]
+    prop_points = [game(p) for part in parts if part[1] for ps, uvs, ns in part[5] for p in ps]
     if args.hub:
         hub = game(offset_to_ac(*vector(args.hub, '--hub')))
     elif prop_points:
@@ -573,18 +599,28 @@ def main():
     else:
         hub = None
 
-    # The textures, each tinted copy, and the palette of the untextured parts' colours, by (texture, tint).
+    # The textures, each tinted copy, each glass copy, and the palette of the untextured parts' colours.
     def colour(rgb):
         return tuple(max(0, min(255, round(x * 255))) for x in rgb)
 
+    def texture_key(tex, tint, glass):
+        """A part's key in textures: (texture, tint), glass by its colour and alpha, the palette None."""
+        if glass is not None:
+            return tex, tint and colour(tint[1]), glass
+        return (tex, tint) if tex else None
+
     os.makedirs(args.out, exist_ok=True)
     sources, textures, names = {}, {}, {}
-    for path, is_prop, tex, tint, tris in parts:
+    glasses, textured_glass = set(), {}
+    for path, is_prop, tex, tint, glass, tris in parts:
         if tex and tex not in sources:
             if not os.path.exists(tex):
                 fail('%s: no texture %s' % (path, tex))
             sources[tex] = load_texture(tex)
-        if tex and (tex, tint) not in textures:
+        key = texture_key(tex, tint, glass)
+        if key is None or key in textures:
+            continue
+        if tex:
             name = os.path.splitext(os.path.basename(tex))[0].lower()
             image = sources[tex]
             if tint:
@@ -592,14 +628,25 @@ def main():
                 r, g, b, a = image.split()
                 tinted = [band.point(lambda x, c=c: round(x * c)) for band, c in zip((r, g, b), tint[1])]
                 image = Image.merge('RGBA', tinted + [a])
-            if name == 'palette' or names.get(name, (tex, tint)) != (tex, tint):
-                fail('two textures would be named %s: %s and %s' % (name, names[name], (tex, tint)))
-            names[name] = (tex, tint)
-            textures[(tex, tint)] = (name, image)
+            if glass is not None:
+                name += '_glass'
+                image = image.copy()
+                image.putalpha(image.getchannel('A').point(lambda a: round(a * glass)))
+        else:
+            name = 'glass_%02x%02x%02x' % colour(tint[1])
+            image = Image.new('RGBA', (GLASS_SIZE, GLASS_SIZE), colour(tint[1]) + (round(255 * glass),))
+        if name == 'palette' or names.get(name, key) != key:
+            fail('two textures would be named %s: %s and %s' % (name, names[name], key))
+        names[name] = key
+        textures[key] = (name, image)
+        if glass is not None:
+            glasses.add(name)
+            if tex:
+                textured_glass[name] = key
 
     colours = []
-    for path, is_prop, tex, tint, tris in parts:
-        if not tex and colour(tint[1]) not in colours:
+    for path, is_prop, tex, tint, glass, tris in parts:
+        if not tex and glass is None and colour(tint[1]) not in colours:
             colours.append(colour(tint[1]))
     palette_uv = {}
     if colours:
@@ -614,15 +661,33 @@ def main():
 
     # Each output's triangles by material, in game coordinates, wound for the OBJ's mirroring write.
     outputs = {False: collections.defaultdict(list), True: collections.defaultdict(list)}
-    for path, is_prop, tex, tint, tris in parts:
+    for path, is_prop, tex, tint, glass, tris in parts:
         origin = hub if is_prop else centre
-        material = textures[(tex, tint) if tex else None][0]
-        uv = None if tex else palette_uv[colour(tint[1])]
+        material = textures[texture_key(tex, tint, glass)][0]
+        uv = None if tex else (0.5, 0.5) if glass is not None else palette_uv[colour(tint[1])]
         for ps, uvs, ns in tris:
             gp = [tuple(g - o for g, o in zip(game(p), origin)) for p in ps]
             gn = [ac_to_game(n) for n in ns]
             uvs = [uv] * 3 if uv else uvs
             outputs[is_prop][material].append(([gp[0], gp[2], gp[1]], [uvs[0], uvs[2], uvs[1]], [gn[0], gn[2], gn[1]]))
+
+    # Each textured glass's copy cropped to the texels its faces use, unless its UVs wrap.
+    for material, key in sorted(textured_glass.items()):
+        uvs = [uv for groups in outputs.values() for ps, tri, ns in groups.get(material, []) for uv in tri]
+        us, vs = [u for u, v in uvs], [v for u, v in uvs]
+        if min(us) < 0 or max(us) > 1 or min(vs) < 0 or max(vs) > 1:
+            print('%s: its UVs wrap, so it is not cropped' % material)
+            continue
+        image = textures[key][1]
+        w, h = image.size
+        x0, x1 = max(0, math.floor(min(us) * w) - GLASS_MARGIN), min(w, math.ceil(max(us) * w) + GLASS_MARGIN)
+        y0, y1 = max(0, math.floor((1 - max(vs)) * h) - GLASS_MARGIN), min(h, math.ceil((1 - min(vs)) * h) + GLASS_MARGIN)
+        textures[key] = (material, image.crop((x0, y0, x1, y1)))
+        for groups in outputs.values():
+            if material in groups:
+                groups[material] = [(ps, [((u * w - x0) / (x1 - x0), 1 - ((1 - v) * h - y0) / (y1 - y0)) for u, v in tri], ns)
+                                    for ps, tri, ns in groups[material]]
+        print('cropped %s from %dx%d to its %dx%d at %d,%d' % (material, w, h, x1 - x0, y1 - y0, x0, y0))
 
     def write(path, groups, comment):
         v, vt, vn, faces = {}, {}, {}, []
@@ -648,13 +713,22 @@ def main():
         write(os.path.join(args.out, 'propeller.obj'), outputs[True],
               'propeller of %s from %s by scripts/aces/ac2obj.py, its hub at the origin' % (args.name, source))
 
-    # The textures as PNG, each with a .mat, alpha tested only where the faces cover clear texels.
+    # The textures as PNG, each with a .mat: glass blended, any other alpha tested only where the faces
+    # cover clear texels.
     by_material = collections.defaultdict(list)
     for groups in outputs.values():
         for material, tris in groups.items():
             by_material[material] += [uvs for ps, uvs, ns in tris]
     for material in sorted(by_material):
         image = next(im for n, im in textures.values() if n == material)
+        if material in glasses:
+            image.save(os.path.join(args.out, material + '.png'))
+            open(os.path.join(args.out, material + '.mat'), 'w').write(GLASS_MAT % ('aircraft/%s/%s' % (args.name, material)))
+            mask = coverage(image, by_material[material])
+            lo_a, hi_a = ImageStat.Stat(image.getchannel('A'), mask if mask.getbbox() else None).extrema[0]
+            print('wrote %s.png %dx%d: glass, blended, of alpha %.3f to %.3f where its faces cover it' % (
+                material, image.size[0], image.size[1], lo_a / 255, hi_a / 255))
+            continue
         covered, clear = clear_coverage(image, by_material[material])
         alpha = clear > 0.01 * covered
         (image if alpha else image.convert('RGB')).save(os.path.join(args.out, material + '.png'))
