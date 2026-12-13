@@ -78,3 +78,15 @@ painted cross, benzin.png, a printed dial, spring.png, and the dirtmaps, grime r
 have none.
 
 These derivatives stay under the GPL, version 2 or later, as their sources are.
+
+The control surfaces of dr1 are lifted out of dr1.obj, by scripts/aces/acparts.py, into OBJs of
+their own: aileron-left (124 triangles); aileron-right (124 triangles); elevator (44 triangles);
+rudder (158 triangles). parts.cfg says what turns each, from the rotate animations of dr1.xml that
+move the surface: the hinge and the travel are FlightGear's, and the sign of the turn is taken from
+the geometry, so that the elevator's trailing edge goes up, the right aileron's goes up and the
+left's down, and the rudder's goes to the right, for a stick aft, a stick right and a right rudder.
+Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
+airframe is the same less them: the script proves it, face for face, before it writes either.
+Surfaces FlightGear scales, and the cables and linkages that it moves by animations of their own,
+stay in the airframe. Run in the data's checkout, with Q its path:
+    python3 $Q/scripts/aces/acparts.py WORK dr1
