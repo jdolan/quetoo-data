@@ -49,10 +49,19 @@ Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
   SRC                  the aircraft's directory; --object's paths are relative to it
   --object FILE[=MATERIAL]   an OBJ8 mesh of the airframe; its material is MATERIAL (default its
                        TEXTURE's stem, lower case). Repeatable.
+  --surface-datarefs   take the control surfaces to turn by the surface datarefs (wing/elevator1_deg and so on)
+                       and not the yoke's: see DRIVERS
   --lift FILE          lift the control surfaces out of this object. Repeatable.
   --propeller FILE     the propeller's mesh: its widest rotating group is the blades and any other the
                        spinner
   --panel PNG          the texture ATTR_cockpit triangles take, as the material `panel`
+  --glass-object FILE=MATERIAL   an OBJ8 mesh that is glass of a texture of its own (the Pfalz's
+                       glass_out.obj): a material MATERIAL, blended at the texture's own alpha, with a
+                       copy of the texture cropped to the texels its faces cover. Written once, facing
+                       as authored. Repeatable.
+  --hub-from FILE      the triangles of this --object that a propeller rotation turns (the Pfalz's
+                       spinner, which is in its airframe's mesh) are the propeller's spinner, in
+                       propeller-hub.obj with the blades' hub at its origin, and not the airframe's
   --glass MATERIAL     the triangles of this material that lie on texels the alpha test would cut away
                        (alpha from 8 to 127 of 255, in the file's own texture) are glass: a material of its own, MATERIAL_glass,
                        blended at the texture's own alpha, with a copy of the texture cropped to
@@ -61,6 +70,9 @@ Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
                        blended face from both sides. Repeatable.
   --texture MATERIAL=PNG   use this PNG, say an upscaled one, for the material in place of the
                        file's TEXTURE. Repeatable.
+  --pilot-at X,Y,Z     where the pilot's mesh is placed in X-Plane's frame (x right, y up, z aft, metres),
+                       which the aircraft's .acf says in feet, when the pilot is not an object of the
+                       airframe's own mesh
   --pilot FILE         the author's pilot mesh, which seats the shared figure: with --figure, the
                        figure's pilot.obj, in another aircraft's frame, and --figure-origin X,Y,Z, the
                        seat that figure is moved from there, pilot.obj is written with the figure's
@@ -74,13 +86,24 @@ spec = importlib.util.spec_from_file_location('ac2obj', HERE + '/ac2obj.py')
 ac2obj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ac2obj)
 
-# The dataref that drives each part, and how far it goes, as the deflection of -1 to 1 times its full
-# scale. X-Plane's aileron animations turn by a dataref in degrees of deflection, the elevator's
-# animation spans 30, and the rudder's is the yoke's heading, -1 to 1.
+# The datarefs that drive each surface, as the deflection of -1 to 1 times the full scale: by default
+# the SPAD's, whose aileron animations turn by a dataref in degrees of deflection, whose elevator's
+# animation spans 30 and whose rudder's is the yoke's heading, -1 to 1, and, with --surface-datarefs, those of the Pfalz's, which turn
+# by the surface's own deflection in degrees, which its animations span from -30 to 30 degrees for as
+# many, and the elevator's ribs, which turn at its hinge, by the yoke (FC_ptch, from -1 to 1 for 15
+# degrees), so that the two agree at 15 degrees. A yoke's rotation also turns the cockpit's control
+# stick and pedals, so the Pfalz's rudder is not the yoke's (FC_hdng), and a rotation of FC_ptch is
+# lifted only if it stands on the hinge of a surface, as a follower of it.
 DRIVERS = [
-    ('elevator', re.compile(r'hstab\d*_elv\d*def$'), 25.0),
-    ('rudder', re.compile(r'joystick/FC_hdng$'), 1.0),
-    ('aileron', re.compile(r'_ail\d*def$'), 15.0),
+    ('elevator', re.compile(r'hstab\d*_elv\d*def$'), 25.0, False),
+    ('rudder', re.compile(r'joystick/FC_hdng$'), 1.0, False),
+    ('aileron', re.compile(r'_ail\d*def$'), 15.0, False),
+]
+SURFACE_DRIVERS = [
+    ('elevator', re.compile(r'wing/elevator\d*_deg\[\d+\]$'), 15.0, False),
+    ('rudder', re.compile(r'wing/rudder\d*_deg\[\d+\]$'), 25.0, False),
+    ('aileron', re.compile(r'wing/aileron\d*_deg\[\d+\]$'), 15.0, False),
+    ('elevator', re.compile(r'joystick/FC_ptch$'), 1.0, True),
 ]
 SURFACE_TRIANGLES = 200
 TARGET = {'elevator': (0, 0, 1), 'rudder': (0, -1, 0), 'aileron-right': (0, 0, 1), 'aileron-left': (0, 0, -1)}
@@ -275,10 +298,10 @@ class Art:
         self.op = op
         self.axis = to_game(unit(op.axis))
         self.centre = to_game(pivot)
-        self.driver, self.full = None, None
-        for name, pattern, full in DRIVERS:
+        self.driver, self.full, self.follower = None, None, False
+        for name, pattern, full, follower in DRIVERS:
             if pattern.search(op.dataref):
-                self.driver, self.full = name, full
+                self.driver, self.full, self.follower = name, full, follower
         self.tris = []
         self.name, self.parent, self.flip = None, None, None
 
@@ -299,6 +322,12 @@ def deflection(art, points, kind):
     x = pts[:, 0]
     aft = pts[x <= x.min() + 0.15 * (x.max() - x.min())]
     return float(np.mean(np.cross(a, aft - p) @ np.array(TARGET[kind], dtype=float)))
+
+
+def extent(art):
+    """The diagonal of the part's bounds, which tells a surface from the hinge pieces standing on its hinge."""
+    pts = np.array([p for t in art.tris for p in t.ps])
+    return float(np.linalg.norm(pts.max(axis=0) - pts.min(axis=0)))
 
 
 def mean_y(art):
@@ -325,9 +354,29 @@ def lift(obj, pairs, stats):
 
     # the surfaces: a rotation of a driver's dataref that turns many triangles, and, of the ailerons',
     # about the span, since the cables and struts of the same dataref turn about the chord or the height
-    surfaces = [a for a in arts.values() if a.driver and len(a.tris) >= SURFACE_TRIANGLES and
-                (a.driver != 'aileron' or abs(a.axis[1]) > 0.9)]
-    lifted = {id(a) for a in surfaces}
+    candidates = sorted((a for a in arts.values() if a.driver and not a.follower and len(a.tris) >= SURFACE_TRIANGLES and
+                         (a.driver != 'aileron' or abs(a.axis[1]) > 0.9)), key=lambda a: -extent(a))
+
+    def on_hinge(a, b):
+        return a.driver == b.driver and np.linalg.norm(np.subtract(a.centre, b.centre)) < 1e-3 \
+            and abs(np.dot(a.axis, b.axis)) > 0.999
+
+    # a surface's own rotations that stand on one hinge are one surface (the Pfalz's rudder is two), and
+    # so are the followers, a rotation of a follower's dataref on the hinge of a surface of its driver:
+    # the rest follow the largest (by its bounds)
+    surfaces, followers = [], {}
+    for a in candidates:
+        top = next((s_ for s_ in surfaces if on_hinge(s_, a)), None)
+        if top:
+            followers[id(a)] = top
+        else:
+            surfaces.append(a)
+    for a in arts.values():
+        if a.follower:
+            top = next((s_ for s_ in surfaces if on_hinge(s_, a)), None)
+            if top:
+                followers[id(a)] = top
+    lifted = {id(a) for a in surfaces} | set(followers)
     for chain in chains:                                                # what a surface turns is nested in it
         outer = next((a for a in chain if id(a) in lifted), None)
         if outer is not None:
@@ -343,7 +392,7 @@ def lift(obj, pairs, stats):
 
     names = set()
     for a in order:
-        if a.parent is None:
+        if a.parent is None and id(a) not in followers:
             kind = a.driver if a.driver != 'aileron' else 'aileron-' + ('left' if mean_y(a) > 0 else 'right')
             if kind in names:
                 fail('%s: two %s surfaces' % (obj.path, kind))
@@ -355,8 +404,20 @@ def lift(obj, pairs, stats):
                 fail('%s: %s cannot be told which way to turn' % (obj.path, kind))
             a.flip = 1.0 if d * up > 0 else -1.0
             a.kind = kind
+    count = collections.Counter()
     for a in order:
-        if a.parent is not None:
+        if id(a) in followers:
+            top = followers[id(a)]
+            count[top.name] += 1
+            a.name = '%s-%d' % (top.name, count[top.name] + 1)
+            # turned the way its surface is turned, at full deflection, whichever way its own animation goes
+            mine = a.sign * (a.angle(a.full) - a.angle(0.0)) * np.dot(a.sign * np.array(a.axis), top.sign * np.array(top.axis))
+            theirs = top.sign * (top.angle(top.flip * top.full) - top.angle(0.0))
+            a.flip = 1.0 if mine * theirs > 0 else -1.0
+            if a.flip < 0:
+                stats['followers turned against their own animation'] += 1
+    for a in order:
+        if a.parent is not None and id(a) not in followers:
             top = a
             while top.parent:
                 top = top.parent
@@ -369,7 +430,7 @@ def lift(obj, pairs, stats):
         if not a.op.extrapolate:
             deltas |= {round(a.flip * v / a.full, 6) for v, r in a.op.keys if abs(v / a.full) <= 1}
         table = [(d, a.sign * (a.angle(a.flip * d * a.full) - a.angle(0.0))) for d in sorted(deltas)]
-        if a.parent is None:                                            # proved: the trailing edge goes where it must
+        if a.parent is None and id(a) not in followers:                 # proved: the trailing edge goes where it must
             d = deflection(a, [p for t in a.tris for p in t.ps], a.kind)
             if d * a.sign * table[-1][1] <= 0:
                 fail('%s turns the wrong way' % a.name)
@@ -464,7 +525,7 @@ def head(points):
     return pts[pts[:, 2] > pts[:, 2].max() - 0.15].mean(axis=0)
 
 
-def seat_pilot(pilot, figure_path, figure_origin, centre, out, name):
+def seat_pilot(pilot, figure_path, figure_origin, centre, out, name, at):
     """Writes the shared pilot figure, moved so that its head is where the author's pilot's is."""
     ours, lines = [], open(figure_path).read().split('\n')
     for line in lines:
@@ -472,7 +533,7 @@ def seat_pilot(pilot, figure_path, figure_origin, centre, out, name):
             a, b, c = (float(x) for x in line.split()[1:4])
             ours.append((a, c, b))                                      # v a b c is (a, c, b)
     local = np.array(ours) - np.array(figure_origin)
-    theirs = [to_game(p) for p in pilot.vt[:, :3]]
+    theirs = [to_game(np.array(p) + at) for p in pilot.vt[:, :3]]
     seat = head([np.array(p) - np.array(centre) for p in theirs]) - head(local)
     moved = iter(local + seat)
     text = []
@@ -499,9 +560,15 @@ def main():
     ap.add_argument('--glass', action='append', default=[])
     ap.add_argument('--texture', action='append', default=[])
     ap.add_argument('--pilot')
+    ap.add_argument('--surface-datarefs', action='store_true')
+    ap.add_argument('--pilot-at', default='0,0,0')
+    ap.add_argument('--hub-from', action='append', default=[])
+    ap.add_argument('--glass-object', action='append', default=[])
     ap.add_argument('--figure')
     ap.add_argument('--figure-origin')
     args = ap.parse_args()
+    if args.surface_datarefs:
+        DRIVERS[:] = SURFACE_DRIVERS
 
     stats = collections.Counter()
     textures = {}                                                       # material: source PNG
@@ -523,7 +590,7 @@ def main():
     if args.panel:
         textures['panel'] = args.panel
 
-    every, parts = [], []
+    every, parts, spinner = [], [], []
     for path, obj in loaded:
         tris = triangles(obj, material_of, stats)
         # a no_cull triangle of a closed solid is written once, any other facing each way
@@ -531,6 +598,13 @@ def main():
             if t.two_sided and closed:
                 t.two_sided = False
                 stats['triangles of closed two-sided solids written once'] += 1
+        if path in args.hub_from:
+            spun = [(t, d) for t, d in tris if any(op.kind == 'rotate' and 'prop_rotation' in op.dataref for op in d.ops)]
+            if not spun:
+                fail('%s: no triangle that a propeller rotation turns' % path)
+            spinner += [t for t, d in spun]
+            tris = [(t, d) for t, d in tris if not any(t is u for u, e in spun)]
+            stats['triangles of the spinner, of ' + os.path.basename(path)] = len(spun)
         if path in args.lift:
             parts += lift(obj, tris, stats)
         every += [t for t, d in tris]
@@ -538,6 +612,22 @@ def main():
         fail('no surfaces found in %s' % args.lift)
 
     crops = {}
+    for spec_ in args.glass_object:
+        path, _, m = spec_.partition('=')
+        obj = Obj8(os.path.join(args.src, path))
+        textures[m] = os.path.join(os.path.dirname(obj.path), obj.texture)
+        panes = [t for t, d in triangles(obj, lambda o, d: m + '_glass', stats)]
+        us, vs = [uv[0] for t in panes for uv in t.uvs], [uv[1] for t in panes for uv in t.uvs]
+        if min(us) < 0 or max(us) > 1 or min(vs) < 0 or max(vs) > 1:
+            fail('%s: glass whose UVs wrap' % path)
+        u0, u1 = max(0, math.floor(min(us) * 1024 - 4) / 1024), min(1, math.ceil(max(us) * 1024 + 4) / 1024)
+        v0, v1 = max(0, math.floor(min(vs) * 1024 - 4) / 1024), min(1, math.ceil(max(vs) * 1024 + 4) / 1024)
+        crops[m + '_glass'] = (m, (u0, v0, u1, v1))
+        for t in panes:
+            t.two_sided = False
+            t.uvs = [((u - u0) / (u1 - u0), (v - v0) / (v1 - v0)) for u, v in t.uvs]
+        every += panes
+        stats['triangles of glass, of ' + os.path.basename(path)] = len(panes)
     for m in args.glass:
         alpha = np.array(ac2obj.load_texture(textures[m]).getchannel('A'))        # the author's, not an upscale's
         h, w = alpha.shape
@@ -580,6 +670,9 @@ def main():
         blades, hub = widest[0], [t for g in widest[1:] for t in g]
         pivot = tuple(np.mean(pivots, axis=0))
         stats['propeller blades'], stats['propeller spinner'] = len(blades), len(hub)
+    hub = hub + spinner
+    if spinner and not blades:
+        fail('--hub-from needs the --propeller, whose hub is the origin')
 
     # the frame: the centre of the aircraft's bounds, propeller included
     pts = [p for t in every + blades + hub for p in t.ps]
@@ -652,7 +745,7 @@ def main():
         if not args.figure or not args.figure_origin:
             fail('--pilot takes --figure and --figure-origin')
         seat_pilot(Obj8(os.path.join(args.src, args.pilot)), args.figure, [float(x) for x in args.figure_origin.split(',')],
-                   centre, args.out + '/pilot.obj', args.name)
+                   centre, args.out + '/pilot.obj', args.name, np.array([float(x) for x in args.pilot_at.split(',')]))
 
     # the textures and their .mat
     used = collections.defaultdict(list)
