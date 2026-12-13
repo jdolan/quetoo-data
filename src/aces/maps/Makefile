@@ -44,9 +44,9 @@ bsp: all
 #
 # The terrain fills the box inside its walls, which stop short of +/- 8192 by more than quemap pads the
 # root volume with, so that it still halves evenly into blocks. Each cell is two brushes of eight sides,
-# five faces and three axial bevels, so 88 cells across use 94% of MAX_BSP_BRUSH_SIDES (0x20000). The
-# fog hides everything 4096 m away, where cg_entityDistance stops drawing the trees, and the nearest
-# wall is 4.6 km from the spawn points.
+# five faces and three axial bevels, so 88 cells across use 94% of MAX_BSP_BRUSH_SIDES (0x20000), and
+# the buildings' hulls bring it to 99%. The fog hides everything 4096 m away, where cg_entityDistance
+# stops drawing the trees, and the nearest wall is 4.6 km from the spawn points.
 #
 # The ground is one texture over the whole terrain, painted from the heightmap and the scenery map:
 # fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
@@ -58,8 +58,9 @@ bsp: all
 # of the trees, and their shadows, can be judged at once.
 #
 # Buildings line the roads: houses, and a church or a mill, in the scenery map's six villages, and farms
-# and barns thinly between them. They clear the trees that stand where they go. The pass runs once the
-# buildings' manifest is there.
+# and barns thinly between them. They clear the trees that stand where they go. Each stands in a hull of
+# clip that aircraft strike, of ten brush sides when it is turned off the axes, so the 645 of them leave
+# room for about 130 more. The pass runs once the buildings' manifest is there.
 #
 # cappy-hand.map holds what is placed by hand: the spawn points, the sun, and the Camel box.
 CAPPY_SIZE = 16224 16224
