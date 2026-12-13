@@ -67,7 +67,9 @@ bsp: all
 # cappy-hand.map holds what is placed by hand: the spawn points, the sun, the Camel box, and the trees'
 # misc_vegetations. Each side's team spawns in the air at its own end, 13 km apart, in two ranks of four
 # at 1400 m, above the highest ground: the Entente's, team 1, in the west, facing east, and the Central
-# Powers', team 2, in the east, facing west.
+# Powers', team 2, in the east, facing west. Each also starts eight on the ground, lined up 35 m apart at
+# the far end of its aerodrome, a func_aerodrome over its levelled field, facing down its 737 m: the
+# Entente at Bertangles, the Central Powers at Cappy. Trees and buildings keep 600 m from each field.
 CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
 CAPPY_CELL = 184
@@ -78,7 +80,7 @@ CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" 
 	--key fog_near 1500 --key fog_far 4096 --key fog_haze 8 --key voxels 0
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
 CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) --scenery cappy-scenery.png \
-	--max-slope 15 --margin 50 --keep-out 3600 -300 80 --seed 6)
+	--max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 --keep-out 6637.1 1290.5 600 --seed 6)
 
 $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-scenery.png cappy-hand.map $(BUILDINGS) $(DEPENDS)
 	set -o pipefail; \
@@ -97,9 +99,14 @@ $(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-scenery.png Ma
 # groundfu writes a ground's normal map and specular map with it
 $(GAME)/textures/aces/%-ground_norm.jpg $(GAME)/textures/aces/%-ground_spec.jpg: $(GAME)/textures/aces/%-ground.jpg ;
 
-# the committed heightmap is heightfu's farmland, as it was first made
+# the committed heightmap is heightfu's farmland, with the two aerodromes' fields levelled: Bertangles,
+# the Entente's, in the west, and Cappy, the Central Powers', in the east, where the land was gentlest
+# and clear of woods, roads, rivers and buildings. Each is four terrain cells by two, 737 m by 369 m,
+# levelled 20 m beyond them so that the cells' corners are all level: the terrain samples the heightmap
+# only at its cells' corners, and a cell is flat only where all four are
+CAPPY_AERODROMES = --flatten -6821.5 3318.5 777.4 408.7 --flatten 6637.1 1290.5 777.4 408.7
 heightmap:
-	$(HEIGHTFU) --preset farmland --size 16224 --pixels 1024 cappy-heightmap.png
+	$(HEIGHTFU) --preset farmland --size 16224 --pixels 1024 $(CAPPY_AERODROMES) cappy-heightmap.png
 
 # the committed scenery map is overlayfu's farmland for the heightmap, with the wood the spawn points face
 scenery:

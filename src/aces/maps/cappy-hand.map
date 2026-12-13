@@ -49,7 +49,7 @@
 "height" "15 25"
 "mask" "maps/cappy-scenery"
 "channel" "g"
-"keep_out" "3600 -300 80"
+"keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "1"
 }
 // entity 6
@@ -62,7 +62,7 @@
 "height" "15 25"
 "mask" "maps/cappy-scenery"
 "channel" "g"
-"keep_out" "3600 -300 80"
+"keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "2"
 }
 // entity 7
@@ -75,7 +75,7 @@
 "height" "15 22"
 "mask" "maps/cappy-scenery"
 "channel" "g"
-"keep_out" "3600 -300 80"
+"keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "3"
 }
 // entity 8
@@ -88,7 +88,7 @@
 "height" "15 25"
 "mask" "maps/cappy-scenery"
 "channel" "g"
-"keep_out" "3600 -300 80"
+"keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "4"
 }
 // entity 9
@@ -101,7 +101,7 @@
 "height" "10 16"
 "mask" "maps/cappy-scenery"
 "channel" "g"
-"keep_out" "3600 -300 80"
+"keep_out" "3600 -300 80 -6821.5 3318.5 600 6637.1 1290.5 600"
 "seed" "5"
 }
 // entity 10
@@ -198,5 +198,129 @@
 {
 "classname" "info_player_team2"
 "origin" "6560 120 1430"
+"angles" "0 180 0"
+}
+// entity 26
+{
+"classname" "func_aerodrome"
+"name" "Bertangles"
+// brush 0
+{
+( -7190.23 3134.14 519.14 ) ( -7190.23 3135.14 519.14 ) ( -7190.23 3134.14 520.14 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -7190.23 3134.14 519.14 ) ( -7190.23 3134.14 520.14 ) ( -7189.23 3134.14 519.14 ) common/trigger [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -7190.23 3134.14 519.14 ) ( -7189.23 3134.14 519.14 ) ( -7190.23 3135.14 519.14 ) common/trigger [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -6452.77 3502.86 549.14 ) ( -6452.77 3503.86 549.14 ) ( -6451.77 3502.86 549.14 ) common/trigger [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -6452.77 3502.86 549.14 ) ( -6451.77 3502.86 549.14 ) ( -6452.77 3502.86 550.14 ) common/trigger [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -6452.77 3502.86 549.14 ) ( -6452.77 3502.86 550.14 ) ( -6452.77 3503.86 549.14 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+}
+// entity 27
+{
+"classname" "info_player_team1"
+"origin" "-7150.23 3196 526.14"
+"angles" "0 0 0"
+}
+// entity 28
+{
+"classname" "info_player_team1"
+"origin" "-7150.23 3231 526.14"
+"angles" "0 0 0"
+}
+// entity 29
+{
+"classname" "info_player_team1"
+"origin" "-7150.23 3266 526.14"
+"angles" "0 0 0"
+}
+// entity 30
+{
+"classname" "info_player_team1"
+"origin" "-7150.23 3301 526.14"
+"angles" "0 0 0"
+}
+// entity 31
+{
+"classname" "info_player_team1"
+"origin" "-7150.23 3336 526.14"
+"angles" "0 0 0"
+}
+// entity 32
+{
+"classname" "info_player_team1"
+"origin" "-7150.23 3371 526.14"
+"angles" "0 0 0"
+}
+// entity 33
+{
+"classname" "info_player_team1"
+"origin" "-7150.23 3406 526.14"
+"angles" "0 0 0"
+}
+// entity 34
+{
+"classname" "info_player_team1"
+"origin" "-7150.23 3441 526.14"
+"angles" "0 0 0"
+}
+// entity 35
+{
+"classname" "func_aerodrome"
+"name" "Cappy"
+// brush 0
+{
+( 6268.37 1106.14 416.94 ) ( 6268.37 1107.14 416.94 ) ( 6268.37 1106.14 417.94 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 6268.37 1106.14 416.94 ) ( 6268.37 1106.14 417.94 ) ( 6269.37 1106.14 416.94 ) common/trigger [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 6268.37 1106.14 416.94 ) ( 6269.37 1106.14 416.94 ) ( 6268.37 1107.14 416.94 ) common/trigger [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 7005.83 1474.86 446.94 ) ( 7005.83 1475.86 446.94 ) ( 7006.83 1474.86 446.94 ) common/trigger [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 7005.83 1474.86 446.94 ) ( 7006.83 1474.86 446.94 ) ( 7005.83 1474.86 447.94 ) common/trigger [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 7005.83 1474.86 446.94 ) ( 7005.83 1474.86 447.94 ) ( 7005.83 1475.86 446.94 ) common/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+}
+// entity 36
+{
+"classname" "info_player_team2"
+"origin" "6965.83 1168 423.94"
+"angles" "0 180 0"
+}
+// entity 37
+{
+"classname" "info_player_team2"
+"origin" "6965.83 1203 423.94"
+"angles" "0 180 0"
+}
+// entity 38
+{
+"classname" "info_player_team2"
+"origin" "6965.83 1238 423.94"
+"angles" "0 180 0"
+}
+// entity 39
+{
+"classname" "info_player_team2"
+"origin" "6965.83 1273 423.94"
+"angles" "0 180 0"
+}
+// entity 40
+{
+"classname" "info_player_team2"
+"origin" "6965.83 1308 423.94"
+"angles" "0 180 0"
+}
+// entity 41
+{
+"classname" "info_player_team2"
+"origin" "6965.83 1343 423.94"
+"angles" "0 180 0"
+}
+// entity 42
+{
+"classname" "info_player_team2"
+"origin" "6965.83 1378 423.94"
+"angles" "0 180 0"
+}
+// entity 43
+{
+"classname" "info_player_team2"
+"origin" "6965.83 1413 423.94"
 "angles" "0 180 0"
 }
