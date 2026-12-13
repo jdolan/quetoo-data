@@ -1,0 +1,11 @@
+GNU General Public License, version 2
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+The sheets are FlightGear's FGData, Textures/Trees, which is licensed under the GPL, version 2:
+https://gitlab.com/flightgear/fgdata/-/tree/next/Textures/Trees
+deciduous.png, deciduous-alt.png, coniferous.png, mixed.png and mixed-alt.png, and their -normal
+companions, fetched from the next branch:
+https://gitlab.com/flightgear/fgdata/-/raw/next/Textures/Trees/deciduous.png (and so on)
+
+The textures are crops of those sheets, with the colour of their edge pixels spread under the
+transparent ones. The OBJ and material files are ours, written by scripts/aces/fgtrees.py.

@@ -1,0 +1,27 @@
+Crossed-quad trees, from FlightGear's tree sheets. Twenty variants under
+models/mapobjects/trees/<name>/, each an OBJ, a material, a diffuse texture and a normal map.
+
+  oak1..oak4         deciduous.png, columns 1-4
+  elm1, elm2         deciduous-alt.png, columns 1-2
+  beech1             deciduous-alt.png, column 3
+  poplar1            deciduous-alt.png, column 4
+  beech2, beech3     mixed-alt.png, columns 1-2
+  fir1               mixed.png, column 3
+  fir2               mixed-alt.png, column 4
+  pine1..pine8       coniferous.png, columns 1-8
+
+The names are ours, chosen for how each tree looks. The sheets do not name them.
+
+Each OBJ is three quads through the trunk axis, 60 degrees apart, one unit tall, with both windings
+(12 triangles). Its width follows the tree's aspect. The base is at the origin, so the game scales
+each tree to a height. The vertex normals point outward from the trunk, tilted up, so that the crown
+is lit from every side. The material is alpha-tested, so the engine casts the trees' shadows from
+their leaf shapes.
+
+The summer, snow-free cell is the bottom row of each sheet. FGData's Shaders/HDR/tree.vert adds
+0.25 * snow + 0.5 * season to the sheet's texture coordinate, which runs bottom to top, and season 0
+is summer. The cell is cropped to the tree, centred on the trunk, with a 4 pixel margin, and placed
+in a power-of-two canvas. The colour of the opaque edge pixels is spread into the transparent ones,
+so that mipmaps do not leave dark halos. The _norm maps are the matching cells of the normal sheets.
+
+scripts/aces/fgtrees.py makes all of it, and downloads the sheets. It needs Pillow and numpy.
