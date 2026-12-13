@@ -3,8 +3,8 @@
 #
 #   make            writes the maps into $(GAME)/maps, and their ground textures into $(GAME)/textures
 #   make bsp        compiles the maps with quemap into the user directory, where the game finds them first
-#   make heightmap  makes aces-box-heightmap.png again with heightfu
-#   make scenery    makes aces-box-scenery.png again with overlayfu, from the heightmap
+#   make heightmap  makes cappy-heightmap.png again with heightfu
+#   make scenery    makes cappy-scenery.png again with overlayfu, from the heightmap
 #
 # The heightmap and the scenery map are sources, to be painted over by hand as well as made again.
 #
@@ -29,7 +29,7 @@ DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu.py $(TOOLS)/sceneryfu.
 # each map is a pipeline, which must stop at its first failure
 SHELL = /bin/bash
 
-MAPS = aces-box
+MAPS = cappy
 
 .PHONY: all bsp heightmap scenery
 all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg)
@@ -37,8 +37,9 @@ all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg)
 bsp: all
 	for map in $(MAPS); do $(QUEMAP) -g aces -p $(abspath $(GAME)/..) -bsp maps/$$map.map || exit 1; done
 
-# aces-box: rolling farmland 16 km across, from 0 to 800 m, inside a box of sky 6 km high, to judge the
-# scale of a world where a unit is a metre.
+# cappy: rolling chalk farmland on the Somme, 16 km across, from 0 to 800 m, inside a box of sky 6 km
+# high, where a unit is a metre. It is named for the village whose field Richthofen's JG I flew from
+# in 1918.
 #
 # The terrain fills the box inside its walls, which stop short of +/- 8192 by more than quemap pads the
 # root volume with, so that it still halves evenly into blocks. Each cell is two brushes of eight sides,
@@ -54,34 +55,34 @@ bsp: all
 # spawn points and the Camel box beside them. The spawn points face a wood 600 m away, so that the size
 # of the trees, and their shadows, can be judged at once.
 #
-# aces-box-hand.map holds what is placed by hand: the spawn points, the sun, and the Camel box.
-BOX_SIZE = 16224 16224
-BOX_Z = 0 800
-BOX_TERRAIN = --size $(BOX_SIZE) --cell 184 --z-range $(BOX_Z) --base -64 --sky-box 6000 \
-	--texture aces/aces-box-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS)
-BOX_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Aces Box" \
+# cappy-hand.map holds what is placed by hand: the spawn points, the sun, and the Camel box.
+CAPPY_SIZE = 16224 16224
+CAPPY_Z = 0 800
+CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell 184 --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
+	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS)
+CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_color "0.72 0.76 0.82" \
 	--key fog_near 1500 --key fog_far 4096 --key fog_haze 8 --key voxels 0
-BOX_TREES = --game $(GAME) --margin 50 --keep-out 3600 -300 80 --mask aces-box-scenery.png --channel G
+CAPPY_TREES = --game $(GAME) --margin 50 --keep-out 3600 -300 80 --mask cappy-scenery.png --channel G
 TREE = --scatter models/mapobjects/$(1)/$(1).obj
 
-$(GAME)/maps/aces-box.map: aces-box-heightmap.png aces-box-scenery.png aces-box-hand.map $(DEPENDS)
+$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-scenery.png cappy-hand.map $(DEPENDS)
 	set -o pipefail; \
-	$(TERRAINFU) $< $(BOX_TERRAIN) $(BOX_KEYS) \
-	| $(SCENERYFU) $(call TREE,pine) $(BOX_TREES) --height 15 25 --count 2061 --seed 1 \
-	| $(SCENERYFU) $(call TREE,pine2) $(BOX_TREES) --height 15 25 --count 1305 --seed 2 \
-	| $(SCENERYFU) $(call TREE,oak2) $(BOX_TREES) --height 15 22 --count 808 --seed 3 \
-	| $(SCENERYFU) $(call TREE,beech) $(BOX_TREES) --height 15 25 --count 1022 --seed 4 \
-	| $(SCENERYFU) $(call TREE,broadleaf) $(BOX_TREES) --height 10 16 --count 804 --seed 5 \
-	| $(SCENERYFU) --include aces-box-hand.map -o $@
+	$(TERRAINFU) $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
+	| $(SCENERYFU) $(call TREE,pine) $(CAPPY_TREES) --height 15 25 --count 2061 --seed 1 \
+	| $(SCENERYFU) $(call TREE,pine2) $(CAPPY_TREES) --height 15 25 --count 1305 --seed 2 \
+	| $(SCENERYFU) $(call TREE,oak2) $(CAPPY_TREES) --height 15 22 --count 808 --seed 3 \
+	| $(SCENERYFU) $(call TREE,beech) $(CAPPY_TREES) --height 15 25 --count 1022 --seed 4 \
+	| $(SCENERYFU) $(call TREE,broadleaf) $(CAPPY_TREES) --height 10 16 --count 804 --seed 5 \
+	| $(SCENERYFU) --include cappy-hand.map -o $@
 
-$(GAME)/textures/aces/aces-box-ground.jpg: aces-box-heightmap.png aces-box-scenery.png Makefile $(TOOLS)/groundfu.py
-	$(GROUNDFU) $< $@ --size $(BOX_SIZE) --z-range $(BOX_Z) --scenery aces-box-scenery.png --pixels $(GROUND_PIXELS)
+$(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-scenery.png Makefile $(TOOLS)/groundfu.py
+	$(GROUNDFU) $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --scenery cappy-scenery.png --pixels $(GROUND_PIXELS)
 
 # the committed heightmap is heightfu's farmland, as it was first made
 heightmap:
-	$(HEIGHTFU) --preset farmland --size 16224 --pixels 1024 aces-box-heightmap.png
+	$(HEIGHTFU) --preset farmland --size 16224 --pixels 1024 cappy-heightmap.png
 
 # the committed scenery map is overlayfu's farmland for the heightmap, with the wood the spawn points face
 scenery:
-	$(OVERLAYFU) aces-box-heightmap.png aces-box-scenery.png --size $(BOX_SIZE) --z-range $(BOX_Z) --wood 4079 61 400
+	$(OVERLAYFU) cappy-heightmap.png cappy-scenery.png --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --wood 4079 61 400
