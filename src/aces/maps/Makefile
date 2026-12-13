@@ -65,7 +65,9 @@ bsp: all
 # room for about 130 more. The pass runs once the buildings' manifest is there.
 #
 # cappy-hand.map holds what is placed by hand: the spawn points, the sun, the Camel box, and the trees'
-# misc_vegetations.
+# misc_vegetations. Each side's team spawns in the air at its own end, 13 km apart, in two ranks of four
+# at 1400 m, above the highest ground: the Entente's, team 1, in the west, facing east, and the Central
+# Powers', team 2, in the east, facing west.
 CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
 CAPPY_CELL = 184
