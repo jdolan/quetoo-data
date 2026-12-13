@@ -1,0 +1,118 @@
+Caproni Ca.3, the 3D model of FlightGear's Caproni-Ca3 by Emmanuel Baranger, from FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Caproni-Ca3/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Caproni-Ca3, revision 21878
+(the copy converted is Aircraft-2024/Caproni-Ca3.zip from FlightGear's download mirrors, whose
+files match these; its texture.png is re-encoded, pixel for pixel the same)
+
+ca3.obj, 12,181 triangles, is Models/ca3.ac (r19762) with its sub-models placed as Models/ca3.xml
+and the files it includes place them: the nacelle's interior, Models/Interior/interior.ac (r19762);
+the instrument panel, Interior/Panel/panel.ac (r19762), and its three rev counters,
+Interior/Panel/Instruments/rpm/rpm.ac (r19762); the three seats, Interior/Seats/seat.ac (r19762);
+the three engines, Engine/Isotta-Fraschini-V4-B.ac on the booms and
+Engine/Isotta-Fraschini-V4-B-C.ac in the nacelle (r7617); and the nose and tail guns,
+Effects/Weapons/3D/gun.ac (r19765).
+
+The Ca.3 has three propellers, so ca3.xml's three spins have a file each, every one with its hub at
+its origin and spinning about x: propeller.obj, 204 triangles, the pusher behind the nacelle
+(heliceC and bolC), its hub at -0.329 0.000 -0.104 in ca3.obj's coordinates (x toward the nose, y
+toward the left wing, z up, in metres); propeller-left.obj, the left boom's tractor (heliceG,
+bolG), at 2.849 2.090 -0.112; and propeller-right.obj, the right boom's (heliceD, bolD), at
+2.849 -2.090 -0.112. FlightGear spins all three the same way about its forward axis. The whole
+aircraft measures 11.83 m long with the nose gun's barrel (11.03 m without), 22.71 m in span and
+3.92 m high from the wheels to the tail gun.
+
+ac2obj.py only translates the files it adds, and four of these are turned where they are placed,
+so they were first written as AC3D copies, turned and with each object's loc baked in:
+engine-pusher.ac, Isotta-Fraschini-V4-B-C.ac turned 180 degrees about z, as all-engines.xml turns
+it; gun-aft.ac, gun.ac turned 180 degrees about z, and tailrail-aft.ac, interior.ac's tailgardefou2
+turned 180 degrees about the tail ring's axis (x -0.42478, y 0), as the tail turret stands at its
+default heading of 180 degrees, so the tail gun points aft; and rpm-tilted.ac, rpm.ac pitched -15
+degrees, as panel.xml pitches it onto the sloping panel. The gun's pivot moves with the turn, to
+-0.02883 0 1.91083 in FlightGear's frame.
+
+All were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow and pymeshlab), run in
+Aircraft/Caproni-Ca3/Models with Q the quetoo-data checkout and the four copies beside ca3.ac, three
+times, once for each propeller: each run keeps its own propeller and leaves out the other two, which
+lie within the aircraft's bounds, so that ca3.obj and its centre come out the same from all three.
+The pusher's run, whose propeller.obj is kept as it is:
+
+    python3 $Q/scripts/aces/ac2obj.py ca3.ac $Q/target/aces/models/aircraft/ca3 ca3 \
+        --add Interior/interior.ac@0,0,0 --add tailrail-aft.ac@0,0,0 \
+        --add Interior/Panel/panel.ac@-4.21047,0,-0.29975 \
+        --add rpm-tilted.ac@-4.42796,0,0.39511 \
+        --add rpm-tilted.ac@-4.41157,-0.04,0.33709 --add rpm-tilted.ac@-4.41157,0.04,0.33709 \
+        --add Interior/Seats/seat.ac@-3.75093,-0.30588,-0.09466 \
+        --add Interior/Seats/seat.ac@-3.75093,0.30588,-0.09466 \
+        --add Interior/Seats/seat.ac@-4.71093,0,-0.09466 \
+        --add Engine/Isotta-Fraschini-V4-B.ac@-2.31413,-2.09045,0.07643 \
+        --add Engine/Isotta-Fraschini-V4-B.ac@-2.31413,2.09045,0.07643 \
+        --add engine-pusher.ac@-0.79716,0,0.08568 \
+        --add Effects/Weapons/3D/gun.ac@-5.39117,0,0.85383 --add gun-aft.ac@-0.02883,0,1.91083 \
+        --propeller '^ca3/(heliceC|bolC)$' --hub=-0.07633,0,0 --drop '^ca3/(helice|bol)[GD]$' \
+        --drop '^ca3/(propdisc|propblur)[GCD]$' --drop '^ca3/(tuyeaux|supportbombes|cables)$' \
+        --drop '^interior/tailgardefou2$' --drop '/vitre$' \
+        --drop '^(Isotta-Fraschini-V4-B(#2)?|engine-pusher)/(bougies|circuit|arceaux)$' \
+        --drop '^(Isotta-Fraschini-V4-B(#2)?|engine-pusher)/(cames|raccord[12]|pistons)$' \
+        --decimate-open '^ca3/montants$=0.08' --decimate-open '^ca3/attaches$=0.02' \
+        --decimate '^ca3/radiators$=0.08' \
+        --decimate-open '^ca3/reservoirs$=0.12' --decimate-open '^ca3/roues[GD]$=0.12' \
+        --decimate '^ca3/rouesA$=0.04' --decimate '^ca3/poulies$=0.04' \
+        --decimate '^ca3/aileron[GD][HB]$=0.35' --decimate '^ca3/direction[GD]$=0.25' \
+        --decimate '^ca3/directionC$=0.25' --decimate-open '^ca3/profondeur$=0.18' \
+        --decimate '^ca3/supports$=0.3' --decimate '^ca3/avant$=0.5' \
+        --decimate-open '^interior/grille$=0.12' --decimate-open '^interior/structure$=0.3' \
+        --decimate-open '^interior/nozegardefou2$=0.25' --decimate '^interior/gardefou1$=0.5' \
+        --decimate-open '^tailrail-aft$=0.25' --decimate '^panel$=0.5' \
+        --decimate-open '^rpm-tilted(#\d)?$=0.15' --decimate-open '^seat(#\d)?$=0.18' \
+        --decimate-open '^(Isotta-Fraschini-V4-B(#2)?|engine-pusher)$=0.04' \
+        --decimate '^(gun|gun-aft)$=0.25'
+
+The left boom's run, into another directory, whose propeller.obj becomes propeller-left.obj, is the
+same with --propeller '^ca3/(heliceG|bolG)$' --hub=-3.25399,-2.09044,-0.00766 and
+--drop '^ca3/(helice|bol)[CD]$'; the right boom's, for propeller-right.obj, has
+--propeller '^ca3/(heliceD|bolD)$' --hub=-3.25399,2.09044,-0.00766 and
+--drop '^ca3/(helice|bol)[CG]$'.
+
+Left out: the propellers' blur and discs (propdisc, propblur); the rev counters' glass (vitre); the
+pilots and gunners, from Bertrand Augras's X-Plane pilots, which have no stated licence; the
+coolant pipes (tuyeaux, 6070 triangles, and 1092 at the least that keeps their shape); the bomb
+racks (supportbombes, 3608 triangles) and the bombs, which ca3.xml draws as sub-models to release;
+the bracing wires (cables, 3856 triangles), which share their ends, so that a collapse below about
+1900 triangles welds neighbouring wires into sheets: they come back, at that cost, with
+--decimate-open '^ca3/cables$=0.5' in place of their drop; the engines' spark plugs, ignition
+circuit, valve gear, camshafts, connectors and lower pistons, leaving their crankcases, cylinders
+and exhausts; and the effects. The control cables (cable*, 800 triangles) are kept whole for the
+same reason as the wires. Each fraction was chosen by decimating its object alone and comparing
+its area and largest face with the original's, which shows where a collapse bridges openings or
+welds neighbouring parts; the objects kept came to about 89,000 triangles before.
+
+texture.png is Models/texture.png (r19762), 2048 px, kept as it is: 2048 px is the most an
+aircraft texture takes in video memory (a material is four RGBA8 layers at its diffuse's size). The
+others are upscaled 4x by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn), with test-time
+augmentation (-x), padded by wrapping before and cropped after: engine.png (Engine/engine.png,
+r1772) from 512 to 2048 px, rpm.png (r1775) from 256 to 1024 and gun.png (r19765) from 256x128 to
+1024x512, by upscayl-standard-4x, which keeps flat paint and the dial's figures crisp; and
+interior.png (Interior/interior.png, r1772) from 512x256 to 2048x1024, panel.png (r1773) from 256
+to 1024 and seat.png (r1773) from 128 to 512, by ultramix-balanced-4x, which keeps the wood's and
+the metal's grain where the standard model smooths it away.
+
+texture_norm.png, interior_norm.png, panel_norm.png and seat_norm.png are tangent-space normal
+maps, the size of their diffuse maps, in Quetoo's convention: red along +u, green down the image
+(Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do not use. Their materials
+are rough (roughness 1) so that the normal maps apply. The relief is confined to the texels that
+faces use, and is of two kinds:
+
+- Fine detail, from the upscaled diffuse: its luminance less a guided (edge-preserving) blur of
+  itself, at radii of 2 and 8 px on texture.png and of 2 and 6 px on the wood and metal, so that
+  grain and weave stand up while the flat steps of painted markings stay out; what step remains at
+  a strong colour edge is faded out, so the rudders' tricolour and the wings' colours do not emboss.
+- Rib tapes on texture.png, drawn in metres from each texel's place on the model, since the diffuse
+  shows none: 0.38 m apart on both wings, from their centre line, an estimate for a 2.2 m chord;
+  0.3 m on the tailplane and elevator; 0.25 m, horizontal, on the three rudders. Each is a tape
+  36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs.
+  Their slopes are taken on the model and projected on each face's own tangent frame, so they run
+  straight across the decimation's UV seams.
+
+engine.png and gun.png, flat paint, and rpm.png, the dials under glass, have none.
+
+These derivatives stay under the GPL, version 2, as their sources are.
