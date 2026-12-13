@@ -1037,14 +1037,14 @@
  scale : The scale for a static model.
 */
 
-/*QUAKED misc_scatter (.2 .6 .3) (-16 -16 -16) (16 16 16)
- Client-side scattering of one static model over the ground, such as a species of tree, as the level loads. A map holds one entity in place of thousands of misc_models, and each player may thin or thicken the scatter with cg_scatterDensity. Every player sees the same models: they are placed by a seeded sequence of tries, so a lower density places the first of the same ones.
+/*QUAKED misc_vegetation (.2 .6 .3) (-16 -16 -16) (16 16 16)
+ Client-side scattering of a species of tree, or another plant, over the ground, as the level loads. A map holds one entity in place of thousands of misc_models, and each player may thin or thicken it with cg_vegetationDensity. Every player sees the same models: they are placed by a seeded sequence of tries, so a lower density places the first of the same ones.
 
  Each model stands on the ground straight beneath its try, traced down from this entity's height, so place it above the highest ground it covers. Models keep clear of the map's misc_models, such as buildings. Like misc_models, they do not collide.
 
  -------- Keys --------
  model : The static model name, e.g. models/mapobjects/pine/pine.obj. Required.
- count : How many to place at cg_scatterDensity 1. Required.
+ count : How many to place at cg_vegetationDensity 1. Required.
  size : The extent of the ground, X and Y, about this entity's origin, that the scatter covers, and the mask with it. Required.
  height : The least and greatest heights the models stand, from which each one's scale is chosen (default the model's own height).
  mask : An image over the extent, its top row to the north, whose channel gives the chance that a model stands at each point (default anywhere).

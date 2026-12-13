@@ -445,10 +445,10 @@
 	model(string) : "The static model name, e.g. trees/mytree"
 ]
 
-@PointClass color(50 150 80) size(-16 -16 -16, 16 16 16) = misc_scatter : "Client-side scattering of one static model over the ground, such as a species of tree, as the level loads, in place of thousands of misc_models. Each player may thin or thicken it with cg_scatterDensity, and every player sees the same models. Each stands on the ground beneath its try, traced down from this entity's height, so place it above the highest ground it covers. Models keep clear of misc_models, such as buildings, and do not collide."
+@PointClass color(50 150 80) size(-16 -16 -16, 16 16 16) = misc_vegetation : "Client-side scattering of a species of tree, or another plant, over the ground, as the level loads, in place of thousands of misc_models. Each player may thin or thicken it with cg_vegetationDensity, and every player sees the same models. Each stands on the ground beneath its try, traced down from this entity's height, so place it above the highest ground it covers. Models keep clear of misc_models, such as buildings, and do not collide."
 [
 	model(string) : "The static model name, e.g. models/mapobjects/pine/pine.obj"
-	count(integer) : "How many to place at cg_scatterDensity 1"
+	count(integer) : "How many to place at cg_vegetationDensity 1"
 	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the scatter and its mask cover"
 	height(string) : "The least and greatest heights the models stand (default the model's own height)"
 	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a model stands at each point"
