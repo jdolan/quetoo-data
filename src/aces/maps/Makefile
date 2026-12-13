@@ -45,7 +45,7 @@ bsp: all
 # The terrain fills the box inside its walls, which stop short of +/- 8192 by more than quemap pads the
 # root volume with, so that it still halves evenly into blocks. Each cell is two brushes of eight sides,
 # five faces and three axial bevels, so 88 cells across use 94% of MAX_BSP_BRUSH_SIDES (0x20000), and
-# the buildings' hulls bring it to 99%. The fog hides everything 4096 m away, where cg_entityDistance
+# the buildings' hulls bring it to 99%. The fog hides everything 4096 m away, where r_entityDistance
 # stops drawing the trees, and the nearest wall is 4.6 km from the spawn points.
 #
 # The ground is one texture over the whole terrain, painted from the heightmap and the scenery map:
