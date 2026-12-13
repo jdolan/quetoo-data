@@ -1,0 +1,116 @@
+Pfalz D.III, the X-Plane 12 aircraft "Pfalz D.III" (xplane-Pfalz-DIII1_0_2.zip), built from William A.
+Wylam's scale drawings (Scale Aircraft Drawings, Volume I, World War I, Air Age Media). It was
+downloaded from the X-Plane.org forums' downloads. The package names its author in Pfalz_DIII.acf:
+"Timothy Rogers. Updated for XP12 by Dan Hopgood", and notes.docx's own properties name Dan Hopgood;
+its version 1.0.2 note reads "corrects crash on AI and has fresh Fmod template". The archive is in
+X-Plane's layout: the meshes are OBJ8 text files, in metres, x to the right, y up and z aft, at true
+scale.
+
+LICENCE: none is stated anywhere in the package. Pfalz_DIII.acf, Pfalz_DIII_prefs.txt, notes.docx, the
+OBJs, the weapon file and the FMOD files hold no licence, copyright or redistribution text (searched
+for), and the archive has no licence file. So its terms are unknown: it is not known to permit
+redistribution of a derivative, and the author has not been asked. Treat these files as not cleared to
+ship until he has been asked.
+
+pfalz-d3.obj, 347,213 triangles, is the mesh of Pfalz-DIII/Pfalz_DIII_cockpit.obj (328,280 triangles:
+the whole aircraft, with its cockpit, its two Spandau guns, its wheels and tail skid and the spinner),
+less the control surfaces and the spinner, and with the windscreen's 32 triangles (below). Each is
+written as modelled: the animations, which turn a wheel, a needle, a switch, the stick or the pedals,
+are not applied, so every part is in the pose its author modelled it in. The triangles of an
+ATTR_no_cull run that belong to a closed solid are written once, and the others, sheets and wires,
+once facing each way, because Quetoo culls back faces: 5,114 triangles are of closed solids. 2
+triangles of no area are left out. A triangle's winding is taken from its vertex normals, which agree
+with it everywhere but in the author's winding, which is clockwise to them; the OBJs are
+counter-clockwise in their own, mirrored, coordinates. The triangles that the mesh draws under
+ATTR_cockpit (30,275 triangles: the instrument faces, the wood and the steel and engine parts) take
+the panel's texture, cockpit/-PANELS-/Panel.png, as X-Plane draws them, and the others the mesh's own,
+Pfalz_DIII.png. The needles are not meshes and are not here. In pfalz-d3.obj's coordinates (x toward
+the nose, y toward the left wing, z up, in metres; the origin the centre of the whole aircraft's
+bounds, propeller included) the whole aircraft measures 7.07 m long, 9.40 m in span and 3.03 m high,
+level, with a blade upright, which is X-Plane's own 7.07 m by 9.4 m. The wheels' lowest points are at
+2.207 +/-0.845 -1.513 and the tail skid's at -3.062 0 -0.235; the guns' muzzles at 3.18, +/-0.16, 0.68.
+
+propeller.obj, 1,348 triangles (the 674 of objects/prop.obj, each facing both ways), is the blades,
+and propeller-hub.obj, 357, the spinner, the triangles of the mesh above that a propeller rotation
+turns, with the hub at the origin of each. The hub is at 3.349 0.003 0.174 in pfalz-d3.obj's
+coordinates, and the propeller spins about x. objects/prop.obj hides itself when X-Plane draws a
+propeller disc (ANIM_hide); that is not read.
+
+The windscreen is objects/glass_out.obj, 32 triangles, the small flip screen before the pilot (the
+aircraft's .acf draws glass_in.obj and glass_out.obj, the same pane facing each way, for views from
+the inside and the outside; only glass_out.obj is written, once, facing as authored, because Quetoo
+draws a blended face from both sides). Its material, screen_glass, blends at the texture's own alpha
+(surface "blend_100", with a glint), with objects/glass_ALB.png's texels that the pane covers cropped
+out of it, 572 by 346 px. Its glass_NRM.png is not used: no normal map is made for any of these.
+
+pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it,
+seated so that its head is where the author's pilot's is: the figure's topmost 0.15 m, and
+objects/Pilot 1.obj's, which the aircraft's .acf places at 0.82021 -0.32808 8.62861 ft (0.250 -0.100
+2.630 m) from the mesh's origin, are brought to the same centroid. The figure's origin, its seat, is
+taken as 1.360 0 -0.115 in spad7/pilot.obj's frame, as the SPAD S.XIII's is. The seat lands at 0.935
+-0.048 0.043 in pfalz-d3.obj's. Its material is the shared aircraft/pilot/ww1_pilot_old. The eye, in
+model.cfg, is the seat's with the offset that spad7's has from its own, on the centre line:
+0.525 0 0.908.
+
+The cockpit's instruments and wood, steel and engine parts are internal faces, drawn only for the
+pilot ("panel": the faces that X-Plane draws under ATTR_cockpit). The mesh has one texture besides
+that, Pfalz_DIII.png, shared by the airframe and by whatever of the cockpit does not use the panel (the
+seat, the coaming, the fuselage's inside), so those cannot be told from the airframe by their
+material, and are drawn from outside as well. 740 of the internal faces lie aft of 1 m behind the
+centre, which are control cables and rods, so the cables are not drawn from outside.
+
+Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the
+quetoo-data checkout and X the archive extracted, X-Plane's own `Pfalz-DIII` directory:
+
+    python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/pfalz-d3 pfalz-d3 \
+        --object Pfalz_DIII_cockpit.obj=pfalz --lift Pfalz_DIII_cockpit.obj --surface-datarefs \
+        --hub-from Pfalz_DIII_cockpit.obj --propeller objects/prop.obj \
+        --panel "$X/cockpit/-PANELS-/Panel.png" --glass-object objects/glass_out.obj=screen \
+        --pilot "objects/Pilot 1.obj" --pilot-at 0.25,-0.1,2.63 \
+        --figure $Q/target/aces/models/aircraft/spad7/pilot.obj --figure-origin 1.360,0,-0.115 \
+        --texture pfalz=Pfalz_DIII_up.png --texture panel=Panel_up.png --texture propeller=prop_up.png
+
+with each *_up.png the texture upscaled as below. model.cfg (the eye and the internal faces) is written
+by hand.
+
+The control surfaces are lifted out of pfalz-d3.obj by the same script, into OBJs of their own, from
+the mesh's rotate animations: the elevator (228 triangles), the left aileron (204) and the right
+(204), and the rudder (527), which turn by the surface's own deflection, in degrees. Each turns about
+a hinge that X-Plane gives and an axis, and the sign of its turn is taken from the geometry, as the
+SPAD's is, so that the elevator's trailing edge goes up, the right aileron's up and the left's down,
+and the rudder's to the right, for a stick aft, a stick right and a right rudder. The author's
+animations are the surfaces' own datarefs, which turn degree for degree from -30 to 30, and are taken
+at 15 degrees for the elevator and the ailerons and 25 for the rudder. The surfaces have pieces that
+turn on the same hinge by other animations, which are lifted too, as parts of their own on the same
+driver, since the airframe's ribs and horns have to turn with the surface: elevator-2 (204 triangles,
+a horn that the yoke, FC_ptch, turns) and elevator-3 (1,952, the ribs at its leading edge, turned
+the same way), whose yoke animations span -1 to 1 for 15 degrees, as the surface's 15, and rudder-2
+(960, the horns at its hinge, under rudder1_deg). The author's rudder-2 animation turns the other
+way to the rudder's, which would be a horn pulled through the rudder; it is turned the way the
+rudder turns, here, and so is each piece that follows a surface (the script says so when it does).
+Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
+airframe is the same less them: the script proves it, face for face (351,500 faces), from the OBJs it
+has written and read back, before it finishes. The other animations in the mesh, the controls'
+linkages, the stick and the pedals, stay as modelled. The 15 and the 25 are not the aircraft's: its
+flight model, Pfalz_DIII.acf, is not read for them.
+
+Pfalz_DIII.png (2048 px), Panel.png (1024) and prop.png (1024) are the archive's, upscaled by
+Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its remacri-4x model, 4x, with test-time
+augmentation (-x), after padding each by wrapping and cropping it after, so that its edges match as the
+GPU samples them: pfalz.png from 2048 to 4096 px (the 8192 of the upscale, by Lanczos), and panel.png
+and propeller.png from 1024 to 4096. The 4096 px cap is the most that these textures take. Upscayl's
+ultrasharp-4x, which the SPAD S.XIII used, was tried on all of them as well: on this texture it steps the
+edges of the camouflage's hexagons and the crosses, and it misreads the dials' fine lettering
+("Butz VI" for "Butz W"), where remacri-4x keeps both, so remacri-4x was chosen. No normal map is made
+for any of them.
+
+The textures' alpha: pfalz.png and panel.png are written without it, since their faces cover next to no
+clear texel (pfalz.png's 920 clear texels of 4096 squared); propeller.png is alpha tested (surface
+"alpha_test"), its blades covering clear texels.
+
+Left out: X-Plane's own pilots (objects/ww1_pilot.obj and Pilot 1.obj, the second of which seats the
+shared figure, above); the sounds (fmod/); the flight model (Pfalz_DIII.acf), airfoil and weapon
+files; the icons and prop_disc image; and the propeller blur. The liveries in Pfalz-DIII/liveries/
+(camo zendo, Jasta 16, Jasta 21, red blue moon, The Blue Max, Tims Default, yellow stripe) are not
+shipped; the aircraft's texture is the root Pfalz_DIII.png, in the camouflage that notes.docx says was
+not typical of the type. Nothing is decimated.
