@@ -1,0 +1,99 @@
+SPAD S.XIII, the 3D model of SPAD_XIII.zip, an X-Plane 9 aircraft by Paolo Matricardi: the Spad S.XIII
+MM S.4523 that Eddie Rickenbacker flew with the 94th Aero Squadron, American Expeditionary Force, in
+1918 (the author spells it Rickenbaker). The archive is in the author's own layout, and X-Plane's: the
+meshes are OBJ8 text files in its objects/ directory, in metres, x to the right, y up and z aft, at
+true scale. Its licence is the author's statement of the X-Plane General License, in
+models-spad13.license.txt: derivatives may not be redistributed.
+
+spad13.obj, 107,853 triangles, is the meshes of objects/fuso.obj (the fuselage, its cowl, struts,
+wheels and tail, 21,994 triangles), ali.obj (the wings, struts and wires, 15,554), STAB.obj (the
+tailplane, 677) and MG.obj (the two Vickers guns, 20,262, which use DENTRO.png), objects/dentro.obj
+(the cockpit's walls, seat and coaming, 1,992) and Spad_cockpit.obj (the instrument panel, its
+instruments, switches, levers and stick, 11,279), all of which share the aircraft's frame, less the
+control surfaces. Each is written as modelled: a mesh's animations, which turn a wheel, a needle or
+a switch by a dataref, are not applied, so every part is in the pose its author modelled it in. The
+triangles of an ATTR_no_cull run that belong to a closed solid are written once, and the others,
+sheets and wires, once facing each way, because Quetoo culls back faces: 4,700 triangles are of
+closed solids. 12 triangles of no area are left out. A triangle's winding is taken from its vertex
+normals, which agree with it everywhere but in the author's winding, which is clockwise to them; the
+OBJs are counter-clockwise in their own, mirrored, coordinates. The triangles that Spad_cockpit.obj
+and dentro.obj draw under ATTR_cockpit take the panel's texture, cockpit/-PANELS-/panel.png, as
+X-Plane draws them (the instruments' faces and brass), and the others their own. The instruments'
+needles are not meshes (X-Plane draws them on the panel) and are not here. propeller.obj, 492
+triangles, is the propeller's blades (elica.obj) and propeller-hub.obj, 1,384, its spinner, with the
+hub at the origin of each. In spad13.obj's coordinates (x toward the nose, y toward the left wing, z
+up, in metres; the origin the centre of the whole aircraft's bounds, propeller included) the hub is
+at 2.971 0.000 0.160, and the propeller spins about x. The whole aircraft measures 6.09 m long,
+7.80 m in span and 2.74 m high, level, with a blade upright. The wheels' lowest points are at
+2.264 0 -1.370 and the tail skid's at -2.115 0 -0.173; the guns' muzzles at 2.641, +/-0.155, 0.633.
+
+The windscreen, 20 triangles of fuso.obj on the texture's translucent texels, is glass:
+fuso_glass.png, 624 by 504 px, is those texels of fuso.png cropped, and its material blends at the
+texture's own alpha (surface "blend_100", with a glint), once, facing as authored.
+
+Left out: X-Plane's own pilot (objects/pilotaww1.obj, with animations by Bertrand Augras), which
+the shared ww1_pilot_old figure replaces, seated where it is (below); the sounds; the flight model
+(Spad.acf); Spad_prop.png, the propeller texture of an older version of the model, which no mesh
+here uses; and the propeller blur. Nothing is decimated.
+
+pilot.obj is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it, seated so that its
+head is where the author's pilot's is: the figure's topmost 0.15 m, and objects/pilotaww1.obj's, are
+brought to the same centroid. The figure's origin, its seat, is taken as 1.360 0 -0.115 in
+spad7/pilot.obj's frame, which is the seat that spad7's conversion placed it at, by its propeller's
+hub, to a millimetre or two. The seat lands at 1.312 -0.016 -0.055 in spad13.obj's. Its material is
+the shared aircraft/pilot/ww1_pilot_old. The eye, in model.cfg, is the seat's with the offset that
+spad7's has from its own, and the instruments (cockpit and panel) are internal faces, drawn only
+for the pilot.
+
+Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the
+quetoo-data checkout and X the archive extracted, X-Plane's own `SPAD XIII` directory:
+
+    python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/spad13 spad13 \
+        --object objects/fuso.obj --object objects/ali.obj --object objects/STAB.obj \
+        --object objects/MG.obj --object objects/dentro.obj --object Spad_cockpit.obj=cockpit \
+        --lift objects/fuso.obj --lift objects/ali.obj --lift objects/STAB.obj \
+        --propeller objects/elica.obj --panel "$X/cockpit/-PANELS-/panel.png" --glass fuso \
+        --pilot objects/pilotaww1.obj --figure $Q/target/aces/models/aircraft/spad7/pilot.obj \
+        --figure-origin 1.360,0,-0.115 \
+        --texture fuso=FUSO_up.png --texture ali=ALI_up.png --texture stab=STAB_up.png \
+        --texture dentro=DENTRO_up.png --texture cockpit=cockpit_inn_up.png \
+        --texture panel=panel_up.png --texture propeller=elica_up.png
+
+with each *_up.png the texture upscaled as below. model.cfg (the eye and the internal faces) is
+written by hand.
+
+The control surfaces are lifted out of spad13.obj by the same script, into OBJs of their own: the
+elevator (564 triangles), the rudder (560), the left aileron (436) and the right (436), and the
+rudder's two control horns (48 each), which turn on the rudder. parts.cfg says what turns each, from
+the rotate animations of objects/STAB.obj, fuso.obj and ali.obj: the hinge and the axis are X-Plane's,
+and the sign of the turn is taken from the geometry, so that the elevator's trailing edge goes up,
+the right aileron's goes up and the left's down, and the rudder's goes to the right, for a stick
+aft, a stick right and a right rudder. Each part's faces are the airframe's own, unchanged, in its
+coordinates and materials, and the airframe is the same less them: the script proves it, face for
+face, from the OBJs it has written and read back, before it finishes. Each table takes its
+animation's own travel: the rudder's is 25 degrees at the yoke's full heading (FC_hdng, -1 to 1); the
+elevator's turns degree for degree with its dataref, which the animation spans from -30 to 30, and
+is taken at 25; the ailerons' turn by a dataref of degrees of deflection at 2/3 of a degree each
+(1 to -1 degrees over 0 to 3) and are taken at 15 of them, which is 10 degrees. The animations
+are taken about the modelled pose, whatever they give at a dataref of zero (the ailerons' give 1
+degree), so a part at rest is as modelled. The 25 and the 15 are not the aircraft's: its flight
+model, Spad.acf, which gives its travel, is a binary that is not read. The ailerons' cables and
+struts, which X-Plane turns by animations of their own, and everything else that it animates,
+stay in the airframe as modelled.
+
+FUSO.png, ALI.png, STAB.png, elica.png, DENTRO.png, cockpit_inn.png and panel.png are the archive's,
+upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its ultrasharp-4x model, 4x, with
+test-time augmentation (-x), after padding each by wrapping and cropping it after, so that its edges
+match as the GPU samples them: fuso.png, elica.png, cockpit_inn.png and panel.png from 1024 to 4096
+px, ali.png from 2048 to 4096 (the 8192 of the upscale, by Lanczos), and stab.png and dentro.png from
+512 to 2048. The 4096 px cap is the most that these textures take. Upscayl's remacri-4x was tried
+on all of them as well: ultrasharp-4x keeps the engraved lettering of the instruments and the
+edges of the roundels and the star crisper, where remacri-4x steps the star's points and smooths the
+lettering, so ultrasharp-4x was chosen. No normal map is made for any of them.
+
+The textures' alpha: fuso.png, ali.png and the others are written without it, since their faces
+cover next to no clear texel (fuso.png's glass has a texture of its own); cockpit.png and panel.png
+are alpha tested (surface "alpha_test"), their faces covering clear texels.
+
+The control surfaces and the airframe are the author's, as are the meshes, the textures and the
+animations: see models-spad13.license.txt for what he permits.
