@@ -127,15 +127,14 @@ script caps any that is, by Lanczos, and never upscales. None here needed it, so
 described above.
 
 Normal maps. The maps described above were first made about six times weaker than they now are,
-which the renderer shows as a nearly smooth surface (it takes r_roughness 4 to 10 to make them
-read). The script remakes every one from its diffuse map and, for a livery, the model's geometry, by
-the same method (the diffuse's luminance less a guided blur of itself, with the edges of painted
-markings faded out; rib tapes, stitching and the sag between ribs drawn in metres from each texel's
-place on the model), at the diffuse map's own size, 6 times the strength the first generation used
-(--strength; the ribs, which are drawn geometry and read as corrugated metal at the full factor,
-take half of it, and slopes steeper than 45 degrees are compressed, not cut). Mean tilt, at 512 px,
-is in the commit message. It does not amplify the old maps, which would band: their 8-bit steps are
-a degree or less.
+which the renderer shows as a nearly smooth surface. The script remakes every one from its diffuse
+map and, for a livery, the model's geometry, by the same method (the diffuse's luminance less a
+guided blur of itself, with the edges of painted markings faded out; rib tapes, stitching and the
+sag between ribs drawn in metres from each texel's place on the model), at the diffuse map's own
+size, 6 times the strength the first generation used (--strength), the ribs at their full share and
+no slope compressed. A strong map spends more of its 8 bits and so bands less than a weak one raised
+by roughness. It does not amplify the old maps, which would band: their 8-bit steps are a degree or
+less. A recipe's factor, in RECIPES, or FACTORS, tunes one texture or one aircraft.
 
 Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
 is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
