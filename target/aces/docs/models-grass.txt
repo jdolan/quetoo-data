@@ -1,0 +1,20 @@
+Grass Pack #01, by Nobiax (Yughues), from OpenGameArt:
+https://opengameart.org/content/grass-pack-01
+
+Three tufts of grass, grass1 to grass3 under models/mapobjects/grass/<name>/, each an OBJ, a material
+and a diffuse texture. They are the pack's grass.obj, two crossed quads, with its three texture sets
+grass_01 to grass_03: the diffuse maps, whose alpha is the card's opacity.
+
+Each OBJ is the two quads, 0.4 m tall and as wide (the pack's are 50 units), standing on the origin,
+with both windings (8 triangles), because the engine culls back faces. The normals point up, so that a
+tuft is lit as the ground beside it is, whichever way it faces the sun. The pack's normal and specular
+maps are not used: the normals only suit cards lit from their own faces, and the specular maps are
+almost black. The material is alpha-tested.
+
+The pack's tufts are dry and yellow, so the diffuse maps are recoloured greener, for the turf of
+French farmland in summer: the hue turned 38 degrees, the saturation raised by 15 percent, and the
+brightness lifted by a gamma of 0.7 and raised by 10 percent, the alpha unchanged. The colour of the
+opaque edge pixels is spread under the transparent ones, so that mipmaps leave no dark halos.
+
+grassfu pack makes all of it (src/tools/grassfu.py in the quetoo repository). It needs
+Pillow, numpy and scipy. The game's misc_grass scatters the tufts.
