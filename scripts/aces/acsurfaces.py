@@ -9,7 +9,8 @@ is made of (a class: ribbed fabric, metal, wood, ...), and how each class looks.
     python3 acsurfaces.py build surfaces/fokker-dr1.py
 
 `labels` draws, for each skin the recipe names, an overlay of its classes to check by eye: the skin
-with each part outlined and named, and each texel's class as a flat colour. `build` writes, beside the
+with each part outlined and named, and each texel's class as a flat colour. It prints each part's
+texels, and every pair of parts that share texels, which cannot be painted apart. `build` writes, beside the
 aircraft's OBJs, each texture's <name>_norm.jpg and <name>_spec.jpg and the .mat values, and records
 what it did in acsurfaces.json. acmaterials.py leaves an aircraft with a recipe here alone.
 
@@ -64,6 +65,8 @@ def fail(msg):
 
 
 def load_recipe(path):
+    # A recipe may import what the recipes share (surfaces/common.py) from beside it.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(path)))
     spec = importlib.util.spec_from_file_location('surfaces_recipe', path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -125,10 +128,35 @@ def draw_mask(tris, w, h):
         t = np.asarray(t, float)
         t = t - np.floor(t.min(axis=0))
         pts = [(u * w, (1.0 - v) * h) for u, v in t]
-        for dx in (0, -w):
-            for dy in (0, h, -h):
-                d.polygon([(x + dx, y + dy) for x, y in pts], fill=255, outline=255)
+        d.polygon(pts, fill=255, outline=255)
+        if t.max() > 1.0:
+            # Past the texture's edge: the rest of it wraps.
+            for dx in (0, -w):
+                for dy in (0, h):
+                    if dx or dy:
+                        d.polygon([(x + dx, y + dy) for x, y in pts], fill=255, outline=255)
     return np.asarray(img) > 0
+
+
+def model_parts(f, parts):
+    """{part: [uv triangles]} of a material's faces in the OBJs, for a model whose source has no part
+    names: each face is taken by the first part whose test its centre and facing pass (positions in
+    the OBJ's own axes, x toward the nose, y up, z toward the left wing, as acmaterials' rib sets
+    select them). A part's test of None takes every face left."""
+    c = f.P.mean(1)
+    n = f.N / np.maximum(np.linalg.norm(f.N, axis=1, keepdims=True), 1e-300)
+    P = {'x': c[:, 0], 'y': c[:, 1], 'z': c[:, 2]}
+    N = {'x': n[:, 0], 'y': n[:, 1], 'z': n[:, 2]}
+    left = np.ones(len(f), bool)
+    out = {}
+    for name, test, cls in parts:
+        k = left & (np.ones(len(f), bool) if test is None else np.asarray(test(P, N), bool))
+        if k.any():
+            out[name] = [tuple(map(tuple, t)) for t in f.T[k]]
+        left &= ~k
+    if left.any():
+        fail('%d faces fall in no part; end the parts with one whose test is None' % left.sum())
+    return out
 
 
 def classify(path, rules):
@@ -139,16 +167,23 @@ def classify(path, rules):
 
 
 class Skin:
-    """A skin's parts: each source object's mask and class, and each texel's class (-1: unused)."""
+    """A skin's parts, each one's mask and class, and each texel's class (-1: unused). The parts are
+    the source model's AC3D objects that use the skin, classed by `rules`, or, where the source names
+    no parts, the model's own faces, split by `parts` (model_parts)."""
 
-    def __init__(self, recipe, name, w, h):
+    def __init__(self, recipe, name, w, h, faces):
         spec = recipe.SKINS[name]
         self.names = list(recipe.CLASSES)
-        objs = source_objects(recipe, os.path.basename(spec['source']))
-        if not objs:
-            fail('%s: no source object uses %s' % (name, spec['source']))
+        if 'parts' in spec:
+            objs = model_parts(faces[spec['material']], spec['parts'])
+            classes = {p: cls for p, test, cls in spec['parts']}
+            self.classes = {p: classes[p] for p in objs}
+        else:
+            objs = source_objects(recipe, os.path.basename(spec['source']))
+            if not objs:
+                fail('%s: no source object uses %s' % (name, spec['source']))
+            self.classes = {p: classify(p, spec['rules']) for p in objs}
         self.masks = {p: draw_mask(t, w, h) for p, t in objs.items()}
-        self.classes = {p: classify(p, spec['rules']) for p in objs}
         for c in set(self.classes.values()):
             if c not in self.names:
                 fail('%s: class %s is not in CLASSES' % (name, c))
@@ -175,12 +210,14 @@ class Skin:
             fail('no source object matches %s' % pattern)
         return out
 
-    def shared(self):
+    def shared(self, any_class=False):
+        """(part, part, texels) for each pair of parts that use the same texels: of different classes,
+        or of any, for a painter, to whom every pair is a constraint."""
         out = []
         items = sorted(self.masks.items())
         for i, (p, m) in enumerate(items):
             for q, n in items[i + 1:]:
-                if self.classes[p] != self.classes[q]:
+                if any_class or self.classes[p] != self.classes[q]:
                     k = int((m & n).sum())
                     if k:
                         out.append((p, q, k))
@@ -281,10 +318,14 @@ def cmd_labels(recipe, out_dir):
         path = am.find_image(directory, name)
         diffuse = np.asarray(Image.open(path).convert('RGB'))
         h, w = diffuse.shape[:2]
-        skin = Skin(recipe, name, w, h)
+        skin = Skin(recipe, name, w, h, faces)
         for p in sorted(skin.masks):
             print('%-50s %-8s %7d texels' % (p, skin.classes[p], skin.masks[p].sum()))
-        check_uvs(faces, spec['material'], skin, w, h)
+        # Every pair that shares texels, whatever its classes: such parts cannot be painted apart.
+        for p, q, k in skin.shared(any_class=True):
+            print('shared: %s and %s, %d texels' % (p, q, k))
+        if 'parts' not in spec:
+            check_uvs(faces, spec['material'], skin, w, h)
         out = os.path.join(out_dir, name + '_labels.jpg')
         overlay(recipe, skin, diffuse, out)
         print('wrote', out)
@@ -563,8 +604,9 @@ def build_skin(recipe, name, directory, faces, record):
     spec = recipe.SKINS[name]
     path = am.find_image(directory, name)
     w, h = Image.open(path).size
-    skin = Skin(recipe, name, w, h)
-    check_uvs(faces, spec['material'], skin, w, h)
+    skin = Skin(recipe, name, w, h, faces)
+    if 'parts' not in spec:
+        check_uvs(faces, spec['material'], skin, w, h)
     rgb = resized(read_source(os.path.join(os.path.expanduser(recipe.SOURCE), spec['source'])), (w, h))
     lum = luminance(rgb)
     pos, _, mpp, count, _, _ = am.rasterize(faces[spec['material']], w, h)
