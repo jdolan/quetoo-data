@@ -42,10 +42,10 @@ bsp: all
 #
 # The terrain fills the box inside its walls, which stop short of +/- 8192 by more than quemap pads the
 # root volume with, so that it still halves evenly into blocks. Each cell is two brushes of eight sides,
-# five faces and three axial bevels, so 88 cells across use 47% of MAX_BSP_BRUSH_SIDES, which the water
-# raised from 0x20000 to 0x40000 in quemap. The water, the cells refined for it and the buildings' hulls
-# bring that to 95%, and MAX_BSP_BRUSHES, 0x8000, to as much: there is no room for finer cells about the
-# water, or for many more brushes. There is no fog: the trees and buildings dissolve where
+# five faces and three axial bevels, so 88 cells across use 24% of MAX_BSP_BRUSH_SIDES, which the water
+# raised from 0x20000 to 0x80000 in quemap, and MAX_BSP_BRUSHES to 0x10000. The water, the cells refined
+# for it and the buildings' hulls bring the brushes to 62% and their sides to 64%, and the planes, nearest
+# their limit, to 80% of MAX_BSP_PLANES. There is no fog: the trees and buildings dissolve where
 # r_entityDistance stops drawing them, and the nearest wall is 4.6 km from the spawn points. Toward the
 # walls the land fades into the sky behind it over its last 900 m, fog_edge, rather than end. The fade
 # gathers along the line of sight, so the edge melts away from anywhere; and the band stops short of
@@ -53,17 +53,17 @@ bsp: all
 #
 # The rivers run down the floors of the heightmap's ravines, from a few hundred metres below each head to
 # the edge, and the south ravine's into the hollow 174 m deep where it meets the west one. They are
-# carved into the terrain where the terrain map's blue is, and filled with water. terrainfu brushes carves
-# each one relative to the ground it runs on, its bed 3 m below its water and its water a little below its
-# banks, falling down its course and never rising; the heightmap stays the land's shape. It splits the
-# cells that the water touches, and a cell more about them, into three by three, so that the brushes carry
-# the channels: a river shows as water 40 m wide at the least, however narrow it is drawn. Four by four
-# would need 42,000 brushes for rivers the length of the ravines, 129% of MAX_BSP_BRUSHES. Four by four
-# with no cell more about them fits, but its seams with the coarse cells pinch the channels where they
-# come near, and crack the ground at a dozen vertices. The water is one surface through a height at each
-# vertex of the split cells, sloping with the river, so aces/water is Quake 2's water2 without its
-# reflection: each sloped triangle of it is a plane of its own, far more than the 64 that
-# MAX_BSP_REFLECTIONS holds.
+# carved into the terrain where the terrain map's blue is, and filled with water. terrainfu brushes plans
+# each one relative to the ground it runs on, its water a little below its banks, falling down its course
+# and never rising; the heightmap stays the land's shape. It splits the cells that the water touches, and a
+# cell more about them, into four by four, 46 m across, and moves the vertices nearest each river onto its
+# middle, so that it runs along their edges. The ground at the vertices in the river, and the water at those
+# on its banks, are set so that the shore falls on the river's edge as the ground texture paints it: a
+# median 0.8 m from it, and within 3 m of it nine times in ten. Where a narrow river runs between two rows
+# of vertices, or two meet, the water still reaches a vertex beside it. The water is one surface through a
+# height at each vertex, sloping with the river and tilting a little toward its banks, so aces/water is
+# Quake 2's water2 without its reflection: each sloped triangle of it is a plane of its own, far more than
+# the 64 that MAX_BSP_REFLECTIONS holds.
 #
 # The ground is one texture over the whole terrain, painted from the heightmap and the terrain map:
 # fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
@@ -98,7 +98,7 @@ CAPPY_Z = 0 800
 CAPPY_CELL = 184
 CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
 	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS) \
-	--water cappy-terrain.png --water-texture aces/water --water-refine 3
+	--water cappy-terrain.png --water-texture aces/water
 CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key trace_epsilon 0.01 --key voxels 0
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
