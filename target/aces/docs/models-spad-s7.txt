@@ -1,0 +1,128 @@
+S.P.A.D. VII, the 3D model of FlightGear's SPAD-VII by Emmanuel Baranger, from FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/SPAD-VII/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/SPAD-VII, revision 21878
+
+spad-s7.obj, 59,745 triangles, is Models/spadvii.ac (r8218) with its cockpit placed as
+Models/Interior/interior.xml (r11848) and its includes place it: the walls, the floor, the frame and
+the windscreen's inner rim, Interior/interior.ac (r8218); the instrument panel,
+Interior/Panel/panel.ac (r3), with its altimeter, turn indicator, fuel selector, pump selector and
+placard (Instruments/alt, turn, fuelselector, pump and divers, r3); and the seat,
+Interior/Seat/seat.ac (r5130). propeller.obj, 368 triangles, is the propeller's blades (helice of
+spadvii.ac), and propeller-hub.obj, 1006 triangles, its spinner (bol), which FlightGear spins with
+them (HeliceComplete); each has the hub at its origin. In spad-s7.obj's coordinates (x toward the
+nose, y toward the left wing, z up, in metres) the hub is at 2.953 0.000 0.129, and the propeller
+spins about x. The whole aircraft measures 6.04 m long, 7.80 m in span and 2.64 m high, level, with
+a blade upright.
+
+Each instrument's offset is the panel's, in Interior/Panel/all-panels.xml, plus its own, in
+Interior/Panel/panel.xml; none is turned. All three were converted with scripts/aces/ac2obj.py
+(Python 3.12, with pillow and pymeshlab), run in Aircraft/SPAD-VII/Models with Q the quetoo-data
+checkout:
+
+    python3 $Q/scripts/aces/ac2obj.py spadvii.ac $Q/target/aces/models/aircraft/spad-s7 spad-s7 \
+        --add Interior/interior.ac@0,0,0 --add Interior/Panel/panel.ac@-1.284,0,0.562 \
+        --add Interior/Panel/Instruments/alt/alt.ac@-1.611,0.130,0.562 \
+        --add Interior/Panel/Instruments/turn/turn.ac@-1.61524,0,0.53673 \
+        --add Interior/Panel/Instruments/fuelselector/fuelselector.ac@-1.620,-0.120,0.532 \
+        --add Interior/Panel/Instruments/pump/pump.ac@-1.620,-0.172,0.532 \
+        --add Interior/Panel/Instruments/divers/divers.ac@-1.620,-0.060,0.555 \
+        --add Interior/Seat/seat.ac@-1.080,0,0.070 \
+        --propeller '^spadvii/(helice|bol)$' --hub=-2.941,0,0.127 \
+        --drop '^spadvii/(propblur|propdisc)$' --drop '/HDR[^/]*$'
+
+The propeller's two files come from two runs of that command: as given, whose propeller.obj holds
+the blades and the spinner, and with --propeller '^spadvii/helice$', whose propeller.obj holds the
+blades alone; propeller-hub.obj is the first less the second.
+
+Left out: the propeller blur and disc (propblur, propdisc); the windscreen's twin panes for
+FlightGear's HDR renderer (HDRvitres, HDRintvitres), which would draw each pane twice; the pilot,
+from Bertrand Augras's X-Plane pilots, which has no stated licence; and the effects. Nothing is
+decimated.
+
+Glass, 144 triangles of spad-s7.obj: the windscreen, outside and in (vitres, intvitres), and the
+altimeter's and the turn indicator's glass (vitre), all at alpha 0.15. ac2obj.py writes a
+transparent material's surfaces as glass, blended (surface "blend_100") at alpha 1 - trans, with a
+glint (hardness 3.0, specularity 6.0), no normal map and no shadow, and once: facing as authored, or
+outward where it closes a volume, since Quetoo draws a blended face from both sides.
+texture_glass.png and interior_glass.png are the patches of Models/texture.png and
+Models/Interior/interior.png that the panes use, cropped; glass_ffffff.png is a 16 px swatch of the
+dials' glass.
+
+texture.png and interior.png are Models/texture.png and Models/Interior/interior.png (r19336),
+upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its upscayl-standard-4x model, 4x,
+with test-time augmentation (-x): texture.png from 2048 to 8192 px and interior.png from 1024 to
+4096, then both down to 2048 by Lanczos, the most an aircraft texture takes in video memory (a
+material is four RGBA8 layers at its diffuse's size). Each was padded by wrapping before, and
+cropped after, so that its edges match as the GPU samples them. The model suits painted textures: it
+keeps the roundels' and the insignia's edges crisp without inking outlines around them, as
+digital-art-4x does, or speckling flat fabric, as remacri-4x and ultrasharp-4x do.
+
+panel.png, seat.png, alt.png, turn.png, fuelselector.png, pump.png and divers.png are the cockpit's,
+from Models/Interior (panel.png and the instruments' r997, seat.png r19336). They are upscaled the
+same way, 4x by upscayl-standard-4x, which keeps the dials' and the brass placards' lettering crisp
+and smooths the blocky source wood: seat.png and alt.png from 512 to 2048 px, fuelselector.png,
+pump.png and divers.png from 256 to 1024, and panel.png from 128 to 512. turn.png, two flat colours,
+is kept at its 512 px.
+
+texture_norm.png and interior_norm.png are tangent-space normal maps, made at 4096 px and averaged
+down to the size of their diffuse maps, in Quetoo's convention: red along +u, green down the image
+(Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do not use. Their materials
+are rough (roughness 1) so that the normal maps apply. The relief is of two kinds, and on
+texture.png it is confined to the texels that faces use:
+
+- Fine detail, from the upscaled diffuse: its luminance less a guided (edge-preserving) blur of
+  itself, at radii of 2 and 8 of the 4096 px (3 and 8 on interior.png), so that grain, scratches
+  and weave stand up while the flat steps of painted markings stay out; what step remains at a
+  strong colour edge is faded out, so the roundels, the insignia and the camouflage do not emboss.
+  The floor's half of interior.png, a smooth gradient with a blocky light patch, is left flat.
+- Rib tapes, drawn in metres from each texel's place on the model, since the diffuse shows none:
+  0.29 m apart on both wings (53 ribs in all), the upper wing's from its centre line and the lower
+  wing's from its roots; 0.22 m on the tailplane; 0.2 m, horizontal, on the fin and rudder. Each is
+  a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between
+  ribs. Their slopes are taken on the full model and projected on each face's own tangent frame, so
+  the tapes run straight across its UV seams.
+
+panel_norm.png and seat_norm.png are the wood's own grain, the diffuse's luminance less a guided
+blur of itself at radii of 2 and 6 px on the panel and 3 and 8 px on the seat, over the whole
+texture, at their diffuse maps' sizes; their materials are rough too. The dials and the placards,
+whose lettering would emboss, have none.
+
+These derivatives stay under the GPL, version 2, as their sources are.
+
+The control surfaces of spad-s7 are lifted out of spad-s7.obj, by scripts/aces/acparts.py, into OBJs of
+their own: rudder (638 triangles); elevator (1134 triangles); aileron-left (638 triangles); aileron-
+right (638 triangles). parts.cfg says what turns each, from the rotate animations of spadvii.xml
+that move the surface: the hinge and the travel are FlightGear's, and the sign of the turn is taken
+from the geometry, so that the elevator's trailing edge goes up, the right aileron's goes up and the
+left's down, and the rudder's goes to the right, for a stick aft, a stick right and a right rudder.
+Each part's faces are the airframe's own, unchanged, in its coordinates and materials, and the
+airframe is the same less them: the script proves it, face for face, before it writes either.
+Surfaces FlightGear scales, and the cables and linkages that it moves by animations of their own,
+stay in the airframe. Run in the data's checkout, with Q its path:
+    python3 $Q/scripts/aces/acparts.py WORK spad-s7
+
+Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
+as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
+
+    python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/spad-s7
+
+Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
+script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
+described above.
+
+Normal maps. The maps described above were first made about six times weaker than they now are,
+which the renderer shows as a nearly smooth surface. The script remakes every one from its diffuse
+map and, for a livery, the model's geometry, by the same method (the diffuse's luminance less a
+guided blur of itself, with the edges of painted markings faded out; rib tapes, stitching and the
+sag between ribs drawn in metres from each texel's place on the model), at the diffuse map's own
+size, 6 times the strength the first generation used (--strength), the ribs at their full share and
+no slope compressed. A strong map spends more of its 8 bits and so bands less than a weak one raised
+by roughness. It does not amplify the old maps, which would band: their 8-bit steps are a degree or
+less. A recipe's factor, in RECIPES, or FACTORS, tunes one texture or one aircraft.
+
+Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
+is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
+where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
+some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
+them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
+again does not multiply the hardness again.

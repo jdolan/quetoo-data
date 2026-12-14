@@ -1,0 +1,125 @@
+Airco D.H.2, the 3D model of FlightGear's Airco-DH2 by Emmanuel Baranger, from FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/Airco-DH2/
+Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/Airco-DH2, revision 21878,
+as packaged at https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/Airco-DH2.zip
+
+airco-dh2.obj, 40,651 triangles, is Models/dh2.ac (r8258), with the nacelle's lacing (coutures), and its
+sub-models placed as Models/dh2.xml (r18715) and its includes place them: the nacelle's lining, rim
+and bars, Interior/interior.ac (r3); the instrument panel, Interior/Panel/panel.ac (r8258), with its
+altimeter, airspeed indicator and rev counter (Instruments/alt, asi and rpm, r8259); and the seat,
+Interior/Seat/seat.ac (r8259). propeller.obj, 736 triangles, is the propeller's blades, dh2.ac's
+helice, its hub at the origin. propeller-hub.obj, 73,696 triangles, is everything FlightGear spins
+with them, about the same hub: the Gnome Monosoupape's high-detail engine, its crankcase and boss
+from Models/Engine/gnome.ac (r8258, moteur and bol) and its nine cylinder blocks,
+Engine/blocpiston.ac (r8258). The propeller is a pusher's, behind the engine at the back of the
+nacelle. In airco-dh2.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres) the
+hub is at 0.701 0.000 0.204, and the propeller spins about x: FlightGear turns it about its own x,
+which points aft, so in airco-dh2.obj it turns clockwise seen from ahead, counter-clockwise seen from
+behind. The whole aircraft measures 7.81 m long, 8.59 m in span and 2.96 m high, level, with a blade
+upright.
+
+Interior/Panel/panel.xml turns the rev counter by -90 degrees of heading, and Engine/engine.xml
+rolls the nine cylinder blocks 40 degrees apart about x, which --add cannot do, so those were first
+written turned about their own origins, with their textures' paths made absolute: the rev counter to
+$P/rpm/rpm.ac, and the blocks to $P/blocK/blocpiston.ac, K from 1 to 9, rolled (K - 1) x 40 degrees.
+Then all were converted with scripts/aces/ac2obj.py (Python 3.12, with pillow), run in
+Aircraft/Airco-DH2/Models with Q the quetoo-data checkout, twice: once with everything that spins
+with the propeller as --propeller, as below, for airco-dh2.obj; and once with the blades alone,
+--propeller '^dh2/helice$', for propeller.obj. propeller-hub.obj is the first run's propeller less
+the second's, face for face:
+
+    python3 $Q/scripts/aces/ac2obj.py dh2.ac $Q/target/aces/models/aircraft/airco-dh2 airco-dh2 \
+        --add Engine/gnome.ac@-1.000,0,0.232 \
+        --add $P/bloc1/blocpiston.ac@-1.000,0,0.232 --add $P/bloc2/blocpiston.ac@-1.000,0,0.232 \
+        --add $P/bloc3/blocpiston.ac@-1.000,0,0.232 --add $P/bloc4/blocpiston.ac@-1.000,0,0.232 \
+        --add $P/bloc5/blocpiston.ac@-1.000,0,0.232 --add $P/bloc6/blocpiston.ac@-1.000,0,0.232 \
+        --add $P/bloc7/blocpiston.ac@-1.000,0,0.232 --add $P/bloc8/blocpiston.ac@-1.000,0,0.232 \
+        --add $P/bloc9/blocpiston.ac@-1.000,0,0.232 --add Interior/interior.ac@0,0,0 \
+        --add Interior/Panel/panel.ac@-3.4,0,0.308 \
+        --add Interior/Panel/Instruments/alt/alt.ac@-3.196,-0.100,0.238 \
+        --add Interior/Panel/Instruments/asi/asi.ac@-3.199,-0.174,0.335 \
+        --add $P/rpm/rpm.ac@-3.127,0.263,0.298 --add Interior/Seat/seat.ac@-2.492,0,0.002 \
+        --propeller '^(dh2/helice|gnome/(bol|moteur)|blocpiston(#[0-9])?/blocpiston)$' \
+        --hub=-0.763,0,0.232 \
+        --drop '^dh2/(propdisc|propblur|freins)$' --drop '^gnome/lowpoly$'
+
+Left out: the propeller's blur and disc (propblur, propdisc); the chocks (freins); the Gnome's
+low-detail engine (lowpoly), which FlightGear shows only from afar, in place of the high-detail one
+kept; the pilot, from Bertrand Augras's X-Plane pilots, which has no stated licence; and the
+effects. Nothing is decimated.
+
+Glass, 96 triangles of airco-dh2.obj: the glass of the altimeter, the airspeed indicator and the rev
+counter (vitre), at alpha 0.15; the model has no windscreen. ac2obj.py writes a transparent
+material's surfaces as glass, blended (surface "blend_100") at alpha 1 - trans, with a glint
+(hardness 3.0, specularity 6.0), no normal map and no shadow, and once: facing as authored, or
+outward where it closes a volume, since Quetoo draws a blended face from both sides.
+glass_ffffff.png is a 16 px swatch of its colour.
+
+The textures are Models/texture.png (r18715), Models/Engine/gnome.png (r997), and
+Models/Interior/interior.png, Panel/panel.png (r997), Seat/seat.png (r18715) and the instruments'
+alt.png, asi.png and rpm.png. texture.png stays at 2048 px, the most an aircraft texture takes in
+video memory. The rest are upscaled 4x, to 1024 px, and seat.png to 2048, by Upscayl 2.15's
+upscayl-bin (Real-ESRGAN on ncnn), with test-time augmentation (-x), padded by wrapping before and
+cropped after so that the tiling ones stay seamless: gnome.png by ultramix-balanced-4x, which keeps
+the metal's grain, and the others by upscayl-standard-4x, which keeps the dials' lettering crisp
+and smooths the wood's blocky enlargement where ultramix-balanced-4x sharpens its blocks.
+
+texture_norm.png, interior_norm.png, panel_norm.png and seat_norm.png are tangent-space normal
+maps, the size of their diffuse maps, in Quetoo's convention: red along +u, green down the image
+(Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do not use. Their
+materials are rough (roughness 1) so that the normal maps apply.
+
+- texture_norm.png, confined to the texels that faces use: the diffuse's fine luminance less a
+  guided (edge-preserving) blur of itself, at radii of 2 and 8 px, with what step remains at a
+  strong colour edge faded out, so the roundels and the rudder's colours do not emboss; and rib
+  tapes drawn in metres from each texel's place on the full model, through its own UVs (airco-dh2.obj,
+  propeller.obj and propeller-hub.obj). The wings' ribs are painted on as thin dark lines, which a
+  luminance relief would sink, so the tapes are drawn on them: 0.2575 m apart from 0.155 m off the
+  centre line, as the lines lie, on both wings. The tail shows none, so the tapes there are spaced
+  as is usual: 0.22 m on the tailplane and the elevator, 0.2 m, horizontal, on the rudder. Each is
+  36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs.
+- interior_norm.png, panel_norm.png and seat_norm.png: the wood's and the leather's grain, at radii
+  of 3 and 8 px.
+
+The dials and the engine have none.
+
+These derivatives stay under the GPL, version 2, as their sources are.
+
+The control surfaces of airco-dh2 are lifted out of airco-dh2.obj, by scripts/aces/acparts.py, into OBJs of
+their own: elevator (614 triangles); rudder (360 triangles); aileron-left (442 triangles); aileron-
+right (442 triangles); aileron-left-2 (384 triangles); aileron-right-2 (384 triangles). parts.cfg
+says what turns each, from the rotate animations of dh2.xml that move the surface: the hinge and the
+travel are FlightGear's, and the sign of the turn is taken from the geometry, so that the elevator's
+trailing edge goes up, the right aileron's goes up and the left's down, and the rudder's goes to the
+right, for a stick aft, a stick right and a right rudder. Each part's faces are the airframe's own,
+unchanged, in its coordinates and materials, and the airframe is the same less them: the script
+proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
+linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
+with Q its path:
+    python3 $Q/scripts/aces/acparts.py WORK airco-dh2
+
+Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
+as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
+
+    python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/airco-dh2
+
+Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
+script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
+described above.
+
+Normal maps. The maps described above were first made about six times weaker than they now are,
+which the renderer shows as a nearly smooth surface. The script remakes every one from its diffuse
+map and, for a livery, the model's geometry, by the same method (the diffuse's luminance less a
+guided blur of itself, with the edges of painted markings faded out; rib tapes, stitching and the
+sag between ribs drawn in metres from each texel's place on the model), at the diffuse map's own
+size, 6 times the strength the first generation used (--strength), the ribs at their full share and
+no slope compressed. A strong map spends more of its 8 bits and so bands less than a weak one raised
+by roughness. It does not amplify the old maps, which would band: their 8-bit steps are a degree or
+less. A recipe's factor, in RECIPES, or FACTORS, tunes one texture or one aircraft.
+
+Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
+is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
+where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
+some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
+them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
+again does not multiply the hardness again.

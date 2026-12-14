@@ -4,7 +4,7 @@
 Run it on an aircraft's directory after its conversion script (xp2obj.py, ac2obj.py, ...), with
 Q the quetoo-data checkout:
 
-    python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/camel
+    python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/sopwith-camel
 
 It does three things, and running it again changes nothing more:
 
@@ -127,7 +127,7 @@ G4_LOWER = [0.157, 0.398, 0.657, 0.988, 1.411, 1.831, 2.317, 2.800, 3.273, 3.754
 
 # Positions are in each OBJ's own axes: x toward the nose, y up, z toward the left wing.
 RECIPES = {
-    'albatros': {
+    'albatros-b2': {
         'texture': atlas([
             wing('upper wing', (1.30, 1.60), 0.30, 0.0, x=(0.75, 2.65)),
             wing('lower wing', (-0.52, -0.22), 0.30, 0.48, x=(0.75, 2.65)),
@@ -156,7 +156,7 @@ RECIPES = {
     # the model is wrong for all but one of its faces. It has no ribs, and its wings (flat paint)
     # and the rudder's fabric have no map. What the diffuse itself shows (wood, weave, metal) is the
     # same wherever it is sampled, so that is the relief.
-    'triplane': {
+    'sopwith-triplane': {
         'fuselage': mapped(8.0, WOOD), 'cockpit': mapped(4.0, WOOD), 'gear': mapped(8.0, WOOD),
         'tank': mapped(6.0, WOOD), 'gun': mapped(6.0, WOOD), 'propeller': mapped(8.0, WOOD),
     },
@@ -165,10 +165,10 @@ RECIPES = {
     # shows is relief wherever it is sampled: the engine's cooling fins and the wood. The wings'
     # hexagon fabric is flat colour (tried: 0.5 degrees), and the spandau flat black and white, so
     # neither has a map.
-    'siemens-d4': {
+    'siemens-schuckert-d4': {
         'engine': mapped(8.0, WOOD), 'fuselage': mapped(6.0, WOOD, relative=0.3),
     },
-    'breguet14': {
+    'breguet-14': {
         'texture': atlas([
             wing_xy('upper wing', (0.45, 2.8), (1.0, 1.75), 0.30, 0.0),
             wing_xy('lower wing', (0.7, 3.05), (-0.6, -0.1), 0.30, 0.45),
@@ -179,7 +179,7 @@ RECIPES = {
         'panel': tiling(8.0, WOOD_B), 'seat': tiling(8.0, WOOD_B),
         'pedals-yoke': mapped(8.0, WOOD_B),
     },
-    'ca3': {
+    'caproni-ca3': {
         'texture': atlas([
             wing('upper wing', (1.2, 1.8), 0.38, x=(0.2, 2.7)),
             wing('lower wing', (-1.1, -0.45), 0.38, x=(0.2, 2.7)),
@@ -188,7 +188,7 @@ RECIPES = {
                    where=_ca3_rudders)]),
         'interior': mapped(8.0, WOOD), 'panel': mapped(8.0, WOOD), 'seat': mapped(8.0, WOOD),
     },
-    'camel': {
+    'sopwith-camel': {
         'camel_plan': atlas(strength=18.0, bands=FABRIC + [(16, 0.0015, 0.5)]),
         'camel_side': atlas(strength=14.0, bands=FABRIC + [(16, 0.0015, 0.5)]),
         'camel_side_brown': atlas(strength=14.0, bands=FABRIC + [(16, 0.0015, 0.5)]),
@@ -220,7 +220,7 @@ RECIPES = {
                        (0.431, 0.663, 0.573, 0.770)])]),
         'interior': mapped(8.0, WOOD), 'seat': tiling(8.0),
     },
-    'dh2': {
+    'airco-dh2': {
         'texture': atlas([
             wing('upper wing', (0.95, 1.45), 0.2575, 0.155, x=(0.55, 2.05)),
             wing('lower wing', (-0.45, 0.05), 0.2575, 0.155, x=(0.55, 2.05)),
@@ -232,7 +232,7 @@ RECIPES = {
         'interior': tiling(10.0, WOOD_B), 'panel': tiling(10.0, WOOD_B),
         'seat': tiling(10.0, WOOD_B),
     },
-    'dr1': {
+    'fokker-dr1': {
         'dr1': atlas(strength=18.0, bands=LIVERY),
         'leather': tiling(8.0), 'wood1': tiling(8.0),
     },
@@ -255,7 +255,7 @@ RECIPES = {
             rudder('rudder', {'x': (-6.35, -5.0), 'y': (0.1, 2.25), 'z': (-0.06, 0.06)}, 0.25)]),
         'interior': tiling(), 'panel': tiling(), 'seat': tiling(), 'guns': tiling(8.0, FABRIC),
     },
-    'hp-o400': {
+    'handley-page-o400': {
         'texture': atlas([
             dict(name='upper wing', range={'y': (1.5, 3.0), 'x': (2.2, 5.95)}, normal={'y': 0.6},
                  span='z', mirror=True, spacing=0.33, offset=0.0, chord='x', stitch=0.065),
@@ -273,7 +273,7 @@ RECIPES = {
         'panel': mapped(8.0, WOOD), 'pedals': mapped(6.0, WOOD), 'yoke': mapped(6.0, WOOD),
         'alt': mapped(6.0, WOOD, flat=[(0.0, 0.0, 0.5, 0.5)]),
     },
-    'nieuport11': {
+    'nieuport-11': {
         'texture': atlas([
             wing_xy('upper wing', (0.80, 2.40), (0.80, 1.04), 0.30, 0.0),
             wing_xy('lower wing', (0.85, 1.75), (-0.40, -0.10), 0.30, 0.42),
@@ -282,7 +282,7 @@ RECIPES = {
                    0.3, where=lambda P, N: (P['x'] < -2.2) | (P['y'] > 0.45))]),
         'interior': tiling(8.0), 'panel': tiling(8.0),
     },
-    'se5a': {
+    'raf-se5a': {
         'texture': atlas([
             wing('upper wing', (0.90, 1.42), 0.30, 0.0, x=(0.58, 2.15)),
             wing('lower wing', (-0.45, 0.04), 0.30, 0.30, x=(0.13, 1.70)),
@@ -291,7 +291,7 @@ RECIPES = {
                    where=lambda P, N: (P['y'] > 0.2) | (P['x'] < -2.73))]),
         'interior': tiling(8.0), 'panel': tiling(8.0),
     },
-    'spad7': {
+    'spad-s7': {
         'texture': atlas([
             wing('upper wing', (0.75, 1.05), 0.29, 0.0, x=(0.85, 2.3)),
             wing('lower wing', (-0.35, -0.08), 0.29, 0.40, x=(0.85, 2.3)),
@@ -303,7 +303,7 @@ RECIPES = {
     },
     # These two had no normal maps: a recipe here makes one for each texture it names. The cockpit's
     # dials and lettering are kept flat. Rib stations are estimated from the meshes' extents.
-    'spad13': {
+    'spad-s13': {
         'fuso': atlas(strength=2.0, factor=5.0), 'stab': atlas(strength=2.0, factor=2.4, ribs=[
             wing('tailplane', (0.30, 0.55), 0.22, 0.0, x=(-2.85, -1.6))]),
         'ali': atlas(strength=2.0, factor=2.4, ribs=[
@@ -323,7 +323,7 @@ RECIPES = {
         'panel': mapped(8.0, WOOD, flat=[(0.0, 0.0, 1.0, 0.42), (0.0, 0.42, 0.35, 1.0)]),
         'propeller': mapped(8.0, WOOD),
     },
-    'sva5': {
+    'ansaldo-sva5': {
         'texture': atlas([
             wing('upper wing', (0.95, 1.25), 0.30, 0.0, x=(0.85, 2.9)),
             wing('lower wing', (-0.6, -0.2), 0.30, 0.414, x=(1.15, 2.9)),
@@ -337,7 +337,7 @@ RECIPES = {
 # A material's own roughness, by aircraft and .mat file name (without the extension), where the map
 # it shares is too strong for it. The D.Va's cockpit is a .mat-only alias of `parts`, so it shares
 # parts_norm.png and its wood grain, which is seen from inches away: a third of the strength.
-ROUGHNESS = {'albatros-d5': {'cockpit': 0.3}, 'siemens-d4': {'interior': 0.3}}
+ROUGHNESS = {'albatros-d5': {'cockpit': 0.3}, 'siemens-schuckert-d4': {'interior': 0.3}}
 
 # What a texture with no recipe gets: a livery (the texture's faces use under 85% of it) takes
 # the fabric's bands and no ribs; anything else is a material's.

@@ -60,21 +60,21 @@ spec.loader.exec_module(ac2obj)
 
 # Each aircraft's FlightGear AC3D model and the XML that animates it, under SOURCES.
 MODELS = {
-    'albatros': ('albatros-dl/x/Albatros-BII/Models/albatrosbII.ac', 'albatros-dl/x/Albatros-BII/Models/albatrosbII.xml'),
-    'breguet14': ('dl-Breguet-14/x/Breguet-14/Models/breguet14.ac', 'dl-Breguet-14/x/Breguet-14/Models/breguet14.xml'),
-    'ca3': ('dl-Caproni-Ca3/x/Caproni-Ca3/Models/ca3.ac', 'dl-Caproni-Ca3/x/Caproni-Ca3/Models/ca3.xml'),
-    'camel': ('camel-dl/x/sopwithCamel/Models/camel.ac', 'camel-dl/x/sopwithCamel/Models/sopwithCamel-model-Y.xml'),
+    'albatros-b2': ('albatros-dl/x/Albatros-BII/Models/albatrosbII.ac', 'albatros-dl/x/Albatros-BII/Models/albatrosbII.xml'),
+    'breguet-14': ('dl-Breguet-14/x/Breguet-14/Models/breguet14.ac', 'dl-Breguet-14/x/Breguet-14/Models/breguet14.xml'),
+    'caproni-ca3': ('dl-Caproni-Ca3/x/Caproni-Ca3/Models/ca3.ac', 'dl-Caproni-Ca3/x/Caproni-Ca3/Models/ca3.xml'),
+    'sopwith-camel': ('camel-dl/x/sopwithCamel/Models/camel.ac', 'camel-dl/x/sopwithCamel/Models/sopwithCamel-model-Y.xml'),
     'caudron-g3': ('caudron-g3/dl/x/Caudron-G3/Models/g3.ac', 'caudron-g3/dl/x/Caudron-G3/Models/g3.xml'),
     'caudron-g4': ('caudron-g4/dl/x/Caudron-G4/Models/g4.ac', 'caudron-g4/dl/x/Caudron-G4/Models/g4.xml'),
-    'dh2': ('dh2/dl/x/Airco-DH2/Models/dh2.ac', 'dh2/dl/x/Airco-DH2/Models/dh2.xml'),
-    'dr1': ('aircraft/fg/Aircraft/fkdr1/Models/dr1.ac', 'aircraft/fg/Aircraft/fkdr1/Models/dr1.xml'),
+    'airco-dh2': ('dh2/dl/x/Airco-DH2/Models/dh2.ac', 'dh2/dl/x/Airco-DH2/Models/dh2.xml'),
+    'fokker-dr1': ('aircraft/fg/Aircraft/fkdr1/Models/dr1.ac', 'aircraft/fg/Aircraft/fkdr1/Models/dr1.xml'),
     'fokker-e3': ('fokker-e3/dl/x/Fokker-Eindecker-EIII/Models/eiii.ac', 'fokker-e3/dl/x/Fokker-Eindecker-EIII/Models/eiii.xml'),
     'gotha-g5': ('gotha-g5/dl/x/Gotha-G-V/Models/GV.ac', 'gotha-g5/dl/x/Gotha-G-V/Models/GV.xml'),
-    'hp-o400': ('hp-o400/dl/x/Handley-Page-O-400/Models/hpO400.ac', 'hp-o400/dl/x/Handley-Page-O-400/Models/hpO400.xml'),
-    'nieuport11': ('nieuport11/dl/x/Nieuport-11/Models/nieuport11.ac', 'nieuport11/dl/x/Nieuport-11/Models/nieuport11.xml'),
-    'se5a': ('se5a/dl/x/RAF-S-E-5/Models/se5.ac', 'se5a/dl/x/RAF-S-E-5/Models/se5.xml'),
-    'spad7': ('aircraft/fg/Aircraft/SPAD-VII/Models/spadvii.ac', 'aircraft/fg/Aircraft/SPAD-VII/Models/spadvii.xml'),
-    'sva5': ('sva5/dl/x/Ansaldo-SVA5/Models/sva5.ac', 'sva5/dl/x/Ansaldo-SVA5/Models/sva5.xml'),
+    'handley-page-o400': ('hp-o400/dl/x/Handley-Page-O-400/Models/hpO400.ac', 'hp-o400/dl/x/Handley-Page-O-400/Models/hpO400.xml'),
+    'nieuport-11': ('nieuport11/dl/x/Nieuport-11/Models/nieuport11.ac', 'nieuport11/dl/x/Nieuport-11/Models/nieuport11.xml'),
+    'raf-se5a': ('se5a/dl/x/RAF-S-E-5/Models/se5.ac', 'se5a/dl/x/RAF-S-E-5/Models/se5.xml'),
+    'spad-s7': ('aircraft/fg/Aircraft/SPAD-VII/Models/spadvii.ac', 'aircraft/fg/Aircraft/SPAD-VII/Models/spadvii.xml'),
+    'ansaldo-sva5': ('sva5/dl/x/Ansaldo-SVA5/Models/sva5.ac', 'sva5/dl/x/Ansaldo-SVA5/Models/sva5.xml'),
 }
 
 # Linkages, wires and rods are left in the airframe if an animation of their own moves them.
@@ -83,7 +83,7 @@ LINKAGE = re.compile(r'cable|wire|liaison|barre|axes|link|rod|tringle', re.I)
 # Objects that FlightGear animates with a surface's property and that are not surfaces: the Camel's
 # rudder bar is in its cockpit, and the DH.2's elevators are a plate on its nose that its control
 # linkage turns. (The cockpit's controls are a later part's.)
-SKIP = {'camel': {'rudder_bar'}, 'dh2': {'elevators'}}
+SKIP = {'sopwith-camel': {'rudder_bar'}, 'airco-dh2': {'elevators'}}
 
 TOLERANCE = 4e-5                                                        # metres, between a position and its match
 CELL = 1e-3

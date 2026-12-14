@@ -39,21 +39,21 @@ SHARED = 'aircraft/pilot/' + MATERIAL
 
 # Seated crew, in FlightGear's model frame: x aft, y right, z up, metres.
 CREW = {
-    'albatros': [(-2.04, 0.0, 0.0)],
-    'breguet14': [(-1.390, 0.010, 0.140)],
-    'ca3': [(-3.95982, -0.28849, -0.18502), (-3.95982, 0.28849, -0.18502)],
-    'camel': [(0.276, 0.02, -0.20)],
+    'albatros-b2': [(-2.04, 0.0, 0.0)],
+    'breguet-14': [(-1.390, 0.010, 0.140)],
+    'caproni-ca3': [(-3.95982, -0.28849, -0.18502), (-3.95982, 0.28849, -0.18502)],
+    'sopwith-camel': [(0.276, 0.02, -0.20)],
     'caudron-g3': [(-1.010, 0.0, 0.085)],
     'caudron-g4': [(-1.567, 0.0, 0.080)],
-    'dh2': [(-2.813, 0.016, -0.123)],
-    'dr1': [(1.0, 0.04, -0.57)],
+    'airco-dh2': [(-2.813, 0.016, -0.123)],
+    'fokker-dr1': [(1.0, 0.04, -0.57)],
     'fokker-e3': [(-1.780, 0.0, 0.090)],
     'gotha-g5': [(-4.04435, -0.17981, -0.09947)],
-    'hp-o400': [(-8.010, 0.270, -0.780)],
-    'nieuport11': [(-1.317, 0.016, -0.106)],
-    'se5a': [(-0.269, 0.016, -0.106)],
-    'spad7': [(-1.348, 0.0, -0.117)],
-    'sva5': [(-0.920, 0.030, 0.190)],
+    'handley-page-o400': [(-8.010, 0.270, -0.780)],
+    'nieuport-11': [(-1.317, 0.016, -0.106)],
+    'raf-se5a': [(-0.269, 0.016, -0.106)],
+    'spad-s7': [(-1.348, 0.0, -0.117)],
+    'ansaldo-sva5': [(-0.920, 0.030, 0.190)],
 }
 
 # Where each aircraft's conversion lives. 'wrapper' names the script that runs it with its
@@ -85,7 +85,7 @@ def convert(name, work):
     shutil.rmtree(where, ignore_errors=True)
     os.makedirs(where)
     crew = CREW[name]
-    if name == 'dr1':
+    if name == 'fokker-dr1':
         script = where + '/convert.sh'
         open(script, 'w').write(add_figure(open(DR1).read(), crew))
         cmd = ['bash', script, out]
@@ -100,7 +100,7 @@ def convert(name, work):
                 sys.exit('%s: no single call of convert-orig.sh' % name)
             call = call[0].replace(orig, script).replace('"$OUT"', shlex.quote(out))
             cmd = ['bash', '-c', 'set -euo pipefail; ' + call]
-        else:                                                           # ca3 and gotha-g5
+        else:                                                           # caproni-ca3 and gotha-g5
             script = where + '/convert.sh'
             text = re.sub(r'^OUT=.*$', 'OUT=' + shlex.quote(out), add_figure(wrapper, crew), flags=re.M)
             open(script, 'w').write(text)
@@ -198,7 +198,7 @@ def main():
         rest = triangle_keys(obj, skip=(mat,), delta=delta)
         print('%-11s shifted %s; %d seats, %5d pilot triangles; the rest vs shipped: %d / %d triangles match, %d only here, %d only shipped' % (
             name, ['%.4f' % d for d in delta], len(CREW[name]), n, len(rest & shipped), len(shipped), len(rest - shipped), len(shipped - rest)))
-        if name == 'spad7' or not os.path.exists(AIRCRAFT + '/pilot/' + MATERIAL + '.png'):
+        if name == 'spad-s7' or not os.path.exists(AIRCRAFT + '/pilot/' + MATERIAL + '.png'):
             os.makedirs(AIRCRAFT + '/pilot', exist_ok=True)
             shutil.copy('%s/%s.png' % (out, MATERIAL), AIRCRAFT + '/pilot/')
             mat_text = open('%s/%s.mat' % (out, MATERIAL)).read().replace(mat, SHARED)

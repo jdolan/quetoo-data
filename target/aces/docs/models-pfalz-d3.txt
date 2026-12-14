@@ -47,9 +47,9 @@ pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure, as FlightGear's 
 seated so that its head is where the author's pilot's is: the figure's topmost 0.15 m, and
 objects/Pilot 1.obj's, which the aircraft's .acf places at 0.82021 -0.32808 8.62861 ft (0.250 -0.100
 2.630 m) from the mesh's origin, are brought to the same centroid. The figure's origin, its seat, is
-taken as 1.360 0 -0.115 in spad7/pilot.obj's frame, as the SPAD S.XIII's is. The seat lands at 0.935
+taken as 1.360 0 -0.115 in spad-s7/pilot.obj's frame, as the SPAD S.XIII's is. The seat lands at 0.935
 -0.048 0.043 in pfalz-d3.obj's. Its material is the shared aircraft/pilot/ww1_pilot_old. The eye, in
-model.cfg, is the seat's with the offset that spad7's has from its own, on the centre line:
+model.cfg, is the seat's with the offset that spad-s7's has from its own, on the centre line:
 0.525 0 0.908.
 
 The cockpit's instruments and wood, steel and engine parts are internal faces, drawn only for the
@@ -67,7 +67,7 @@ quetoo-data checkout and X the archive extracted, X-Plane's own `Pfalz-DIII` dir
         --hub-from Pfalz_DIII_cockpit.obj --propeller objects/prop.obj \
         --panel "$X/cockpit/-PANELS-/Panel.png" --glass-object objects/glass_out.obj=screen \
         --pilot "objects/Pilot 1.obj" --pilot-at 0.25,-0.1,2.63 \
-        --figure $Q/target/aces/models/aircraft/spad7/pilot.obj --figure-origin 1.360,0,-0.115 \
+        --figure $Q/target/aces/models/aircraft/spad-s7/pilot.obj --figure-origin 1.360,0,-0.115 \
         --texture pfalz=Pfalz_DIII_up.png --texture panel=Panel_up.png --texture propeller=prop_up.png
 
 with each *_up.png the texture upscaled as below. model.cfg (the eye and the internal faces) is written

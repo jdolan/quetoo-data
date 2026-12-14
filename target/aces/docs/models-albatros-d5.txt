@@ -93,11 +93,11 @@ px.
 pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it, seated so
 that its head is where the author's pilot's is: the figure's topmost 0.15 m and objects/pilot_mil.obj's,
 which the aircraft's .acf places at 0 0.25 -5.5 ft (0 0.076 -1.676 m) from the mesh's origin, are brought
-to the same centroid. The figure's origin, its seat, is taken as 1.360 0 -0.115 in spad7/pilot.obj's frame,
+to the same centroid. The figure's origin, its seat, is taken as 1.360 0 -0.115 in spad-s7/pilot.obj's frame,
 as the SPAD S.XIII's and the Pfalz's are. The seat lands at 0.979 -0.015 0.065 in albatros-d5.obj's. Its
 material is the shared aircraft/pilot/ww1_pilot_old. The eye, in model.cfg, is the seat's with the offset
-that spad7's has from its own, on the centre line: 0.569 0 0.930 (the head's offset to the eye is the same
--0.184 0 +0.046 as the SPAD S.XIII's, the Pfalz's and spad7's).
+that spad-s7's has from its own, on the centre line: 0.569 0 0.930 (the head's offset to the eye is the same
+-0.184 0 +0.046 as the SPAD S.XIII's, the Pfalz's and spad-s7's).
 
 Internal faces, in model.cfg, are drawn only for the pilot. The .acf's flags for each object (8 for the
 gauges, the switches and the cockpit, 16 for the outer skin, the wings, the wheels, the airspeed vane and
@@ -156,7 +156,7 @@ and P a directory for the propeller:
         --pack switch4=instruments:2048,2048,1024 --alias cockpit=parts \
         --propeller $P/prop.obj \
         --pilot objects/pilot_mil.obj --pilot-at 0,0.0762,-1.6764 \
-        --figure $Q/target/aces/models/aircraft/spad7/pilot.obj --figure-origin 1.360,0,-0.115 \
+        --figure $Q/target/aces/models/aircraft/spad-s7/pilot.obj --figure-origin 1.360,0,-0.115 \
         --texture fuselage=$U/Albatros_DVa_fuselage_remacri-4x.png \
         --texture wings_left=$U/Albatros_DVa_left_wings_remacri-4x.png \
         --texture wings_right=$U/Albatros_DVa_right_wings_remacri-4x.png \

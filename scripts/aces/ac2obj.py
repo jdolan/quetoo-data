@@ -57,7 +57,7 @@ Usage: python3 scripts/aces/ac2obj.py <model.ac> <out dir> <name> [options]
   --scale S            multiply all positions (default 1)
 
 For example, the Fokker Dr.I's airframe and propeller, run in FGAddon's Aircraft/fkdr1/Models:
-       python3 scripts/aces/ac2obj.py dr1.ac target/aces/models/aircraft/dr1 dr1 \
+       python3 scripts/aces/ac2obj.py dr1.ac target/aces/models/aircraft/fokker-dr1 fokker-dr1 \
            --add propulsion.ac@0,0,0 --propeller '^propulsion/propeller$' --hub=-0.88,0,-0.40 \
            --drop '^propulsion/(engine|propeller_disk|engine_disk)$' --decimate '^dr1/wings$=0.3'
 The command for each aircraft converted is in its target/aces/docs/models-<name>.txt.
