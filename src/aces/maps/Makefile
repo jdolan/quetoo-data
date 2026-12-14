@@ -3,8 +3,8 @@
 #
 #   make            writes the maps into $(GAME)/maps, and their ground textures into $(GAME)/textures
 #   make bsp        compiles the maps with quemap into the user directory, where the game finds them first
-#   make heightmap  makes cappy-heightmap.png again with heightfu
-#   make terrain    makes cappy-terrain.png again with overlayfu, from the heightmap
+#   make heightmap  makes cappy-heightmap.png again with terrainfu heights
+#   make terrain    makes cappy-terrain.png again with terrainfu map, from the heightmap
 #
 # The heightmap and the terrain map are sources, to be painted over by hand as well as made again.
 #
@@ -19,13 +19,10 @@ QUEMAP ?= quemap
 # a ground texture is a material: four layers of its size, uncompressed, about 340 MB at 4096
 GROUND_PIXELS ?= 4096
 
-TERRAINFU = $(PYTHON) $(TOOLS)/terrainfu.py
+# terrainfu is a package in the tools directory, which PYTHONPATH puts first so that it finds mapfile there too
+TERRAINFU = PYTHONPATH=$(TOOLS) $(PYTHON) -m terrainfu
 SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
-GROUNDFU = $(PYTHON) $(TOOLS)/groundfu.py
-OVERLAYFU = $(PYTHON) $(TOOLS)/overlayfu.py
-HEIGHTFU = $(PYTHON) $(TOOLS)/heightfu.py
-GRASSFU = $(PYTHON) $(TOOLS)/grassfu.py
-DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu.py $(TOOLS)/sceneryfu.py
+DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu/brushes.py $(TOOLS)/sceneryfu.py
 
 # each map is a pipeline, which must stop at its first failure
 SHELL = /bin/bash
@@ -65,7 +62,7 @@ bsp: all
 #
 # Grass grows in the fields, in tufts a pilot judges height by in a landing. cappy-entities.map holds one
 # misc_grass, which the client game builds around the camera as it moves, from cappy-grass.png, a mask
-# of the fields that grassfu makes from the terrain map, and tinted by the ground texture beneath each
+# of the fields that terrainfu mask makes from the terrain map, and tinted by the ground texture beneath each
 # clump (colormap). Its models are grassfu's, from Nobiax's Grass
 # Pack #01, in target/aces/models/mapobjects/grass.
 #
@@ -93,7 +90,7 @@ CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) --te
 
 $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-entities.map $(BUILDINGS) $(DEPENDS)
 	set -o pipefail; \
-	$(TERRAINFU) $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
+	$(TERRAINFU) brushes $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
 	$(CAPPY_BUILDINGS) \
 	| $(SCENERYFU) --include cappy-entities.map -o $@
 
@@ -103,25 +100,25 @@ $(GAME)/maps/%-terrain.png: %-terrain.png
 
 # the client game grows the grass where this says, which is the fields: what the terrain map leaves
 # once its roads, villages, woods and rivers are taken, which it has no channel of its own for
-$(GAME)/maps/%-grass.png: %-terrain.png $(TOOLS)/grassfu.py
-	$(GRASSFU) mask $< $@
+$(GAME)/maps/%-grass.png: %-terrain.png $(TOOLS)/terrainfu/mask.py
+	$(TERRAINFU) mask $< $@
 
-$(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-terrain.png Makefile $(TOOLS)/groundfu.py
-	$(GROUNDFU) $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --pixels $(GROUND_PIXELS) \
+$(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-terrain.png Makefile $(TOOLS)/terrainfu/ground.py
+	$(TERRAINFU) ground $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --pixels $(GROUND_PIXELS) \
 	--cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) --specularmap $(@:.jpg=_spec.jpg)
 
-# groundfu writes a ground's normal map and specular map with it
+# terrainfu ground writes a ground's normal map and specular map with it
 $(GAME)/textures/aces/%-ground_norm.jpg $(GAME)/textures/aces/%-ground_spec.jpg: $(GAME)/textures/aces/%-ground.jpg ;
 
-# the committed heightmap is heightfu's farmland, with the two aerodromes' fields levelled: Bertangles,
+# the committed heightmap is the farmland of terrainfu heights, with the two aerodromes' fields levelled: Bertangles,
 # the Entente's, in the west, and Cappy, the Central Powers', in the east, where the land was gentlest
 # and clear of woods, roads, rivers and buildings. Each is four terrain cells by two, 737 m by 369 m,
 # levelled 20 m beyond them so that the cells' corners are all level: the terrain samples the heightmap
 # only at its cells' corners, and a cell is flat only where all four are
 CAPPY_AERODROMES = --flatten -6821.5 3318.5 777.4 408.7 --flatten 6637.1 1290.5 777.4 408.7
 heightmap:
-	$(HEIGHTFU) --preset farmland --size 16224 --pixels 1024 $(CAPPY_AERODROMES) cappy-heightmap.png
+	$(TERRAINFU) heights --preset farmland --size 16224 --pixels 1024 $(CAPPY_AERODROMES) cappy-heightmap.png
 
-# the committed terrain map is overlayfu's farmland for the heightmap, with the wood the spawn points face
+# the committed terrain map is the farmland of terrainfu map for the heightmap, with the wood the spawn points face
 terrain:
-	$(OVERLAYFU) cappy-heightmap.png cappy-terrain.png --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --wood 4079 61 400
+	$(TERRAINFU) map cappy-heightmap.png cappy-terrain.png --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --wood 4079 61 400
