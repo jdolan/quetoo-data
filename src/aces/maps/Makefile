@@ -105,11 +105,11 @@ $(GAME)/maps/%-grass.png: %-terrain.png $(TOOLS)/terrainfu/mask.py
 
 $(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-terrain.png Makefile $(TOOLS)/terrainfu/ground.py
 	$(TERRAINFU) ground $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --pixels $(GROUND_PIXELS) \
-	--cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) --specularmap $(@:.jpg=_spec.jpg) --height $(@:.jpg=_height.jpg)
+	--cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.png) --specularmap $(@:.jpg=_spec.jpg)
 
-# terrainfu ground writes a ground's normal map, specular map and heightmap with it: the heightmap is the
-# relief's height, which parallax reads, and which a JPEG normal map has no alpha to hold
-$(GAME)/textures/aces/%-ground_norm.jpg $(GAME)/textures/aces/%-ground_spec.jpg $(GAME)/textures/aces/%-ground_height.jpg: $(GAME)/textures/aces/%-ground.jpg ;
+# terrainfu ground writes a ground's normal map and specular map with it: the normal map is a PNG, whose
+# alpha holds the relief's height, which parallax reads
+$(GAME)/textures/aces/%-ground_norm.png $(GAME)/textures/aces/%-ground_spec.jpg: $(GAME)/textures/aces/%-ground.jpg ;
 
 # the committed heightmap is the farmland of terrainfu heights, with the two aerodromes' fields levelled: Bertangles,
 # the Entente's, in the west, and Cappy, the Central Powers', in the east, where the land was gentlest
