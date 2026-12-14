@@ -1,0 +1,163 @@
+{
+ "materials": {
+  "ali": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "cockpit": {
+   "hardness": 3.0,
+   "specularity": 2.0
+  },
+  "dentro": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "fuso": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "fuso_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "propeller": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "stab": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  }
+ },
+ "skins": {
+  "ali": {
+   "classes": {
+    "ribbed": {
+     "spec_mean": 0.177,
+     "texels": 3175255,
+     "tilt_mean": 12.22,
+     "tilt_p95": 55.71
+    },
+    "strut": {
+     "spec_mean": 0.298,
+     "texels": 80359,
+     "tilt_mean": 0.39,
+     "tilt_p95": 0.95
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/spad13/up/ALI_ultrasharp-4x.png",
+    "tint_spread": 0.02
+   },
+   "source": "objects/ALI.png"
+  },
+  "cockpit": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.496,
+     "texels": 288885,
+     "tilt_mean": 0.71,
+     "tilt_p95": 2.62
+    }
+   },
+   "source": "cockpit_inn.png"
+  },
+  "dentro": {
+   "classes": {
+    "gunmetal": {
+     "spec_mean": 0.446,
+     "texels": 94798,
+     "tilt_mean": 0.31,
+     "tilt_p95": 1.07
+    },
+    "interior": {
+     "spec_mean": 0.296,
+     "texels": 694833,
+     "tilt_mean": 0.52,
+     "tilt_p95": 1.93
+    }
+   },
+   "source": "objects/DENTRO.png"
+  },
+  "fuso": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.176,
+     "texels": 1051176,
+     "tilt_mean": 4.2,
+     "tilt_p95": 13.44
+    },
+    "metal": {
+     "spec_mean": 0.55,
+     "texels": 701940,
+     "tilt_mean": 0.36,
+     "tilt_p95": 1.45
+    },
+    "ribbed": {
+     "spec_mean": 0.171,
+     "texels": 324466,
+     "tilt_mean": 11.91,
+     "tilt_p95": 52.13
+    },
+    "strut": {
+     "spec_mean": 0.3,
+     "texels": 18821,
+     "tilt_mean": 0.34,
+     "tilt_p95": 1.01
+    },
+    "tyre": {
+     "spec_mean": 0.1,
+     "texels": 66421,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/spad13/up/FUSO_ultrasharp-4x.png",
+    "tint_spread": 0.0195
+   },
+   "source": "objects/FUSO.png"
+  },
+  "panel": {
+   "classes": {
+    "gauge": {
+     "spec_mean": 0.603,
+     "texels": 1061527,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "cockpit/-PANELS-/panel.png"
+  },
+  "propeller": {
+   "classes": {
+    "prop": {
+     "spec_mean": 0.448,
+     "texels": 179915,
+     "tilt_mean": 1.25,
+     "tilt_p95": 2.65
+    }
+   },
+   "source": "objects/elica.png"
+  },
+  "stab": {
+   "classes": {
+    "ribbed": {
+     "spec_mean": 0.18,
+     "texels": 2430242,
+     "tilt_mean": 10.99,
+     "tilt_p95": 44.64
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/spad13/up/STAB_ultrasharp-4x.png",
+    "tint_spread": 0.0199
+   },
+   "source": "objects/STAB.png"
+  }
+ }
+}

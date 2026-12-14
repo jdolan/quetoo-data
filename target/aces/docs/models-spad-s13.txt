@@ -104,24 +104,27 @@ as its last step (the conversion rewrites the .mat files and, for the textures i
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/spad-s13
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (below).
+
 Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory (four
 layers of it to a material): the script took fuso, ali, cockpit, panel and propeller, from 4096 to
 2048 px, by Lanczos, in float and renormalized for a normal map. It never upscales, so every other
 texture is at the size described above.
 
-Normal maps. The maps described above were first made about six times weaker than they now are,
-which the renderer shows as a nearly smooth surface. The script remakes every one from its diffuse
-map and, for a livery, the model's geometry, by the same method (the diffuse's luminance less a
-guided blur of itself, with the edges of painted markings faded out; rib tapes, stitching and the
-sag between ribs drawn in metres from each texel's place on the model), at the diffuse map's own
-size, 6 times the strength the first generation used (--strength), the ribs at their full share and
-no slope compressed. A strong map spends more of its 8 bits and so bands less than a weak one raised
-by roughness. It does not amplify the old maps, which would band: their 8-bit steps are a degree or
-less. A recipe's factor, in RECIPES, or FACTORS, tunes one texture or one aircraft. The wings and
-the tailplane are a further 2.4 times that (the fuselage 5 times, whose paint has little relief of
-its own), by the recipes' factor setting, since in the engine the wings wanted r_roughness 4 on the
-first remake. The maps for ali_norm.png, cockpit_norm.png, dentro_norm.png, fuso_norm.png,
-panel_norm.png, propeller_norm.png, stab_norm.png are new: this aircraft had none.
+Normal and specular maps, by scripts/aces/acsurfaces.py from scripts/aces/surfaces/spad-s13.py, which
+acmaterials.py now leaves alone. Each texture's faces are split by where they lie on the model, since
+X-Plane's OBJ8 names no parts: the wings, tailplane, fin and rudder are doped linen over ribs, the
+rest of the fuselage linen, the cowl and the panels ahead of the cockpit sheet metal, the struts and
+wires paint, the tyres rubber, the guns gunmetal, the cockpit's walls wood and linen, the panel's
+dials flat, and the propeller varnished wood. Relief is made from the archive's own textures,
+smoothly resized, never the upscales. The rib tapes and their stitching lie on the ribs the wings
+and the tailplane paint as a row of faint lines, 0.156 m apart on the wings and 0.258 m on the
+tailplane, laid as an even comb on each band of the texture; the fin's and the rudder's, unpainted,
+every 0.2 m. Generated linen and wood grain add fine relief, and the same linen is laid faintly
+(2%) into the colour of ali.jpg, stab.jpg and fuso.jpg, which are remade from their upscales. Each
+specular map is its material's base value, dimmed where the paint is grimy; the aircraft had none,
+and the engine used the diffuse's brightness. The windscreen's glass keeps its values.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 13 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
@@ -132,10 +135,3 @@ texture; a material names a texture without its extension, and the engine finds 
 (Material_Resolve probes png, jpg, tga). A normal map is made from the lossless diffuse map the
 converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps are
 JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
-
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
-is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
-where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
-some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
-them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
-again does not multiply the hardness again.
