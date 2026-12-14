@@ -205,7 +205,7 @@ Textures. Albatros_DVa_fuselage.png, Albatros_DVa_left_wings.png, Albatros_DVa_r
 archive's objects/ ones, upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its remacri-4x
 model, 4x, with test-time augmentation (-x), after padding each by wrapping and cropping it after (the SPAD's script, ~/Coding/aces-sources/spad13/tools/
 upscale4096.py, run by ~/Coding/aces-sources/albatros-d5a/tools/runup.sh), so that its edges match as the
-GPU samples them, and capped at 4096 px: fuselage,
+GPU samples them, and capped at 4096 px (acmaterials.py has since taken them to 2048, below): fuselage,
 wings_left, wings_right and parts from 1024 to 4096 px; ias from 2048 (8192 upscaled, by Lanczos) to 4096;
 wheels from 512 to 2048; each gauge from 512 to 2048 and then, to pack, to 1024 by Lanczos. The gauges and
 switches are one material, instruments (4096 by 3072: eleven cells of 1024 px; ias is not among them, since
@@ -222,7 +222,7 @@ The author's normal maps, Albatros_DVa_fuselage_normal.png, ..._left_wings_norma
 and objects/Parts_normal.png (1024 px, RGB with an alpha that is X-Plane's specular), are written as
 fuselage_norm.png, wings_left_norm.png, wings_right_norm.png and parts_norm.png: the material resolves
 <name>_norm by its suffix, as the Fokker D.VII's do, with no line in its .mat. They are OpenGL maps (X-Plane's
-convention, as Quetoo's), taken to the diffuse map's 4096 px by bicubic interpolation, and renormalized, not
+convention, as Quetoo's), taken to the diffuse map's 4096 px by bicubic interpolation, and renormalized (and since taken to 2048 px by acmaterials.py, by Lanczos in float and renormalized again), not
 upscaled by a network, which would bend its vectors; their alpha is dropped. The cockpit's material uses
 parts_norm too, as it is parts' alias. The wheels, the propeller, the instruments, the airspeed vane and the
 screen have none (the package has none for the wheels and the propeller; the gauges' are not used).
@@ -243,3 +243,26 @@ Left out: X-Plane's own pilot (objects/pilot_mil.obj, which seats the shared fig
 (Albatros_DVa_paint.png and the .xcf), the icons and Parts.png at the top (a copy of objects/Parts.png in
 which 1,829 texels, a 43 by 43 px patch, differ: the cockpit's own object names the top-level one, and the
 objects/ one is used for both); the Plane-Maker propeller disc and blur; and the airspeed vane's spinning.
+
+Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
+as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
+
+    python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/albatros-d5
+
+Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory (four
+layers of it to a material): the script took fuselage, wings_left, wings_right, parts and ias, from
+4096 to 2048 px, and instruments, from 4096 by 3072 to 2048 by 1536, and the author's fuselage,
+wings_left, wings_right and parts normal maps with their diffuse maps, by Lanczos, in float and
+renormalized for a normal map. It never upscales, so every other texture is at the size described
+above.
+
+Normal maps. fuselage_norm.png, parts_norm.png, wings_left_norm.png, wings_right_norm.png are the
+author's and are kept as they are, apart from their size. (The script is told so by the aircraft's
+name; run it with --authored on an aircraft whose maps are authored.)
+
+Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
+is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
+where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
+some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
+them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
+again does not multiply the hardness again.

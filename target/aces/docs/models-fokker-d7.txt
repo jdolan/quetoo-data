@@ -71,7 +71,7 @@ engine, gun and floaters.
 Not mapped: the Height maps, which the renderer reads only for the world's surfaces, not a mesh's
 (its parallax is the BSP shader's); Roughness itself, since the renderer takes its gloss from the
 normalmap's variance and has one roughness for the whole material (roughness 1, hardness 1,
-specularity 1 are written); the DirectX normal maps, which are the same maps; and metallic as a
+specularity 1 are written, and acmaterials.py has since raised the hardness to 3); the DirectX normal maps, which are the same maps; and metallic as a
 separate quantity. The 2048-pixel maps of the three small materials are as supplied; the 4096 ones
 are Lanczos resampled.
 
@@ -83,3 +83,23 @@ glass. Its frame (Glass_base_hp) is the cockpit's.
 Left out: nothing of the model. The cockpit's instruments, pipes and controls are not listed as
 internal in model.cfg: they share a material with the seat and the coaming, which are seen from
 outside, and a second material would cost a second copy of the texture in video memory.
+
+Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
+as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
+
+    python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/fokker-d7
+
+Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
+script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
+described above.
+
+Normal maps. cockpit_norm.png, engine_norm.png, floaters_norm.png, gun_norm.png, hull_norm.png,
+wings_norm.png are the author's and are kept as they are, apart from their size. (The script is told
+so by the aircraft's name; run it with --authored on an aircraft whose maps are authored.)
+
+Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
+is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
+where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
+some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
+them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
+again does not multiply the hardness again.

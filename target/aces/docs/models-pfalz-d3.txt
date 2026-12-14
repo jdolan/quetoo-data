@@ -98,11 +98,11 @@ Pfalz_DIII.png (2048 px), Panel.png (1024) and prop.png (1024) are the archive's
 Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its remacri-4x model, 4x, with test-time
 augmentation (-x), after padding each by wrapping and cropping it after, so that its edges match as the
 GPU samples them: pfalz.png from 2048 to 4096 px (the 8192 of the upscale, by Lanczos), and panel.png
-and propeller.png from 1024 to 4096. The 4096 px cap is the most that these textures take. Upscayl's
+and propeller.png from 1024 to 4096, then all three down to 2048 by Lanczos by acmaterials.py,
+the most that an aircraft texture takes in video memory. Upscayl's
 ultrasharp-4x, which the SPAD S.XIII used, was tried on all of them as well: on this texture it steps the
 edges of the camouflage's hexagons and the crosses, and it misreads the dials' fine lettering
-("Butz VI" for "Butz W"), where remacri-4x keeps both, so remacri-4x was chosen. No normal map is made
-for any of them.
+("Butz VI" for "Butz W"), where remacri-4x keeps both, so remacri-4x was chosen.
 
 The textures' alpha: pfalz.png and panel.png are written without it, since their faces cover next to no
 clear texel (pfalz.png's 920 clear texels of 4096 squared); propeller.png is alpha tested (surface
@@ -114,3 +114,32 @@ files; the icons and prop_disc image; and the propeller blur. The liveries in Pf
 (camo zendo, Jasta 16, Jasta 21, red blue moon, The Blue Max, Tims Default, yellow stripe) are not
 shipped; the aircraft's texture is the root Pfalz_DIII.png, in the camouflage that notes.docx says was
 not typical of the type. Nothing is decimated.
+
+Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
+as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
+
+    python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/pfalz-d3
+
+Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory (four
+layers of it to a material): the script took pfalz, panel and propeller, from 4096 to 2048 px, by
+Lanczos, in float and renormalized for a normal map. It never upscales, so every other texture is at
+the size described above.
+
+Normal maps. The maps described above were first made about six times weaker than they now are,
+which the renderer shows as a nearly smooth surface (it takes r_roughness 4 to 10 to make them
+read). The script remakes every one from its diffuse map and, for a livery, the model's geometry, by
+the same method (the diffuse's luminance less a guided blur of itself, with the edges of painted
+markings faded out; rib tapes, stitching and the sag between ribs drawn in metres from each texel's
+place on the model), at the diffuse map's own size, 6 times the strength the first generation used
+(--strength; the ribs, which are drawn geometry and read as corrugated metal at the full factor,
+take half of it, and slopes steeper than 45 degrees are compressed, not cut). Mean tilt, at 512 px,
+is in the commit message. It does not amplify the old maps, which would band: their 8-bit steps are
+a degree or less. The maps for panel_norm.png, pfalz_norm.png, propeller_norm.png are new: this
+aircraft had none.
+
+Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
+is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
+where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
+some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
+them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
+again does not multiply the hardness again.
