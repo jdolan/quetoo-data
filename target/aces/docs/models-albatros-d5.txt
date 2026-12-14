@@ -1,0 +1,245 @@
+Albatros D.Va, the X-Plane aircraft "Albatros DVa" (Albatros_DVa.zip), whose package's readme.docx and
+Albatros_DVa.acf credit W. E. Stephens ("Bill Stephens", acf author "W. Stephens"; readme dated 3 June
+2023, "Initial Release"), who built it from the Microsoft Combat Flight Simulator 2 model, textures,
+panel and .air files of "Captain Kurt" (Kurt Schwabauer, the CFS2 readme's contact), with his permission:
+the package carries a screenshot of Captain Kurt's forum reply to Stephens, "I don't see why not. I do this
+stuff to share it." The readme also credits Dan Hopgood for the airfoils and the FMOD sounds (recorded from
+the Fantasy of Flight replica with an original Mercedes D.IIIau), Wolfi's freeware pilot source for the
+pilot figures, Kelticheart for the spinning propeller texture and Martin Klein for the CFS2 gauges. The
+archive is in X-Plane's layout: the meshes are OBJ8 text files, in metres, x to the right, y up and z aft,
+at true scale. Where it was downloaded from is not recorded in the package.
+
+LICENCE: the package states one, and it is not an open one. Its readme.docx says: "The files are released
+as 'freeware' and are not to be re-distributed in exchange for any payment, fee , or other value.
+Permission to repaint and repost is granted if original readme is posted and author is acknowledged." The
+CFS2 readme it ships ("original CFS2 read me.txt") says: "This file and all it contains is FREEWARE only and
+may not be posted on sites where a fee is required nor may it be included in any commercial package. I
+welcome any comments, repaints, panel re-do, use in freeware missions and campaigns, DP edits, etc. Please
+just keep the credits intact". So: free of charge, not for sale or for any commercial package, with the
+authors credited and the readme kept with it. Whether a converted mesh may be redistributed in Quetoo, under
+Quetoo's own licence, is not stated: permission is given to repaint and repost, and to use in freeware
+missions, and a derivative model is neither named nor refused. The credits above are the credits; the
+original readme is not reproduced in the repository. Treat these files as not cleared beyond the package's
+own words until Stephens has been asked.
+
+Albatros_DVa.zip is in ~/Coding/aces-sources/albatros-d5a/, extracted to x/Albatros_DVa/ (the converter reads
+nothing from it but the OBJ8 meshes and PNGs it is given).
+
+albatros-d5.obj, 99,021 triangles, is the aircraft less its control surfaces, written as modelled. The
+Albatros is not one mesh but twenty-one OBJ8 objects, which the aircraft's .acf places from its origin, in
+feet (Albatros_DVa.acf, _obja): the script took the placement as an offset, in metres, from the .acf, and
+moved each object's vertices and its hinges by it. All but two are at the origin or only 0.02 ft (6.1 mm)
+below it, which is the .acf's: the Morrell rev counter is at 0.32 0.92 2.91 ft, and the author's pilot at
+0 0.25 -5.5 ft. The objects and the triangles each draws (X-Plane's, before the faces of an ATTR_no_cull
+run are written once or twice and the faces of the control surfaces are lifted):
+
+  objects/DVa_fuselage.obj                 2,591   the outer skin, the elevator and the rudder
+  objects/DVa_fuselage_interior_engine.obj 28,571  the engine, its cowl, the fuselage's inside, the guns
+                                                   and the horns on the elevator (130 triangles)
+  objects/DVa_left_wing.obj                8,297   the left wings, upper and lower, and the left aileron
+  objects/DVa_right_wing.obj               11,373  the right wings and the part of the upper wing that
+                                                   spans the fuselage, and the right aileron
+  objects/DVa_struts.obj                   216     the interplane struts' knee braces
+  objects/DVa_wheels.obj                   836
+  objects/DVa_glass.obj                    219     the flip windscreen
+  Albatros_DVa_cockpit_INN.obj             6,409   the cockpit: the seat, the coaming, the stick,
+                                                   the pedals, the throttle, the trigger
+  objects/Instruments/*, twelve objects    the gauges and switches (below)
+  objects/pilot_mil.obj                    19,697  the author's pilot (not written: it seats ours)
+
+The gauges are the altimeter (3,517), the rev counter (1,145), the compass (5,383), the fuel gauge (235),
+the oil pressure gauge (235), the magneto switch (1,514) and the starter (3,084), four switch plates (556
+each), and the airspeed indicator (15,784), which is not a dial but a small vane on the interplane strut
+(it sits 3 m out from the centre line, and turns with the airflow in X-Plane: here it stands at rest). A
+triangle's winding is taken from its vertex normals, which agree with it everywhere but in the author's
+winding, which is clockwise to them. The triangles of an ATTR_no_cull run that belong to a closed solid
+(3,374) are written once, and the others, sheets and wires, once facing each way, because Quetoo culls back
+faces. 70 triangles of no area are left out. Nothing is decimated. The animations that turn a gauge's
+needle, a wheel (tire_prop_rot), the stick or the pedals are not applied, so every part is in the pose its
+author modelled it in; the needles that are meshes are written as they stand. The airframe and its parts are
+proved, before the script finishes, to be the whole conversion, face for face (103,677 faces), from the OBJs
+it has written and read back.
+
+In albatros-d5.obj's coordinates (x toward the nose, y toward the left wing, z up, in metres; the origin the
+centre of the whole aircraft's bounds, propeller included) the aircraft measures 7.47 m long (the published
+D.V is 7.33 m), 8.95 m in span (9.05 m) and 3.07 m from the lowest point of the wheels to the top of the
+propeller's blade, upright, level (the airframe alone is 2.96 m; the readme's height is 8 ft 10 in, 2.69
+m). The wheels' lowest points are at 2.200 +/-0.864 -1.533, the tail skid's tip at
+-2.907 0 -0.423, and the spinner's tip at 3.733 0 0.133. The two Spandau receivers, from the .acf's weapon
+positions (wpna 0 and 1, at -0.70 and 0.63 ft from the centre line) and the meshes, are at 1.71 to 2.32,
++0.21 and -0.19, 0.745; the guns' muzzles in the aircraft table are at 2.32, +/-0.2, 0.745, behind the
+propeller.
+
+The spinner is a dome in the fuselage mesh (about 0.34 m in radius at x 3.4, to the tip at 3.73): in
+X-Plane it does not turn. A solid of revolution that turns is the same solid, and it stays in the airframe.
+
+propeller.obj (1,008 triangles) and propeller-hub.obj (320) are not the package's: Albatros_DVa.acf draws
+its two blades from Plane-Maker's settings, not from a mesh, so there is none to convert. They are ours, from
+scripts/aces/wood_prop.py: a laminated two-blade propeller of 2.8 m, its blades 0.25 m across at the widest
+and a geometric pitch of 2.4 m, turning clockwise seen from the cockpit, as a Mercedes' did, with a drum hub
+carrying eight bolts, and a 2048 px texture of two woods in plies with the glue lines between them and steel
+at the hub (propeller.png, generated, not upscaled; it has no alpha). It is an original mesh, with no source
+in the package and none elsewhere. The script writes it as an X-Plane OBJ8 mesh with the propeller's
+rotation animation, and xp2obj.py converts that as it converts a package's own, so that the aircraft's
+frame includes it. The hub is at 3.404 0 0.133 in albatros-d5.obj's coordinates, on the spinner's axis at
+its base, and the propeller spins about x.
+
+The windscreen is objects/DVa_glass.obj, 219 triangles, the small flip screen before the pilot, written
+once, facing as authored, because Quetoo draws a blended face from both sides. Its material, screen_glass,
+blends at the texture's own alpha (surface "blend_100", with a glint): the package's texture, transparent.dds,
+is a single tint (211 209 228) at alpha 30 of 255, cropped to the texels that the pane covers, 512 by 512
+px.
+
+pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it, seated so
+that its head is where the author's pilot's is: the figure's topmost 0.15 m and objects/pilot_mil.obj's,
+which the aircraft's .acf places at 0 0.25 -5.5 ft (0 0.076 -1.676 m) from the mesh's origin, are brought
+to the same centroid. The figure's origin, its seat, is taken as 1.360 0 -0.115 in spad7/pilot.obj's frame,
+as the SPAD S.XIII's and the Pfalz's are. The seat lands at 0.979 -0.015 0.065 in albatros-d5.obj's. Its
+material is the shared aircraft/pilot/ww1_pilot_old. The eye, in model.cfg, is the seat's with the offset
+that spad7's has from its own, on the centre line: 0.569 0 0.930 (the head's offset to the eye is the same
+-0.184 0 +0.046 as the SPAD S.XIII's, the Pfalz's and spad7's).
+
+Internal faces, in model.cfg, are drawn only for the pilot. The .acf's flags for each object (8 for the
+gauges, the switches and the cockpit, 16 for the outer skin, the wings, the wheels, the airspeed vane and
+the author's pilot, and 24 for the engine and interior, the struts and the compass, which read as drawn
+inside the cockpit, outside it, and both) say which an object is, and the materials follow them:
+"cockpit" is the cockpit's 7,601 faces, which use the engine and interior's Parts.png, as an alias of the
+"parts" material (its .mat is a copy of parts.mat, which loads the texture once, since a material costs
+four layers of its texture's size in video memory), and "instruments" is the eleven gauges, switches and
+plates, 21,363 faces, packed in one atlas (below). Their 28,964 faces are not drawn from outside. The
+compass is flagged for both, and is a gauge in the cockpit: it is internal here. The engine and interior
+(32,369 faces in "parts") are drawn from outside as well, since the engine's cylinders and the guns stand
+above the cowl; the .acf has them for both views.
+
+Converted with scripts/aces/xp2obj.py and scripts/aces/wood_prop.py (Python 3.12, with numpy and pillow), run
+with Q the quetoo-data checkout, X the archive extracted (`Albatros_DVa`), U the upscaled textures (below)
+and P a directory for the propeller:
+
+    python3 -I $Q/scripts/aces/wood_prop.py $P --hub 0,-0.0137,0.30
+    python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/albatros-d5 albatros-d5 \
+        --object objects/DVa_fuselage.obj=fuselage \
+        --object objects/DVa_fuselage_interior_engine.obj=parts \
+        --offset objects/DVa_fuselage_interior_engine.obj=0,-0.006096,0 \
+        --object objects/DVa_left_wing.obj=wings_left --object objects/DVa_right_wing.obj=wings_right \
+        --object objects/DVa_struts.obj=wings_left --object objects/DVa_wheels.obj=wheels \
+        --object Albatros_DVa_cockpit_INN.obj=cockpit --offset Albatros_DVa_cockpit_INN.obj=0,-0.006096,0 \
+        --object objects/Instruments/AeroIAS/aerospeed_IAS.obj=ias \
+        --offset objects/Instruments/AeroIAS/aerospeed_IAS.obj=0,-0.006096,0 \
+        --object objects/Instruments/Altimeter/altimeter.obj=altimeter \
+        --object objects/Instruments/Engine_RPM/Morrell_Engine_RPM.obj=rpm \
+        --offset objects/Instruments/Engine_RPM/Morrell_Engine_RPM.obj=0.09754,0.28042,0.88697 \
+        --object objects/Instruments/Starter_mag/Starter_mag.obj=starter \
+        --object objects/Instruments/compass/compass.obj=compass \
+        --offset objects/Instruments/compass/compass.obj=0,-0.006096,0 \
+        --object objects/Instruments/fuel_gauge/Engine_fuel_gauge.obj=fuel \
+        --object objects/Instruments/magneto_switch/magneto_switch.obj=magneto \
+        --object objects/Instruments/pressure_gauge/pressure_gauge.obj=pressure \
+        --object objects/Instruments/switch_1/pressure_switches.obj=switch1 \
+        --offset objects/Instruments/switch_1/pressure_switches.obj=0,-0.006096,0 \
+        --object objects/Instruments/switch_2/pressure_switches_2.obj=switch2 \
+        --offset objects/Instruments/switch_2/pressure_switches_2.obj=0,-0.006096,0 \
+        --object objects/Instruments/switch_3/pressure_switches_3.obj=switch3 \
+        --offset objects/Instruments/switch_3/pressure_switches_3.obj=0,-0.006096,0 \
+        --object objects/Instruments/switch_4/pressure_switches_4.obj=switch4 \
+        --offset objects/Instruments/switch_4/pressure_switches_4.obj=0,-0.006096,0 \
+        --lift objects/DVa_fuselage.obj --lift objects/DVa_fuselage_interior_engine.obj \
+        --lift objects/DVa_left_wing.obj --lift objects/DVa_right_wing.obj \
+        --lift-together --surface-datarefs --surface-triangles 100 --hinge-tolerance 0.15 \
+        --travel elevator=30 --travel rudder=30 --travel aileron=18.7 \
+        --glass-object objects/DVa_glass.obj=screen --offset objects/DVa_glass.obj=0,-0.006096,0 \
+        --atlas instruments=4096x3072 \
+        --pack altimeter=instruments:0,0,1024 --pack rpm=instruments:1024,0,1024 \
+        --pack starter=instruments:2048,0,1024 --pack compass=instruments:3072,0,1024 \
+        --pack fuel=instruments:0,1024,1024 --pack magneto=instruments:1024,1024,1024 \
+        --pack pressure=instruments:2048,1024,1024 --pack switch1=instruments:3072,1024,1024 \
+        --pack switch2=instruments:0,2048,1024 --pack switch3=instruments:1024,2048,1024 \
+        --pack switch4=instruments:2048,2048,1024 --alias cockpit=parts \
+        --propeller $P/prop.obj \
+        --pilot objects/pilot_mil.obj --pilot-at 0,0.0762,-1.6764 \
+        --figure $Q/target/aces/models/aircraft/spad7/pilot.obj --figure-origin 1.360,0,-0.115 \
+        --texture fuselage=$U/Albatros_DVa_fuselage_remacri-4x.png \
+        --texture wings_left=$U/Albatros_DVa_left_wings_remacri-4x.png \
+        --texture wings_right=$U/Albatros_DVa_right_wings_remacri-4x.png \
+        --texture parts=$U/Parts_remacri-4x.png --texture wheels=$U/wheels_remacri-4x.png \
+        --texture ias=$U/ias_remacri-4x.png --texture altimeter=$U/altimeter_gauge_remacri-4x.png \
+        --texture rpm=$U/Engine_RPM_remacri-4x.png --texture starter=$U/Starter_mag_remacri-4x.png \
+        --texture compass=$U/compass_remacri-4x.png --texture fuel=$U/Engine_fuel_gauge_remacri-4x.png \
+        --texture magneto=$U/Borch_magneto_switch_remacri-4x.png --texture pressure=$U/pressure_gauge_remacri-4x.png \
+        --texture switch1=$U/switches_decal_1_remacri-4x.png --texture switch2=$U/switches_decal_2_remacri-4x.png \
+        --texture switch3=$U/switches_decal_3_remacri-4x.png --texture switch4=$U/switches_decal_4_remacri-4x.png \
+        --normal fuselage=$X/objects/Albatros_DVa_fuselage_normal.png \
+        --normal wings_left=$X/objects/Albatros_DVa_left_wings_normal.png \
+        --normal wings_right=$X/objects/Albatros_DVa_right_wings_normal.png \
+        --normal parts=$X/objects/Parts_normal.png
+
+(the .acf's offsets above are exact; the script prints the frame, the hub and the seat.) model.cfg (the eye
+and the internal faces) is written by hand. The SPAD S.XIII's and the Pfalz D.III's conversions, run with
+the xp2obj.py of the Pfalz's commit and the script as extended for this aircraft, on the same inputs, write
+identical files.
+
+The control surfaces are lifted out of albatros-d5.obj by the same script, into OBJs of their own, from the
+meshes' rotate animations, as the Pfalz's are, with the datarefs of its surfaces, and, new here, in one pass
+over the fuselage, the engine's object and the two wings together: the elevator (210 triangles, the two
+halves, hinged along y at x -3.252, z 0.265), the rudder (142, hinged on the vertical at x -2.627), the left
+aileron (2,786) and the right (1,388), on the upper wing, hinged about its span at x 1.26 and 1.25 (1,393
+and 1,383 triangles of the author's, as written facing each way where they are two-sided). Each
+turns about the hinge that X-Plane gives and an axis, and the sign of its turn is taken from the geometry,
+so that, as the SPAD's and the Pfalz's, the elevator's trailing edge goes up, the right aileron's up and
+the left's down, and the rudder's to the right, for a stick aft, a stick right and a right rudder (the
+script proves the first three; a script reading parts.cfg as Cg_PartPose poses it confirmed all five at
+full deflection: the elevator's trailing edge moves +0.219 m in z at +1 and -0.219 at -1, the rudder's -0.301
+m in y at +1, the right aileron's +0.173 in z and the left's -0.165). The travels are the .acf's own,
+which are read this time: an elevator of 30 degrees (acf _elev1_up and _dn), a rudder of 30 (_rudd1_rt) and
+the ailerons' 20 (_ailn1_up and _dn), which the aircraft's own animation limits to 18.7 degrees (its table
+of the dataref runs -18.7 to 18.7): 18.7 is what turns. elevator-2 (130 triangles, parts of the engine's
+object, in the "parts" material) is the horns at the elevator's hinge, hinged 0.08 m from it by the author,
+which turn with it as a part of their own on the same driver, with the same table. The author's animations
+of the horns and ribs are the same as the elevator's (the script says so: its "followers turned against
+their own animation" is the elevator's own flip, which the follower shares). Each part's faces are the
+airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them. The two
+dynamic translations that the engine's object has on the elevator's dataref (two 514-triangle pieces that
+move 1.6 mm) and the cockpit's stick, pedals and throttle stay as modelled.
+
+Textures. Albatros_DVa_fuselage.png, Albatros_DVa_left_wings.png, Albatros_DVa_right_wings.png and Parts.png
+(1024 px), wheels.png (512), ias.png (2048) and the eleven gauge and switch textures (512) are the
+archive's objects/ ones, upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its remacri-4x
+model, 4x, with test-time augmentation (-x), after padding each by wrapping and cropping it after (the SPAD's script, ~/Coding/aces-sources/spad13/tools/
+upscale4096.py, run by ~/Coding/aces-sources/albatros-d5a/tools/runup.sh), so that its edges match as the
+GPU samples them, and capped at 4096 px: fuselage,
+wings_left, wings_right and parts from 1024 to 4096 px; ias from 2048 (8192 upscaled, by Lanczos) to 4096;
+wheels from 512 to 2048; each gauge from 512 to 2048 and then, to pack, to 1024 by Lanczos. The gauges and
+switches are one material, instruments (4096 by 3072: eleven cells of 1024 px; ias is not among them, since
+it is seen from outside), with the faces' UVs moved to their cells; 162 faces (17 to 46 of each switch
+plate's, 2 or 3 of three gauges') have a UV just beyond the texture's edge (down to -0.07), which is held
+at the edge. Upscayl's
+ultrasharp-4x, which the SPAD used, was tried on the fuselage, the right wing, the altimeter and the rev
+counter as well: it draws the fuselage's lettering and the altimeter's a little crisper, but it steps the
+edges of the wings' hexagons and, on the rev counter's dial, garbles "UM MIN" into overlapping glyphs, where
+remacri-4x keeps the lozenges clean and invents no glyph, so remacri-4x was chosen for all, as it was for the
+Pfalz. (ultrasharp-4x was not run on the other textures.)
+
+The author's normal maps, Albatros_DVa_fuselage_normal.png, ..._left_wings_normal.png, ..._right_wings_normal.png
+and objects/Parts_normal.png (1024 px, RGB with an alpha that is X-Plane's specular), are written as
+fuselage_norm.png, wings_left_norm.png, wings_right_norm.png and parts_norm.png: the material resolves
+<name>_norm by its suffix, as the Fokker D.VII's do, with no line in its .mat. They are OpenGL maps (X-Plane's
+convention, as Quetoo's), taken to the diffuse map's 4096 px by bicubic interpolation, and renormalized, not
+upscaled by a network, which would bend its vectors; their alpha is dropped. The cockpit's material uses
+parts_norm too, as it is parts' alias. The wheels, the propeller, the instruments, the airspeed vane and the
+screen have none (the package has none for the wheels and the propeller; the gauges' are not used).
+
+The textures' alpha: none of these is written with it, since their faces cover next to no clear texel (the
+instruments atlas's 32,107 clear texels of 6.3 million covered, the dials' backgrounds, are not alpha
+tested: they are 0.5 per cent of the faces' texels, and drawn).
+
+The default livery is the package's own, the root textures (objects/Albatros_DVa_*.png): the Shuttleworth
+Collection's D.2263/17, Leutnant Kissenberth's, with its black fuselage and edelweiss, and lozenge wings.
+The package has no plain factory finish: the other liveries (liveries/Gisi, a plywood fuselage with the
+name Gisi and a black and gold cowl and green and mauve wings; liveries/red baron, Richthofen's D.1177/17;
+and liveries/shuttleworth, the same as the root's) are not shipped, and stay in the source folder.
+
+Left out: X-Plane's own pilot (objects/pilot_mil.obj, which seats the shared figure, above); the sounds
+(fmod/ and sounds/); the flight model (Albatros_DVa.acf), the airfoils and the weapons' files, but for the
+.acf's positions, travels and flags quoted above; the cockpit layout PDF, the paint templates
+(Albatros_DVa_paint.png and the .xcf), the icons and Parts.png at the top (a copy of objects/Parts.png in
+which 1,829 texels, a 43 by 43 px patch, differ: the cockpit's own object names the top-level one, and the
+objects/ one is used for both); the Plane-Maker propeller disc and blur; and the airspeed vane's spinning.
