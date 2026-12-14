@@ -190,6 +190,17 @@ in metres from a texel's place on the model would be wrong for all but one of th
 the wings would allow them. The cockpit's is milder (strength 4), since it is seen from inches away.
 The mean tilt of the maps is low because most of each texture is flat paint.
 
+Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 13 here, the
+diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
+colour channels are the normal; decoded, they are within about 2 degrees of the lossless map at the
+95th percentile). A PNG stays where its alpha is used or its material is alpha tested or blended:
+cockpit, gauges, gun, propeller, sightglass_glass, tank, windscreen_glass. The file names in this
+note that end in .png are .jpg now for every other texture; a material names a texture without its
+extension, and the engine finds either (Material_Resolve probes png, jpg, tga). A normal map is made
+from the lossless diffuse map the converter wrote, before acmaterials.py makes that a JPEG; run on a
+directory whose diffuse maps are JPEG already, it keeps its normal maps (--regenerate remakes them
+from the JPEG).
+
 Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
 is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
 where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
