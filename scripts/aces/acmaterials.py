@@ -6,19 +6,25 @@ Q the quetoo-data checkout:
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/sopwith-camel
 
-It does three things, and running it again changes nothing more:
+It does four things, and running it again changes nothing more:
 
-1. Textures. Every PNG's longest side is capped at 2048 by Lanczos, never upscaled. A normal map is
+1. Sizes. Every texture's longest side is capped at 2048 by Lanczos, never upscaled. A normal map is
    resampled in float and renormalized; a texture with alpha is resampled premultiplied, so that
    the colour of an alpha-tested edge does not bleed.
-2. Normal maps. An authored map (the Fokker D.VII's, or any aircraft named
-   with --authored) is kept as it is, apart from its size. Every other `_norm.png` is remade from
-   its diffuse map `<name>.png` and the model's geometry, with normalgen.py's method, --strength
-   times stronger than the first generation (default 6, the middle of the 4 to 10 that suit the
-   renderer's r_roughness). A `_norm.png` whose diffuse map is missing is amplified in float
-   instead. A texture with no `_norm.png` is given one only where RECIPES names it (the SPAD XIII's and
-   the Pfalz D.III's), since the script cannot tell which textures want relief.
-3. Materials. Every material with a normal map (named by its `normalmap` key, or found by the
+2. Normal maps. An authored map (the Fokker D.VII's, or any aircraft named with --authored) is kept
+   as it is, apart from its size. Every other `_norm` map is remade from its diffuse map and the
+   model's geometry, with normalgen.py's method, --strength times stronger than the first generation
+   (default 6, the middle of the 4 to 10 that suit the renderer's r_roughness). A `_norm` map whose
+   diffuse map is missing is amplified in float instead. A texture with no `_norm` map is given one
+   only where RECIPES names it, since the script cannot tell which textures want relief. A map is
+   made from the lossless diffuse map: once the diffuse is a JPEG (a rerun), its map is kept, since
+   the JPEG's blocking would be noise to the detail pass (--regenerate remakes it anyway).
+3. Formats. A texture that needs no alpha channel is stored as a JPEG, as Quetoo's own models mostly
+   are, and its PNG is removed: diffuse and specular maps at quality 90, normal maps at 98 with no
+   chroma subsampling, since their colour channels carry the normal. A PNG stays where its alpha is
+   used, or where a material using it is alpha tested or blended (surface "alpha_test", "blend_*").
+   The engine finds a texture with or without its extension (Material_Resolve probes png, jpg, tga).
+4. Materials. Every material with a normal map (named by its `normalmap` key, or found by the
    `_norm` suffix) is rough, roughness 1, so that it applies. Hardness is multiplied by 3 where it
    is not 0; where it is 0 the material gets hardness 1.5 and specularity 1. Glass (surface
    "blend_100") and every other key are left alone.
@@ -41,9 +47,11 @@ heightmap in alpha.
 """
 import argparse, glob, json, os, re, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFile
 from scipy import ndimage
 
+# optimize=True needs an encoder buffer as big as the JPEG, or it fails with 'broken data stream'.
+ImageFile.MAXBLOCK = 2 ** 27
 MAX_SIZE = 2048
 STRENGTH = 6.0
 AUTHORED = {'fokker-d7'}
@@ -632,9 +640,57 @@ def encode(sx, sy):
     return n
 
 
-def to_png(n, path):
+IMAGE_EXTS = ('.png', '.jpg')       # Material_Resolve probes png, jpg and tga, in that order
+JPEG_QUALITY = 90                   # diffuse and specular maps
+# Normal maps, whose colour channels are the normal: no chroma subsampling. At quality 95 the decoded
+# normals of the generated maps are 3 to 4.5 degrees off at the 95th percentile (1.5 to 1.9 at 98,
+# 0.5 to 0.9 at 100, where a JPEG is no smaller than the PNG): grain this fine is what a JPEG drops.
+JPEG_QUALITY_NORMAL = 98
+
+
+def find_image(directory, base):
+    for ext in IMAGE_EXTS:
+        path = os.path.join(directory, base + ext)
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def list_images(directory):
+    return sorted(p for ext in IMAGE_EXTS for p in glob.glob(os.path.join(directory, '*' + ext)))
+
+
+def stem(path):
+    return os.path.splitext(os.path.basename(path))[0]
+
+
+def list_normal_maps(directory):
+    return [p for p in list_images(directory) if stem(p).endswith('_norm')]
+
+
+def is_opaque(img):
+    """No alpha channel, or one that is 255 everywhere."""
+    if img.mode in ('RGBA', 'LA', 'PA'):
+        return bool((np.asarray(img.getchannel('A')) == 255).all())
+    return 'transparency' not in img.info
+
+
+def save_jpeg(img, path):
+    """Opaque texture to a JPEG, at the quality its kind takes; the PNG beside it is removed."""
+    normal = stem(path).endswith('_norm')
+    img = img.convert('L' if img.mode == 'L' else 'RGB')
+    if normal:
+        img.save(path, 'JPEG', quality=JPEG_QUALITY_NORMAL, subsampling=0, optimize=True)
+    else:
+        img.save(path, 'JPEG', quality=JPEG_QUALITY, optimize=True)
+    png = os.path.splitext(path)[0] + '.png'
+    if os.path.exists(png):
+        os.remove(png)
+
+
+def write_normal(n, path):
     out = np.clip(np.round((n * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8)
-    Image.fromarray(out, 'RGB').save(path, optimize=True)
+    save_jpeg(Image.fromarray(out, 'RGB'), os.path.splitext(path)[0] + '.jpg')
 
 
 def generate(diffuse_path, out_path, recipe, faces, strength, label):
@@ -662,7 +718,7 @@ def generate(diffuse_path, out_path, recipe, faces, strength, label):
         mask = 1.0
     sx, sy = gx * mask + rx, gy * mask + ry
     n = encode(sx, sy)
-    to_png(n, out_path)
+    write_normal(n, out_path)
     return n
 
 # ---------------------------------------------------------------------------------------------
@@ -691,12 +747,17 @@ def cap_texture(path, limit, is_normal):
     scale = limit / max(w, h)
     size = (max(1, round(w * scale)), max(1, round(h * scale)))
     if is_normal:
-        to_png(resample_vectors(decode(path), size), path)
+        n = resample_vectors(decode(path), size)
+        out = Image.fromarray(np.clip(np.round((n * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8), 'RGB')
     else:
         if img.mode == 'P':
             img = img.convert('RGBA' if 'transparency' in img.info else 'RGB')
         # Pillow resamples RGBA and LA premultiplied, so a transparent texel's colour does not bleed.
-        img.resize(size, Image.LANCZOS).save(path, optimize=True)
+        out = img.resize(size, Image.LANCZOS)
+    if path.endswith('.jpg'):
+        save_jpeg(out, path)
+    else:
+        out.save(path, optimize=True)
     return (w, h), size
 
 
@@ -729,19 +790,25 @@ def fmt(x):
 def has_normal_map(vals, directory):
     if 'normalmap' in vals:
         return True
-    return 'diffusemap' in vals and os.path.exists(
-        os.path.join(directory, os.path.basename(vals['diffusemap']) + '_norm.png'))
+    return 'diffusemap' in vals and find_image(
+        directory, os.path.basename(vals['diffusemap']) + '_norm') is not None
 
 
 def normal_map_of(vals, directory):
-    """The normal map's file name, which a block names or the `_norm` suffix implies, or None."""
+    """The normal map's name, without its extension, which a block names or the `_norm` suffix
+    implies, or None."""
     if 'normalmap' in vals:
-        return os.path.basename(vals['normalmap']) + '.png'
+        return os.path.basename(vals['normalmap'])
     if 'diffusemap' in vals:
-        name = os.path.basename(vals['diffusemap']) + '_norm.png'
-        if os.path.exists(os.path.join(directory, name)):
+        name = os.path.basename(vals['diffusemap']) + '_norm'
+        if find_image(directory, name):
             return name
     return None
+
+
+def needs_alpha(vals):
+    surface = vals.get('surface', '').strip('"')
+    return surface.startswith('alpha_test') or surface.startswith('blend')
 
 
 def is_glass(vals):
@@ -793,59 +860,69 @@ def update_mats(directory, record, roughness):
 # ---------------------------------------------------------------------------------------------
 
 
-def run(directory, strength, authored, max_size):
+def run(directory, strength, authored, max_size, regenerate=False):
     directory = os.path.abspath(directory)
     aircraft = os.path.basename(directory)
     if not os.path.isdir(directory):
         sys.exit('acmaterials: %s is not a directory' % directory)
     sidecar = os.path.join(directory, SIDECAR)
     record = json.load(open(sidecar)) if os.path.exists(sidecar) else {}
-    previous = record.get('normalmaps', {})
+    previous = {stem(k): v for k, v in record.get('normalmaps', {}).items()}
+    previous_strengths = {stem(k): v for k, v in record.get('strengths', {}).items()}
     methods, strengths = {}, {}
 
-    print('%s: textures' % aircraft)
-    for path in sorted(glob.glob(os.path.join(directory, '*.png'))):
-        name = os.path.basename(path)
-        r = cap_texture(path, max_size, name.endswith('_norm.png'))
-        if r:
-            print('  %s: %dx%d -> %dx%d' % (name, r[0][0], r[0][1], r[1][0], r[1][1]))
-
-    # Which materials each normal map serves, for the texels that faces use.
-    users = {}
+    # Which textures a material needs the alpha channel of, and which materials each normal map
+    # serves (for the texels that faces use).
+    alpha, users = set(), {}
     for mat in sorted(glob.glob(os.path.join(directory, '*.mat'))):
         for m in BLOCK.finditer(open(mat).read()):
             vals = block_values(m.group(1))
+            if 'diffusemap' in vals and needs_alpha(vals):
+                alpha.add(os.path.basename(vals['diffusemap']))
             nm = normal_map_of(vals, directory)
             if nm and 'diffusemap' in vals:
                 users.setdefault(nm, set()).add(vals['diffusemap'].strip('"'))
 
-    norms = sorted(glob.glob(os.path.join(directory, '*_norm.png')))
+    print('%s: textures' % aircraft)
+    for path in list_images(directory):
+        r = cap_texture(path, max_size, stem(path).endswith('_norm'))
+        if r:
+            print('  %s: %dx%d -> %dx%d' % (os.path.basename(path), r[0][0], r[0][1], r[1][0], r[1][1]))
+
+    bases = [stem(p)[:-len('_norm')] for p in list_normal_maps(directory)]
     if not authored:
         for base in sorted(RECIPES.get(aircraft, {})):
-            path = os.path.join(directory, base + '_norm.png')
-            if path not in norms and os.path.exists(os.path.join(directory, base + '.png')):
-                norms.append(path)
-        norms.sort()
+            if base not in bases and find_image(directory, base):
+                bases.append(base)
     print('%s: normal maps (%s)' % (aircraft, 'authored, kept' if authored else 'strength %g' % strength))
     faces = None
-    for path in norms:
-        name = os.path.basename(path)
-        base = name[:-len('_norm.png')]
+    for base in sorted(set(bases)):
+        name = base + '_norm'
+        path = find_image(directory, name) or os.path.join(directory, name + '.png')
         if authored:
             methods[name] = 'authored'
             continue
-        diffuse = os.path.join(directory, base + '.png')
-        if not os.path.exists(diffuse):
+        diffuse = find_image(directory, base)
+        if diffuse is None:
             # No diffuse to draw from: strengthen what there is, in float, and say so.
-            n = decode(path)
-            sx, sy = -n[..., 0] / np.maximum(n[..., 2], 1e-3), -n[..., 1] / np.maximum(n[..., 2], 1e-3)
             if previous.get(name) == 'amplified':
+                methods[name] = 'amplified'
                 print('  %s: amplified already, left' % name)
                 continue
-            sx, sy = sx * strength, sy * strength
-            to_png(encode(sx, sy), path)
+            n = decode(path)
+            sx, sy = -n[..., 0] / np.maximum(n[..., 2], 1e-3), -n[..., 1] / np.maximum(n[..., 2], 1e-3)
+            write_normal(encode(sx * strength, sy * strength), path)
             methods[name] = 'amplified'
             print('  %s: no diffuse map; amplified x%g in float' % (name, strength))
+            continue
+        if diffuse.endswith('.jpg') and os.path.exists(path) and not regenerate:
+            # A JPEG's blocking is noise to the detail pass, six times amplified: a map is made from
+            # the lossless diffuse map (the converter's PNG, before this script makes it a JPEG), or
+            # on request.
+            methods[name] = previous.get(name, 'generated')
+            if name in previous_strengths:
+                strengths[name] = previous_strengths[name]
+            print('  %s: diffuse is a JPEG; map kept (--regenerate remakes it)' % name)
             continue
         recipe = RECIPES.get(aircraft, {}).get(base)
         if faces is None:
@@ -872,6 +949,24 @@ def run(directory, strength, authored, max_size):
         generate(diffuse, path, recipe, mine, strength * factor, name)
         strengths[name] = strength * factor
 
+    # JPEG for what needs no alpha channel, as Quetoo's own models mostly are.
+    converted, kept = 0, []
+    for path in list_images(directory):
+        if not path.endswith('.png'):
+            continue
+        base = stem(path)
+        img = Image.open(path)
+        img.load()
+        if not is_opaque(img):
+            kept.append((base, 'alpha used'))
+        elif base in alpha:
+            kept.append((base, 'material is alpha tested or blended'))
+        else:
+            save_jpeg(img, os.path.splitext(path)[0] + '.jpg')
+            converted += 1
+    print('  %d texture(s) made JPEG; PNG kept: %s' % (converted, ', '.join(
+        '%s (%s)' % k for k in kept) or 'none'))
+
     record['normalmaps'] = methods
     record['strength'] = strength
     record['strengths'] = strengths
@@ -884,13 +979,14 @@ def run(directory, strength, authored, max_size):
 
 def report(directory):
     aircraft = os.path.basename(os.path.abspath(directory))
-    t = [tilt(p) for p in sorted(glob.glob(os.path.join(directory, '*_norm.png')))]
+    maps = list_normal_maps(directory)
+    t = [tilt(p) for p in maps]
     if not t:
         print('%-14s no normal maps' % aircraft)
         return
     t = np.concatenate(t)
     print('%-14s mean %5.2f  p95 %5.2f degrees (%d maps' % (aircraft, t.mean(), np.percentile(t, 95),
-          len(glob.glob(os.path.join(directory, '*_norm.png')))) + ', 512 px)')
+          len(maps)) + ', 512 px)')
 
 
 if __name__ == '__main__':
@@ -902,6 +998,8 @@ if __name__ == '__main__':
                     help='keep its normal maps (always so for %s)' % ', '.join(sorted(AUTHORED)))
     ap.add_argument('--max-size', type=int, default=MAX_SIZE,
                     help="the longest side a texture keeps (default %d)" % MAX_SIZE)
+    ap.add_argument('--regenerate', action='store_true',
+                    help='remake a normal map even where its diffuse map is a JPEG (default: keep it)')
     ap.add_argument('--tilt', action='store_true',
                     help="only print the mean and 95th percentile tilt of the normal maps at 512 px")
     args = ap.parse_args()
@@ -910,4 +1008,4 @@ if __name__ == '__main__':
             report(d)
         else:
             run(d, args.strength, args.authored or os.path.basename(os.path.abspath(d)) in AUTHORED,
-                args.max_size)
+                args.max_size, args.regenerate)
