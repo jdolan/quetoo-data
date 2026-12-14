@@ -1,0 +1,189 @@
+{
+ "materials": {
+  "ali": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "clock": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "cockpit": {
+   "hardness": 3.0,
+   "specularity": 2.0
+  },
+  "dentro": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "fuso": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "mirror": {
+   "hardness": 3.0,
+   "specularity": 2.0
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "propeller": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "rhone": {
+   "hardness": 3.0,
+   "specularity": 2.0
+  },
+  "screen_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  }
+ },
+ "skins": {
+  "ali": {
+   "classes": {
+    "ribbed": {
+     "spec_mean": 0.179,
+     "texels": 2347359,
+     "tilt_mean": 12.51,
+     "tilt_p95": 37.27
+    },
+    "strut": {
+     "spec_mean": 0.299,
+     "texels": 65419,
+     "tilt_mean": 0.41,
+     "tilt_p95": 0.92
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/nieuport-n17/up/ALI_ultrasharp-4x.png",
+    "tint_spread": 0.0199
+   },
+   "source": "objects/ALI.png"
+  },
+  "clock": {
+   "classes": {
+    "gauge": {
+     "spec_mean": 0.587,
+     "texels": 2373141,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "objects/instruments/clock.png"
+  },
+  "cockpit": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 376176,
+     "tilt_mean": 0.47,
+     "tilt_p95": 2.14
+    }
+   },
+   "source": "cockpit_inn.png"
+  },
+  "dentro": {
+   "classes": {
+    "gunmetal": {
+     "spec_mean": 0.446,
+     "texels": 350500,
+     "tilt_mean": 2.4,
+     "tilt_p95": 6.81
+    },
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 2632384,
+     "tilt_mean": 2.41,
+     "tilt_p95": 6.11
+    }
+   },
+   "source": "objects/DENTRO.png"
+  },
+  "fuso": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.18,
+     "texels": 1264121,
+     "tilt_mean": 2.95,
+     "tilt_p95": 4.04
+    },
+    "metal": {
+     "spec_mean": 0.548,
+     "texels": 570766,
+     "tilt_mean": 3.64,
+     "tilt_p95": 5.72
+    },
+    "ribbed": {
+     "spec_mean": 0.172,
+     "texels": 80936,
+     "tilt_mean": 20.66,
+     "tilt_p95": 56.39
+    },
+    "strut": {
+     "spec_mean": 0.297,
+     "texels": 20931,
+     "tilt_mean": 3.28,
+     "tilt_p95": 2.49
+    },
+    "tyre": {
+     "spec_mean": 0.1,
+     "texels": 7241,
+     "tilt_mean": 4.26,
+     "tilt_p95": 11.7
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/nieuport-n17/x/Nieuport XVII_12_0_4/objects/FUSO.png",
+    "tint_spread": 0.0197
+   },
+   "source": "objects/FUSO.png"
+  },
+  "mirror": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.497,
+     "texels": 2909322,
+     "tilt_mean": 0.07,
+     "tilt_p95": 0.42
+    }
+   },
+   "source": "objects/mirror.png"
+  },
+  "panel": {
+   "classes": {
+    "gauge": {
+     "spec_mean": 0.597,
+     "texels": 892405,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "cockpit/-PANELS-/panel.png"
+  },
+  "propeller": {
+   "classes": {
+    "prop": {
+     "spec_mean": 0.442,
+     "texels": 171862,
+     "tilt_mean": 1.87,
+     "tilt_p95": 4.7
+    }
+   },
+   "source": "objects/elica.png"
+  },
+  "rhone": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.497,
+     "texels": 190281,
+     "tilt_mean": 0.29,
+     "tilt_p95": 0.62
+    }
+   },
+   "source": "objects/motore.png"
+  }
+ }
+}

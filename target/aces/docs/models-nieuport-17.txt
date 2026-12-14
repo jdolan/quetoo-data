@@ -167,30 +167,33 @@ the textures it makes, the textures):
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/nieuport-17
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (below).
+
 Sizes. No texture is larger than 2048 px: the script took cockpit, fuso and panel from 4096 to 2048 px, by
 Lanczos, premultiplied where there is alpha. It never upscales, so every other texture is at the size
 described above.
 
-Normal maps. The package ships its own, in X-Plane's layout (red and green the normal's x and y, an alpha
+Normal and specular maps, by scripts/aces/acsurfaces.py from scripts/aces/surfaces/nieuport-17.py. The
+package ships normal maps of its own, in X-Plane's layout (red and green the normal's x and y, an alpha
 that is the specular), for ali, fuso, dentro, cockpit, propeller, rhone, mirror and glass (ALI_NML.png,
-FUSO_NML.png, DENTRO_NML.png, cockpit_inn_NML.png, elica_NML.png, motore_NML.png, mirror_NML.png and
-glass_NML.png). They were measured (the normal rebuilt from red and green, over the texels that faces use)
-and not kept: ali's, fuso's, mirror's and dentro's are all but flat, a mean tilt of 0.8, 0.8, 1.1 and 1.4
-degrees (a median of 0.3 for the first three), which the renderer shows as a smooth surface, as the Albatros
-D.Va's were; cockpit's, propeller's and rhone's are saturated beyond a unit normal in most of the texels
-they cover (a mean tilt of 20, 45 and 6 degrees, a median of 1.2, 81 and 2), which is not a normal map of
-that surface. Their green channel is not inverted: the slopes of ali's, fuso's and mirror's integrate as
-they are (the curl of their gradient field is a quarter to a half of what it is with green flipped), so
-they are in Quetoo's convention, and so would be kept if they were strong enough. The script makes the maps
-for ali, cockpit, dentro, fuso, panel and propeller from the diffuse maps, at 6 times the first generation's
-strength; the wings and tailplane are a further 2.4 times that (the fuselage 5 times), as the SPAD's are.
-Rib relief is possible here, unlike the Triplane and the D.IV: 10 per cent of the texels of ali that faces
-use are shared by faces more than half a metre apart (the bracing wires, which all take one steel texel;
-the wings' texels are the wings' own), where the Triplane's are 80 to 100 per cent, so the recipe draws
-ribs, 0.30 m apart (the SPAD's spacing; the real aircraft's is not known here, and the painted rib lines of
-ALI.png do not fix it) on the upper wing (x 0.95 to 2.55, 0.85 to 1.16 up), the lower wing (0.70 to 2.00,
-offset 0.40 m) and the tailplane (spacing 0.22). rhone and mirror have no map: no recipe names them. The
-mean tilt of ali_norm is 14.7 degrees (p95 37), the SPAD's 19.3; fuso_norm's 5.4, the SPAD's 7.0.
+FUSO_NML.png and so on). ali's, fuso's and dentro's are faint, a mean tilt of 0.8 to 1.4 degrees, but
+drawn where the wings' ribs and the fuselage's seams, panels and stitching are, in Quetoo's convention
+(the curl of their gradient field is a quarter to a half of what it is with green flipped). They are
+smoothed by a texel (their 8-bit steps would otherwise terrace) and raised: ALI_NML.png's 22 times,
+over the wings and the tailplane, FUSO_NML.png's 6 times, DENTRO_NML.png's 3 times. cockpit's,
+propeller's and rhone's are saturated beyond a unit normal in most of the texels they cover, and are not
+used. Each texture's faces are split by where they lie on the model, since X-Plane's OBJ8 names no
+parts: the wings, tailplane and rudder are doped linen, the rest of the fuselage linen, the cowl and the
+panels ahead of the cockpit sheet metal, the struts and wires paint, the undercarriage paint and rubber,
+the gun gunmetal, the cockpit's walls wood and linen, the dials and the clock flat, the mirror and the
+engine fittings, and the propeller varnished wood. Relief beyond the authored maps is made from the
+package's own textures, smoothly resized, never the upscales: generated linen on the fabric, grain on the
+struts and the propeller, a little of the paint's detail on the rest. The same linen is laid faintly (2%)
+into the colour of ali.jpg (remade from its upscale) and fuso.jpg (from the package's FUSO.png). Each
+specular map is its material's base value, dimmed where the paint is grimy; the aircraft had none, and
+the engine used the diffuse's brightness. The windscreen's glass keeps its values. The mean tilt of
+ali_norm is 12.2 degrees (p95 37), fuso_norm's 4.0.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 13 here, the diffuse
 and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their colour channels
@@ -201,12 +204,6 @@ without its extension, and the engine finds either (Material_Resolve probes png,
 made from the lossless diffuse map the converter wrote, before acmaterials.py makes that a JPEG; run on a
 directory whose diffuse maps are JPEG already, it keeps its normal maps (--regenerate remakes them from the
 JPEG).
-
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix, is rough
-(roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and where it was 0
-the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has some). Glass (surface
-"blend_100") and every other key are as xp2obj.py wrote them. acmaterials.json, beside the .mat files,
-records what the script wrote, so that running it again does not multiply the hardness again.
 
 The aircraft table, src/game/aces/bg_flight.c. Published: its mass of 560 kg (gross; 375 kg empty), wing
 area of 14.75 m^2, maximum speed of 170 km/h (47.2 m/s) and engine of 82 kW (110 hp), from Wikipedia's
