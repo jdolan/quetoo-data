@@ -1,0 +1,171 @@
+Sopwith Triplane, the X-Plane 10.51 aircraft "Sopwith Triplane" (sopwith_triplane_v.1.0_XP_10.51.zip),
+modelled in SketchUp and exported with SketchUp2XPlane 1.70. Its Pilot's Handbook, which is in the archive,
+names its author: "BSquared18 (aka Bill)", X-Plane 10.51, document version 1.1, April 11, 2017; so does
+Triplane15.acf ("acf/_author BSquared18 (Bill)"). The model is of N533 "Black Maria", the aircraft whose
+texture it carries. The archive is in X-Plane's layout: the meshes are OBJ8 text files in objects/, in metres,
+x to the right, y up and z aft, at true scale.
+
+LICENCE: none is stated anywhere in the package. The .acf, the preferences, the OBJs, the Lua scripts, the
+weapon file and the handbook (its text was extracted and searched) hold no licence, copyright or
+redistribution text, and the archive has no licence file. So its terms are unknown: it is not known to
+permit redistribution of a derivative, and its author has not been asked. Treat these files as not cleared
+to ship until he has been asked.
+
+The aircraft is not one mesh, as the SPAD S.XIII's and the Pfalz D.III's are, but 46 objects that the .acf
+places (its _obja entries, which give each object's offset in feet from the aircraft's origin), and whose
+vertices lie in the frames of their own components, which each object's ANIM_begin scopes put in place.
+scripts/aces/xp2obj.py reads them so (--flatten): it applies each scope's static translations and rotations,
+and every animated one at a dataref of zero, and moves each object by its placement. The rotations of the
+objects' placements (the .acf's phi, theta and psi, which are zero but for the pocket watch's one degree and
+the wheel chocks') are not read. In triplane.obj's coordinates (x toward the nose, y toward the left wing, z
+up, in metres; the origin the centre of the whole aircraft's bounds, propeller included) the aircraft
+measures 5.90 m long with its propeller, 8.12 m in span and 3.36 m high, level, with a blade upright: the
+span the published 8.08 m (26 ft 6 in), to the aileron tips and the bracing. The wheels' lowest points are
+at 2.001 +/-0.84 -1.667 and the tail skid's at -2.559 -0.037 -0.289; the gun's muzzle at 2.275 -0.029 0.454.
+
+triplane.obj, 1,056,658 triangles, is these objects, less the control surfaces (below), the propeller and its
+rotary engine, and what is left out (below): tripe_3d_most_of_fuselage_01 (the fuselage, struts and tail),
+tripe_3d_cowl_n_inhib_01 (the cowl), Tripe 3d_cockpit_cuff_01 (the cockpit's leather cuff), the six wings
+(tripe_3d_port_bottom_wing_01, port_middle, port_n_mid_upper, starboard_bottom, starboard_middle and
+starboard_upper, each with its aileron), tripe_3d_horiz_stab_elev_n_underside_01 (the tailplane and elevator),
+tripe_aileron_port_control_rod_01 and tripe_aileron_sboard_control_rod_01, tripe_undercarriage_01 (the wheels
+and axle), Tripe Bracing Wires 01 (the wires, which are solid cylinders here and are written as such), the
+Vickers gun (tripe_machine_gun_no_parts_01, its collar, trigger, loading handle, crank handle and cocking
+handle) and the cockpit: tripe_cockpit_01 (the shell, seat, pedals and stick), the fuel valve, the pocket
+watch, the throttle and mixture levers, the stabiliser trim wheel, the ammunition crank, the fuel pressure
+gauge, the pulsator, the fuel air pump, the fuel sight gauge, the fuel tank with its air pump propeller and
+hose, and the instrument panel (Triplane15_cockpit_inn.obj, which the .acf does not list and which is
+placed at the .acf's cockpit position, 0 -0.15 0 ft). Each is written as modelled: the animations that turn
+a lever, a needle, a trim wheel, the stick or the pedals are applied only at a dataref of zero, so every
+part is in the pose its author modelled it in. Meshes that a hide or show cuts away at zero are not written.
+The triangles of an ATTR_no_cull run that belong to a closed solid are written once, and the others once
+facing each way, because Quetoo culls back faces: 96 are of closed solids. 1,017,328 triangles of no area,
+which the SketchUp export leaves in the wings (more than any other kind), are left out; the author's faces
+are otherwise all here. Nothing is decimated. A triangle's winding is taken from its vertex normals, which
+agree with it everywhere but in the author's winding, which is clockwise to them; the OBJs are
+counter-clockwise in their own, mirrored, coordinates.
+
+propeller.obj, 1,689 triangles, is the blades (tripe_propeller_01), and propeller-hub.obj, 35,634, is what
+turns with them: the Clerget 9B rotary's nine cylinders and crankcase (tripe_motor_01, 33,990 triangles) and
+the hub (tripe_prop_hub_01, 1,644), which are in one file with the blades' hub at its origin. A rotary's
+cylinders turn with its propeller, and here they do. The hub is at 2.862 -0.038 -0.163 in triplane.obj's
+coordinates, and the propeller spins about x. The blades hide themselves where X-Plane draws its own
+propeller blur (ENGN_running 10 to 200, prop_is_disc 1); that is not read, and acf_num_blades is taken as 2.
+
+The windscreen of the gun (tripe_machine_gun_windscreen_01, 30 triangles) and the fuel sight gauge's glass
+(tripe_fuel_sight_gauge_glass_01, 48) are glass: windscreen_glass.png (668 by 480 px) and
+sightglass_glass.png (156 by 1412) are the texels of vickers_texture_01.png and fuel_sight_gauge_texture.png
+of the upscaled textures (below) that the panes cover, cropped, and their materials blend at the texture's own alpha (surface "blend_100",
+with a glint), once, facing as authored, because Quetoo draws a blended face from both sides.
+
+pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it, seated so
+that its head is where the author's pilot's is: the figure's topmost 0.15 m, and Triplane15_cockpit_out.obj's
+(X-Plane's pilot, at the cockpit position), are brought to the same centroid. The figure's origin, its seat,
+is taken as 1.360 0 -0.115 in spad7/pilot.obj's frame, as the SPAD S.XIII's and the Pfalz D.III's are. The
+seat lands at 1.258 -0.051 -0.382 in triplane.obj's. Its material is the shared aircraft/pilot/ww1_pilot_old.
+The eye, in model.cfg, is the seat's with the offset that spad7's has from its own, on the centre line:
+0.848 0 0.483.
+
+The cockpit's parts are internal faces, drawn only for the pilot (model.cfg): the materials cockpit (the
+shell, levers, valve, watch and trim wheel, which share cockpit_shell_texture.png), dash (the instrument
+panel), gauges (panelparts.png: the crank, pressure gauge and pulsator), pump, sight, sightglass_glass and
+tank (the fuel system, behind the pilot's instruments). Each material is used by nothing else, so the
+separation is by material. The gun, the cuff and the wires are drawn from outside as well.
+
+Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the quetoo-data
+checkout and X the archive extracted, its own `sopwith_triplane_v.1.0_XP_10.51` directory, O=objects, and
+each *_up.png the texture upscaled as below:
+
+    python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/triplane triplane \
+        --flatten --acf "$X/Triplane15.acf" --surface-datarefs --unit-slopes --drop-cockpit \
+        --neutral 'sim/aircraft/prop/acf_num_blades[0]=2' \
+        --place Triplane15_cockpit_inn.obj=0,-0.0457,0 --place Triplane15_cockpit_out.obj=0,-0.0457,0 \
+        --object $O/tripe_3d_most_of_fuselage_01.obj=fuselage --object $O/tripe_3d_cowl_n_inhib_01.obj=fuselage \
+        --object "$O/Tripe 3d_cockpit_cuff_01.obj=fuselage" \
+        --object $O/tripe_3d_port_bottom_wing_01.obj=wings --object $O/tripe_3d_port_middle_wing_01.obj=wings \
+        --object $O/tripe_3d_port_n_mid_upper_wing_01.obj=wings --object $O/tripe_3d_starboard_bottom_wing_01.obj=wings \
+        --object $O/tripe_3d_starboard_middle_wing_01.obj=wings --object $O/tripe_3d_starboard_upper_wing_01.obj=wings \
+        --object $O/tripe_3d_horiz_stab_elev_n_underside_01.obj=wings \
+        --object $O/tripe_aileron_port_control_rod_01.obj=wings --object $O/tripe_aileron_sboard_control_rod_01.obj=wings \
+        --object $O/tripe_undercarriage_01.obj=gear --object "$O/Tripe Bracing Wires 01.obj=wires" \
+        --object $O/tripe_cockpit_01.obj=cockpit --object $O/tripe_fuel_valve_base_01.obj=cockpit \
+        --object $O/tripe_fuel_valve_handle_01.obj=cockpit --object $O/tripe_pocket_watch_01.obj=cockpit \
+        --object "$O/tripe_throttle_n_mixture_ levers_01.obj=cockpit" --object $O/tripe_stab_wheel_a.obj=cockpit \
+        --object $O/tripe_ammo_crank_01.obj=gauges --object $O/tripe_fuel_pressure_01.obj=gauges \
+        --object $O/tripe_pulsator_01.obj=gauges --object $O/tripe_fuel_air_pump_01.obj=pump \
+        --object $O/tripe_fuel_sight_gauge_01.obj=sight \
+        --object $O/tripe_fuel_tank_prop_base_01.obj=tank --object "$O/tripe_fuel_tank_propeller_ 01.obj=tank" \
+        --object $O/tripe_prop_pump_hose_01.obj=tank --object Triplane15_cockpit_inn.obj=dash \
+        --object $O/tripe_machine_gun_no_parts_01.obj=gun --object $O/tripe_machine_gun_windscreen_collar_01.obj=gun \
+        --object $O/tripe_crank_handle_static_01.obj=gun --object $O/tripe_loading_handle_01.obj=gun \
+        --object $O/tripe_pecker_static_01.obj=gun --object $O/tripe_gun_trigger_01.obj=gun \
+        --object $O/tripe_motor_01.obj=propeller --object $O/tripe_prop_hub_01.obj=propeller \
+        --hub-from $O/tripe_motor_01.obj --hub-from $O/tripe_prop_hub_01.obj \
+        --lift $O/tripe_3d_most_of_fuselage_01.obj --lift $O/tripe_3d_horiz_stab_elev_n_underside_01.obj \
+        --lift $O/tripe_3d_port_bottom_wing_01.obj=lower --lift $O/tripe_3d_starboard_bottom_wing_01.obj=lower \
+        --lift $O/tripe_3d_port_middle_wing_01.obj=middle --lift $O/tripe_3d_starboard_middle_wing_01.obj=middle \
+        --lift $O/tripe_3d_port_n_mid_upper_wing_01.obj=upper --lift $O/tripe_3d_starboard_upper_wing_01.obj=upper \
+        --propeller $O/tripe_propeller_01.obj \
+        --glass-object $O/tripe_machine_gun_windscreen_01.obj=windscreen \
+        --glass-object $O/tripe_fuel_sight_gauge_glass_01.obj=sightglass \
+        --pilot Triplane15_cockpit_out.obj \
+        --figure $Q/target/aces/models/aircraft/spad7/pilot.obj --figure-origin 1.360,0,-0.115 \
+        --texture fuselage=fuse_and_dark_colors_texture_up.png --texture wings=wings_and_light_color_texture_up.png \
+        --texture cockpit=cockpit_shell_texture_up.png --texture gauges=panelparts_up.png \
+        --texture pump=fuel_air_pump_texture_01_up.png --texture sight=fuel_sight_gauge_texture_up.png \
+        --texture sightglass=fuel_sight_gauge_texture_up.png --texture tank=fuel_tank_pressure_prop_texture_up.png \
+        --texture gun=vickers_texture_01_up.png --texture windscreen=vickers_texture_01_up.png \
+        --texture dash=Triplane15_cockpit_up.png --texture gear=undercarriage_02_up.png \
+        --texture propeller=prop_motor_texture_up.png --texture wires=Bracing_Wire_Texture_up.png
+
+model.cfg (the eye and the internal faces) is written by hand.
+
+The control surfaces are lifted out of triplane.obj by the same script, into OBJs of their own, from the
+meshes' rotate animations of the surface datarefs (wing/elevator1_deg, rudder1_deg and aileron1_deg): the
+elevator (1,590 triangles) and elevator-2 (6,422, the centre section of the tailplane, which turns on a
+hinge 6 cm from the elevator's), the rudder (6,844), and six ailerons, one on each side of each wing:
+aileron-left-lower (45,234), aileron-left-middle (28,858), aileron-left-upper (30,664) and aileron-right-lower
+(34,769), aileron-right-middle (46,303) and aileron-right-upper (46,286). Each turns about a hinge and an axis
+that are the scope's: SketchUp2XPlane keys a component's pose at a dataref of -1 and of 1, as a table of
+Euler angles, so the hinge, axis and turn are those of the net motion between them, and the hinge is the
+point of that axis nearest the scope's own origin. The sign of each turn is taken from the geometry, so that
+the elevator's trailing edge goes up, the right ailerons' up and the left's down, and the rudder's to the
+right, for a stick aft, a stick right and a right rudder; the script proves that each turns the right way,
+and, face for face, that the airframe and its parts are the whole conversion (1,303,628 faces), from the OBJs
+it has written and read back. The author's tables hold from -1 to 1 of a dataref in degrees, and turn the
+elevators and ailerons a degree per degree and the rudder half a degree per degree, which for a surface
+that moves a degree at full stick is not its travel: each is taken as a degree per degree (--unit-slopes),
+at 15 degrees for the elevators and ailerons and 25 for the rudder, as the Pfalz D.III's are, and those are
+not the aircraft's own: its flight model is not read. The ailerons' control rods, the tailplane's trim, the
+rudder's cables and horn plate, the stick and the pedals stay as modelled.
+
+The model has ailerons on all three wings, six in all, which turn as one control.
+
+Textures: 12 of the archive's, each 1024 px square, upscaled 4x to 4096 px, the cap, by Upscayl 2.15's
+upscayl-bin (Real-ESRGAN on ncnn) with its ultrasharp-4x model and test-time augmentation (-x), after
+padding each by wrapping and cropping it after, so that its edges match as the GPU samples them: fuselage
+(fuse_and_dark_colors_texture.png), wings (wings_and_light_color_texture.png), cockpit
+(cockpit_shell_texture.png), gauges (panelparts.png), pump (fuel_air_pump_texture_01.png), sight and
+sightglass (fuel_sight_gauge_texture.png), tank (fuel_tank_pressure_prop_texture.png), gun and windscreen
+(vickers_texture_01.png), dash (Triplane15_cockpit.png), gear (undercarriage_02.png), propeller
+(prop_motor_texture.png) and wires (Bracing_Wire_Texture.png). Upscayl's remacri-4x was tried on the
+fuselage, wings, cockpit and panel parts as well: it softens the cockpit's lettering and the wood's grain and
+leaves a fringe on the roundels' edges, where ultrasharp-4x keeps the lettering and the edges clean, so
+ultrasharp-4x was chosen. No normal map is made for any of them. A material costs four layers at its
+texture's size in video memory; the aircraft's twelve are mostly small in use.
+
+The textures' alpha: the cockpit, gauges, gun, propeller and tank textures are alpha tested (surface
+"alpha_test"), their faces covering clear texels; the others are written without alpha. The bracing wires are
+solid cylinders in a steel texture (Bracing_Wire_Texture.png), as the author modelled them, and so are not the
+sheets that other aircraft's wires are.
+
+Left out: the wheel chocks (tripe_chocks_01, chocks.png) and the muzzle flash (tripe_gun_flash_pattern_ 01,
+muzzle_flash.png), as asked; the firing variants of the crank and cocking handles (hidden until the gun
+fires); the popup checklist and the two windscreen oil coatings (Windscreen_Coating_Phase_One and Two), which
+the simulation draws as it needs them; the old bracing wires (Tripe Bracing Wires 01 PRIOR, with a steel plate
+texture) and the old whole-airframe mesh (Tripe Fuse and Empenn 08-23-2016-1120, olive_drab.png), which the
+.acf does not draw; the instrument panel's two ATTR_cockpit triangles (a quad of the 2D panel's texture,
+which is empty, on which X-Plane draws its altimeter); X-Plane's own pilot (Triplane15_cockpit_out.obj, new_
+pilot_texture_02.png), which the shared figure replaces, seated where it is; the sounds (sounds/); the flight
+model (Triplane15.acf), airfoils and weapon file; the Lua scripts; the icon and propeller image
+(Triplane15_prop.png); and the propeller blur.
