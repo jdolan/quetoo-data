@@ -150,6 +150,16 @@ RECIPES = {
         'fuselage': atlas(strength=24.0, relative=0.05),
         'parts': mapped(20.0, WOOD_B, relative=0.05),
     },
+    # The Sopwith Triplane's SketchUp UVs are a palette: 80 to 100 per cent of the texels that its
+    # textures use are shared by two or more faces from different places on the model (a mapped
+    # aircraft such as the SPAD VII has 0 to 20), so a rib drawn in metres from a texel's place on
+    # the model is wrong for all but one of its faces. It has no ribs, and its wings (flat paint)
+    # and the rudder's fabric have no map. What the diffuse itself shows (wood, weave, metal) is the
+    # same wherever it is sampled, so that is the relief.
+    'triplane': {
+        'fuselage': mapped(8.0, WOOD), 'cockpit': mapped(4.0, WOOD), 'gear': mapped(8.0, WOOD),
+        'tank': mapped(6.0, WOOD), 'gun': mapped(6.0, WOOD), 'propeller': mapped(8.0, WOOD),
+    },
     'breguet14': {
         'texture': atlas([
             wing_xy('upper wing', (0.45, 2.8), (1.0, 1.75), 0.30, 0.0),
