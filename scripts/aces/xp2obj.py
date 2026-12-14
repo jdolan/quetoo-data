@@ -113,6 +113,12 @@ Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
   --normal MATERIAL=PNG   the material's normal map, written as MATERIAL_norm.png, which the material
                        resolves by its suffix: the author's OpenGL map, in RGB at the diffuse map's
                        size by bicubic interpolation and renormalized, without its alpha
+  --instance FILE=MATERIAL:X,Y,Z   another object of the airframe, at X,Y,Z (as --offset, in metres): the
+                       same file may be placed twice, as the Siemens-Schuckert's two Spandaus are
+  --multi-surface      a second surface of one kind (the Siemens-Schuckert's ailerons are on both wings)
+                       is a part of its own, named aileron-left-wing2 and so on, and not an error
+  --propeller-hub-radius M   the propeller's welded solids that reach less than M from its hub are
+                       its boss, in propeller-hub.obj, and not its blades (--offset places the propeller too)
   --alias MATERIAL=OTHER   MATERIAL has no texture of its own, but OTHER's: its .mat is a copy of
                        OTHER's, so that its faces can be told apart by name (an internal face) while
                        the texture is loaded once
@@ -137,6 +143,7 @@ DRIVERS = [
     ('elevator', re.compile(r'hstab\d*_elv\d*def$'), 25.0, False),
     ('rudder', re.compile(r'joystick/FC_hdng$'), 1.0, False),
     ('aileron', re.compile(r'_ail\d*def$'), 15.0, False),
+    ('rudder', re.compile(r'controls/vstab\d*_rud\d*def$'), 20.0, False),
 ]
 SURFACE_DRIVERS = [
     ('elevator', re.compile(r'wing/elevator\d*_deg\[\d+\]$'), 15.0, False),
@@ -146,6 +153,7 @@ SURFACE_DRIVERS = [
 ]
 SURFACE_TRIANGLES = 200
 HINGE_TOLERANCE = 1e-3
+MULTI_SURFACE = False
 PACK_MARGIN = 0.1
 TARGET = {'elevator': (0, 0, 1), 'rudder': (0, -1, 0), 'aileron-right': (0, 0, 1), 'aileron-left': (0, 0, -1)}
 WELD = 1e-5
@@ -521,6 +529,25 @@ def components_closed(tris):
     return [find(f[0]) not in open_roots for f in faces]
 
 
+def components(tris):
+    """Returns, for each triangle, the welded solid or sheet it belongs to, as an index."""
+    ids, faces = {}, []
+    for t in tris:
+        faces.append([ids.setdefault(tuple(np.round(np.array(p) / WELD).astype(np.int64)), len(ids)) for p in t.ps])
+    parent = list(range(len(ids)))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    for f in faces:
+        for k in range(3):
+            parent[find(f[k])] = find(f[(k + 1) % 3])
+    return [find(f[0]) for f in faces]
+
+
 def triangles(obj, material_of, stats):
     """Returns the object's triangles, each with the draw it came from, in file order."""
     out = []
@@ -651,10 +678,12 @@ def lift(obj, pairs, stats, tag=''):
     for a in order:
         if a.parent is None and id(a) not in followers:
             kind = a.driver if a.driver != 'aileron' else 'aileron-' + ('left' if mean_y(a) > 0 else 'right')
-            if kind + tag in names:
+            base = kind + tag
+            if base in names and not MULTI_SURFACE:
                 fail('%s: two %s surfaces' % (obj.path, kind))
-            names.add(kind + tag)
-            a.name = kind + tag
+            n = 1 + sum(1 for x in names if x == base or x.startswith(base + '-wing'))
+            a.name = base if n == 1 else '%s-wing%d' % (base, n)
+            names.add(a.name)
             d = deflection(a, [p for t in a.tris for p in t.ps], kind)
             up = a.angle(a.full) - a.angle(0.0)
             if abs(d) < 1e-6 or abs(up) < 1e-6:
@@ -838,8 +867,12 @@ def main():
     ap.add_argument('--unit-slopes', action='store_true')
     ap.add_argument('--place', action='append', default=[])
     ap.add_argument('--neutral', action='append', default=[])
+    ap.add_argument('--instance', action='append', default=[])
+    ap.add_argument('--multi-surface', action='store_true')
+    ap.add_argument('--propeller-hub-radius', type=float)
     args = ap.parse_args()
-    global SURFACE_TRIANGLES, HINGE_TOLERANCE, FLATTEN_HINGE_TOLERANCE, FLATTEN, DROP_COCKPIT, UNIT_SLOPES
+    global SURFACE_TRIANGLES, HINGE_TOLERANCE, FLATTEN_HINGE_TOLERANCE, FLATTEN, DROP_COCKPIT, UNIT_SLOPES, MULTI_SURFACE
+    MULTI_SURFACE = args.multi_surface
     FLATTEN, DROP_COCKPIT, UNIT_SLOPES = args.flatten, args.drop_cockpit, args.unit_slopes
     NEUTRAL.update({k: float(v) for k, _, v in (n.partition('=') for n in args.neutral)})
     if args.acf:
@@ -881,6 +914,13 @@ def main():
     for spec_ in args.object:
         path, _, mat = spec_.partition('=')
         obj = load_obj8(os.path.join(args.src, path), offsets.get(path, (0.0, 0.0, 0.0)))
+        MATERIALS[obj.path] = mat or stem(obj)
+        textures.setdefault(MATERIALS[obj.path], os.path.join(os.path.dirname(obj.path), obj.texture))
+        loaded.append((path, obj))
+    for spec_ in args.instance:
+        path, _, rest = spec_.partition('=')
+        mat, _, xyz = rest.partition(':')
+        obj = load_obj8(os.path.join(args.src, path), [float(x) for x in xyz.split(',')])
         MATERIALS[obj.path] = mat or stem(obj)
         textures.setdefault(MATERIALS[obj.path], os.path.join(os.path.dirname(obj.path), obj.texture))
         loaded.append((path, obj))
@@ -981,7 +1021,7 @@ def main():
     # the propeller
     blades, hub, pivot = [], [], None
     if args.propeller:
-        obj = load_obj8(os.path.join(args.src, args.propeller))
+        obj = load_obj8(os.path.join(args.src, args.propeller), offsets.get(args.propeller, (0.0, 0.0, 0.0)))
         MATERIALS[obj.path] = 'propeller'
         textures['propeller'] = os.path.join(os.path.dirname(obj.path), obj.texture)
         tris = triangles(obj, material_of, stats)
@@ -993,10 +1033,20 @@ def main():
             if not rot:
                 fail('%s: a triangle that no propeller rotation turns' % obj.path)
             groups[id(d.ops[rot[-1]])].append(t)
-            pivots.append(to_game(hinge(d.ops, rot[-1])))
+            pivots.append(to_game(np.add(hinge(d.ops, rot[-1]), d.offset)))
         widest = sorted(groups.values(), key=lambda g: -(max(p[1] for t in g for p in t.ps) - min(p[1] for t in g for p in t.ps)))
         blades, hub = widest[0], [t for g in widest[1:] for t in g]
         pivot = tuple(np.mean(pivots, axis=0))
+        if args.propeller_hub_radius:
+            # the group's welded solids whose reach from the hub is short are its boss, which turns with the
+            # blades (the Siemens-Schuckert's cowl cap and its hub are drawn with its blades)
+            axis_ = np.array(pivot)
+            comp = components(blades)
+            reach = collections.defaultdict(float)
+            for t, c in zip(blades, comp):
+                reach[c] = max([reach[c]] + [float(np.hypot(p[1] - axis_[1], p[2] - axis_[2])) for p in t.ps])
+            hub += [t for t, c in zip(blades, comp) if reach[c] < args.propeller_hub_radius]
+            blades = [t for t, c in zip(blades, comp) if reach[c] >= args.propeller_hub_radius]
         stats['propeller blades'], stats['propeller spinner'] = len(blades), len(hub)
     hub = hub + spinner
     if spinner and not blades:
