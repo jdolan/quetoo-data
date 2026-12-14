@@ -267,7 +267,9 @@ m upper, 0.277 m lower from the centre line), fitted to the tapes painted on the
 the drawn ribs sit in them, with stitching, and the lozenges' fabric detail; the fuselage, dark
 paint, takes its mottle relative to local brightness so that the white markings do not crinkle;
 parts takes its wood's grain. No panel lines or plywood seams are drawn: the textures show none and
-no reference gives them.
+no reference gives them. The cockpit material, a .mat-only alias of parts, shares parts_norm.png and
+is seen from inches away: the script gives it roughness 0.3 (ROUGHNESS in acmaterials.py); the
+exterior parts material and the wings keep 1.
 
 Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
 is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and

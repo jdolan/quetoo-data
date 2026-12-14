@@ -171,3 +171,28 @@ which is empty, on which X-Plane draws its altimeter); X-Plane's own pilot (Trip
 pilot_texture_02.png), which the shared figure replaces, seated where it is; the sounds (sounds/); the flight
 model (Triplane15.acf), airfoils and weapon file; the Lua scripts; the icon and propeller image
 (Triplane15_prop.png); and the propeller blur.
+
+Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
+as its last step (the conversion rewrites the .mat files and, for the textures it makes, the textures):
+
+    python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/triplane
+
+Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
+script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
+described above.
+
+Normal maps. This aircraft shipped with none. The script makes them for the fuselage (the wood),
+cockpit, gear, tank, gun and propeller from the diffuse maps, at 6 times the first generation's
+strength. It draws no ribs, and the wings (flat paint) have no map: the converted UVs are a palette,
+in which 80 to 100 per cent of the texels that the textures use are shared by two or more faces from
+different places on the model (a mapped aircraft such as the SPAD VII has 0 to 20), so a rib drawn
+in metres from a texel's place on the model would be wrong for all but one of them. Re-unwrapping
+the wings would allow them. The cockpit's is milder (strength 4), since it is seen from inches away.
+The mean tilt of the maps is low because most of each texture is flat paint.
+
+Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
+is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
+where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
+some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
+them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
+again does not multiply the hardness again.
