@@ -53,8 +53,8 @@ coordinates, and the propeller spins about x. The blades hide themselves where X
 propeller blur (ENGN_running 10 to 200, prop_is_disc 1); that is not read, and acf_num_blades is taken as 2.
 
 The windscreen of the gun (tripe_machine_gun_windscreen_01, 30 triangles) and the fuel sight gauge's glass
-(tripe_fuel_sight_gauge_glass_01, 48) are glass: windscreen_glass.png (668 by 480 px) and
-sightglass_glass.png (156 by 1412) are the texels of vickers_texture_01.png and fuel_sight_gauge_texture.png
+(tripe_fuel_sight_gauge_glass_01, 48) are glass: windscreen_glass.png (334 by 240 px) and
+sightglass_glass.png (78 by 706) are the texels of vickers_texture_01.png and fuel_sight_gauge_texture.png
 of the upscaled textures (below) that the panes cover, cropped, and their materials blend at the texture's own alpha (surface "blend_100",
 with a glint), once, facing as authored, because Quetoo draws a blended face from both sides.
 
@@ -74,7 +74,7 @@ separation is by material. The gun, the cuff and the wires are drawn from outsid
 
 Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), run with Q the quetoo-data
 checkout and X the archive extracted, its own `sopwith_triplane_v.1.0_XP_10.51` directory, O=objects, and
-each *_up.png the texture upscaled as below:
+each *_up.png the texture upscaled and reduced as below:
 
     python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/triplane triplane \
         --flatten --acf "$X/Triplane15.acf" --surface-datarefs --unit-slopes --drop-cockpit \
@@ -141,7 +141,7 @@ rudder's cables and horn plate, the stick and the pedals stay as modelled.
 
 The model has ailerons on all three wings, six in all, which turn as one control.
 
-Textures: 12 of the archive's, each 1024 px square, upscaled 4x to 4096 px, the cap, by Upscayl 2.15's
+Textures: 12 of the archive's, each 1024 px square, upscaled 4x to 4096 px by Upscayl 2.15's
 upscayl-bin (Real-ESRGAN on ncnn) with its ultrasharp-4x model and test-time augmentation (-x), after
 padding each by wrapping and cropping it after, so that its edges match as the GPU samples them: fuselage
 (fuse_and_dark_colors_texture.png), wings (wings_and_light_color_texture.png), cockpit
@@ -151,7 +151,9 @@ sightglass (fuel_sight_gauge_texture.png), tank (fuel_tank_pressure_prop_texture
 (prop_motor_texture.png) and wires (Bracing_Wire_Texture.png). Upscayl's remacri-4x was tried on the
 fuselage, wings, cockpit and panel parts as well: it softens the cockpit's lettering and the wood's grain and
 leaves a fringe on the roundels' edges, where ultrasharp-4x keeps the lettering and the edges clean, so
-ultrasharp-4x was chosen. No normal map is made for any of them. A material costs four layers at its
+ultrasharp-4x was chosen. Each is then reduced to 2048 px, the most that any aircraft texture here may be, by Lanczos
+resampling (Pillow), and the run below reads these 2048 px textures; the glass panes are cropped from them. No normal map
+is made for any of them. A material costs four layers at its
 texture's size in video memory; the aircraft's twelve are mostly small in use.
 
 The textures' alpha: the cockpit, gauges, gun, propeller and tank textures are alpha tested (surface
