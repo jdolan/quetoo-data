@@ -42,12 +42,15 @@ bsp: all
 #
 # The terrain fills the box inside its walls, which stop short of +/- 8192 by more than quemap pads the
 # root volume with, so that it still halves evenly into blocks. Each cell is two brushes of eight sides,
-# five faces and three axial bevels, so 88 cells across use 94% of MAX_BSP_BRUSH_SIDES (0x20000), and
-# the buildings' hulls bring it to 99%. There is no fog: the trees and buildings dissolve where
+# five faces and three axial bevels, so 88 cells across use 47% of MAX_BSP_BRUSH_SIDES, which the water
+# raised from 0x20000 to 0x40000 in quemap, and the buildings' hulls and the water bring it to 55%. There is no fog: the trees and buildings dissolve where
 # r_entityDistance stops drawing them, and the nearest wall is 4.6 km from the spawn points. Toward the
 # walls the land fades into the sky behind it over its last 900 m, fog_edge, rather than end. The fade
 # gathers along the line of sight, so the edge melts away from anywhere; and the band stops short of
 # the aerodromes, the nearer of whose ends is 900 m from a wall, so that they stay clear.
+#
+# The rivers and the pond are sheets of water brushes on the ground, where the terrain map's blue is, a few
+# centimetres above it: the terrain's cells are too coarse to hold a channel. aces/water is Quake 2's water2.
 #
 # The ground is one texture over the whole terrain, painted from the heightmap and the terrain map:
 # fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
@@ -68,8 +71,8 @@ bsp: all
 #
 # Buildings line the roads: houses, and a church or a mill, in the terrain map's six villages, and farms
 # and barns thinly between them. Each stands in a hull of
-# clip that aircraft strike, of ten brush sides when it is turned off the axes, so the 645 of them leave
-# room for about 130 more. The pass runs once the buildings' manifest is there.
+# clip that aircraft strike, of ten brush sides when it is turned off the axes. The pass runs once the
+# buildings' manifest is there.
 #
 # cappy-entities.map holds the entities placed by hand: the spawn points, the sun, the Camel box, and the trees'
 # misc_vegetations. Each side's team spawns in the air at its own end, 13 km apart, in two ranks of four
@@ -81,7 +84,8 @@ CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
 CAPPY_CELL = 184
 CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
-	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS)
+	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS) \
+	--water cappy-terrain.png --water-texture aces/water
 CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key trace_epsilon 0.01 --key voxels 0
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
