@@ -17,7 +17,7 @@ DROPS = [r'^propulsion/(propeller_disk|engine_disk)$']
 # per unit height), spec: the specular map's base, varied by grime by up to `grime`.
 CLASSES = {
     'ribbed': dict(colour=(230, 60, 60), about='doped linen over ribs: wings, ailerons, axle wing, '
-                   'tailplane, elevator, rudder; strong ribs', detail=12.0, weave=0.04, tint_weave=0.03,
+                   'tailplane, elevator, rudder; strong ribs', detail=12.0, weave=0.025, tint_weave=0.02,
                    spec=0.18, grime=0.5),
     'metal': dict(colour=(60, 140, 255), about='sheet metal: cowling, engine cover, skid plate, wing '
                   'mount, wheel covers; nearly flat, bright', detail=2.0, spec=0.55, grime=0.3),
@@ -28,7 +28,7 @@ CLASSES = {
     'gauge': dict(colour=(255, 255, 255), about='printed instrument faces; flat, with a glint for '
                   'their glass, which the model lacks', spec=0.6, grime=0.1),
     'fabric': dict(colour=(240, 200, 40), about='doped linen over the fuselage frame; faint weave',
-                   detail=16.0, weave=0.04, tint_weave=0.03, spec=0.18, grime=0.5),
+                   detail=16.0, weave=0.025, tint_weave=0.02, spec=0.18, grime=0.5),
     # Textures of their own.
     'leather': dict(detail=8.0, bands=[(2, 0.0006, 1.0), (6, 0.0012, 0.6)], spec=0.35, grime=0.4),
     'varnish': dict(detail=5.5, spec=0.45, grime=0.4),
@@ -37,8 +37,8 @@ CLASSES = {
     'grimy': dict(spec=0.45, grime=0.5),
 }
 
-TAPE = dict(chord='x', tape=0.02, tape_soft=0.008, tape_height=0.0018, sag=0.0015, stitch=0.065,
-            stitch_height=0.0006, strength=6.0)
+TAPE = dict(chord='x', tape=0.02, tape_soft=0.008, tape_height=0.0018, sag=0.002, stitch=0.065,
+            stitch_height=0.0006, strength=8.0)
 
 SKINS = {
     'dr1': dict(
