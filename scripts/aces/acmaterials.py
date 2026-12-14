@@ -316,6 +316,11 @@ RECIPES = {
     },
 }
 
+# A material's own roughness, by aircraft and .mat file name (without the extension), where the map
+# it shares is too strong for it. The D.Va's cockpit is a .mat-only alias of `parts`, so it shares
+# parts_norm.png and its wood grain, which is seen from inches away: a third of the strength.
+ROUGHNESS = {'albatros-d5': {'cockpit': 0.3}}
+
 # What a texture with no recipe gets: a livery (the texture's faces use under 85% of it) takes
 # the fabric's bands and no ribs; anything else is a material's.
 DEFAULT_ATLAS = atlas()
@@ -725,7 +730,7 @@ def is_glass(vals):
     return vals.get('surface', '').strip('"') == 'blend_100'
 
 
-def update_mats(directory, record):
+def update_mats(directory, record, roughness):
     """Apply the roughness and hardness rules to every .mat; returns the number of blocks changed."""
     changed = 0
     for path in sorted(glob.glob(os.path.join(directory, '*.mat'))):
@@ -739,7 +744,7 @@ def update_mats(directory, record):
             new = body
             if not is_glass(vals):
                 if has_normal_map(vals, directory):
-                    new = set_key(new, 'roughness', '1')
+                    new = set_key(new, 'roughness', fmt(roughness.get(name[:-len('.mat')], 1.0)))
                 try:
                     hardness = float(vals.get('hardness', 0))
                     specularity = vals.get('specularity')
@@ -853,7 +858,7 @@ def run(directory, strength, authored, max_size):
     record['strength'] = strength
     record['strengths'] = strengths
     print('%s: materials' % aircraft)
-    print('  %d .mat file(s) changed' % update_mats(directory, record))
+    print('  %d .mat file(s) changed' % update_mats(directory, record, ROUGHNESS.get(aircraft, {})))
     with open(sidecar, 'w') as f:
         json.dump(record, f, indent=1, sort_keys=True)
         f.write('\n')
