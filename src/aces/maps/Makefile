@@ -44,21 +44,26 @@ bsp: all
 # root volume with, so that it still halves evenly into blocks. Each cell is two brushes of eight sides,
 # five faces and three axial bevels, so 88 cells across use 47% of MAX_BSP_BRUSH_SIDES, which the water
 # raised from 0x20000 to 0x40000 in quemap. The water, the cells refined for it and the buildings' hulls
-# bring that to 96%, and MAX_BSP_BRUSHES, 0x8000, to as much: there is no room for finer cells about the
+# bring that to 95%, and MAX_BSP_BRUSHES, 0x8000, to as much: there is no room for finer cells about the
 # water, or for many more brushes. There is no fog: the trees and buildings dissolve where
 # r_entityDistance stops drawing them, and the nearest wall is 4.6 km from the spawn points. Toward the
 # walls the land fades into the sky behind it over its last 900 m, fog_edge, rather than end. The fade
 # gathers along the line of sight, so the edge melts away from anywhere; and the band stops short of
 # the aerodromes, the nearer of whose ends is 900 m from a wall, so that they stay clear.
 #
-# The rivers are carved into the terrain where the terrain map's blue is, and filled with water.
-# terrainfu brushes carves each one relative to the ground it runs on, its bed 3 m below its water and
-# its water a little below its banks, falling down its course and never rising; the heightmap stays the
-# land's shape. It splits the cells that the water touches, and a cell more about them, into four by
-# four, so that the brushes carry the channels: a river shows as water 30 m wide at the least, however
-# narrow it is drawn. The water is one surface through a height at each vertex of those cells, sloping
-# with the river, so aces/water is Quake 2's water2 without its reflection: each sloped triangle of it is
-# a plane of its own, far more than the 64 that MAX_BSP_REFLECTIONS holds.
+# The rivers run down the floors of the heightmap's ravines, from a few hundred metres below each head to
+# the edge, and the south ravine's into the hollow 174 m deep where it meets the west one. They are
+# carved into the terrain where the terrain map's blue is, and filled with water. terrainfu brushes carves
+# each one relative to the ground it runs on, its bed 3 m below its water and its water a little below its
+# banks, falling down its course and never rising; the heightmap stays the land's shape. It splits the
+# cells that the water touches, and a cell more about them, into three by three, so that the brushes carry
+# the channels: a river shows as water 40 m wide at the least, however narrow it is drawn. Four by four
+# would need 42,000 brushes for rivers the length of the ravines, 129% of MAX_BSP_BRUSHES. Four by four
+# with no cell more about them fits, but its seams with the coarse cells pinch the channels where they
+# come near, and crack the ground at a dozen vertices. The water is one surface through a height at each
+# vertex of the split cells, sloping with the river, so aces/water is Quake 2's water2 without its
+# reflection: each sloped triangle of it is a plane of its own, far more than the 64 that
+# MAX_BSP_REFLECTIONS holds.
 #
 # The ground is one texture over the whole terrain, painted from the heightmap and the terrain map:
 # fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
@@ -93,7 +98,7 @@ CAPPY_Z = 0 800
 CAPPY_CELL = 184
 CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
 	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS) \
-	--water cappy-terrain.png --water-texture aces/water
+	--water cappy-terrain.png --water-texture aces/water --water-refine 3
 CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key trace_epsilon 0.01 --key voxels 0
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
@@ -132,6 +137,8 @@ CAPPY_AERODROMES = --flatten -6821.5 3318.5 777.4 408.7 --flatten 6637.1 1290.5 
 heightmap:
 	$(TERRAINFU) heights --preset farmland --size 16224 --pixels 1024 $(CAPPY_AERODROMES) cappy-heightmap.png
 
-# the committed terrain map is the farmland of terrainfu map for the heightmap, with the wood the spawn points face
+# the committed terrain map's roads and woods are the farmland of terrainfu map for the heightmap before its
+# aerodromes were levelled, with the wood the spawn points face. Its rivers were drawn again alone, by terrainfu
+# map for the heightmap as it is, with the woods filled in where the old ones ran. This makes the whole map anew
 terrain:
 	$(TERRAINFU) map cappy-heightmap.png cappy-terrain.png --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --wood 4079 61 400
