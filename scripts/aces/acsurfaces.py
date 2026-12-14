@@ -393,6 +393,9 @@ def paint_ribs(lum, island, mpp, span_dir, rs, label):
     p = ndimage.gaussian_filter1d(p, rs.get('smooth', 0.004) / m / step)
     p = p - ndimage.gaussian_filter1d(p, 0.1 / m / step)
     lo_sp, hi_sp = rs.get('spacing_range', (0.15, 0.4))
+    if rs.get('stations') == 'comb':
+        st = comb(p, lo, step, m, lo_sp, hi_sp, rs, label)
+        return rib_profile(t, c, m, island, rs, st)
     peaks, _ = signal.find_peaks(p, distance=max(1, int(lo_sp / m / step)),
                                  prominence=rs.get('prominence', 0.6) * p.std())
     st = (lo + (peaks + 0.5) * step) * m          # metres along the island
@@ -409,12 +412,48 @@ def paint_ribs(lum, island, mpp, span_dir, rs, label):
         st = np.array(filled)
     print('  %s: %d ribs in the paint, %.3f m apart (%.3f..%.3f), %d after filling gaps' % (
         label, len(peaks), spacing, gaps.min(), gaps.max(), len(st)))
+    return rib_profile(t, c, m, island, rs, st)
+
+
+def rib_profile(t, c, m, island, rs, stations):
+    """The rib tapes' height, in metres, over the island's texels, from stations in metres along it."""
+    ys, xs = np.nonzero(island)
     P = {'t': t * m, 'c': c * m}
-    prof = dict(rs, span='t', chord='c', mirror=False, stations=st)
+    prof = dict(rs, span='t', chord='c', mirror=False, stations=stations)
     soft = np.maximum(rs.get('tape_soft', 0.003), 1.5 * m)
     hgt = np.zeros(island.shape, np.float32)
     hgt[ys, xs] = am.profile(P, prof, soft)
     return hgt
+
+
+def comb(p, lo, step, m, lo_sp, hi_sp, rs, label):
+    """Rib stations at one spacing, where a skin paints its ribs as a regular row of thin lines,
+    light or dark, too faint or too broken for each to be found alone: the spacing that best repeats
+    the lines' energy along the span (or the rib set's own `spacing`, give or take 1%, where the
+    paint is too faint to find it), and the phase that best lays a comb of it on them."""
+    line = p - ndimage.gaussian_filter1d(p, 0.02 / m / step)
+    e = ndimage.gaussian_filter1d(line * line, rs.get('tape', 0.02) / 2 / m / step)
+    e = e - e.mean()
+    n = len(e)
+    if rs.get('spacing'):
+        spacings = rs['spacing'] / m / step * np.linspace(0.99, 1.01, 9)
+    else:
+        lags = np.arange(max(1, int(lo_sp / m / step)), min(n - 1, int(hi_sp / m / step)) + 1)
+        if not len(lags):
+            fail('%s: the island is too short for a rib spacing in %s m' % (label, (lo_sp, hi_sp)))
+        ac = np.array([np.dot(e[:-k], e[k:]) / (n - k) for k in lags])
+        spacings = lags[np.argmax(ac)] * np.linspace(0.97, 1.03, 25)
+    best = None
+    x = np.arange(n)
+    for spacing in spacings:
+        for phase in np.arange(0, spacing, 0.5):
+            score = np.interp(np.arange(phase, n, spacing), x, e).mean()
+            if best is None or score > best[0]:
+                best = (score, spacing, phase)
+    score, spacing, phase = best
+    st = (lo + (np.arange(phase, n, spacing) + 0.5) * step) * m
+    print('  %s: %d ribs as a comb in the paint, %.3f m apart' % (label, len(st), spacing * step * m))
+    return st
 
 
 AXES = {'x': 0, 'y': 1, 'z': 2}
@@ -441,7 +480,7 @@ def rib_slopes(skin, geom, lum, rs, label):
     stations or a spacing in metres along the span of the model."""
     pos, mpp, count = geom['pos'], geom['mpp'], geom['count']
     mask = skin.objects(rs['objects']) & (count > 0)
-    if rs.get('stations') != 'paint':
+    if rs.get('stations') not in ('paint', 'comb'):
         hgt = rib_height(pos, mpp, mask, rs)
         sx, sy = height_slopes(hgt, mask, mpp, rs.get('strength', 6.0))
         return sx, sy, mask
