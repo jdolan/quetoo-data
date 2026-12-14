@@ -46,20 +46,16 @@ from scipy import ndimage
 
 MAX_SIZE = 2048
 STRENGTH = 6.0
-# Ribs are drawn geometry, not texture noise, and read as corrugated metal at the full factor: they
-# take this fraction of --strength.
-RIB_SHARE = 0.5
-# The steepest slope fine detail keeps; upscaler noise on flat paint spikes past it.
-DETAIL_LIMIT = 0.22
-DETAIL_SOFTEN = 0.8
 AUTHORED = {'fokker-d7', 'albatros-d5'}
 SIDECAR = 'acmaterials.json'
 
 # One unit of detail strength gives a slope of this per unit of luminance per texel; the first
 # generation's strengths, in the tables below, are multiplied by it and by --strength.
 DETAIL_UNIT = 1.0
-# The steepest slope a map keeps, tan(45 degrees); steeper ones are compressed toward it, not cut.
-SLOPE_LIMIT = 1.0
+# Per-aircraft strength, a factor on --strength, for an aircraft whose maps want more (or less) than
+# the rest; a recipe's own `factor` does the same for one texture. Tuned by eye in the engine, where
+# r_roughness scales a map: the SPAD XIII's painted wings wanted r_roughness 4 on the first maps.
+FACTORS = {}
 
 # ---------------------------------------------------------------------------------------------
 # Normal map recipes: the first generation's, by aircraft and texture.
@@ -70,19 +66,19 @@ WOOD_B = [(3, 0.0006, 0.4), (8, 0.0012, 1.0)]
 LIVERY = FABRIC + [(16, 0.0015, 0.6)]
 
 
-def atlas(ribs=(), strength=10.0, bands=FABRIC):
+def atlas(ribs=(), strength=10.0, bands=FABRIC, factor=1.0):
     """A livery, whose faces use only part of it: relief kept to the texels they use."""
-    return dict(mask=True, bands=bands, strength=strength, ribs=list(ribs))
+    return dict(mask=True, bands=bands, strength=strength, ribs=list(ribs), factor=factor)
 
 
-def tiling(strength=8.0, bands=WOOD, flat=()):
+def tiling(strength=8.0, bands=WOOD, flat=(), factor=1.0):
     """A material texture the whole of which is the surface."""
-    return dict(mask=False, bands=bands, strength=strength, ribs=[], flat=list(flat))
+    return dict(mask=False, bands=bands, strength=strength, ribs=[], flat=list(flat), factor=factor)
 
 
-def mapped(strength, bands, flat=()):
+def mapped(strength, bands, flat=(), factor=1.0):
     """A texture whose faces use only part of it, with no ribs."""
-    return dict(mask=True, bands=bands, strength=strength, ribs=[], flat=list(flat))
+    return dict(mask=True, bands=bands, strength=strength, ribs=[], flat=list(flat), factor=factor)
 
 
 def wing(name, y, spacing, offset=0.0, x=(-9, 9), normal=0.7, **kw):
@@ -273,9 +269,9 @@ RECIPES = {
     # These two had no normal maps: a recipe here makes one for each texture it names. The cockpit's
     # dials and lettering are kept flat. Rib stations are estimated from the meshes' extents.
     'spad13': {
-        'fuso': atlas(strength=2.0), 'stab': atlas(strength=2.0, ribs=[
+        'fuso': atlas(strength=2.0, factor=5.0), 'stab': atlas(strength=2.0, factor=2.4, ribs=[
             wing('tailplane', (0.30, 0.55), 0.22, 0.0, x=(-2.85, -1.6))]),
-        'ali': atlas(strength=2.0, ribs=[
+        'ali': atlas(strength=2.0, factor=2.4, ribs=[
             wing('upper wing', (0.85, 1.1), 0.29, 0.0, x=(0.7, 2.3)),
             wing('lower wing', (-0.35, -0.1), 0.29, 0.40, x=(0.7, 2.3))]),
         'dentro': mapped(6.0, WOOD), 'cockpit': mapped(6.0, WOOD),
@@ -435,7 +431,7 @@ def detail(rgb, recipe, strength):
     for r, eps, weight in recipe['bands']:
         hgt += weight * (lum - guided(lum, r, eps))
     # A texel of upscaler noise is not relief: soften the height a little before taking slopes.
-    gx, gy = grad(ndimage.gaussian_filter(hgt, DETAIL_SOFTEN, mode='wrap'))
+    gx, gy = grad(hgt)
     # Fade what survives of strong colour steps: the edges of markings, roundels and crosses.
     soft = ndimage.gaussian_filter(rgb, (1.5, 1.5, 0), mode='wrap')
     edge = np.zeros_like(lum)
@@ -542,14 +538,6 @@ def ribs(pos, nrm, mpp, count, index, frames, recipe, strength):
     return sx * strength, sy * strength
 
 
-def compress(sx, sy, limit):
-    """Slopes past `limit` are bent toward it (tanh) rather than cut, so that a strong map keeps
-    its shape on steep edges instead of saturating into flat-topped ridges."""
-    mag = np.hypot(sx, sy)
-    k = limit * np.tanh(mag / limit) / np.maximum(mag, 1e-9)
-    return sx * k, sy * k
-
-
 def encode(sx, sy):
     n = np.stack([-sx, -sy, np.ones_like(sx)], axis=-1)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
@@ -561,7 +549,7 @@ def to_png(n, path):
     Image.fromarray(out, 'RGB').save(path, optimize=True)
 
 
-def generate(diffuse_path, out_path, recipe, faces, strength, slope_limit, label):
+def generate(diffuse_path, out_path, recipe, faces, strength, label):
     img = Image.open(diffuse_path)
     img.load()
     rgb = np.asarray(img.convert('RGB')).astype(np.float32) / 255.0
@@ -575,8 +563,8 @@ def generate(diffuse_path, out_path, recipe, faces, strength, slope_limit, label
         count = np.ones((h, w), np.uint8)
         covered = count > 0
         print('  %s: %dx%d, tiling' % (label, w, h))
-    gx, gy = compress(*detail(rgb, recipe, strength), DETAIL_LIMIT)
-    rx, ry = (ribs(pos, nrm, mpp, count, index, frames, recipe, strength * RIB_SHARE)
+    gx, gy = detail(rgb, recipe, strength)
+    rx, ry = (ribs(pos, nrm, mpp, count, index, frames, recipe, strength)
               if recipe['ribs'] else (0.0, 0.0))
     if recipe['mask']:
         # Confine relief to used texels, faded in from their edges so UV seams stay flat.
@@ -584,7 +572,7 @@ def generate(diffuse_path, out_path, recipe, faces, strength, slope_limit, label
         mask = ndimage.gaussian_filter(mask.astype(np.float32), 1.5, mode='wrap')
     else:
         mask = 1.0
-    sx, sy = compress(gx * mask + rx, gy * mask + ry, slope_limit)
+    sx, sy = gx * mask + rx, gy * mask + ry
     n = encode(sx, sy)
     to_png(n, out_path)
     return n
@@ -717,7 +705,7 @@ def update_mats(directory, record):
 # ---------------------------------------------------------------------------------------------
 
 
-def run(directory, strength, authored, slope_limit, max_size):
+def run(directory, strength, authored, max_size):
     directory = os.path.abspath(directory)
     aircraft = os.path.basename(directory)
     if not os.path.isdir(directory):
@@ -725,7 +713,7 @@ def run(directory, strength, authored, slope_limit, max_size):
     sidecar = os.path.join(directory, SIDECAR)
     record = json.load(open(sidecar)) if os.path.exists(sidecar) else {}
     previous = record.get('normalmaps', {})
-    methods = {}
+    methods, strengths = {}, {}
 
     print('%s: textures' % aircraft)
     for path in sorted(glob.glob(os.path.join(directory, '*.png'))):
@@ -766,7 +754,7 @@ def run(directory, strength, authored, slope_limit, max_size):
             if previous.get(name) == 'amplified':
                 print('  %s: amplified already, left' % name)
                 continue
-            sx, sy = compress(sx * strength, sy * strength, slope_limit)
+            sx, sy = sx * strength, sy * strength
             to_png(encode(sx, sy), path)
             methods[name] = 'amplified'
             print('  %s: no diffuse map; amplified x%g in float' % (name, strength))
@@ -792,10 +780,13 @@ def run(directory, strength, authored, slope_limit, max_size):
         if recipe['mask'] and not mine:
             sys.exit('acmaterials: %s: no face uses material(s) %s; add the OBJ or fix the recipe'
                      % (name, sorted(users.get(name, []))))
-        generate(diffuse, path, recipe, mine, strength, slope_limit, name)
+        factor = FACTORS.get(aircraft, 1.0) * recipe.get('factor', 1.0)
+        generate(diffuse, path, recipe, mine, strength * factor, name)
+        strengths[name] = strength * factor
 
     record['normalmaps'] = methods
     record['strength'] = strength
+    record['strengths'] = strengths
     print('%s: materials' % aircraft)
     print('  %d .mat file(s) changed' % update_mats(directory, record))
     with open(sidecar, 'w') as f:
@@ -821,8 +812,6 @@ if __name__ == '__main__':
                     help='generated maps, times the first generation (default %g)' % STRENGTH)
     ap.add_argument('--authored', action='store_true',
                     help='keep its normal maps (always so for %s)' % ', '.join(sorted(AUTHORED)))
-    ap.add_argument('--limit', type=float, default=SLOPE_LIMIT,
-                    help='the steepest slope kept, tangent of the angle (default %g)' % SLOPE_LIMIT)
     ap.add_argument('--max-size', type=int, default=MAX_SIZE,
                     help="the longest side a texture keeps (default %d)" % MAX_SIZE)
     ap.add_argument('--tilt', action='store_true',
@@ -833,4 +822,4 @@ if __name__ == '__main__':
             report(d)
         else:
             run(d, args.strength, args.authored or os.path.basename(os.path.abspath(d)) in AUTHORED,
-                args.limit, args.max_size)
+                args.max_size)
