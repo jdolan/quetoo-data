@@ -61,7 +61,8 @@ upscayl-standard-4x model, which keeps the crosses' and the gauge's edges crisp 
 outlines around them or speckling the fabric; the photographic dirtmap*.png, leather.png and
 brushed_alloy*.png from 128 to 512, cylinder.png from 64 to 256, and wood1*.png from 256 to 1024,
 by ultramix-balanced-4x, which keeps their grain where the standard model smooths it away.
-palette.png, flat colours, is not upscaled.
+palette.png, flat colours, is not upscaled. acsurfaces.py remakes dr1.jpg from the 4096 px upscale,
+with the generated linen and wood grain of its relief laid faintly into its colour (3%).
 
 The normal maps (*_norm.jpg) and specular maps (*_spec.jpg) are made by scripts/aces/acsurfaces.py
 from scripts/aces/surfaces/fokker-dr1.py, out of the original textures above, smoothly resized, and

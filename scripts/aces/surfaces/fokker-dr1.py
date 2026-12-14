@@ -43,6 +43,8 @@ TAPE = dict(chord='x', tape=0.02, tape_soft=0.008, tape_height=0.0018, sag=0.001
 SKINS = {
     'dr1': dict(
         source='dr1.rgb', material='aircraft/fokker-dr1/dr1',
+        # The shipped skin is this upscale, resized: remade from it with the weave and grain.
+        diffuse='~/Coding/aces-sources/up/dr1_dr1.png',
         rules=[
             (r'/(twing|mwing|lwing|gwing)_(top|bottom)$', 'ribbed'),
             (r'/[lr]aileron_(top|bottom)$', 'ribbed'),
