@@ -22,7 +22,8 @@ share texels, the class that comes first in CLASSES takes them.
 
 Relief is made from the source model's own texture, resized smoothly to the shipped size, never from
 an upscaled one, whose invented grain would read as relief. It is of three kinds, each a slope summed
-per texel and confined to the texels its class's parts use:
+per texel and confined to the texels its class's parts use, and, where the source's author made a
+normal map (`authored`), that map's slopes, smoothed and raised, take the place of painted ribs:
 - ribs: rib tapes, their stitching and the fabric's sag between them (acmaterials.profile). Where the
   skin paints its ribs, they are found in the texture, island by island (paint_ribs), so that wings
   that share an island all take them where the paint has them; elsewhere they are drawn at a spacing
@@ -520,6 +521,21 @@ def detail_slopes(rgb, bands, edge_fade=(0.02, 0.06)):
     return gx * keep, gy * keep
 
 
+def authored_slopes(path, size, smooth):
+    """The slopes of a normal map that the source's author made (X-Plane's _NML.png: red and green the
+    normal's x and y, in Quetoo's convention, alpha the specular), smoothed by `smooth` texels of its
+    own and resized: a faint map, raised many times, terraces in its 8-bit steps unless smoothed."""
+    if not os.path.exists(path):
+        fail('no authored normal map %s' % path)
+    n = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255 * 2 - 1
+    nz = np.sqrt(np.clip(1 - n[..., 0] ** 2 - n[..., 1] ** 2, 0.01, 1))
+    out = []
+    for slope in (-n[..., 0] / nz, -n[..., 1] / nz):
+        slope = ndimage.gaussian_filter(slope, smooth, mode='wrap')
+        out.append(np.asarray(Image.fromarray(slope, 'F').resize(size, Image.LANCZOS)))
+    return out
+
+
 def weave(h, w, period, seed=1):
     """Linen as a height of unit spread: threads along both axes of the texture, `period` texels
     long, a texel thick, of uneven thickness. Not the exact grid of a weave, whose period near the
@@ -664,6 +680,16 @@ def build_skin(recipe, name, directory, faces, record):
         sx += rx
         sy += ry
         tint += tx
+
+    if spec.get('authored'):
+        # The source's own normal map, raised: its author's ribs, seams and panels, where they are.
+        a = spec['authored']
+        ax, ay = authored_slopes(os.path.join(os.path.expanduser(recipe.SOURCE), a['path']), (w, h),
+                                 a.get('smooth', 1.0))
+        for cls in a.get('classes', skin.names):
+            m = skin.mask(cls)
+            sx += ax * a['strength'] * m
+            sy += ay * a['strength'] * m
 
     for rs in spec.get('ribs', []):
         rx, ry, m = rib_slopes(skin, geom, lum, rs, rs['name'])
