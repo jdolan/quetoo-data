@@ -89,7 +89,8 @@ A recipe, `scripts/aces/surfaces/<aircraft>.py`, says where the source is.
   `rules`.
 - **Model that names no parts** (X-Plane). It splits a texture's faces by where they lie on the
   model, with `parts`.
-- See `surfaces/fokker-dr1.py` and the docstring of `acsurfaces.py`.
+- See `surfaces/fokker-dr1.py`, `surfaces/spad-s13.py` and the docstring of `acsurfaces.py`.
+  `surfaces/common.py` holds the classes the recipes share.
 
 To draw the overlay for an aircraft that has no recipe yet, write one with a single catch-all class:
 the outlines, names and `shared:` lines are what a painter needs.
@@ -202,9 +203,21 @@ Either way, the UVs come from the source model:
 - Paint from the original texture: the Dr.I's `fg-src/dr1/Models/dr1.rgb`, 1024 px. Paint at
   2048 px, the most an aircraft texture takes in video memory. Do not paint over the Upscayl
   upscale: its invented grain reads as relief and as grime.
-- Keep the painted rib tapes where the original has them: faint light lines across each wing
-  strip. The ribs in the normal map were placed on those lines (`paint_ribs` in `acsurfaces.py`).
-  A livery that moves or drops them disagrees with the relief.
+- **Keep the painted ribs where the original has them.** The ribs in the normal map come from
+  one of four places, named in each recipe's rib sets:
+  - `stations='paint'`: each rib found as a light line in the original's paint, island by island
+    (`paint_ribs` in `acsurfaces.py`). This is the Dr.I's wings.
+  - `stations='comb'`: an even row of faint lines, light or dark, too broken to find one by one.
+    The tool fits the spacing, or takes the recipe's `spacing`, and the phase that lays an even
+    comb on them, island by island (`comb`). This is the SPAD XIII's wings, 0.156 m apart, and its
+    tailplane, 0.258 m.
+  - A spacing in metres from each texel's place on the model, where nothing is painted: the
+    tails.
+  - The source author's own normal map (`authored`), smoothed by a texel and raised. This is the
+    Nieuport 17's `ALI_NML.png` (22 times), `FUSO_NML.png` (6) and `DENTRO_NML.png` (3).
+
+  A livery that moves or drops the painted lines disagrees with the relief of the first two.
+  Authored and spaced ribs do not depend on the paint.
 - **Sizes and formats.** No texture over 2048 px.
   - Opaque textures are JPEG: diffuse and specular at quality 90, normal maps at 98 with no chroma
     subsampling.
@@ -219,7 +232,8 @@ Either way, the UVs come from the source model:
 ### Normal and specular maps
 
 - **Normal map: share it.** `dr1_norm.jpg` is the airframe's relief, not the paint's:
-  - rib tapes, stitching and sag, where the original's paint shows them;
+  - rib tapes, stitching and sag, where the original's paint shows them (or where the author's
+    map has them);
   - generated linen and wood grain;
   - a little of the original's fine detail.
 
@@ -237,9 +251,14 @@ Either way, the UVs come from the source model:
   4. Restore everything else it rewrote (`git checkout` the normal map, the `.mat` files and
      `acsurfaces.json`).
 
-  It finds the ribs in your painting, so they must be painted as in the original, or it fails with
-  "ribs found in the paint". A `--livery` option that writes only `<livery>_spec.jpg` (and the 2%
-  tint) would be the clean way. It does not exist; adding it is a small change to `build_skin`.
+  It finds the ribs in your painting, so they must be painted as in the original.
+  - Under `stations='paint'` it fails ("ribs found in the paint") if they are not.
+  - Under `stations='comb'` it fits a comb to whatever lines it finds, so missing or moved lines
+    silently shift the ribs. Compare the rewritten normal map with the shipped one before you
+    trust the specular map that came with it.
+
+  A `--livery` option that writes only `<livery>_spec.jpg` (and the 2% tint) would be the clean
+  way. It does not exist; adding it is a small change to `build_skin`.
 
 ### Material values
 
@@ -284,6 +303,13 @@ A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specular
 - **AC3D sources.** `texrep -1` mirrors U. SGI rows are stored bottom up; `ac2obj.read_sgi`
   handles both.
 - **Decals that share a texture** cannot follow the surface under each copy (the crosses above).
+- **Ribs painted as an even row** of faint lines (the SPAD XIII's) defeat peak-finding: the same
+  wing came out 0.12 to 0.32 m apart from one island to the next. A comb with one given spacing
+  fixed it. Check every island's spacing in the build's output.
+- **Authored normal maps are often faint** (the Nieuport 17's: about 1 degree) but hold the ribs
+  and seams in the right places. Raised many times, their 8-bit steps terrace into contour lines,
+  hence the smoothing. Some are not normal maps at all: the N17's cockpit, propeller and engine
+  maps are saturated beyond a unit normal, and are not used.
 - **`acmaterials.py --regenerate`** remade maps from JPEG diffuses. For an aircraft with a recipe
   it now does nothing.
 - **Tilt.** A normal map's strength is its mean tilt from flat, over the texels faces use.
