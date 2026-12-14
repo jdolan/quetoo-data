@@ -79,7 +79,7 @@ CAPPY_CELL = 184
 CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
 	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS)
 CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Cappy" \
-	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key voxels 0
+	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key trace_epsilon 0.01 --key voxels 0
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
 CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) --scenery cappy-scenery.png \
 	--max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 --keep-out 6637.1 1290.5 600 --seed 6)
