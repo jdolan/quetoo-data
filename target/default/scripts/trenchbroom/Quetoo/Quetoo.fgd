@@ -445,7 +445,7 @@
 
 @PointClass color(100 200 50) size(-16 -16 -16, 16 16 16) = misc_grass : "Client-side clumps of grass standing on the ground around the camera, to judge height by in the last metres of a landing. Built as the camera moves, in 64 metre tiles anchored at the world's origin, each placed by a sequence seeded from its coordinates. Nothing is built while the camera is higher above the ground than the radius. Grass receives shadows and casts none, does not collide, and keeps clear of misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. Put it at the center of the extent its mask covers."
 [
-	model(string) : "One to four static model names, separated by spaces, e.g. models/mapobjects/grass/grass1/grass1.obj. Each clump takes one of them"
+	model(string) : "The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ"
 	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a clump stands at each point (default anywhere)"
 	channel(choices) : "The mask's channel" : "g" =
 	[

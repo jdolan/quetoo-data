@@ -1036,12 +1036,12 @@
 */
 
 /*QUAKED misc_grass (.4 .8 .2) (-16 -16 -16) (16 16 16)
- Client-side clumps of grass standing on the ground around the camera, to give a pilot's eye something to judge height by in the last metres of a landing. The ground is too wide to scatter as misc_vegetation does, so the grass is built as the camera moves: in tiles of 64 metres anchored at the world's origin, each placed by a sequence seeded from its coordinates, so that it comes back as it was. Each clump stands on the ground found by a trace straight down, in a little time each frame (cg_grassBudget), and the tiles ahead of the camera are built before it arrives. Nothing is built while the camera is higher above the ground than the radius. Grass is drawn to the radius, dissolving over its last eighth, receives the sun's shadows, and casts none. It does not collide, and keeps clear of the map's misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. Distances are in metres, converted by scale.
+ Client-side clumps of grass standing on the ground around the camera, to give a pilot's eye something to judge height by in the last metres of a landing. The ground is too wide to scatter as misc_vegetation does, so the grass is built as the camera moves: in tiles of 64 metres anchored at the world's origin, each placed by a sequence seeded from its coordinates, so that it comes back as it was. Each clump stands on the ground found by a trace straight down, and the tiles ahead of the camera are built before it arrives. Nothing is built while the camera is higher above the ground than the radius. Grass is drawn to the radius, dissolving over its last eighth, receives the sun's shadows, and casts none. It does not collide, and keeps clear of the map's misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. Distances are in metres, converted by scale.
 
  Put it at the center of the extent its mask covers: it need not stand on the ground.
 
  -------- Keys --------
- model : One to four static model names, separated by spaces, e.g. models/mapobjects/grass/grass1/grass1.obj. Each clump takes one of them. Required.
+ model : The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ. Required.
  mask : An image over the extent, its top row to the north, whose channel gives the chance that a clump stands at each point (default anywhere).
  channel : The mask's channel: r, g or b (default g).
  size : The extent of the ground, X and Y, about this entity's origin, that the mask covers. Required with a mask. No grass grows beyond it.
