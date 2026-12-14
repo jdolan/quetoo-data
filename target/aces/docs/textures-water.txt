@@ -1,0 +1,18 @@
+Water, from Quake 2's water2:
+
+The water of cappy's rivers and pond. water.jpg is quake2/water2.jpg and water_fx.png is
+effects/water2fx.png, as they are in the default game's textures, copied unchanged. water.mat is
+quake2/water2.mat with its two texture names pointed at these copies; its stages are water2's, to be tuned.
+
+The material scales are for a world where a unit is an inch: a texture of 256 pixels spans 256 units.
+Cappy's unit is a metre, so terrainfu brushes --water-texture-scale lays it 1 / 39.37 a pixel, and 256
+pixels span 6.5 m, as they do in Quetoo.
+
+water2 is the water texture of id Software's Quake II (1997). Quetoo's copy came with its quake2 texture
+set, which records no author or licence beside it; water2fx.png has no record of its own either. Nothing
+in quetoo-data says where either came from, or under what terms.
+
+The material differs from water2's in one way: it has no reflect. A reflection is one plane mirrored, and
+a river lies on sloping ground, so every sheet of it is a plane of its own, where a map holds 64
+reflections. Without the surface flag the first stage, the reflect stage, is no use, so it is gone. The
+other two stages are water2's, as they were.
