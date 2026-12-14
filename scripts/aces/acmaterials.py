@@ -325,98 +325,142 @@ DEFAULT_TILING = tiling(6.0)
 # Geometry
 
 
+class Faces:
+    """Triangles as arrays: positions P (n, 3, 3), normals N (n, 3; length is the face's area times
+    two), UVs T (n, 3, 2)."""
+
+    def __init__(self, P, N, T):
+        self.P, self.N, self.T = P, N, T
+
+    def __len__(self):
+        return len(self.P)
+
+    @staticmethod
+    def concat(parts):
+        if not parts:
+            return Faces(np.zeros((0, 3, 3)), np.zeros((0, 3)), np.zeros((0, 3, 2)))
+        return Faces(np.concatenate([f.P for f in parts]), np.concatenate([f.N for f in parts]),
+                     np.concatenate([f.T for f in parts]))
+
+
 def load_objs(paths):
-    """{material: [(area, positions, normal, uvs)]}: every triangle of every OBJ, by material."""
-    faces = {}
+    """{material: Faces}: every triangle of every OBJ, by material."""
+    parts = {}
     for path in paths:
-        v, vt, cur = [], [], None
+        v, vt, cur, tris = [], [], None, {}
         with open(path) as f:
             for line in f:
                 if line.startswith('v '):
-                    v.append([float(a) for a in line.split()[1:4]])
+                    v.append(line.split()[1:4])
                 elif line.startswith('vt '):
-                    p = line.split()
-                    vt.append([float(p[1]), float(p[2])])
+                    vt.append(line.split()[1:3])
                 elif line.startswith('usemtl '):
                     cur = line.split()[1].strip()
                 elif line.startswith('f '):
-                    idx = [tuple(int(a) - 1 for a in tok.split('/')[:2]) for tok in line.split()[1:]]
+                    idx = [tok.split('/')[:2] for tok in line.split()[1:]]
+                    out = tris.setdefault(cur, [])
                     for i in range(1, len(idx) - 1):
-                        tri = (idx[0], idx[i], idx[i + 1])
-                        p = np.array([v[a] for a, _ in tri])
-                        t = np.array([vt[b] for _, b in tri])
-                        n = np.cross(p[1] - p[0], p[2] - p[0])
-                        faces.setdefault(cur, []).append((np.linalg.norm(n), p, n, t))
-    return faces
+                        out.append((idx[0][0], idx[i][0], idx[i + 1][0], idx[0][1], idx[i][1], idx[i + 1][1]))
+        V = np.array(v, np.float64)
+        VT = np.array(vt, np.float64)
+        for mat, rows in tris.items():
+            r = np.array(rows, np.int64) - 1
+            P = V[r[:, :3]]
+            T = VT[r[:, 3:]]
+            N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+            parts.setdefault(mat, []).append(Faces(P, N, T))
+    return {m: Faces.concat(fs) for m, fs in parts.items()}
 
 
-def tangents(p, t, n):
-    """The face's tangent and bitangent as Quetoo builds them (Winding_Tangents, Vec3_Tangents):
-    along +s and +t, where t = -v runs down the image, made orthonormal about the face normal."""
-    e1, e2 = p[1] - p[0], p[2] - p[0]
-    x1, x2 = t[1, 0] - t[0, 0], t[2, 0] - t[0, 0]
-    y1, y2 = -(t[1, 1] - t[0, 1]), -(t[2, 1] - t[0, 1])
+def tangent_frames(P, T, N):
+    """Each face's tangent and bitangent as Quetoo builds them (Winding_Tangents, Vec3_Tangents):
+    along +s and +t, where t = -v runs down the image, made orthonormal about the face normal.
+    Returns (frames (n, 2, 3), valid (n,))."""
+    n = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-300)
+    e1, e2 = P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]
+    x1, x2 = T[:, 1, 0] - T[:, 0, 0], T[:, 2, 0] - T[:, 0, 0]
+    y1, y2 = -(T[:, 1, 1] - T[:, 0, 1]), -(T[:, 2, 1] - T[:, 0, 1])
     det = x1 * y2 - x2 * y1
-    if abs(det) < 1e-12:
-        return None, None
-    sdir = (e1 * y2 - e2 * y1) / det
-    tdir = (e2 * x1 - e1 * x2) / det
-    tan = sdir - n * np.dot(sdir, n)
-    if np.linalg.norm(tan) < 1e-12:
-        return None, None
-    tan /= np.linalg.norm(tan)
+    ok = np.abs(det) >= 1e-12
+    det = np.where(ok, det, 1.0)
+    sdir = (e1 * y2[:, None] - e2 * y1[:, None]) / det[:, None]
+    tdir = (e2 * x1[:, None] - e1 * x2[:, None]) / det[:, None]
+    tan = sdir - n * (sdir * n).sum(1, keepdims=True)
+    tl = np.linalg.norm(tan, axis=1)
+    ok &= tl >= 1e-12
+    tan = tan / np.maximum(tl, 1e-300)[:, None]
     bit = np.cross(n, tan)
-    if np.dot(bit, tdir) < 0:
-        bit = -bit
-    return tan, bit
+    flip = (bit * tdir).sum(1) < 0
+    bit[flip] = -bit[flip]
+    return np.stack([tan, bit], axis=1).astype(np.float32), ok
 
 
 def rasterize(faces, w, h):
     """Per texel: the model-space position, face normal, metres per texel, coverage count, and the
-    index of its face, with each face's tangent and bitangent."""
+    index of its face, with each face's tangent and bitangent. A face of a few texels (a
+    SketchUp export's million) takes the texel its centre falls in; a larger one, all that it covers."""
     pos = np.zeros((h, w, 3), np.float32)
     nrm = np.zeros((h, w, 3), np.float32)
     mpp = np.zeros((h, w), np.float32)
     count = np.zeros((h, w), np.uint8)
     index = np.full((h, w), -1, np.int32)
+    if not len(faces):
+        return pos, nrm, mpp, count, index, np.zeros((0, 2, 3), np.float32)
     # Where faces share texels (a cable mapped across a wing), the largest face keeps them.
-    faces = sorted(faces, key=lambda f: -f[0])
-    frames = np.zeros((len(faces), 2, 3), np.float32)
-    for k, (area, p, n, t) in enumerate(faces):
-        if area == 0:
-            continue
-        n = n / area
-        t = t.copy()
-        tan, bit = tangents(p, t, n)
-        if tan is None:
-            continue
-        frames[k] = tan, bit
-        t -= np.floor(t.min(axis=0))
-        x = t[:, 0] * w
-        y = (1.0 - t[:, 1]) * h
-        d = (y[1] - y[2]) * (x[0] - x[2]) + (x[2] - x[1]) * (y[0] - y[2])
-        if abs(d) < 1e-9:
-            continue
-        x0, x1 = int(np.floor(x.min())), int(np.ceil(x.max()))
-        y0, y1 = int(np.floor(y.min())), int(np.ceil(y.max()))
+    area = np.linalg.norm(faces.N, axis=1)
+    order = np.argsort(-area, kind='stable')
+    P, N, T, area = faces.P[order], faces.N[order], faces.T[order], area[order]
+    frames, ok = tangent_frames(P, T, N)
+    ok &= area > 0
+    n = N / np.maximum(area, 1e-300)[:, None]
+    T = T - np.floor(T.min(axis=1, keepdims=True))
+    x = T[..., 0] * w
+    y = (1.0 - T[..., 1]) * h
+    d = (y[:, 1] - y[:, 2]) * (x[:, 0] - x[:, 2]) + (x[:, 2] - x[:, 1]) * (y[:, 0] - y[:, 2])
+    ok &= np.abs(d) >= 1e-9
+    span = np.maximum(np.ptp(x, axis=1), np.ptp(y, axis=1))
+    small = ok & (span <= 2.0)
+    big = np.nonzero(ok & ~small)[0]
+    for k in big:
+        xk, yk, pk = x[k], y[k], P[k]
+        x0, x1 = int(np.floor(xk.min())), int(np.ceil(xk.max()))
+        y0, y1 = int(np.floor(yk.min())), int(np.ceil(yk.max()))
         gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
-        w0 = ((y[1] - y[2]) * (gx - x[2]) + (x[2] - x[1]) * (gy - y[2])) / d
-        w1 = ((y[2] - y[0]) * (gx - x[2]) + (x[0] - x[2]) * (gy - y[2])) / d
+        dk = d[k]
+        w0 = ((yk[1] - yk[2]) * (gx - xk[2]) + (xk[2] - xk[1]) * (gy - yk[2])) / dk
+        w1 = ((yk[2] - yk[0]) * (gx - xk[2]) + (xk[0] - xk[2]) * (gy - yk[2])) / dk
         w2 = 1 - w0 - w1
-        eps = -1.0 / max(1.0, np.ptp(x), np.ptp(y))
+        eps = -1.0 / max(1.0, span[k])
         inside = (w0 >= eps) & (w1 >= eps) & (w2 >= eps)
         if not inside.any():
             continue
         px = (gx[inside] - 0.5).astype(int) % w
         py = (gy[inside] - 0.5).astype(int) % h
         free = count[py, px] == 0
-        wp = w0[inside, None] * p[0] + w1[inside, None] * p[1] + w2[inside, None] * p[2]
+        wp = w0[inside, None] * pk[0] + w1[inside, None] * pk[1] + w2[inside, None] * pk[2]
         pos[py[free], px[free]] = wp[free]
-        nrm[py[free], px[free]] = n
-        mpp[py[free], px[free]] = np.sqrt(0.5 * area / (0.5 * abs(d)))
+        nrm[py[free], px[free]] = n[k]
+        mpp[py[free], px[free]] = np.sqrt(0.5 * area[k] / (0.5 * abs(dk)))
         index[py[free], px[free]] = k
         count[py, px] = np.minimum(count[py, px].astype(int) + 1, 255)
+    sm = np.nonzero(small)[0]
+    if len(sm):
+        # The centroid's texel; where several fall in one, the largest (first in order) keeps it.
+        cx = (x[sm].mean(1)).astype(int) % w
+        cy = (y[sm].mean(1)).astype(int) % h
+        key = cy * w + cx
+        _, first = np.unique(key, return_index=True)
+        k = sm[first]
+        cy, cx = cy[first], cx[first]
+        free = count[cy, cx] == 0
+        k, cy, cx = k[free], cy[free], cx[free]
+        pos[cy, cx] = P[k].mean(1)
+        nrm[cy, cx] = n[k]
+        mpp[cy, cx] = np.sqrt(0.5 * area[k] / (0.5 * np.abs(d[k])))
+        index[cy, cx] = k
+        count[cy, cx] = 1
     return pos, nrm, mpp, count, index, frames
+
 
 # ---------------------------------------------------------------------------------------------
 # Relief
@@ -784,13 +828,13 @@ def run(directory, strength, authored, max_size):
         if faces is None:
             objs = sorted(glob.glob(os.path.join(directory, '*.obj')))
             faces = load_objs([o for o in objs if os.path.basename(o) != 'pilot.obj'])
-        mine = [f for mat in users.get(name, {'aircraft/%s/%s' % (aircraft, base)})
-                for f in faces.get(mat, [])]
+        mine = Faces.concat([faces[mat] for mat in users.get(name, {'aircraft/%s/%s' % (aircraft, base)})
+                             if mat in faces])
         if recipe is None:
             if aircraft in RECIPES:
                 print('  %s: no recipe; default' % name)
             w, h = Image.open(diffuse).size
-            if mine and aircraft not in RECIPES:
+            if len(mine) and aircraft not in RECIPES:
                 count = rasterize(mine, w, h)[3]
                 recipe = DEFAULT_ATLAS if (count > 0).mean() < 0.85 else DEFAULT_TILING
             else:
@@ -798,7 +842,7 @@ def run(directory, strength, authored, max_size):
             methods[name] = 'generated, default recipe'
         else:
             methods[name] = 'generated'
-        if recipe['mask'] and not mine:
+        if recipe['mask'] and not len(mine):
             sys.exit('acmaterials: %s: no face uses material(s) %s; add the OBJ or fix the recipe'
                      % (name, sorted(users.get(name, []))))
         factor = FACTORS.get(aircraft, 1.0) * recipe.get('factor', 1.0)
