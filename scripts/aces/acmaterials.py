@@ -71,7 +71,6 @@ FACTORS = {}
 FABRIC = [(2, 0.0004, 1.0), (8, 0.0009, 0.5)]
 WOOD = [(2, 0.0006, 1.0), (6, 0.0012, 0.6)]
 WOOD_B = [(3, 0.0006, 0.4), (8, 0.0012, 1.0)]
-LIVERY = FABRIC + [(16, 0.0015, 0.6)]
 
 
 def atlas(ribs=(), strength=10.0, bands=FABRIC, factor=1.0, relative=0.0):
@@ -239,10 +238,6 @@ RECIPES = {
                    -0.15)]),
         'interior': tiling(10.0, WOOD_B), 'panel': tiling(10.0, WOOD_B),
         'seat': tiling(10.0, WOOD_B),
-    },
-    'fokker-dr1': {
-        'dr1': atlas(strength=18.0, bands=LIVERY),
-        'leather': tiling(8.0), 'wood1': tiling(8.0),
     },
     'fokker-e3': {
         'texture': atlas([
@@ -878,6 +873,11 @@ def run(directory, strength, authored, max_size, regenerate=False):
     aircraft = os.path.basename(directory)
     if not os.path.isdir(directory):
         sys.exit('acmaterials: %s is not a directory' % directory)
+    surfaces = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces', aircraft + '.py')
+    if os.path.exists(surfaces):
+        # acsurfaces.py makes its maps and .mat values, part by part; this would undo them.
+        print('%s: made by acsurfaces.py from surfaces/%s.py; left alone' % (aircraft, aircraft))
+        return
     sidecar = os.path.join(directory, SIDECAR)
     record = json.load(open(sidecar)) if os.path.exists(sidecar) else {}
     previous = {stem(k): v for k, v in record.get('normalmaps', {}).items()}
