@@ -443,7 +443,7 @@
 	sound(string) : "The looping sound to play, or 'none' to disable" : "world/fire"
 ]
 
-@PointClass color(100 200 50) size(-16 -16 -16, 16 16 16) = misc_grass : "Client-side clumps of grass standing on the ground around the camera, to judge height by in the last metres of a landing. Built as the camera moves, in 64 metre tiles anchored at the world's origin, each placed by a sequence seeded from its coordinates. Nothing is built while the camera is higher above the ground than the radius. Grass receives shadows and casts none, does not collide, and keeps clear of misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. Put it at the center of the extent its mask covers, above the ground and beneath the sky: the ground is sought straight down from its height."
+@PointClass color(100 200 50) size(-16 -16 -16, 16 16 16) = misc_grass : "Client-side clumps of grass standing on the ground around the camera, to judge height by in the last metres of a landing. Built as the camera moves, in 64 metre tiles anchored at the world's origin, each placed by a sequence seeded from its coordinates. Nothing is built while the camera is higher above the ground than the radius. Grass receives shadows and casts none, does not collide, and keeps clear of misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. The tufts are grey, and each clump is tinted by the colour of the ground it stands on, from the colormap, or by color without one. Put it at the center of the extent its mask and colormap cover, above the ground and beneath the sky: the ground is sought straight down from its height."
 [
 	model(string) : "The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ"
 	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a clump stands at each point (default anywhere)"
@@ -453,7 +453,9 @@
 		"g" : "Green"
 		"b" : "Blue"
 	]
-	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the mask covers. Required with a mask; no grass grows beyond it"
+	colormap(string) : "An image over the same extent as the mask, top row to the north, whose colour at each clump tints it, e.g. a map's ground texture, textures/aces/cappy-ground. Read once, shared by every misc_grass that names it, and scaled down to 1024 pixels along its longer side"
+	color(string) : "The RGB, each from 0 to 1, that tints every clump when there is no colormap" : "0.44 0.58 0.33"
+	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the mask and colormap cover. Required with either; no grass grows beyond a mask's extent"
 	seed(integer) : "The seed of the tiles" : 0
 	density(float) : "The share of the tries that make a clump where the mask is full, from 0 to 1, before cg_grassDensity" : "1"
 	spacing(float) : "The distance, in metres, between the tries; also the spacing of the clumps at full density" : "2"

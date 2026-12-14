@@ -65,7 +65,8 @@ bsp: all
 #
 # Grass grows in the fields, in tufts a pilot judges height by in a landing. cappy-hand.map holds one
 # misc_grass, which the client game builds around the camera as it moves, from cappy-grass.png, a mask
-# of the fields that grassfu makes from the scenery map. Its models are grassfu's, from Nobiax's Grass
+# of the fields that grassfu makes from the scenery map, and tinted by the ground texture beneath each
+# clump (colormap). Its models are grassfu's, from Nobiax's Grass
 # Pack #01, in target/aces/models/mapobjects/grass.
 #
 # Buildings line the roads: houses, and a church or a mill, in the scenery map's six villages, and farms

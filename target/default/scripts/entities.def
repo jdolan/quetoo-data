@@ -1038,13 +1038,17 @@
 /*QUAKED misc_grass (.4 .8 .2) (-16 -16 -16) (16 16 16)
  Client-side clumps of grass standing on the ground around the camera, to give a pilot's eye something to judge height by in the last metres of a landing. The ground is too wide to scatter as misc_vegetation does, so the grass is built as the camera moves: in tiles of 64 metres anchored at the world's origin, each placed by a sequence seeded from its coordinates, so that it comes back as it was. Each clump stands on the ground found by a trace straight down, and the tiles ahead of the camera are built before it arrives. Nothing is built while the camera is higher above the ground than the radius. Grass is drawn to the radius, dissolving over its last eighth, receives the sun's shadows, and casts none. It does not collide, and keeps clear of the map's misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. Distances are in metres, converted by scale.
 
- Put it at the center of the extent its mask covers, above the ground it covers and beneath the sky: the ground is sought straight down from its height.
+ The tufts are grey, and each clump is tinted by the colour of the ground it stands on: the colormap is sampled beneath it, so that grass is green over a green field and straw over a dry one, then scaled by the clump's own brightness, from 0.8 to 1. Without a colormap, color tints every clump.
+
+ Put it at the center of the extent its mask and colormap cover, above the ground it covers and beneath the sky: the ground is sought straight down from its height.
 
  -------- Keys --------
  model : The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ. Required.
  mask : An image over the extent, its top row to the north, whose channel gives the chance that a clump stands at each point (default anywhere).
  channel : The mask's channel: r, g or b (default g).
- size : The extent of the ground, X and Y, about this entity's origin, that the mask covers. Required with a mask. No grass grows beyond it.
+ colormap : An image over the same extent as the mask, its top row to the north, whose colour at each clump tints it, e.g. a map's ground texture, textures/aces/cappy-ground. Read once and shared by every misc_grass that names it, scaled down to 1024 pixels along its longer side (default none).
+ color : The RGB, each from 0 to 1, that tints every clump when there is no colormap (default 0.44 0.58 0.33, the green the tufts were once painted).
+ size : The extent of the ground, X and Y, about this entity's origin, that the mask and colormap cover. Required with either. No grass grows beyond a mask's extent.
  seed : The seed of the tiles (default 0).
  density : The share of the tries that make a clump where the mask is full, from 0 to 1, before cg_grassDensity (default 1).
  spacing : The distance, in metres, between the tries, which each stand at a random point of a square of that edge, so that it is also the spacing of the clumps at full density (default 2).
