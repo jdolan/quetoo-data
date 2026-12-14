@@ -1,0 +1,222 @@
+{
+ "materials": {
+  "benzin": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "brushed_alloy": {
+   "hardness": 4.0,
+   "specularity": 3.0
+  },
+  "brushed_alloy_000000": {
+   "hardness": 4.0,
+   "specularity": 3.0
+  },
+  "brushed_alloy_1a1a1a": {
+   "hardness": 4.0,
+   "specularity": 3.0
+  },
+  "brushed_alloy_332905": {
+   "hardness": 4.0,
+   "specularity": 3.0
+  },
+  "brushed_alloy_4c8080": {
+   "hardness": 4.0,
+   "specularity": 3.0
+  },
+  "brushed_alloy_595959": {
+   "hardness": 4.0,
+   "specularity": 3.0
+  },
+  "brushed_alloy_a3a5a0": {
+   "hardness": 4.0,
+   "specularity": 3.0
+  },
+  "brushed_alloy_ccb24c": {
+   "hardness": 4.0,
+   "specularity": 3.0
+  },
+  "brushed_alloy_e6ce5a": {
+   "hardness": 4.0,
+   "specularity": 3.0
+  },
+  "cylinder": {
+   "hardness": 3.0,
+   "specularity": 2.0
+  },
+  "dirtmap": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "dirtmap_0f131d": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "dirtmap_1a1511": {
+   "hardness": 0.6,
+   "specularity": 0.5
+  },
+  "dirtmap_1a1a1a": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "dirtmap_262e2b": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "dirtmap_333333": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "dirtmap_808080": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "dirtmap_888888": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "dirtmap_99cce6": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "dirtmap_a9adae": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "dirtmap_ccb24c": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "dr1": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "dr1trans": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "leather": {
+   "hardness": 1.5,
+   "specularity": 1.5
+  },
+  "palette": {
+   "hardness": 3.0,
+   "specularity": 2.0
+  },
+  "spring": {
+   "hardness": 4.0,
+   "specularity": 3.0
+  },
+  "wood1": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "wood1_808080": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "wood1_e60000": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "wood1_ee80ee": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  }
+ },
+ "skins": {
+  "dr1": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.177,
+     "texels": 261890,
+     "tilt_mean": 4.61,
+     "tilt_p95": 13.29
+    },
+    "gauge": {
+     "spec_mean": 0.604,
+     "texels": 694782,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    },
+    "metal": {
+     "spec_mean": 0.548,
+     "texels": 115163,
+     "tilt_mean": 0.59,
+     "tilt_p95": 1.62
+    },
+    "prop": {
+     "spec_mean": 0.446,
+     "texels": 62488,
+     "tilt_mean": 1.66,
+     "tilt_p95": 4.84
+    },
+    "ribbed": {
+     "spec_mean": 0.178,
+     "texels": 1188578,
+     "tilt_mean": 8.74,
+     "tilt_p95": 39.11
+    },
+    "strut": {
+     "spec_mean": 0.29,
+     "texels": 19168,
+     "tilt_mean": 0.84,
+     "tilt_p95": 2.39
+    }
+   },
+   "source": "dr1.rgb"
+  }
+ },
+ "textures": {
+  "benzin": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "brushed_alloy": {
+   "cls": "alloy",
+   "source": "Cockpit/brushed_alloy.rgb",
+   "spec_mean": 0.8,
+   "tilt_mean": 1.41,
+   "tilt_p95": 3.35
+  },
+  "cylinder": {
+   "cls": "fins",
+   "source": "cylinder.png",
+   "spec_mean": 0.456,
+   "tilt_mean": 8.65,
+   "tilt_p95": 18.94
+  },
+  "dirtmap": {
+   "cls": "grimy",
+   "source": "Cockpit/dirtmap.rgb",
+   "spec_mean": 0.446
+  },
+  "dr1trans": {
+   "spec_mean": 0.18,
+   "uniform": true
+  },
+  "leather": {
+   "cls": "leather",
+   "source": "Cockpit/leather.rgb",
+   "spec_mean": 0.35,
+   "tilt_mean": 5.4,
+   "tilt_p95": 9.43
+  },
+  "palette": {
+   "spec_mean": 0.5,
+   "uniform": true
+  },
+  "spring": {
+   "spec_mean": 0.7,
+   "uniform": true
+  },
+  "wood1": {
+   "cls": "varnish",
+   "source": "Cockpit/wood1.rgb",
+   "spec_mean": 0.449,
+   "tilt_mean": 2.49,
+   "tilt_p95": 4.68
+  }
+ }
+}

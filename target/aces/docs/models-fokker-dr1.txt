@@ -63,19 +63,22 @@ brushed_alloy*.png from 128 to 512, cylinder.png from 64 to 256, and wood1*.png 
 by ultramix-balanced-4x, which keeps their grain where the standard model smooths it away.
 palette.png, flat colours, is not upscaled.
 
-dr1_norm.png, leather_norm.png, wood1_norm.png, brushed_alloy_norm.png and cylinder_norm.png are
-tangent-space normal maps, the size of their diffuse maps (dr1_norm.png made at 4096 px and averaged
-down), in Quetoo's convention: red along +u, green down the image (Quetoo's OBJ loader negates v),
-and no heightmap in alpha, which meshes do not use. The tinted woods and alloys take wood1_norm.png
-and brushed_alloy_norm.png by their normalmap key, since a tint changes only the colour. Their
-materials are rough (roughness 1) so that the normal maps apply. The relief is the diffuse's own
-luminance less a guided (edge-preserving) blur of itself, at radii of 2, 8 and 16 of the 4096 px on
-dr1.png, whose rib tapes are painted on, and of 2 and 6 px on the leather, the wood, the alloy and
-the cylinders' fins. On dr1.png it is confined to the texels that the full meshes' faces use, the
-dials left flat, since they are printed faces under glass; and what step remains at a strong colour
-edge is faded out, so the crosses and the colour boundaries do not emboss. dr1trans.png, only a
-painted cross, benzin.png, a printed dial, spring.png, and the dirtmaps, grime rather than relief,
-have none.
+The normal maps (*_norm.jpg) and specular maps (*_spec.jpg) are made by scripts/aces/acsurfaces.py
+from scripts/aces/surfaces/fokker-dr1.py, out of the original textures above, smoothly resized, and
+not their upscales, whose invented grain would read as relief. Each part of dr1.png takes the relief
+and shine of what it is made of, as the AC3D objects that use its texels say: the wings, ailerons,
+axle wing and tail are doped linen over ribs, the fuselage linen over its frame, the cowling, engine
+cover, skid plate, wing mount and wheel covers sheet metal, the struts paint, the propeller varnished
+wood, and the dials printed faces, flat. The wings' rib tapes and their stitching lie where the livery
+paints them, found in the texture, island by island, since the wings' undersides share one island and
+the middle and lower wings' tops another; the tail's, unpainted, are drawn every 0.2 m. Generated
+linen and wood grain add fine relief. The leather, wood, alloy and cylinders' fins take a faint relief
+from their own originals. A specular map is its material's base value, dimmed where the paint is
+grimy; palette, benzin, spring and dr1trans take one value each. The tinted textures take their
+untinted ones' maps by their normalmap and specularmap keys, since a tint changes only the colour.
+The normal maps are in Quetoo's convention: red along +u, green down the image (Quetoo's OBJ loader
+negates v), and no heightmap in alpha. The wings' crosses, dr1trans.png, are flat: they share one
+texture at four places along the span, so no ribs could lie under all four.
 
 These derivatives stay under the GPL, version 2 or later, as their sources are.
 
