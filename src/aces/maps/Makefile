@@ -44,21 +44,21 @@ bsp: all
 # root volume with, so that it still halves evenly into blocks. Each cell is two brushes of eight sides,
 # five faces and three axial bevels, so 88 cells across use 47% of MAX_BSP_BRUSH_SIDES, which the water
 # raised from 0x20000 to 0x40000 in quemap. The water, the cells refined for it and the buildings' hulls
-# bring that to 95%, and MAX_BSP_BRUSHES, 0x8000, to as much: there is no room for finer cells about the
+# bring that to 96%, and MAX_BSP_BRUSHES, 0x8000, to as much: there is no room for finer cells about the
 # water, or for many more brushes. There is no fog: the trees and buildings dissolve where
 # r_entityDistance stops drawing them, and the nearest wall is 4.6 km from the spawn points. Toward the
 # walls the land fades into the sky behind it over its last 900 m, fog_edge, rather than end. The fade
 # gathers along the line of sight, so the edge melts away from anywhere; and the band stops short of
 # the aerodromes, the nearer of whose ends is 900 m from a wall, so that they stay clear.
 #
-# The rivers are carved into the terrain where the terrain map's blue is, and filled with level water.
-# terrainfu brushes carves each one relative to the ground it runs on, its bed 3 m below its level and
-# its level a little below its banks, in reaches that step down its course in multiples of 4 m; the
-# heightmap stays the land's shape. It splits the cells that the water touches, and a cell more about
-# them, into four by four, so that the brushes carry the channels: a river shows as water 30 m wide at
-# the least, however narrow it is drawn. aces/water is Quake 2's water2 without its reflection: the
-# rivers have 87 levels, and the vertical faces between their reaches are planes too, more than the 64
-# that MAX_BSP_REFLECTIONS holds.
+# The rivers are carved into the terrain where the terrain map's blue is, and filled with water.
+# terrainfu brushes carves each one relative to the ground it runs on, its bed 3 m below its water and
+# its water a little below its banks, falling down its course and never rising; the heightmap stays the
+# land's shape. It splits the cells that the water touches, and a cell more about them, into four by
+# four, so that the brushes carry the channels: a river shows as water 30 m wide at the least, however
+# narrow it is drawn. The water is one surface through a height at each vertex of those cells, sloping
+# with the river, so aces/water is Quake 2's water2 without its reflection: each sloped triangle of it is
+# a plane of its own, far more than the 64 that MAX_BSP_REFLECTIONS holds.
 #
 # The ground is one texture over the whole terrain, painted from the heightmap and the terrain map:
 # fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
