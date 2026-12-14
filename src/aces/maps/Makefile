@@ -24,6 +24,7 @@ SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
 GROUNDFU = $(PYTHON) $(TOOLS)/groundfu.py
 OVERLAYFU = $(PYTHON) $(TOOLS)/overlayfu.py
 HEIGHTFU = $(PYTHON) $(TOOLS)/heightfu.py
+GRASSFU = $(PYTHON) $(TOOLS)/grassfu.py
 DEPENDS = Makefile $(TOOLS)/mapfile.py $(TOOLS)/terrainfu.py $(TOOLS)/sceneryfu.py
 
 # each map is a pipeline, which must stop at its first failure
@@ -32,7 +33,7 @@ SHELL = /bin/bash
 MAPS = cappy
 
 .PHONY: all bsp heightmap scenery
-all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-scenery.png) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg) \
+all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-scenery.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg) \
 	$(MAPS:%=$(GAME)/textures/aces/%-ground_norm.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground_spec.jpg)
 
 bsp: all
@@ -61,6 +62,11 @@ bsp: all
 # the scenery map beside the map, as many as each player's cg_vegetationDensity asks. They keep clear of the
 # spawn points and the Camel box beside them, and of the buildings. The spawn points face a wood 600 m
 # away, so that the size of the trees, and their shadows, can be judged at once.
+#
+# Grass grows in the fields, in tufts a pilot judges height by in a landing. cappy-hand.map holds one
+# misc_grass, which the client game builds around the camera as it moves, from cappy-grass.png, a mask
+# of the fields that grassfu makes from the scenery map. Its models are grassfu's, from Nobiax's Grass
+# Pack #01, in target/aces/models/mapobjects/grass.
 #
 # Buildings line the roads: houses, and a church or a mill, in the scenery map's six villages, and farms
 # and barns thinly between them. Each stands in a hull of
@@ -93,6 +99,11 @@ $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-scenery.png cappy-hand.map $(B
 # the client game scatters the trees from the scenery map, which ships beside the map
 $(GAME)/maps/%-scenery.png: %-scenery.png
 	cp $< $@
+
+# the client game grows the grass where this says, which is the fields: what the scenery map leaves
+# once its roads, villages, woods and rivers are taken, which it has no channel of its own for
+$(GAME)/maps/%-grass.png: %-scenery.png $(TOOLS)/grassfu.py
+	$(GRASSFU) mask $< $@
 
 $(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-scenery.png Makefile $(TOOLS)/groundfu.py
 	$(GROUNDFU) $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --scenery cappy-scenery.png --pixels $(GROUND_PIXELS) \
