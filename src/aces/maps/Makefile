@@ -45,11 +45,11 @@ bsp: all
 # The terrain fills the box inside its walls, which stop short of +/- 8192 by more than quemap pads the
 # root volume with, so that it still halves evenly into blocks. Each cell is two brushes of eight sides,
 # five faces and three axial bevels, so 88 cells across use 94% of MAX_BSP_BRUSH_SIDES (0x20000), and
-# the buildings' hulls bring it to 99%. The fog hides everything 4096 m away, where r_entityDistance
-# stops drawing the trees, and the nearest wall is 4.6 km from the spawn points. Toward the walls the
-# land fades into the fog over its last 900 m, fog_edge, so that it meets the hazed sky rather than end.
-# The fog gathers along the line of sight, so the edge is hidden from anywhere; and the band stops
-# short of the aerodromes, the nearer of whose ends is 900 m from a wall, so that they stay clear.
+# the buildings' hulls bring it to 99%. There is no fog: the trees and buildings dissolve where
+# r_entityDistance stops drawing them, and the nearest wall is 4.6 km from the spawn points. Toward the
+# walls the land fades into the sky behind it over its last 900 m, fog_edge, rather than end. The fade
+# gathers along the line of sight, so the edge melts away from anywhere; and the band stops short of
+# the aerodromes, the nearer of whose ends is 900 m from a wall, so that they stay clear.
 #
 # The ground is one texture over the whole terrain, painted from the heightmap and the scenery map:
 # fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
@@ -79,8 +79,7 @@ CAPPY_CELL = 184
 CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
 	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS)
 CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Cappy" \
-	--key games aces --key sky miramar --key ambient 0.05 --key fog_color "0.72 0.76 0.82" \
-	--key fog_near 2500 --key fog_far 4096 --key fog_haze 8 --key fog_edge 900 --key voxels 0
+	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key voxels 0
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
 CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) --scenery cappy-scenery.png \
 	--max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 --keep-out 6637.1 1290.5 600 --seed 6)
