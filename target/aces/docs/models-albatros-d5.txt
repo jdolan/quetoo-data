@@ -218,7 +218,7 @@ edges of the wings' hexagons and, on the rev counter's dial, garbles "UM MIN" in
 remacri-4x keeps the lozenges clean and invents no glyph, so remacri-4x was chosen for all, as it was for the
 Pfalz. (ultrasharp-4x was not run on the other textures.)
 
-The author's normal maps, Albatros_DVa_fuselage_normal.png, ..._left_wings_normal.png, ..._right_wings_normal.png
+(Replaced since, as the last section says.) The author's normal maps, Albatros_DVa_fuselage_normal.png, ..._left_wings_normal.png, ..._right_wings_normal.png
 and objects/Parts_normal.png (1024 px, RGB with an alpha that is X-Plane's specular), are written as
 fuselage_norm.png, wings_left_norm.png, wings_right_norm.png and parts_norm.png: the material resolves
 <name>_norm by its suffix, as the Fokker D.VII's do, with no line in its .mat. They are OpenGL maps (X-Plane's
@@ -256,9 +256,18 @@ wings_left, wings_right and parts normal maps with their diffuse maps, by Lanczo
 renormalized for a normal map. It never upscales, so every other texture is at the size described
 above.
 
-Normal maps. fuselage_norm.png, parts_norm.png, wings_left_norm.png, wings_right_norm.png are the
-author's and are kept as they are, apart from their size. (The script is told so by the aircraft's
-name; run it with --authored on an aircraft whose maps are authored.)
+Normal maps. The author's maps, described above, are replaced. In the engine the D.Va looked flat:
+the fuselage's mean tilt was 1.4 degrees, the wings' a fine weave that aliases, and on both wings
+the green channel was OpenGL's, inverted against Quetoo's (green down the image; checked by whether
+the map's slopes integrate, which they do for the generated maps and the fuselage's and not for the
+wings'). Their materials were wired correctly: the names match, the cockpit alias resolves
+parts_norm. The script now makes all four from the diffuse maps and the model, at 6 times the first
+generation's strength with ribs at their full share. The wings carry rib tapes, 0.34 m apart (0.035
+m upper, 0.277 m lower from the centre line), fitted to the tapes painted on the liveries, so that
+the drawn ribs sit in them, with stitching, and the lozenges' fabric detail; the fuselage, dark
+paint, takes its mottle relative to local brightness so that the white markings do not crinkle;
+parts takes its wood's grain. No panel lines or plywood seams are drawn: the textures show none and
+no reference gives them.
 
 Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
 is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
