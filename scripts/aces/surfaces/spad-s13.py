@@ -30,14 +30,14 @@ SKINS = {
         ],
         # The paint's ribs are a row of faint lines 0.156 m apart, the clearest under the upper wing.
         ribs=[dict(TAPE, name='wings', objects=r'wing$', span='z', stations='comb', spacing=0.156,
-                   sag=0.001, strength=7.0, min_island=100000)],
+                   sag=0.001, strength=4.9, min_island=100000)],
     ),
     'stab': dict(
         source='objects/STAB.png', material='aircraft/spad-s13/stab', diffuse=UP + 'STAB_ultrasharp-4x.png',
         parts=[('tailplane and elevator', None, 'ribbed')],
         # Faint lines 0.258 m apart, found under the tailplane, where they are clearest.
         ribs=[dict(TAPE, name='tailplane', objects=r'^tailplane', span='z', stations='comb', spacing=0.258,
-                   min_island=100000)],
+                   strength=5.6, min_island=100000)],
     ),
     'fuso': dict(
         source='objects/FUSO.png', material='aircraft/spad-s13/fuso', diffuse=UP + 'FUSO_ultrasharp-4x.png',
@@ -50,7 +50,7 @@ SKINS = {
             ('fuselage', None, 'fabric'),
         ],
         ribs=[dict(TAPE, name='fin and rudder', objects=r'^fin and rudder$', span='y', spacing=0.2,
-                   offset=0.0, strength=6.0)],
+                   offset=0.0, strength=4.2)],
     ),
     'dentro': dict(
         source='objects/DENTRO.png', material='aircraft/spad-s13/dentro',
