@@ -443,6 +443,26 @@
 	sound(string) : "The looping sound to play, or 'none' to disable" : "world/fire"
 ]
 
+@PointClass color(100 200 50) size(-16 -16 -16, 16 16 16) = misc_grass : "Client-side clumps of grass standing on the ground around the camera, to judge height by in the last metres of a landing. Built as the camera moves, in 64 metre tiles anchored at the world's origin, each placed by a sequence seeded from its coordinates. Nothing is built while the camera is higher above the ground than the radius. Grass receives shadows and casts none, does not collide, and keeps clear of misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. Put it at the center of the extent its mask covers."
+[
+	model(string) : "One to four static model names, separated by spaces, e.g. models/mapobjects/grass/grass1/grass1.obj. Each clump takes one of them"
+	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a clump stands at each point (default anywhere)"
+	channel(choices) : "The mask's channel" : "g" =
+	[
+		"r" : "Red"
+		"g" : "Green"
+		"b" : "Blue"
+	]
+	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the mask covers. Required with a mask; no grass grows beyond it"
+	seed(integer) : "The seed of the tiles" : 0
+	density(float) : "The share of the tries that make a clump where the mask is full, from 0 to 1, before cg_grassDensity" : "1"
+	spacing(float) : "The distance, in metres, between the tries; also the spacing of the clumps at full density" : "2"
+	height(string) : "The least and greatest heights the clumps stand, in metres" : "0.25 0.6"
+	radius(float) : "The distance, in metres, the grass is drawn to" : "150"
+	max_slope(float) : "The steepest ground, in degrees, a clump stands on" : "45"
+	scale(float) : "The world units in a metre (default the game module's: 1 in aces, whose units are metres)"
+]
+
 @PointClass color(80 180 80) size(-16 -16 -16, 16 16 16) = misc_model : "Client-side emission of static models (non-interactive map objects). These are useful for placing trees, torches, and other non-brush scenery."
 [
 	angles(string) : "The angles of orientation for the model"
