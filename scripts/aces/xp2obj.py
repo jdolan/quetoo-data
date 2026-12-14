@@ -119,6 +119,11 @@ Usage: python3 scripts/aces/xp2obj.py SRC OUT NAME [options]
                        is a part of its own, named aileron-left-wing2 and so on, and not an error
   --propeller-hub-radius M   the propeller's welded solids that reach less than M from its hub are
                        its boss, in propeller-hub.obj, and not its blades (--offset places the propeller too)
+  --all-drivers        take the control surfaces to turn by either set of datarefs, the yoke's and the surface's
+                       (the Nieuport 17's elevator and rudder are the SPAD's, its ailerons the Pfalz's)
+  --lift-triangles FILE=N   the fewest triangles that a surface of this --lift object has, in place of
+                       --surface-triangles (the Nieuport 17's ailerons have 39 and 42, and its rudder's
+                       horns, which must not be surfaces, 48)
   --alias MATERIAL=OTHER   MATERIAL has no texture of its own, but OTHER's: its .mat is a copy of
                        OTHER's, so that its faces can be told apart by name (an internal face) while
                        the texture is loaded once
@@ -153,6 +158,7 @@ SURFACE_DRIVERS = [
 ]
 SURFACE_TRIANGLES = 200
 HINGE_TOLERANCE = 1e-3
+LIFT_TRIANGLES = {}                                                     # an object's file name: the fewest triangles of its surfaces
 MULTI_SURFACE = False
 PACK_MARGIN = 0.1
 TARGET = {'elevator': (0, 0, 1), 'rudder': (0, -1, 0), 'aileron-right': (0, 0, 1), 'aileron-left': (0, 0, -1)}
@@ -635,7 +641,7 @@ def lift(obj, pairs, stats, tag=''):
 
     # the surfaces: a rotation of a driver's dataref that turns many triangles, and, of the ailerons',
     # about the span, since the cables and struts of the same dataref turn about the chord or the height
-    candidates = sorted((a for a in arts.values() if a.driver and not a.follower and len(a.tris) >= SURFACE_TRIANGLES and
+    candidates = sorted((a for a in arts.values() if a.driver and not a.follower and len(a.tris) >= LIFT_TRIANGLES.get(os.path.basename(obj.path), SURFACE_TRIANGLES) and
                          (a.driver != 'aileron' or abs(a.axis[1]) > 0.9) and
                          (not FLATTEN or abs(a.axis[HINGE_AXIS[a.driver]]) > 0.9)), key=lambda a: -extent(a))
 
@@ -870,6 +876,8 @@ def main():
     ap.add_argument('--instance', action='append', default=[])
     ap.add_argument('--multi-surface', action='store_true')
     ap.add_argument('--propeller-hub-radius', type=float)
+    ap.add_argument('--all-drivers', action='store_true')
+    ap.add_argument('--lift-triangles', action='append', default=[])
     args = ap.parse_args()
     global SURFACE_TRIANGLES, HINGE_TOLERANCE, FLATTEN_HINGE_TOLERANCE, FLATTEN, DROP_COCKPIT, UNIT_SLOPES, MULTI_SURFACE
     MULTI_SURFACE = args.multi_surface
@@ -882,6 +890,11 @@ def main():
         PLACE[os.path.basename(name)] = tuple(float(x) for x in at.split(','))
     if args.surface_datarefs:
         DRIVERS[:] = SURFACE_DRIVERS
+    if args.all_drivers:
+        DRIVERS[:] = DRIVERS + SURFACE_DRIVERS
+    for spec_ in args.lift_triangles:
+        name, _, n = spec_.partition('=')
+        LIFT_TRIANGLES[os.path.basename(name)] = int(n)
     if args.surface_triangles:
         SURFACE_TRIANGLES = args.surface_triangles
     if args.hinge_tolerance:

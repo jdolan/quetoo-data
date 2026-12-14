@@ -1,0 +1,243 @@
+Nieuport 17, the X-Plane 12 aircraft "Nieuport XVII" (Nieuport XVII_12_0_4.zip), the 2025 XP12 update by Dan
+Hopgood of Paolo Matricardi's 2009 X-Plane 9 model. The package names them: Readme.txt, in Italian and
+English, says "ACF file: (c) 2010 Paolo Matricardi; textures: (c) 2010 Paolo Matricardi; 3d panel: (c) 2010
+Paolo Matricardi; 3d objs & animations (c) 2010 Paolo Matricardi; basic pilot animations by Bertrand Augras;
+Vickers mg (c) 2007 Vivian Meazza, reproduced with the permission of the author; sounds (c) 2010 Chris
+Wraight"; Nieuport17.acf says "Paolo Matricardi. XP12 Additions Dan Hopgood"; and docs/Nieuport XVII XP12
+Manual v1_0.docx (V 1.0, July 2025, "by Paolo Matricarti / Dan Hopgood") credits the original aircraft to
+Paolo Matricardi and the new flight model, airfoil, additional 3d modelling, FMOD sound and revised textures
+to danhopgood1, the wheel chocks to bimadwiananto (Sketchfab, freeware), and the fuel pump plugin to
+"RandomUser". The model is the default livery's Nieuport Ni.17 MM N.2614 that Captain Francesco Baracca flew
+with the 91a Squadriglia, Corpo Aereo Italiano, in 1917, with the prancing horse; the package's other
+liveries (Charles Nungesser, RFC Green, RFC Miller) are not shipped. Where it was downloaded from is not
+recorded in the package. The archive is in X-Plane's layout: the meshes are OBJ8 text files in metres, x to
+the right, y up and z aft, at true scale.
+
+LICENCE: the package states one, and it is not open. Readme.txt ends: "This aircraft is covered by the
+X-PLANE GENERAL LICENSE as stated in section 2.2: The package may be redistributed for non-commercial
+purposes only; derivatives MAY NOT be redistributed." The manual adds: "Please respect the work of the
+authors and don't use these anywhere without prior consent." docs/Gmail - Re_ X-Plane model updates.pdf is
+Paolo Matricardi's reply of 30 June 2025 to Dan Hopgood, "If you like you can go on with your work on my old
+xplane models"; it permits Hopgood's updates to be posted on X-Plane.org and says nothing of anyone else.
+So REDISTRIBUTION OF THIS CONVERSION IS NOT CLEARED: a derivative is expressly not to be redistributed, and
+neither author has been asked. Treat these files as not cleared to ship until Paolo Matricardi and Dan
+Hopgood have been asked (and Vivian Meazza, for the Vickers gun). The same licence governs the SPAD S.XIII.
+
+The model: a first production Nieuport 17 with a single synchronised Vickers (the manual says so), a Le Rhone
+9J rotary of 110 hp, and no overwing Lewis, so none is modelled here. The 12 objects the .acf draws that are
+written here, and the clock (the .acf's _obja entries, all placed at the origin but the author's pilot, 0 0 -0.2 ft):
+
+  objects/fuso.obj        4,529 triangles  the fuselage, cowl, struts, tail and the rudder
+  objects/carrello.obj    7,670            the undercarriage and its wheels
+  objects/ali.obj         2,628            the wings, the tailplane and elevator, the ailerons (42 and 39)
+  objects/wires.obj       5,719            the bracing wires and the control cables
+  objects/dentro.obj      6,107            the inside of the cockpit
+  objects/MG.obj         13,030            the Vickers gun (one), which uses DENTRO.png
+  Nieuport17_cockpit.obj 24,789            the panel, instruments, levers, stick and seat
+  objects/mirror.obj      1,024            the rear-view mirror above the cowl
+  objects/instruments/clock.obj  860       the clock on the panel (the .acf's instruments/clock.obj)
+  objects/glass.obj         612            the windscreen
+  objects/LeRhone.obj    59,114            the rotary engine, which turns with its propeller
+  objects/elica.obj       1,200            the propeller's blades
+
+Left out: objects/pilotaww1.obj (X-Plane's own pilot, with Bertrand Augras's animations, which the shared
+figure replaces, below); objects/chocks.obj and its textures (the wheel chocks, bimadwiananto's, as for the
+Triplane); objects/glass_out.obj (65 triangles, a flat plate before the pilot that the .acf flags for the
+outside view; the windscreen of glass.obj is drawn in both); objects/particles/particles.obj (the smoke
+of the engine, a particle emitter with no triangles); the sounds (fmod/, plugins/xlua); the flight model
+(Nieuport17.acf, whose figures are quoted below), airfoils and weapon file; the icons, the prop disc image
+and the working docs; the propeller blur; the liveries. Each mesh is written as modelled: the animations
+that turn a wheel, a needle, a lever, a bellcrank or the stick are not applied, so every part is in the
+pose its author modelled it in. The triangles of an ATTR_no_cull run that belong to a closed solid
+(4,776) are written once, and the others, sheets and wires, once facing each way, because Quetoo culls back
+faces. 509 triangles of no area are left out. A triangle's winding is taken from its vertex normals, which
+agree with it everywhere but in the author's winding, which is clockwise to them; the OBJs are
+counter-clockwise in their own, mirrored, coordinates. The triangles that Nieuport17_cockpit.obj draws under
+ATTR_cockpit take the panel's texture, cockpit/-PANELS-/panel.png, as X-Plane draws them. The cockpit
+object also holds the quads that X-Plane uses as mouse hotspots (the propeller, the wheel chocks); their
+texels are clear in cockpit_inn.png, so the alpha test cuts them away, and they are internal faces besides.
+Nothing is decimated.
+
+nieuport-17.obj, 80,659 triangles, is those meshes less the control surfaces, the propeller and the engine.
+In its coordinates (x toward the nose, y toward the left wing, z up, in metres; the origin the centre of the
+whole aircraft's bounds, propeller included) the aircraft measures 6.10 m long, 8.16 m in span (the
+published 8.16 m) and 2.66 m high, level, with a blade upright. The wheels' lowest points are at 2.236 0
+-1.330 (the tyres are 0.65 m across), the tail skid's at -2.239 0 -0.154, and the Vickers's muzzle at 2.762
+0 0.668, behind the propeller's disc. The airframe measures 5.25 m from the skid to the cowl.
+
+propeller.obj, 492 triangles (the blades of elica.obj, the 246 each facing both ways), and
+propeller-hub.obj, 116,236, is what turns with them: the Le Rhone 9J's nine cylinders and crankcase
+(objects/LeRhone.obj, 58,956 triangles of the author's, each side of a sheet written) and the spinner
+(708). A rotary's cylinders turn with its propeller, and in the author's model they do (the engine and the
+propeller both rotate by prop_rotation_angle_deg, the same way), so they are in the hub file, as the
+Triplane's Clerget is. The hub is at 2.951 0 0.119 in nieuport-17.obj's coordinates, and the propeller spins
+about x. It turns clockwise as the pilot sees it (the .acf's _prop_dir is 1, and elica.obj's rotation is
+the SPAD's and the Pfalz's), the spin of 1 in the aircraft table. objects/elica.obj hides itself when
+X-Plane draws a propeller disc (ANIM_hide); that is not read.
+
+The windscreen, objects/glass.obj, 611 triangles, is glass of a texture of its own, glass.png, which is one
+grey (82 82 82) at a constant alpha of 46 of 255: screen_glass.png is that texture cropped to the texels the
+pane covers, which are all of it, and then, since every texel is the same, shrunk to 8 by 8 px (the
+conversion writes it 2048 by 1984; this note's last step is the shrink). Its material blends at the
+texture's own alpha (surface "blend_100", with a glint), once, facing as authored, because Quetoo draws a
+blended face from both sides.
+
+pilot.obj, 3,137 triangles, is the shared ww1_pilot_old figure, as FlightGear's SPAD-VII draws it, seated so
+that its head is where the author's pilot's is: the figure's topmost 0.15 m and objects/pilotaww1.obj's,
+which the aircraft's .acf places at 0 0 -0.2 ft (0 0 -0.061 m), are brought to the same centroid. The
+figure's origin, its seat, is taken as 1.360 0 -0.115 in spad-s7/pilot.obj's frame, as the other X-Plane
+aircraft's are. The seat lands at 1.434 -0.015 -0.069 in nieuport-17.obj's. Its material is the shared
+aircraft/pilot/ww1_pilot_old. The eye, in model.cfg, is the seat's with the offset that spad-s7's has from
+its own, on the centre line: 1.024 0 0.796 (the same -0.41 and +0.865 from the seat as the Pfalz's,
+Albatros's and Triplane's). The cockpit's materials, cockpit (13,243 faces: the instruments, levers,
+valve, pump, stick, pedals and seat), panel (653, the ATTR_cockpit faces) and clock (976), are internal faces
+in model.cfg, drawn only for the pilot. dentro (the cockpit's walls, which the gun shares), mirror and the
+windscreen are drawn from outside as well. The instruments are the author's meshes in the pose he modelled them; the needles that
+X-Plane draws by animation stay where they are.
+
+Converted with scripts/aces/xp2obj.py (Python 3.12, with numpy and pillow), extended for this aircraft by
+two options that change nothing for the others (--all-drivers and --lift-triangles, below), run with Q the
+quetoo-data checkout, X the archive extracted (the `Nieuport XVII_12_0_4` directory) and U the upscaled
+textures:
+
+    python3 -I $Q/scripts/aces/xp2obj.py "$X" $Q/target/aces/models/aircraft/nieuport-17 nieuport-17 \
+        --object objects/fuso.obj=fuso --object objects/carrello.obj=fuso \
+        --object objects/ali.obj=ali --object objects/wires.obj=ali \
+        --object objects/dentro.obj=dentro --object objects/MG.obj=dentro \
+        --object Nieuport17_cockpit.obj=cockpit --object objects/mirror.obj=mirror \
+        --object objects/instruments/clock.obj=clock \
+        --object objects/LeRhone.obj=rhone --hub-from objects/LeRhone.obj \
+        --propeller objects/elica.obj --panel "$X/cockpit/-PANELS-/panel.png" \
+        --lift objects/ali.obj --lift objects/fuso.obj --all-drivers \
+        --lift-triangles objects/ali.obj=30 --travel elevator=22.5 --travel aileron=20 \
+        --glass-object objects/glass.obj=screen \
+        --pilot objects/pilotaww1.obj --pilot-at 0,0,-0.06096 \
+        --figure $Q/target/aces/models/aircraft/spad-s7/pilot.obj --figure-origin 1.360,0,-0.115 \
+        --texture ali=$U/ALI_ultrasharp-4x.png --texture rhone=$U/motore_remacri-4x.png \
+        --texture mirror=$U/mirror_ultrasharp-4x.png
+
+model.cfg (the eye and the internal faces) is written by hand; screen_glass.png is then shrunk to 8 by 8 px.
+
+The package mixes the SPAD's drivers and the Pfalz's: its elevator turns by sim/flightmodel/controls/
+hstab1_elv1def and its rudder by the yoke's heading (FC_hdng), as the SPAD's do, but its ailerons by
+sim/flightmodel2/wing/aileron1_deg[0], as the Pfalz's. --all-drivers lets the script take either. Its
+ailerons are 42 and 39 triangles, thin sheets at the upper wing's trailing edge, which the script's
+200-triangle floor for a surface would pass over: --lift-triangles objects/ali.obj=30 sets the floor for that
+object only (the rudder's two control horns, 48 triangles each, in fuso.obj, must stay below it).
+
+The control surfaces are lifted out of nieuport-17.obj by the same script, into OBJs of their own, from the
+meshes' rotate animations: the elevator (812 triangles, hinged along y at x -2.03, z 0.48), the rudder (568
+faces, 272 triangles of the author's, hinged on the vertical at x -2.14) and its two control horns,
+rudder-link-left and rudder-link-right (48 each), which turn on the rudder, and the left aileron (78 faces)
+and the right (84), hinged about the span at x 1.37, z 1.02 on the upper wing only (the Nieuport 17 had
+ailerons on its upper wing alone). Each turns about the hinge that X-Plane gives and an axis, and the sign
+of its turn is taken from the geometry, so that the elevator's trailing edge goes up, the right aileron's
+up and the left's down, and the rudder's to the right, for a stick aft, a stick right and a right rudder;
+the script proves the first three, and renders of aircraftfu.py at full deflection both ways confirmed
+all of them. The travels: the rudder's is 25 degrees at the yoke's full heading, which is the animation's
+own (-25 per unit of FC_hdng; the .acf's _rudd1_lf is 30); the ailerons' 20 degrees are the .acf's
+(_ailn1_up and _dn) and the animation's; the elevator's animation turns degree for degree from -30 to 30,
+and the .acf's travel is 30 up and 15 down, which a symmetric table takes at their mean, 22.5. Each part's
+faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less
+them: the script proves it, face for face (82,297 faces), from the OBJs it has written and read back. What
+stays as modelled: the elevator's two small horns and the aileron's bellcranks and cables (wires.obj, which
+turn on the same datarefs about hinges of their own), the stick and the pedals.
+
+Textures. FUSO.png (4096 px), cockpit_inn.png (4096) and panel.png (4096) are already at the most that an
+aircraft texture takes in video memory, 2048 px, once acmaterials.py has taken them down, and DENTRO.png
+and elica.png (2048) are at it: an upscale to 8192 or 16384 px that is then taken back down by Lanczos
+adds nothing, so none was run on them. ALI.png (1024 px), motore.png and mirror.png (512 px) are the
+archive's, upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on ncnn) with its remacri-4x and
+ultrasharp-4x models, 4x, with test-time augmentation (-x), after padding each by wrapping and cropping it
+after, so that its edges match as the GPU samples them (the Siemens-Schuckert's script, with its cap of
+2048 px), to 2048 px. The two were compared: on ALI.png, a palette of flat colour with painted rib lines,
+ultrasharp-4x keeps the rib lines and the edge between the national colours crisper and adds no tint, so
+it was chosen; on motore.png, a copper band, ultrasharp-4x draws a banding step across it where
+remacri-4x is smooth, so remacri-4x was chosen; on mirror.png (wood, a dark plate and a grey face)
+ultrasharp-4x keeps the grey neutral where remacri-4x tints it blue, so ultrasharp-4x was chosen. No
+lettering was at stake in any of them (the fuselage's N 2614, which is in FUSO.png, was not upscaled).
+
+The textures' alpha: cockpit.png and panel.png are written with it and alpha tested (surface "alpha_test"),
+their faces covering clear texels (68,989 and 63,562); the others are written without it, since their
+faces cover next to no clear texel (fuso.png's 9,914 of 7.8 million, ali.png's 20,630 of 2.4 million).
+
+Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command and
+before the shrink above, as its last step of the conversion (the conversion rewrites the .mat files and, for
+the textures it makes, the textures):
+
+    python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/nieuport-17
+
+Sizes. No texture is larger than 2048 px: the script took cockpit, fuso and panel from 4096 to 2048 px, by
+Lanczos, premultiplied where there is alpha. It never upscales, so every other texture is at the size
+described above.
+
+Normal maps. The package ships its own, in X-Plane's layout (red and green the normal's x and y, an alpha
+that is the specular), for ali, fuso, dentro, cockpit, propeller, rhone, mirror and glass (ALI_NML.png,
+FUSO_NML.png, DENTRO_NML.png, cockpit_inn_NML.png, elica_NML.png, motore_NML.png, mirror_NML.png and
+glass_NML.png). They were measured (the normal rebuilt from red and green, over the texels that faces use)
+and not kept: ali's, fuso's, mirror's and dentro's are all but flat, a mean tilt of 0.8, 0.8, 1.1 and 1.4
+degrees (a median of 0.3 for the first three), which the renderer shows as a smooth surface, as the Albatros
+D.Va's were; cockpit's, propeller's and rhone's are saturated beyond a unit normal in most of the texels
+they cover (a mean tilt of 20, 45 and 6 degrees, a median of 1.2, 81 and 2), which is not a normal map of
+that surface. Their green channel is not inverted: the slopes of ali's, fuso's and mirror's integrate as
+they are (the curl of their gradient field is a quarter to a half of what it is with green flipped), so
+they are in Quetoo's convention, and so would be kept if they were strong enough. The script makes the maps
+for ali, cockpit, dentro, fuso, panel and propeller from the diffuse maps, at 6 times the first generation's
+strength; the wings and tailplane are a further 2.4 times that (the fuselage 5 times), as the SPAD's are.
+Rib relief is possible here, unlike the Triplane and the D.IV: 10 per cent of the texels of ali that faces
+use are shared by faces more than half a metre apart (the bracing wires, which all take one steel texel;
+the wings' texels are the wings' own), where the Triplane's are 80 to 100 per cent, so the recipe draws
+ribs, 0.30 m apart (the SPAD's spacing; the real aircraft's is not known here, and the painted rib lines of
+ALI.png do not fix it) on the upper wing (x 0.95 to 2.55, 0.85 to 1.16 up), the lower wing (0.70 to 2.00,
+offset 0.40 m) and the tailplane (spacing 0.22). rhone and mirror have no map: no recipe names them. The
+mean tilt of ali_norm is 14.7 degrees (p95 37), the SPAD's 19.3; fuso_norm's 5.4, the SPAD's 7.0.
+
+Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 13 here, the diffuse
+and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their colour channels
+are the normal; decoded, they are within about 2 degrees of the lossless map at the 95th percentile). A PNG
+stays where its alpha is used or its material is alpha tested or blended: cockpit, panel, screen_glass. The
+file names in this note that end in .png are .jpg now for every other texture; a material names a texture
+without its extension, and the engine finds either (Material_Resolve probes png, jpg, tga). A normal map is
+made from the lossless diffuse map the converter wrote, before acmaterials.py makes that a JPEG; run on a
+directory whose diffuse maps are JPEG already, it keeps its normal maps (--regenerate remakes them from the
+JPEG).
+
+Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix, is rough
+(roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and where it was 0
+the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has some). Glass (surface
+"blend_100") and every other key are as xp2obj.py wrote them. acmaterials.json, beside the .mat files,
+records what the script wrote, so that running it again does not multiply the hardness again.
+
+The aircraft table, src/game/aces/bg_flight.c. Published: its mass of 560 kg (gross; 375 kg empty), wing
+area of 14.75 m^2, maximum speed of 170 km/h (47.2 m/s) and engine of 82 kW (110 hp), from Wikipedia's
+Nieuport 17 C.1 page (which also gives a span of 8.16 m and a length of 5.80 m, which the model matches
+to within its propeller), and the manual's own 110 hp Le Rhone. Its climb, 2000 m in 5 min 30 s and 3000 m
+in 9 min (Wikipedia, as "time to altitude"; 6.1 and 5.6 m/s on average), is taken as 6.0 m/s at sea level at
+28 m/s, a little under the average of the first 2000 m, since the best rate is at the ground and the drag
+solver allows it. Estimated: the stalling speed (20 m/s), the rates of roll, pitch and yaw (130, 100 and 50
+degrees per second, those of the Nieuport 11), the g limit (5.5), the fuel (70 L), the engine's safe speed
+(1350 rpm, as every rotary here) and its temperatures, the speed at which it runs at full throttle in
+level flight (1200 rpm, the manual's and the 9J's rating) and the never-exceed speed (68 m/s). Measured
+from the model: the wheels, the tail skid, the propeller's hub, the Vickers's muzzle, the bounds and the
+eight hit boxes. The hit boxes are the pilot (the figure's bounds), the engine (the rotary's cylinders and
+the cowl: propeller-hub.obj's bounds about the hub), the tailplane with its elevator, the rudder, one box
+for each aileron (0.54 m of chord, 1.54 m of span), the fuselage (skid to the cowl) and both wings with their
+struts. Tuned: the never-exceed speed only, from 65 to 68 m/s: check_Aces_EngineOverspeeds requires that
+the engine exceed its safe speed at vne, and at 65 m/s, 1.38 times the maximum speed, this aircraft's rotary
+turns 1,336 rpm, under its 1,350. The engine is PM_ENGINE_ROTARY with a propeller spin of 1 (clockwise
+as the pilot sees it), so that Pm_PropellerTorque and Pm_EngineGyro apply to it. By those functions' own
+terms (power over speed per kilogram, and power times speed per kilogram, in a Camel's units) its torque is
+1.14 and its gyro 1.17 Camels, a little MORE than the Camel's, not less: at 560 kg with 82 kW at 1,200 rpm it
+has more power for its weight and turns more slowly than the Camel's 88 kW at 1,250 rpm in 659 kg. The
+table has no field for the rotary's mass or its engine's moment of inertia, where the Le Rhone is lighter
+than the Clerget, so no figure was bent to make it mild.
+
+Engine sound: the closest rotary's in cg_module.c's engineSounds is the Nieuport 11's (a Le Rhone 9C,
+which plays the Fokker Dr.I's engine sample at 1 over its rpm): "aircraft/fokker-dr1/engine",
+its pitch at 1/1200 per rpm.
+
+Verified with the renders of src/tools/aircraftfu.py in its hidden window (scratchpad n17/): three
+quarters, side, top and front; the cockpit; the elevator, rudder and ailerons each at full deflection both
+ways; and the hit boxes. Not verified: a pass in the game itself (it was not launched), the engine sound
+and the normal maps as the renderer draws them (aircraftfu does not draw them), the liveries' absence,
+and the ribs' alignment with the painted lines.

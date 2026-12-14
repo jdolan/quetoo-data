@@ -311,6 +311,19 @@ RECIPES = {
     },
     # These two had no normal maps: a recipe here makes one for each texture it names. The cockpit's
     # dials and lettering are kept flat. Rib stations are estimated from the meshes' extents.
+    # The Nieuport 17's wings are a mapped texture, not a palette: 10 per cent of the cells of ali that
+    # faces use are shared by faces more than half a metre apart (the bracing wires, which share a
+    # steel texel), so ribs can be drawn in metres. Rib spacing is the SPAD's, estimated.
+    'nieuport-17': {
+        'fuso': atlas(strength=2.0, factor=5.0),
+        'ali': atlas(strength=2.0, factor=2.4, ribs=[
+            wing_xy('upper wing', (0.95, 2.55), (0.85, 1.16), 0.30, 0.0),
+            wing_xy('lower wing', (0.70, 2.00), (-0.36, -0.05), 0.30, 0.40),
+            wing_xy('tailplane', (-2.65, -1.60), (0.10, 0.56), 0.22, 0.0)]),
+        'dentro': mapped(6.0, WOOD), 'cockpit': mapped(4.0, WOOD),
+        'panel': mapped(8.0, WOOD, flat=[(0.0, 0.55, 0.8, 1.0)]),
+        'propeller': mapped(8.0, WOOD),
+    },
     'spad-s13': {
         'fuso': atlas(strength=2.0, factor=5.0), 'stab': atlas(strength=2.0, factor=2.4, ribs=[
             wing('tailplane', (0.30, 0.55), 0.22, 0.0, x=(-2.85, -1.6))]),
