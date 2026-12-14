@@ -11,7 +11,7 @@ It does three things, and running it again changes nothing more:
 1. Textures. Every PNG's longest side is capped at 2048 by Lanczos, never upscaled. A normal map is
    resampled in float and renormalized; a texture with alpha is resampled premultiplied, so that
    the colour of an alpha-tested edge does not bleed.
-2. Normal maps. An authored map (the Fokker D.VII's and the Albatros D.Va's, or any aircraft named
+2. Normal maps. An authored map (the Fokker D.VII's, or any aircraft named
    with --authored) is kept as it is, apart from its size. Every other `_norm.png` is remade from
    its diffuse map `<name>.png` and the model's geometry, with normalgen.py's method, --strength
    times stronger than the first generation (default 6, the middle of the 4 to 10 that suit the
@@ -46,7 +46,7 @@ from scipy import ndimage
 
 MAX_SIZE = 2048
 STRENGTH = 6.0
-AUTHORED = {'fokker-d7', 'albatros-d5'}
+AUTHORED = {'fokker-d7'}
 SIDECAR = 'acmaterials.json'
 
 # One unit of detail strength gives a slope of this per unit of luminance per texel; the first
@@ -66,9 +66,10 @@ WOOD_B = [(3, 0.0006, 0.4), (8, 0.0012, 1.0)]
 LIVERY = FABRIC + [(16, 0.0015, 0.6)]
 
 
-def atlas(ribs=(), strength=10.0, bands=FABRIC, factor=1.0):
+def atlas(ribs=(), strength=10.0, bands=FABRIC, factor=1.0, relative=0.0):
     """A livery, whose faces use only part of it: relief kept to the texels they use."""
-    return dict(mask=True, bands=bands, strength=strength, ribs=list(ribs), factor=factor)
+    return dict(mask=True, bands=bands, strength=strength, ribs=list(ribs), factor=factor,
+                relative=relative)
 
 
 def tiling(strength=8.0, bands=WOOD, flat=(), factor=1.0):
@@ -76,9 +77,10 @@ def tiling(strength=8.0, bands=WOOD, flat=(), factor=1.0):
     return dict(mask=False, bands=bands, strength=strength, ribs=[], flat=list(flat), factor=factor)
 
 
-def mapped(strength, bands, flat=(), factor=1.0):
+def mapped(strength, bands, flat=(), factor=1.0, relative=0.0):
     """A texture whose faces use only part of it, with no ribs."""
-    return dict(mask=True, bands=bands, strength=strength, ribs=[], flat=list(flat), factor=factor)
+    return dict(mask=True, bands=bands, strength=strength, ribs=[], flat=list(flat), factor=factor,
+                relative=relative)
 
 
 def wing(name, y, spacing, offset=0.0, x=(-9, 9), normal=0.7, **kw):
@@ -132,6 +134,21 @@ RECIPES = {
             wing('tailplane', (0.15, 0.26), 0.25, 0.0, x=(-3.85, -0.3), where=_beside_fuselage),
             rudder('rudder', {'x': (-3.9, -3.27), 'y': (-0.05, 1.3), 'z': (-0.2, 0.2)}, 0.22)]),
         'interior': tiling(10.0, WOOD_B), 'panel': tiling(8.0, WOOD_B), 'seat': tiling(8.0, WOOD_B),
+    },
+    # The D.Va's authored maps, X-Plane's, are weak (fuselage 1.4 degrees mean tilt), a fine weave
+    # that aliases, and on both wings OpenGL's green (inverted against Quetoo's, so they are replaced).
+    # Its liveries paint the rib tapes: their spacing (0.34 m) and offsets (0.035 m upper, 0.277 m
+    # lower, from the centre line) were fitted to the painted tapes' positions on the model, so the
+    # geometric ribs sit in them. The fuselage is dark paint with nothing but mottle and markings.
+    'albatros-d5': {
+        'wings_left': atlas([
+            wing('upper wing', (0.9, 1.3), 0.34, 0.035, x=(0.7, 2.5)),
+            wing('lower wing', (-0.5, -0.05), 0.34, 0.277, x=(1.2, 2.3))], strength=6.0),
+        'wings_right': atlas([
+            wing('upper wing', (0.9, 1.3), 0.34, 0.035, x=(0.7, 2.5)),
+            wing('lower wing', (-0.5, -0.05), 0.34, 0.277, x=(1.2, 2.3))], strength=6.0),
+        'fuselage': atlas(strength=24.0, relative=0.05),
+        'parts': mapped(20.0, WOOD_B, relative=0.05),
     },
     'breguet14': {
         'texture': atlas([
@@ -427,6 +444,10 @@ def grad(hgt):
 
 def detail(rgb, recipe, strength):
     lum = rgb[..., 0] * 0.2126 + rgb[..., 1] * 0.7152 + rgb[..., 2] * 0.0722
+    if recipe.get('relative'):
+        # Mottle on dark paint is as much relief as on light, but a hundredth of the luminance: take
+        # the detail relative to the local brightness, so that white markings do not crinkle.
+        lum = lum / (ndimage.gaussian_filter(lum, 8, mode='wrap') + recipe['relative'])
     hgt = np.zeros_like(lum)
     for r, eps, weight in recipe['bands']:
         hgt += weight * (lum - guided(lum, r, eps))
