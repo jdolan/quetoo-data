@@ -1,0 +1,307 @@
+# Painting liveries for the aces aircraft
+
+This is a handoff for whoever paints historical liveries for the aces aircraft, starting with the
+Fokker Dr.I. Read it before you paint anything. It records what the textures look like, what the
+geometry forbids, how the maps that go with a livery are made, and what the game cannot do yet.
+
+The short version:
+
+1. Draw the label overlay of the skin you will paint (`acsurfaces.py labels`). It shows which part
+   of the model uses which texels.
+2. Paint at 2048 px over the **original** texture from the model's source, never over the Upscayl
+   upscale that ships.
+3. Parts that share texels show the same paint. On the Dr.I that blocks some features of the target
+   liveries (section 2). Separating them is an OBJ change, not a painting job.
+4. Keep the shipped normal map and remake the specular map from your paint (section 3).
+5. The game draws one texture set per aircraft. Selecting a livery needs C work in quetoo that does
+   not exist yet (section 4).
+
+Paths below are relative to the quetoo-data checkout, `$Q` (`~/Coding/quetoo-data`). The scripts
+need numpy, scipy and Pillow. quetoo's tools venv has them:
+`~/Coding/quetoo/src/tools/.venv/bin/python3`.
+
+Never launch quetoo or quetoo-dedicated to check your work: Jay plays on this machine, and a test
+launch's `+set` cvars persist into his config. Preview with `acview.py` (section 5) and let Jay
+look in the game.
+
+## 1. How an aircraft's textures are laid out
+
+### Files
+
+Each aircraft is a directory, `target/aces/models/aircraft/<aircraft>/`:
+
+- `<aircraft>.obj` is the airframe. `aileron-left.obj`, `elevator.obj` and the other control
+  surfaces are lifted out of it by `scripts/aces/acparts.py`. `propeller.obj` and
+  `propeller-hub.obj` hold the propeller. `pilot.obj` is the shared pilot figure.
+- `parts.cfg` and `model.cfg` say how the control surfaces turn and where the eye is.
+- Each OBJ face group names a material: `usemtl aircraft/<aircraft>/<name>`. That is
+  `<name>.mat` beside it, whose `diffusemap` is `<name>.jpg` (or `.png`).
+- `<name>_norm.jpg` and `<name>_spec.jpg` are its normal and specular maps. The engine finds them by
+  suffix, or by the `.mat`'s `normalmap` and `specularmap` keys.
+- `acsurfaces.json` records how the maps were made, for an aircraft with a recipe in
+  `scripts/aces/surfaces/`.
+
+The OBJs carry **no part names**, only materials. Part names come from the model's source.
+
+### Sources
+
+Each aircraft's model notes, `target/aces/docs/models-<aircraft>.txt`, name its source, give the
+exact conversion command, say how each texture was upscaled, and give its licence. Read them
+before you paint.
+
+- **Licences.** The FlightGear models are GPL (version 2 or later), and so are your paintings
+  over their textures. Some X-Plane models forbid redistributing derivatives. The SPAD XIII's is
+  one; see `target/aces/docs/models-spad-s13.license.txt`.
+- **The sources** are in `~/Coding/aces-sources`. It is not a repository; see its `README.txt`.
+  - FlightGear models are AC3D files whose objects are named. The Dr.I's are in
+    `fg-src/dr1/Models/` (`dr1.ac`, `propulsion.ac`, `MG-ver6.ac`, `Cockpit/*.ac`).
+  - X-Plane models (the SPAD XIII in `spad13/x/`, the Nieuport 17 in its zip) name no parts.
+- **The original textures** sit beside the models. For the Dr.I that is `fg-src/dr1/Models/dr1.rgb`
+  (1024 px SGI RGBA) and `dr1trans.rgb` (the cross, 256 px), plus `Cockpit/*.rgb` and
+  `cylinder.png`.
+  - Pillow cannot read every SGI file; use `ac2obj.read_sgi` from `scripts/aces/ac2obj.py`. It also
+    turns the rows the right way up.
+  - The Upscayl upscales are in `up/` (the Dr.I's, as `up/dr1_dr1.png` at 4096 px) or in
+    `<aircraft>/up/`.
+- **The object tree.** To see an AC3D model's objects with the paths the recipes use, run from the
+  model's directory. With `--list` it writes nothing; the output directory is a placeholder:
+
+  `python3 $Q/scripts/aces/ac2obj.py dr1.ac unused fokker-dr1 --list`
+
+### The label overlay
+
+`scripts/aces/acsurfaces.py` labels every texel of a skin with the part that uses it.
+
+    python3 $Q/scripts/aces/acsurfaces.py labels $Q/scripts/aces/surfaces/fokker-dr1.py OUT_DIR
+
+It writes `OUT_DIR/dr1_labels.jpg`:
+- left, the skin with each part outlined and named;
+- right, each texel's class (what it is made of) as a flat colour;
+- a legend below.
+
+It prints each part's texel count, then **every pair of parts that share texels** (`shared: ...`):
+those cannot be painted apart. It also checks that the source's UVs are the shipped OBJ's
+(intersection over union, IoU, 0.994 on the Dr.I) and fails if they are not.
+
+A recipe, `scripts/aces/surfaces/<aircraft>.py`, says where the source is.
+- **FlightGear model.** It names the source files and `--drop` rules exactly as the conversion
+  command in the model notes gives them (`FILES`, `DROPS`). It maps object paths to classes with
+  `rules`.
+- **Model that names no parts** (X-Plane). It splits a texture's faces by where they lie on the
+  model, with `parts`.
+- See `surfaces/fokker-dr1.py` and the docstring of `acsurfaces.py`.
+
+To draw the overlay for an aircraft that has no recipe yet, write one with a single catch-all class:
+the outlines, names and `shared:` lines are what a painter needs.
+
+## 2. Constraints: what the geometry forbids
+
+A texel that two parts use shows the same paint on both. Nothing in a texture can separate them;
+only moving one part's UVs can.
+
+### Fokker Dr.I, `dr1.jpg` (2048 px)
+
+Measured with `acsurfaces.py labels`. Texel ranges are x and y in the 2048 px skin, origin top left.
+56% of the skin is used; the rest is free.
+
+| What shares texels | Where | Texels | What it blocks |
+|---|---|---|---|
+| All wing undersides: upper, middle and lower wing (`twing_bottom`, `mwing_bottom`, `lwing_bottom`), and parts of the ailerons' | x 1756–1964, y 55–1412 | 99% of the smaller | Undersides that differ from wing to wing. Markings painted into the skin under one wing appear under all three. |
+| Middle and lower wings' tops (`mwing_top`, `lwing_top`) | x 1545–1730, y 51–1406 | 97% | A middle wing whose top differs from the lower wing's. The upper wing's top (x 1269–1481) is its own. |
+| Interplane struts (`wing_strut_left/right`, wooden) and the four cabane struts (`wing_support` to `#4`, steel tube) | x 1229–1266, y 1139–1373 | 98–100% | **The vanilla Dr.I's natural wooden interplane struts beside painted steel cabane struts.** Any livery whose interplane and cabane struts differ in colour. |
+| The four undercarriage legs (`under_carriage/cylinder` to `#4`) | x 1188–1226, y 1138–1375 | 98–100% | Legs that differ from one another. They are apart from the wing struts. |
+| The four wheel covers (`disk_li/lo/ri/ro`) and 8,602 texels of the cowling (`metal/cowling`) | x 221–346, y 1436–1562 | covers 99–100%; cowling 76% of a cover | Wheel covers that differ from one another, or from the cowling where it uses this disc. **A face painted on the cowling (Werner Voss's) would appear on all four wheel covers if it falls in this disc.** Check it on the overlay. |
+| Engine cover and wing mount (`metal/engine_cover`, `metal/wing_mount`) | x 724–1013, y 1686–1870 | 18,287 (80%) | These two metal parts in different finishes. |
+| Tailplane root and the tail of the fuselage (`hstab`, `hull`) | about x 193–446, y 1596–1957 | 11,810 (18% of the tailplane) | A colour boundary between the tailplane and the rear fuselage, such as a fuselage band or a tail in a personal colour that the tailplane does not share. It bleeds across the root. |
+| Elevators and tailplane, a little (1,165 and 1,458) | edges | 3–4% | Only edge bleed. |
+| The four wing crosses (`wing_marks/wing_logo` to `#4`) | all of `dr1trans.png` (1024 px, alpha) | the same cross | See below. |
+
+Parts that do **not** share:
+- the fuselage's left and right sides;
+- its top and its bottom;
+- the upper wing's top;
+- the axle wing's top and bottom (x 1047–1251, y 98–932);
+- the rudder;
+- the propeller (x 5–107, y 1062–2046).
+
+Asymmetric markings (serials, personal emblems on one side) are fine on those.
+
+The six instrument dials are on this skin too, and should not change with a livery. The fuel gauge
+is its own texture (`benzin.png`).
+
+**The wing crosses** are decals: four quads of their own, a little above the fabric, all sampling
+the one cross in `dr1trans.png`. Two lie on the upper wing's top, facing up, and two under the
+lower wing, facing down.
+- **Shape.** All four show the same cross. A livery can change it, for example to a Balkenkreuz,
+  but not give the upper and lower wings different crosses.
+- **Size and place.** These are geometry: moving or resizing a cross means moving the quads in the
+  OBJ. The alternative is painting the crosses into `dr1.jpg` and clearing the decal (its alpha is
+  alpha-tested). The upper wing's top can take its own cross that way; the undersides cannot (see
+  the first row).
+- **Flat.** The crosses have no normal map. No ribs can lie under all four, because they sit at
+  different places along the span.
+
+Other textures:
+- **Separate textures.** `leather`, `wood1`, `brushed_alloy`, `dirtmap`, `cylinder`, `palette`,
+  `benzin` and `spring` are tiling or flat. They are shared by every part that uses them: the
+  cockpit, the guns, the engine and the fittings.
+- **Tinted copies.** Files with a colour suffix (`wood1_ee80ee.jpg`, `dirtmap_0f131d.jpg`) are the
+  base texture multiplied by the colour of the AC3D material over it. `ac2obj.py` makes them as
+  FlightGear draws them.
+  - The wing skids are `wood1_ee80ee`, pink, the source material's colour. A natural-wood skid
+    means remaking that one file: `wood1` times a wood colour, or `wood1` itself.
+  - Changing the colour that the AC source names means a reconversion.
+
+### Separating shared texels
+
+Two ways, both outside a painting job:
+
+1. **Move one part's UVs into free space on the same skin.** The Dr.I's skin is 44% unused, so
+   this costs no video memory. Paint the new region; nothing is painted there now.
+2. **Give the part a texture of its own.** That is a new material with its own `.mat`. Every
+   material is its own texture array of four layers (diffuse, normal, specular, tint) at its
+   diffuse map's size, 4 bytes a texel before mipmaps:
+   - 64 MB at 2048 px;
+   - 16 MB at 1024 px;
+   - 4 MB at 512 px;
+   - 1 MB at 256 px.
+
+   A strut or a wheel cover needs no more than 256 or 512 px.
+
+Either way, the UVs come from the source model:
+- **FlightGear.** Edit the UVs (or the texture) of the AC3D object in a copy of the source, and
+  rerun the conversion command in the model notes (`scripts/aces/ac2obj.py`), then
+  `scripts/aces/acparts.py` for the control surfaces.
+  - When rerunning a converter, copy only the `.obj` files over the aircraft's directory. Its
+    textures are the upscaled ones, which the converter would overwrite.
+  - The Dr.I's conversion read prepared copies of the AC3D files: absolute texture paths,
+    normalized material names, five instruments pre-turned. Its notes describe them. I do not know
+    where those copies are kept; `~/Coding/aces-sources/nodec/dr1.sh` points at a scratch
+    directory that may be gone.
+- **X-Plane.** `scripts/aces/xp2obj.py` converts; the SPAD XIII's notes give its command.
+- **Afterwards**, point the recipe's `SOURCE` at the edited copy, so that the `labels` UV check
+  passes, and rerun `acsurfaces.py build` (section 3).
+
+### Other aircraft (as far as known)
+
+- **Fokker D.VII.** Hand-authored maps, the best looking aircraft. Do not touch them.
+- **Sopwith Triplane, Siemens-Schuckert D.IV.** Their UVs are a palette: 80–100% of the texels
+  their textures use are shared by faces from different places on the model. Per-part painting is
+  hopeless there without re-unwrapping.
+- **SPAD XIII, Nieuport 17 (X-Plane).** One texture per part group: wings, fuselage with cowl, fin,
+  wheels and cabane struts, tailplane, cockpit with guns, instruments, propeller. Each wing
+  surface (upper and lower, top and bottom) has its own band of `ali`. Draw the overlay for the
+  rest.
+- **The other FlightGear aircraft.** Mostly one `texture` atlas for the airframe. Their sharing is
+  unknown until someone draws the overlay; write a recipe as above.
+
+## 3. The pipeline
+
+### Painting
+
+- Paint from the original texture: the Dr.I's `fg-src/dr1/Models/dr1.rgb`, 1024 px. Paint at
+  2048 px, the most an aircraft texture takes in video memory. Do not paint over the Upscayl
+  upscale: its invented grain reads as relief and as grime.
+- Keep the painted rib tapes where the original has them: faint light lines across each wing
+  strip. The ribs in the normal map were placed on those lines (`paint_ribs` in `acsurfaces.py`).
+  A livery that moves or drops them disagrees with the relief.
+- **Sizes and formats.** No texture over 2048 px.
+  - Opaque textures are JPEG: diffuse and specular at quality 90, normal maps at 98 with no chroma
+    subsampling.
+  - PNG only where the alpha is used (alpha-tested or blended materials, such as `dr1trans.png`).
+  - `acmaterials.save_jpeg` in `scripts/aces/acmaterials.py` writes them that way.
+  - `acmaterials.py` leaves an aircraft that has a recipe in `scripts/aces/surfaces/` alone, so
+    nothing resizes or converts its textures for you.
+- **The shipped `dr1.jpg`** is the 4096 px upscale resized to 2048, with generated linen and wood
+  grain laid faintly (2%) into the linen and the struts by `acsurfaces.py build` (the recipe's
+  `diffuse` key).
+
+### Normal and specular maps
+
+- **Normal map: share it.** `dr1_norm.jpg` is the airframe's relief, not the paint's:
+  - rib tapes, stitching and sag, where the original's paint shows them;
+  - generated linen and wood grain;
+  - a little of the original's fine detail.
+
+  Markings never emboss. A livery on the same UVs should use the same map: in its `.mat`,
+  `normalmap aircraft/fokker-dr1/dr1_norm`.
+- **Specular map: remake it.** `dr1_spec.jpg` is each part's base shine (linen 0.18, metal 0.55,
+  varnished wood 0.45, dials 0.6), dimmed where the paint is darker than its surroundings
+  (`grime` in `acsurfaces.py`). It follows the paint, so a new livery needs its own. Otherwise
+  the old livery's markings show as ghost edges in the shine.
+- **What exists today.** `acsurfaces.py build` makes maps only for the shipped texture names. To
+  make a livery's specular map now:
+  1. Point the recipe skin's `source` at your lossless painting, and remove `diffuse`.
+  2. Run `python3 $Q/scripts/aces/acsurfaces.py build $Q/scripts/aces/surfaces/fokker-dr1.py`.
+  3. Keep the `dr1_spec.jpg` it writes, renamed for the livery.
+  4. Restore everything else it rewrote (`git checkout` the normal map, the `.mat` files and
+     `acsurfaces.json`).
+
+  It finds the ribs in your painting, so they must be painted as in the original, or it fails with
+  "ribs found in the paint". A `--livery` option that writes only `<livery>_spec.jpg` (and the 2%
+  tint) would be the clean way. It does not exist; adding it is a small change to `build_skin`.
+
+### Material values
+
+`acsurfaces.py build` writes each `.mat`'s `roughness` (1 with a normal map, 0 without),
+`hardness` and `specularity` from the recipe's `MATERIALS`, and the `normalmap` and `specularmap`
+keys that tinted copies share. Every other key is left alone.
+- `MATERIALS` must have a pattern for every `.mat` in the directory, or the build fails. A new
+  livery's `.mat` needs one.
+- The Dr.I's `dr1` is hardness 2, specularity 1.5: the specular map scales the brightness of the
+  highlight per texel; specularity is its tightness, one for the whole material.
+
+A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specularmap`, and
+`normalmap aircraft/fokker-dr1/dr1_norm`.
+
+## 4. What a livery needs in the game that does not exist yet
+
+- **One texture set per aircraft.** Each OBJ face group is drawn with the material its `usemtl`
+  names. A mesh face is named by that material path, for example `aircraft/fokker-dr1/dr1`.
+- **How aces draws an aircraft.** `Cg_AddEntity_Aces` in quetoo's `src/cgame/aces/cg_module.c`
+  adds the airframe as one entity, with the model from the aircraft table. It adds each control
+  surface as an entity of its own (`parts.cfg`, posed by `Cg_PartPose` in `cg_parts.c`), and the
+  propeller and hub from the aircraft table in `src/game/aces/bg_flight.c`. A livery would have to
+  reach all of those entities.
+- **How player models choose skins.** They select them through `players/<model>/<skin>.skin` files.
+  - Each line is `face,material`, for example `u_torso,players/bloodseeker/chrome_upper`.
+  - `Cg_LoadClientSkins` in `src/cgame/common/cg_client.c` resolves them into the entity's
+    per-face `skins` array (`RenderEntity::skins` and `hasSkins` in `src/client/renderer/r_types.h`).
+  - A face a skin leaves unresolved is not drawn.
+- **The mechanism is not designed.** How a pilot picks a livery, how it reaches every entity of the
+  aircraft, and how it travels over the network are quetoo C work the main session will plan. Make
+  each livery a complete set of materials (diffuse, specular, shared normal) whose names map one to
+  one onto the shipped materials. Then any per-face mechanism like the players' can use it.
+
+## 5. Pitfalls, measurements and tools
+
+- **Shared texels hide.** The OBJs have no part names, so shared texels are invisible until you
+  draw the overlay. The Dr.I's wings share far more than they appear to.
+- **Upscaled textures lie.** Upscayl invents fine grain. Any relief or grime taken from an upscale
+  turns it into noise: the Dr.I's old maps were a hatched crinkle for that reason.
+- **JPEG blocking is noise too.** Never take relief from a JPEG; take it from the lossless
+  original.
+- **AC3D sources.** `texrep -1` mirrors U. SGI rows are stored bottom up; `ac2obj.read_sgi`
+  handles both.
+- **Decals that share a texture** cannot follow the surface under each copy (the crosses above).
+- **`acmaterials.py --regenerate`** remade maps from JPEG diffuses. For an aircraft with a recipe
+  it now does nothing.
+- **Tilt.** A normal map's strength is its mean tilt from flat, over the texels faces use.
+  - `acsurfaces.py build` prints it per class.
+  - `acmaterials.py --tilt DIR` prints it over the whole image, which unused texels dilute.
+  - The Dr.I's ribbed linen is 11.6° mean, 95th percentile 48. The D.VII's wings, as its `.mat`
+    roughness of 8 scales them, are about 16° mean, 50 at the 95th percentile.
+- **Preview.** `scripts/aces/acview.py` renders an aircraft as the mesh shader lights it, in broad
+  strokes: per-pixel diffuse, normal and specular maps with mipmaps, `.mat` roughness, hardness
+  and specularity, Blinn-Phong with Toksvig, one sun, no shadows.
+
+      QUETOO=~/Coding/quetoo python3 $Q/scripts/aces/acview.py \
+          $Q/target/aces/models/aircraft/fokker-dr1 out.png \
+          --eye 7,6,4 --at 0.5,0,0.3 --fov 45 --sun 0.4,-0.5,0.75
+
+  Axes are the game's: x toward the nose, y left, z up, in metres. To compare two versions, copy
+  the aircraft's directory and pass `--name fokker-dr1` with the copy. The game looks different:
+  use it to compare, not to judge.
+- **Scratch only.** The tools that rendered the before-and-after sheets (five views side by side)
+  and the flat texture sheets are in a scratch directory and will be lost; `acview.py` is the part
+  worth keeping.
