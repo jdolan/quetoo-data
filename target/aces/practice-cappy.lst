@@ -1,0 +1,22 @@
+# The Cappy practice ladder: every practice match, one entity of keys each, in the map list format.
+# The Practice tab shows one row of tiles for each tier, in the order of this file. The keys are the
+# default game's practice ladders', in ../default/practice-team.lst.
+#
+# games       aces keeps the ladder out of the other game modules.
+# gameplay    The aces game plays team deathmatch only.
+#
+# One rung for now, an 8v8 brawl: the player and 7 AI pilots against 8. The AI pilots join the
+# smaller side as they spawn, so the player's side gets the 7 if they choose it.
+
+{
+	title "Cappy"
+	games aces
+	gameplay team_deathmatch
+	num_teams 2
+}
+{
+	tier 1
+	name cappy
+	time_limit 15
+	ai "Guynemer Fonck Rickenbacker Baracca Nungesser Ball Mannock McCudden Hawker Brown Barker Richthofen Voss Lothar Jacobs"
+}
