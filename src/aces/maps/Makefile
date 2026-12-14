@@ -1,12 +1,12 @@
-# Builds the aces maps and their ground textures from their sources, a heightmap, a scenery map and a
-# hand-made layer, through quetoo's map tools. Run it in this directory:
+# Builds the aces maps and their ground textures from their sources, a heightmap, a terrain map and a
+# map of hand-placed entities, through quetoo's map tools. Run it in this directory:
 #
 #   make            writes the maps into $(GAME)/maps, and their ground textures into $(GAME)/textures
 #   make bsp        compiles the maps with quemap into the user directory, where the game finds them first
 #   make heightmap  makes cappy-heightmap.png again with heightfu
-#   make scenery    makes cappy-scenery.png again with overlayfu, from the heightmap
+#   make terrain    makes cappy-terrain.png again with overlayfu, from the heightmap
 #
-# The heightmap and the scenery map are sources, to be painted over by hand as well as made again.
+# The heightmap and the terrain map are sources, to be painted over by hand as well as made again.
 #
 # The tools are in the quetoo repository beside this one. They need Python 3, Pillow and numpy; `make
 # install-tools` in quetoo/src/tools makes a virtual environment with them, which is used if it is there.
@@ -32,8 +32,8 @@ SHELL = /bin/bash
 
 MAPS = cappy
 
-.PHONY: all bsp heightmap scenery
-all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-scenery.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg) \
+.PHONY: all bsp heightmap terrain
+all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-terrain.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg) \
 	$(MAPS:%=$(GAME)/textures/aces/%-ground_norm.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground_spec.jpg)
 
 bsp: all
@@ -52,29 +52,29 @@ bsp: all
 # gathers along the line of sight, so the edge melts away from anywhere; and the band stops short of
 # the aerodromes, the nearer of whose ends is 900 m from a wall, so that they stay clear.
 #
-# The ground is one texture over the whole terrain, painted from the heightmap and the scenery map:
+# The ground is one texture over the whole terrain, painted from the heightmap and the terrain map:
 # fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
 # grain of grass over it, every 15 m.
 #
-# Six thousand trees of five species stand in the scenery map's thirty woods, a few hundred metres
-# across, and about a third of them stand alone in the fields. They are not in the map: cappy-hand.map
+# Six thousand trees of five species stand in the terrain map's thirty woods, a few hundred metres
+# across, and about a third of them stand alone in the fields. They are not in the map: cappy-entities.map
 # holds a misc_vegetation for each species, which the client game scatters as the level loads, from
-# the scenery map beside the map, as many as each player's cg_vegetationDensity asks. They keep clear of the
+# the terrain map beside the map, as many as each player's cg_vegetationDensity asks. They keep clear of the
 # spawn points and the Camel box beside them, and of the buildings. The spawn points face a wood 600 m
 # away, so that the size of the trees, and their shadows, can be judged at once.
 #
-# Grass grows in the fields, in tufts a pilot judges height by in a landing. cappy-hand.map holds one
+# Grass grows in the fields, in tufts a pilot judges height by in a landing. cappy-entities.map holds one
 # misc_grass, which the client game builds around the camera as it moves, from cappy-grass.png, a mask
-# of the fields that grassfu makes from the scenery map, and tinted by the ground texture beneath each
+# of the fields that grassfu makes from the terrain map, and tinted by the ground texture beneath each
 # clump (colormap). Its models are grassfu's, from Nobiax's Grass
 # Pack #01, in target/aces/models/mapobjects/grass.
 #
-# Buildings line the roads: houses, and a church or a mill, in the scenery map's six villages, and farms
+# Buildings line the roads: houses, and a church or a mill, in the terrain map's six villages, and farms
 # and barns thinly between them. Each stands in a hull of
 # clip that aircraft strike, of ten brush sides when it is turned off the axes, so the 645 of them leave
 # room for about 130 more. The pass runs once the buildings' manifest is there.
 #
-# cappy-hand.map holds what is placed by hand: the spawn points, the sun, the Camel box, and the trees'
+# cappy-entities.map holds the entities placed by hand: the spawn points, the sun, the Camel box, and the trees'
 # misc_vegetations. Each side's team spawns in the air at its own end, 13 km apart, in two ranks of four
 # at 1400 m, above the highest ground: the Entente's, team 1, in the west, facing east, and the Central
 # Powers', team 2, in the east, facing west. Each also starts eight on the ground, lined up 35 m apart at
@@ -88,26 +88,26 @@ CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) -
 CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key trace_epsilon 0.01 --key voxels 0
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
-CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) --scenery cappy-scenery.png \
+CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) --terrain cappy-terrain.png \
 	--max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 --keep-out 6637.1 1290.5 600 --seed 6)
 
-$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-scenery.png cappy-hand.map $(BUILDINGS) $(DEPENDS)
+$(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-entities.map $(BUILDINGS) $(DEPENDS)
 	set -o pipefail; \
 	$(TERRAINFU) $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
 	$(CAPPY_BUILDINGS) \
-	| $(SCENERYFU) --include cappy-hand.map -o $@
+	| $(SCENERYFU) --include cappy-entities.map -o $@
 
-# the client game scatters the trees from the scenery map, which ships beside the map
-$(GAME)/maps/%-scenery.png: %-scenery.png
+# the client game scatters the trees from the terrain map, which ships beside the map
+$(GAME)/maps/%-terrain.png: %-terrain.png
 	cp $< $@
 
-# the client game grows the grass where this says, which is the fields: what the scenery map leaves
+# the client game grows the grass where this says, which is the fields: what the terrain map leaves
 # once its roads, villages, woods and rivers are taken, which it has no channel of its own for
-$(GAME)/maps/%-grass.png: %-scenery.png $(TOOLS)/grassfu.py
+$(GAME)/maps/%-grass.png: %-terrain.png $(TOOLS)/grassfu.py
 	$(GRASSFU) mask $< $@
 
-$(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-scenery.png Makefile $(TOOLS)/groundfu.py
-	$(GROUNDFU) $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --scenery cappy-scenery.png --pixels $(GROUND_PIXELS) \
+$(GAME)/textures/aces/cappy-ground.jpg: cappy-heightmap.png cappy-terrain.png Makefile $(TOOLS)/groundfu.py
+	$(GROUNDFU) $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --pixels $(GROUND_PIXELS) \
 	--cell $(CAPPY_CELL) --normalmap $(@:.jpg=_norm.jpg) --specularmap $(@:.jpg=_spec.jpg)
 
 # groundfu writes a ground's normal map and specular map with it
@@ -122,6 +122,6 @@ CAPPY_AERODROMES = --flatten -6821.5 3318.5 777.4 408.7 --flatten 6637.1 1290.5 
 heightmap:
 	$(HEIGHTFU) --preset farmland --size 16224 --pixels 1024 $(CAPPY_AERODROMES) cappy-heightmap.png
 
-# the committed scenery map is overlayfu's farmland for the heightmap, with the wood the spawn points face
-scenery:
-	$(OVERLAYFU) cappy-heightmap.png cappy-scenery.png --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --wood 4079 61 400
+# the committed terrain map is overlayfu's farmland for the heightmap, with the wood the spawn points face
+terrain:
+	$(OVERLAYFU) cappy-heightmap.png cappy-terrain.png --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --wood 4079 61 400
