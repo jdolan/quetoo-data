@@ -546,9 +546,12 @@ def rib_slopes(skin, geom, lum, rs, label):
         island = lab == k
         if island.sum() < rs.get('min_island', 20000):
             continue
-        # The span's direction in the texture, from the texels' places on the model.
+        # The span's direction in the texture, from the texels' places on the model. A mirrored set's
+        # texels may be either wing's, so its distance from the centre line is what is fitted.
         ys, xs = np.nonzero(island)
         s = pos[..., AXES[rs['span']]][island]
+        if rs.get('mirror'):
+            s = np.abs(s)
         A = np.stack([xs, ys, np.ones_like(xs)], axis=1).astype(np.float64)
         g = np.linalg.lstsq(A, s, rcond=None)[0][:2]
         hgt += paint_ribs(lum, island, mpp, g, rs, '%s, island at %d,%d' % (label, xs.min(), ys.min()))
