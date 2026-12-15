@@ -1,0 +1,157 @@
+{
+ "materials": {
+  "alt": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "asi": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "glass_ffffff": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "gnome": {
+   "hardness": 3.0,
+   "specularity": 2.0
+  },
+  "interior": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "rpm": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "seat": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "texture": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  }
+ },
+ "skins": {
+  "gnome": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.494,
+     "texels": 324816,
+     "tilt_mean": 0.24,
+     "tilt_p95": 0.67
+    }
+   },
+   "source": "Engine/gnome.png"
+  },
+  "interior": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 182737,
+     "tilt_mean": 1.77,
+     "tilt_p95": 3.87
+    }
+   },
+   "source": "Interior/interior.png"
+  },
+  "panel": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.299,
+     "texels": 265102,
+     "tilt_mean": 1.63,
+     "tilt_p95": 3.58
+    }
+   },
+   "source": "Interior/Panel/panel.png"
+  },
+  "seat": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 3580571,
+     "tilt_mean": 0.64,
+     "tilt_p95": 2.16
+    }
+   },
+   "source": "Interior/Seat/seat.png"
+  },
+  "texture": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.181,
+     "texels": 376487,
+     "tilt_mean": 1.64,
+     "tilt_p95": 3.43
+    },
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 11011,
+     "tilt_mean": 0.5,
+     "tilt_p95": 1.13
+    },
+    "gunmetal": {
+     "spec_mean": 0.451,
+     "texels": 24245,
+     "tilt_mean": 0.33,
+     "tilt_p95": 0.76
+    },
+    "metal": {
+     "spec_mean": 0.55,
+     "texels": 45231,
+     "tilt_mean": 0.79,
+     "tilt_p95": 2.46
+    },
+    "prop": {
+     "spec_mean": 0.447,
+     "texels": 7122,
+     "tilt_mean": 1.58,
+     "tilt_p95": 5.0
+    },
+    "ribbed": {
+     "spec_mean": 0.183,
+     "texels": 1891553,
+     "tilt_mean": 12.23,
+     "tilt_p95": 50.25
+    },
+    "strut": {
+     "spec_mean": 0.3,
+     "texels": 138809,
+     "tilt_mean": 0.35,
+     "tilt_p95": 0.9
+    },
+    "tyre": {
+     "spec_mean": 0.099,
+     "texels": 30843,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/dh2/dl/x/Airco-DH2/Models/texture.png",
+    "tint_spread": 0.0199
+   },
+   "source": "texture.png"
+  }
+ },
+ "textures": {
+  "alt": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "asi": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "rpm": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}
