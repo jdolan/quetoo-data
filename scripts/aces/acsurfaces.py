@@ -8,12 +8,14 @@ part of one object another material, REGIONS gives a rectangle of the skin anoth
 
     python3 acsurfaces.py labels surfaces/fokker-dr1.py OUT_DIR
     python3 acsurfaces.py build surfaces/fokker-dr1.py
+    python3 acsurfaces.py mats surfaces/fokker-dr1.py
 
 `labels` draws, for each skin the recipe names, an overlay of its classes to check by eye: the skin
 with each part outlined and named, and each texel's class as a flat colour. It prints each part's
 texels, and every pair of parts that share texels, which cannot be painted apart. `build` writes, beside the
 aircraft's OBJs, each texture's <name>_norm.jpg and <name>_spec.jpg and the .mat values, and records
-what it did in acsurfaces.json. acmaterials.py leaves an aircraft with a recipe here alone.
+what it did in acsurfaces.json; `mats` writes only the .mat values. acmaterials.py leaves an aircraft
+with a recipe here alone.
 
 Skins. A skin is a texture that many parts share, as a FlightGear livery does. The converted OBJs have
 no part names, but the source model's AC3D files do: each object that uses the skin is read as
@@ -40,9 +42,12 @@ than its surroundings, less shine. The engine scales it by the material's hardne
 
 A texture that one class covers (TEXTURES) takes its relief from its own source and its shine from
 the class; one of flat colours or printed faces (UNIFORM) takes a specular map of one value. Every map
-is written at its texture's own size, which the engine expects. MATERIALS sets each .mat's hardness and specularity, and
-gives a tinted texture (brushed_alloy_ccb24c, which ac2obj.py writes for a coloured material) its
-untinted one's maps.
+is written at its texture's own size, which the engine expects. MATERIALS sets each .mat's hardness and
+specularity, and gives a tinted texture (brushed_alloy_ccb24c, which ac2obj.py writes for a coloured
+material) its untinted one's maps. A material with a normal map takes the recipe's ROUGHNESS (1 if it
+has none), or its MATERIALS rule's own `roughness`: the engine multiplies the map's slopes by it, as
+the D.VII's hand-made maps take 8. PAINTS repaints a rectangle of a skin one colour, in its source and
+its remade diffuse, as a split's finish is painted, where the model's paint is wrong for the part.
 
 Convention: tangent space, red along +u, green down the image (Quetoo's OBJ loader negates v), no
 heightmap in alpha; normal maps are JPEG at quality 98 with no chroma subsampling, specular maps at 90.
@@ -724,7 +729,7 @@ def build_skin(recipe, name, directory, faces, record):
     if 'parts' not in spec:
         check_uvs(faces, spec, skin, w, h)
     rgb = resized(read_source(os.path.join(os.path.expanduser(recipe.SOURCE), spec['source'])), (w, h))
-    for split in getattr(recipe, 'SPLITS', []):
+    for split in getattr(recipe, 'SPLITS', []) + getattr(recipe, 'PAINTS', []):
         if split['skin'] == name:
             # The texels a split gave its parts hold its finish, not what the source has there.
             paint(rgb, split, w, h)
@@ -789,7 +794,8 @@ def build_skin(recipe, name, directory, faces, record):
                 cls, m.sum(), report[cls]['tilt_mean'], report[cls]['tilt_p95'], report[cls]['spec_mean']))
     record.setdefault('skins', {})[name] = dict(source=spec['source'], classes=report)
     if spec.get('diffuse'):
-        tint_diffuse(spec['diffuse'], path, tint, record['skins'][name], skin.splits)
+        paints = [p for p in getattr(recipe, 'PAINTS', []) if p['skin'] == name]
+        tint_diffuse(spec['diffuse'], path, tint, record['skins'][name], skin.splits + paints)
 
 
 def tint_diffuse(source, path, tint, record, splits=()):
@@ -847,8 +853,9 @@ def build_uniform(name, value, directory, record):
 
 
 def write_mats(recipe, directory, record):
-    """Each .mat's normal and specular maps and its hardness and specularity, from MATERIALS: the
-    first pattern that matches its name. Every other key is left alone."""
+    """Each .mat's normal and specular maps, its roughness and its hardness and specularity, from
+    MATERIALS: the first pattern that matches its name, and the recipe's ROUGHNESS. Every other key is
+    left alone."""
     for path in sorted(glob.glob(os.path.join(directory, '*.mat'))):
         name = os.path.basename(path)[:-len('.mat')]
         rule = next((v for k, v in recipe.MATERIALS if re.fullmatch(k, name)), None)
@@ -868,15 +875,17 @@ def write_mats(recipe, directory, record):
                 if not am.find_image(directory, shared + suffix):
                     fail('%s.mat: no %s%s' % (name, shared, suffix))
                 body = am.set_key(body, key, 'aircraft/%s/%s%s' % (recipe.AIRCRAFT, shared, suffix))
-        # Roughness scales the normal map; with none, the material is flat whatever it says.
+        # Roughness scales the normal map's slopes; with none, the material is flat whatever it says.
         has_normal = am.find_image(directory, base + '_norm') or 'normalmap' in am.block_values(body)
-        body = am.set_key(body, 'roughness', '1' if has_normal else '0')
+        rough = rule.get('roughness', getattr(recipe, 'ROUGHNESS', 1.0)) if has_normal else 0.0
+        body = am.set_key(body, 'roughness', am.fmt(rough))
         body = am.set_key(body, 'hardness', am.fmt(rule['hardness']))
         body = am.set_key(body, 'specularity', am.fmt(rule['specularity']))
         out = text[:blocks[0].start(1)] + body + text[blocks[0].end(1):]
         if out != text:
             open(path, 'w').write(out)
-        record.setdefault('materials', {})[name] = {k: rule[k] for k in ('hardness', 'specularity')}
+        record.setdefault('materials', {})[name] = dict({k: rule[k] for k in ('hardness', 'specularity')},
+                                                        roughness=rough)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1050,6 +1059,19 @@ def cmd_build(recipe):
         f.write('\n')
 
 
+def cmd_mats(recipe):
+    """Only the .mat values, as build writes them, and their record: for a change of MATERIALS or
+    ROUGHNESS, which needs no map remade."""
+    directory = os.path.abspath(aircraft_dir(recipe))
+    path = os.path.join(directory, SIDECAR)
+    record = json.load(open(path)) if os.path.exists(path) else {}
+    record.pop('materials', None)
+    write_mats(recipe, directory, record)
+    with open(path, 'w') as f:
+        json.dump(record, f, indent=1, sort_keys=True)
+        f.write('\n')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -1060,12 +1082,16 @@ def main():
     p.add_argument('recipe')
     p = sub.add_parser('split', help='give the parts SPLITS names texels of their own, in the OBJs')
     p.add_argument('recipe')
+    p = sub.add_parser('mats', help='write only the .mat values (MATERIALS, ROUGHNESS)')
+    p.add_argument('recipe')
     args = ap.parse_args()
     recipe = load_recipe(args.recipe)
     if args.cmd == 'labels':
         cmd_labels(recipe, args.out_dir)
     elif args.cmd == 'split':
         cmd_split(recipe)
+    elif args.cmd == 'mats':
+        cmd_mats(recipe)
     else:
         cmd_build(recipe)
 
