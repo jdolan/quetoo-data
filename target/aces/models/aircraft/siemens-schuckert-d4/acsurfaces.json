@@ -2,26 +2,32 @@
  "materials": {
   "engine": {
    "hardness": 2.5,
+   "roughness": 2.0,
    "specularity": 2.0
   },
   "fuselage": {
    "hardness": 2.0,
+   "roughness": 2.0,
    "specularity": 1.5
   },
   "interior": {
    "hardness": 2.0,
+   "roughness": 2.0,
    "specularity": 1.5
   },
   "propeller": {
    "hardness": 2.5,
+   "roughness": 2.0,
    "specularity": 2.0
   },
   "spandau": {
    "hardness": 2.5,
+   "roughness": 2.0,
    "specularity": 2.0
   },
   "wings": {
    "hardness": 2.0,
+   "roughness": 2.0,
    "specularity": 1.5
   }
  },
@@ -97,17 +103,17 @@
   },
   "wings": {
    "classes": {
-    "fabric": {
-     "spec_mean": 0.184,
+    "metal": {
+     "spec_mean": 0.55,
      "texels": 5232,
-     "tilt_mean": 0.63,
-     "tilt_p95": 1.59
+     "tilt_mean": 0.64,
+     "tilt_p95": 1.52
     },
     "ribbed": {
-     "spec_mean": 0.176,
+     "spec_mean": 0.178,
      "texels": 1307553,
-     "tilt_mean": 9.87,
-     "tilt_p95": 27.66
+     "tilt_mean": 9.88,
+     "tilt_p95": 27.65
     },
     "strut": {
      "spec_mean": 0.298,

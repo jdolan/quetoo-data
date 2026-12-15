@@ -58,9 +58,22 @@ SKINS = {
                     parts=[('guns', None, 'gunmetal')]),
 }
 
+# The wings' undersides off-white, not lozenge, and the two broad interplane struts aluminium: Jay's
+# choice. UNWRAP's layout puts each wing's underside in its own band, which these cover with half of
+# the margin about it, where its leading and trailing edges are unrolled; the struts' lozenge is the
+# first rectangle along the foot.
+PAINTS = [
+    dict(skin='wings', rect=(8, 225, 1708, 446), colour=(228, 225, 212), uneven=0.02),
+    dict(skin='wings', rect=(8, 661, 1708, 882), colour=(228, 225, 212), uneven=0.02),
+    dict(skin='wings', rect=(16, 891, 215, 1004), colour=(172, 175, 178), uneven=0.02),
+]
+
+# The relief as the engine draws it twice the maps' slopes, near the D.VII's: see LIVERIES.md.
+ROUGHNESS = 2.0
+
 REGIONS = [
-    # UNWRAP's layout: the interplane struts' lozenge, then the cables' and struts' swatches.
-    dict(skin='wings', rect=(16, 891, 215, 1004), cls='fabric'),
+    # UNWRAP's layout: the interplane struts, now aluminium, then the cables' and struts' swatches.
+    dict(skin='wings', rect=(16, 891, 215, 1004), cls='metal'),
     dict(skin='wings', rect=(231, 891, 699, 1008), cls='strut'),
     # The cowl's grey, which the cockpit's walls share.
     dict(skin='fuselage', rect=(1335, 55, 1995, 515), cls='metal'),
