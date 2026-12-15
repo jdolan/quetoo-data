@@ -38,8 +38,8 @@ than its surroundings, less shine. The engine scales it by the material's hardne
 (how tight the highlight) is the material's, one for all of a skin.
 
 A texture that one class covers (TEXTURES) takes its relief from its own source and its shine from
-the class; one of flat colours or printed faces (UNIFORM) takes a specular map of one value, which the
-engine stretches to the diffuse map's size. MATERIALS sets each .mat's hardness and specularity, and
+the class; one of flat colours or printed faces (UNIFORM) takes a specular map of one value. Every map
+is written at its texture's own size, which the engine expects. MATERIALS sets each .mat's hardness and specularity, and
 gives a tinted texture (brushed_alloy_ccb24c, which ac2obj.py writes for a coloured material) its
 untinted one's maps.
 
@@ -800,8 +800,10 @@ def build_texture(recipe, name, spec, directory, record):
 
 
 def build_uniform(name, value, directory, record):
-    """A specular map of one value, for a texture of flat colours: the engine stretches it."""
-    write_spec(np.full((16, 16), value, np.float32), os.path.join(directory, name + '_spec.jpg'))
+    """A specular map of one value, for a texture of flat colours, at the texture's own size: the engine
+    resizes, and warns of, a map of any other."""
+    w, h = Image.open(am.find_image(directory, name)).size
+    write_spec(np.full((h, w), value, np.float32), os.path.join(directory, name + '_spec.jpg'))
     record.setdefault('textures', {})[name] = dict(spec_mean=value, uniform=True)
     print('%s: uniform specular %.2f' % (name, value))
 
