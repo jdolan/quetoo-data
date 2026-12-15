@@ -18,7 +18,7 @@ def struts(P, N, Q):
     zmin = np.minimum(abs(lo[:, 2]), abs(hi[:, 2]))
     zmax = np.maximum(abs(lo[:, 2]), abs(hi[:, 2]))
     interplane = (zmin > 2.0) & (hi[:, 1] - lo[:, 1] > 0.8) & (Q['faces'] > 50)
-    cabane = ((zmax <= 0.85) & (lo[:, 0] > 1.0) & (hi[:, 0] < 2.6) & (lo[:, 1] > 0.4) & (lo[:, 1] < 0.8)
+    cabane = ((zmax <= 0.85) & (lo[:, 0] > 1.0) & (hi[:, 0] < 2.6) & (lo[:, 1] > 0.3) & (lo[:, 1] < 0.8)
               & (hi[:, 1] > 1.0) & (hi[:, 1] < 1.25))
     return interplane | cabane
 

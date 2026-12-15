@@ -133,11 +133,11 @@ places, and the struts and the upper wing's centre-section fittings sampled the 
 splayed wooden interplane struts and the wooden inverted-U centre-section struts, the gravity tank
 flush in the centre section to port, the radiator's filler and the fittings beside the flush Teves
 und Braun radiator to starboard (whose own top keeps its louvred texels). The split moved those faces'
-texture coordinates, 4,155 for the struts and 2,847 for the tank and fittings, into two free corners
+texture coordinates, 4,751 for the struts and 2,847 for the tank and fittings, into two free corners
 of pfalz.jpg (192 by 192 px at 921,498 and 96 by 194 px at 2,1500), keeping their layout at a seventh
 and a tenth of their texel density, and painted them: the struts in the factory's silver-grey
 (silbergrau, 168 168 166), the tank and fittings in bare metal (150 152 155). It costs no video memory;
-the corners were unused. Only pfalz-d3.obj changed, its faces' vt indices and 1,729 new vt lines
+the corners were unused. Only pfalz-d3.obj changed, its faces' vt indices and 1,837 new vt lines
 after its others; the control surfaces' OBJs are untouched. The lozenge drawn under the old struts is
 still there, under the wings' own faces. Rerunning the split moves nothing.
 
