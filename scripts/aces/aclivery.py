@@ -25,8 +25,9 @@ A white, grey or black `from` is matched by brightness among unsaturated texels.
 is a test of each texel's place in the skin (column, row), for a marking the model's UVs place.
 
 A step's texels are those of its `parts` (a pattern of the AC3D objects, as the surfaces recipe names
-them), and of its `where`, a test of each texel's place and facing on the model (the OBJ's axes: x
-toward the nose, y up, z toward the left wing). `but_crosses` leaves out the skin's black crosses:
+them), less those of its `not_parts`, and those of its `where`, a test of each texel's place and facing on
+the model (the OBJ's axes: x toward the nose, y up, z toward the left wing). A step with neither `parts`
+nor `where` takes the skin's unused texels too, the padding that mipmaps reach. `but_crosses` leaves out the skin's black crosses:
 black shapes that lie along two orthogonal arms, upright or turned, with their corners empty. A texel that several faces use takes the largest's
 place, as acsurfaces.py takes it.
 
@@ -172,6 +173,10 @@ class Painter:
             if self.skin is None:
                 fail('a step names parts of a skin that no surfaces recipe has')
             m &= self.skin.objects(step['parts'])
+        if step.get('not_parts'):
+            if self.skin is None:
+                fail('a step names parts of a skin that no surfaces recipe has')
+            m &= ~self.skin.objects(step['not_parts'])
         if step.get('where'):
             m &= self.used & np.asarray(step['where'](self.P, self.N), bool)
         if step.get('texels'):

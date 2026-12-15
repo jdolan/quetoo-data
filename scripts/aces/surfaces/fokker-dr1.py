@@ -27,13 +27,13 @@ CLASSES = {
     'metal': dict(colour=(60, 140, 255), about='sheet metal: cowling, engine cover, skid plate, wing '
                   'mount, wheel covers; nearly flat, bright', detail=2.0, spec=0.55, grime=0.3),
     'strut': dict(colour=(60, 220, 220), about='painted struts, wooden and steel, which share texels; '
-                  'smooth, faint grain', grain=0.015, tint_grain=0.03, spec=0.3),
+                  'smooth, faint grain', grain=0.015, tint_grain=0.03, spec=0.6),
     'prop': dict(colour=(255, 140, 0), about='varnished laminated wood propeller; faint grain',
                  detail=10.0, grain=0.03, spec=0.45, grime=0.25),
     'gauge': dict(colour=(255, 255, 255), about='printed instrument faces; flat, with a glint for '
                   'their glass, which the model lacks', spec=0.6, grime=0.1),
     'fabric': dict(colour=(240, 200, 40), about='doped linen over the fuselage frame; faint weave',
-                   detail=16.0, weave=0.025, tint_weave=0.02, spec=0.18, grime=0.5),
+                   weave=0.025, tint_weave=0.02, spec=0.18, grime=0.5),
     # Textures of their own.
     'leather': dict(detail=8.0, bands=[(2, 0.0006, 1.0), (6, 0.0012, 0.6)], spec=0.35, grime=0.4),
     'varnish': dict(detail=5.5, spec=0.45, grime=0.4),
@@ -69,8 +69,6 @@ SKINS = {
                  stations='paint'),
             dict(TAPE, name='tailplane and elevator', objects=r'/(hstab|left_elevator|right_elevator)$',
                  span='z', mirror=True, spacing=0.2, offset=0.0, strength=4.0),
-            dict(TAPE, name='rudder', objects=r'/fuselage/rudder$', span='y', spacing=0.18, offset=0.0,
-                 strength=4.0),
         ],
     ),
 }

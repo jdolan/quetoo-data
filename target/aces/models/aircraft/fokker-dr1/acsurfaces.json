@@ -115,6 +115,26 @@
    "roughness": 1.5,
    "specularity": 1.5
   },
+  "dr1-factory": {
+   "hardness": 2.0,
+   "roughness": 1.5,
+   "specularity": 1.5
+  },
+  "dr1-lothar": {
+   "hardness": 2.0,
+   "roughness": 1.5,
+   "specularity": 1.5
+  },
+  "dr1-richthofen": {
+   "hardness": 2.0,
+   "roughness": 1.5,
+   "specularity": 1.5
+  },
+  "dr1-voss": {
+   "hardness": 2.0,
+   "roughness": 1.5,
+   "specularity": 1.5
+  },
   "dr1trans": {
    "hardness": 2.0,
    "roughness": 0.0,
@@ -162,8 +182,8 @@
     "fabric": {
      "spec_mean": 0.177,
      "texels": 261890,
-     "tilt_mean": 4.41,
-     "tilt_p95": 13.18
+     "tilt_mean": 0.79,
+     "tilt_p95": 1.6
     },
     "gauge": {
      "spec_mean": 0.604,
@@ -186,11 +206,11 @@
     "ribbed": {
      "spec_mean": 0.178,
      "texels": 1188578,
-     "tilt_mean": 11.58,
+     "tilt_mean": 11.32,
      "tilt_p95": 47.89
     },
     "strut": {
-     "spec_mean": 0.29,
+     "spec_mean": 0.579,
      "texels": 19168,
      "tilt_mean": 0.43,
      "tilt_p95": 1.03
