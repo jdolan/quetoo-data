@@ -201,7 +201,7 @@ class Skin:
         self.shape = (h, w)
         self.splits = [x for x in getattr(recipe, 'SPLITS', []) if x['skin'] == name]
         if 'parts' in spec:
-            objs = model_parts(faces[spec['material']], spec['parts'])
+            objs = model_parts(skin_faces(faces, spec), spec['parts'])
             classes = {p: cls for p, test, cls in spec['parts']}
             self.classes = {p: classes[p] for p in objs}
         else:
@@ -238,7 +238,7 @@ class Skin:
                 block = self.label[y0:y1, x0:x1]
                 if 'parts' not in spec and 'test' in split:
                     # No source object's UVs reach a split's rectangle: the model's faces there say.
-                    block[:] = np.where(draw_mask(faces[spec['material']].T, w, h)[y0:y1, x0:x1],
+                    block[:] = np.where(draw_mask(skin_faces(faces, spec).T, w, h)[y0:y1, x0:x1],
                                         self.names.index(split['cls']), block)
                 else:
                     block[block >= 0] = self.names.index(split['cls'])
@@ -373,7 +373,7 @@ def cmd_labels(recipe, out_dir):
         for p, q, k in skin.shared(any_class=True):
             print('shared: %s and %s, %d texels' % (p, q, k))
         if 'parts' not in spec:
-            check_uvs(faces, spec['material'], skin, w, h)
+            check_uvs(faces, spec, skin, w, h)
         out = os.path.join(out_dir, name + '_labels.jpg')
         overlay(recipe, skin, diffuse, out)
         print('wrote', out)
@@ -384,9 +384,17 @@ def load_faces(directory):
                          if os.path.basename(o) != 'pilot.obj'])
 
 
-def check_uvs(faces, material, skin, w, h):
+def skin_faces(faces, spec):
+    """The faces that sample a skin: its material's, and those of the materials that alias it (a .mat of
+    the same diffuse map, such as a cockpit's)."""
+    fs = [faces[spec['material']]] + [faces[m] for m in spec.get('aliases', [])]
+    return fs[0] if len(fs) == 1 else am.Faces.concat(fs)
+
+
+def check_uvs(faces, spec, skin, w, h):
     """The source's UVs must be the shipped model's: compare the texels each uses."""
-    obj = am.rasterize(faces[material], w, h)[3] > 0
+    material = spec['material']
+    obj = am.rasterize(skin_faces(faces, spec), w, h)[3] > 0
     src = skin.label >= 0
     iou = (src & obj).sum() / max((src | obj).sum(), 1)
     print('%s: source and OBJ UVs overlap, IoU %.3f' % (material, iou))
@@ -708,14 +716,14 @@ def build_skin(recipe, name, directory, faces, record):
     w, h = Image.open(path).size
     skin = Skin(recipe, name, w, h, faces)
     if 'parts' not in spec:
-        check_uvs(faces, spec['material'], skin, w, h)
+        check_uvs(faces, spec, skin, w, h)
     rgb = resized(read_source(os.path.join(os.path.expanduser(recipe.SOURCE), spec['source'])), (w, h))
     for split in getattr(recipe, 'SPLITS', []):
         if split['skin'] == name:
             # The texels a split gave its parts hold its finish, not what the source has there.
             paint(rgb, split, w, h)
     lum = luminance(rgb)
-    pos, _, mpp, count, _, _ = am.rasterize(faces[spec['material']], w, h)
+    pos, _, mpp, count, _, _ = am.rasterize(skin_faces(faces, spec), w, h)
     geom = dict(pos=pos, mpp=mpp, count=count)
     print('%s: %dx%d, from %s' % (name, w, h, spec['source']))
 
