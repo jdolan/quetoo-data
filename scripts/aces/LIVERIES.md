@@ -673,6 +673,10 @@ over one of these parts should not take its material from the recipe.
   and a profile (flyingmachines.ru) that names N.576 as Navarre's: clear linen, French roundels, a diagonal red, white
   and blue band, tricolour wheel covers, N 576. Guessed: that the illustration is his machine, the band's width and
   lean, and the unreadable small lettering (not painted).
+- **The Nieuport 11's `rose`**, the Musee de l'Air et de l'Espace's Nieuport XI as shown (museeairespace.fr): clear
+  linen, the aluminium cowling, a red rose, a rudder lettered N 556. The museum says it carries, with no historical
+  foundation, the insignia of Commander de Rose. Guessed: the rose's drawing and size, the rudder's number; the
+  wing-edge binding is not painted.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

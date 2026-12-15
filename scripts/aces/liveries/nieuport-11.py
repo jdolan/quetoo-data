@@ -102,4 +102,25 @@ LIVERIES['navarre'] = {
 }
 # <</navarre>>
 
+# <<rose>>
+ROSE = emblems.rose()
+CREAM = (236, 224, 190)
+
+
+def rose_mark(P, N):
+    """The rose on each side of the fuselage, behind the cockpit, 0.30 m tall."""
+    h = 0.30
+    return marks.emblem(ROSE, -0.40, 0.14, h * ROSE.width / ROSE.height, P, N, nose='left')
+
+
+ABOUT['rose'] = ("The Nieuport XI of the Musee de l'Air et de l'Espace, Le Bourget, as the museum shows it: clear doped linen "
+                 "and a polished aluminium cowling, a red rose on the fuselage's side and a striped rudder. The museum says it "
+                 "is 'decorated, with no historical foundation, with the insignia of Commander de Rose'.")
+LIVERIES['rose'] = {
+    'texture': linen() + rudder_blue() + rudder_text([('N', 1318, 1362), ('556', 1366, 1416)]) + [
+        dict(op='disc', at=WHEEL, colours=[CREAM]),
+        dict(op='draw', draw=rose_mark, parts=r'/fuselage$'),
+    ],
+}
+# <</rose>>
 
