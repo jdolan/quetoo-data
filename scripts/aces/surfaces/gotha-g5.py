@@ -1,6 +1,6 @@
 """The Gotha G.V: what each of its parts is made of, and how each looks. See acsurfaces.py. An AI
 bomber, so less polished than the fighters."""
-from common import CLASSES, TAPE
+from common import CLASSES, RIDGE
 
 AIRCRAFT = 'gotha-g5'
 
@@ -29,11 +29,11 @@ SKINS = {
             (r'.', 'strut'),
         ],
         ribs=[
-            dict(TAPE, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', mirror=True, spacing=0.35,
+            dict(RIDGE, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', mirror=True, spacing=0.35,
                  offset=0.0),
-            dict(TAPE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
+            dict(RIDGE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
                  spacing=0.25, offset=0.0),
-            dict(TAPE, name='rudder', objects=r'/direction$', span='y', spacing=0.25, offset=0.0),
+            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.25, offset=0.0),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/gotha-g5/interior',

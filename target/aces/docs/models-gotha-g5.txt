@@ -115,14 +115,15 @@ use its texels say: the wings, ailerons, tailplane (ailes2), elevator (profondeu
 blocky enlargement raised than elsewhere; the tank, holes and spinners metal; the bomb racks, cable
 supports, elevator axles and rods steel; the struts, supports, tail skid and cables paint or wood;
 the wheels rubber and the propellers varnished wood. The rudder's and elevator's horns sample a
-square of the metal palette, which the struts, tank, holes, bomb racks and rods share: that square
-is taken as steel, not as the surfaces' linen. The livery paints no ribs, so the rib tapes and their
-stitching are drawn from each texel's place on the model: 0.35 m apart on both wings, 0.25 m on the
-tailplane, elevator and rudder. Generated linen and wood grain add fine relief, and the same linen is
-laid faintly (2%) into the colour of texture.jpg, remade from texture.png. The interior, panel and
-seat take a faint relief from their own originals; the guns and engines are nearly flat metal. Each
-specular map is its material's base value, dimmed where the paint is grimy; the instruments take one
-value each, and have no normal map.
+square of the metal palette, which the struts, tank, holes, bomb racks and rods share: that square is
+taken as steel, not as the surfaces' linen. The livery paints no ribs, so smooth ridges, the D.VII's
+style (the fabric rounded over each rib, with no tape or stitching), are drawn from each texel's
+place on the model: 0.35 m apart on both wings, 0.25 m on the tailplane, elevator and rudder.
+Generated linen and wood grain add fine relief, and the same linen is laid faintly (2%) into the
+colour of texture.jpg, remade from texture.png. The interior, panel and seat take a faint relief from
+their own originals; the guns and engines are nearly flat metal. Each specular map is its material's
+base value, dimmed where the paint is grimy; the instruments take one value each, and have no normal
+map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
