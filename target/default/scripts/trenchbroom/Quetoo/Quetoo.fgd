@@ -470,6 +470,7 @@
 	angles(string) : "The angles of orientation for the model"
 	scale(float) : "The scale for a static model"
 	model(string) : "The static model name, e.g. trees/mytree"
+	skin(string) : "The name of a skin for the model: a skin file in the model's directory, whose lines are material,replacement. A material it does not name is as the model has it. For an aircraft it is a livery, e.g. red for models/aircraft/fokker-dr1/red.skin, so that a parked aircraft wears it"
 ]
 
 @PointClass color(50 150 80) size(-16 -16 -16, 16 16 16) = misc_vegetation : "Client-side scattering of a species of tree, or another plant, over the ground, as the level loads, in place of thousands of misc_models. Each player may thin or thicken it with cg_vegetationDensity, and every player sees the same models. Each stands on the ground beneath its try, traced down from this entity's height, so place it above the highest ground it covers. Models keep clear of misc_models, such as buildings, and do not collide."

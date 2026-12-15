@@ -13,8 +13,8 @@ The short version:
 3. Parts that share texels show the same paint. On the Dr.I that blocks some features of the target
    liveries (section 2). Separating them is an OBJ change, not a painting job.
 4. Keep the shipped normal map and remake the specular map from your paint (section 3).
-5. The game draws one texture set per aircraft. Selecting a livery needs C work in quetoo that does
-   not exist yet (section 4).
+5. A livery is a `<livery>.skin` file in the aircraft's directory that maps its materials to yours
+   (section 4). The pilot chooses it in the respawn menu.
 
 Paths below are relative to the quetoo-data checkout, `$Q` (`~/Coding/quetoo-data`). The scripts
 need numpy, scipy and Pillow. quetoo's tools venv has them:
@@ -380,24 +380,37 @@ other key is left alone. `acsurfaces.py mats` writes only these, without remakin
 A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specularmap`, and
 `normalmap aircraft/fokker-dr1/dr1_norm`.
 
-## 4. What a livery needs in the game that does not exist yet
+## 4. How the game wears a livery
 
-- **One texture set per aircraft.** Each OBJ face group is drawn with the material its `usemtl`
-  names. A mesh face is named by that material path, for example `aircraft/fokker-dr1/dr1`.
-- **How aces draws an aircraft.** `Cg_AddEntity_Aces` in quetoo's `src/cgame/aces/cg_module.c`
-  adds the airframe as one entity, with the model from the aircraft table. It adds each control
-  surface as an entity of its own (`parts.cfg`, posed by `Cg_PartPose` in `cg_parts.c`), and the
-  propeller and hub from the aircraft table in `src/game/aces/bg_flight.c`. A livery would have to
-  reach all of those entities.
-- **How player models choose skins.** They select them through `players/<model>/<skin>.skin` files.
-  - Each line is `face,material`, for example `u_torso,players/bloodseeker/chrome_upper`.
-  - `Cg_LoadClientSkins` in `src/cgame/common/cg_client.c` resolves them into the entity's
-    per-face `skins` array (`RenderEntity::skins` and `hasSkins` in `src/client/renderer/r_types.h`).
-  - A face a skin leaves unresolved is not drawn.
-- **The mechanism is not designed.** How a pilot picks a livery, how it reaches every entity of the
-  aircraft, and how it travels over the network are quetoo C work the main session will plan. Make
-  each livery a complete set of materials (diffuse, specular, shared normal) whose names map one to
-  one onto the shipped materials. Then any per-face mechanism like the players' can use it.
+- **A livery is a skin file.** `target/aces/models/aircraft/<aircraft>/<livery>.skin`, in the format
+  of a player's skin (`players/<model>/<skin>.skin`), but for materials rather than faces. Each line
+  is `material,replacement`, both as the game names a material: the OBJ's `usemtl`, for example
+
+      aircraft/fokker-dr1/dr1,aircraft/fokker-dr1/dr1-green
+
+  Blank lines are skipped, and so are lines that begin with `#`.
+- **List only what changes.** A face whose material the skin does not name keeps its own. (A player's
+  skin differs: a face it leaves unresolved is not drawn.) So a Dr.I livery needs one line, for `dr1`,
+  and the instruments, struts' wood and the rest stay as they are.
+- **`default` is the aircraft as it is modelled.** It is every aircraft's first livery, whatever
+  files it has, and needs none. A file named `default.skin` is ignored.
+- **A livery is a complete material of its own.** `dr1-green.mat` has its own `diffusemap`, and
+  points at the shared maps: `normalmap aircraft/fokker-dr1/dr1_norm`, and `specularmap` at the
+  livery's own (section 3). Name a livery with letters, digits, hyphens and underscores only, in at
+  most 31 characters; the name is the file's, and is sent to the other players.
+- **One skin dresses every model of the aircraft:** the airframe, each control surface, the
+  propeller and its hub, by their materials. The pilot figure is not dressed.
+- **Textures share by name.** Two liveries of an aircraft may name one replacement, for the
+  markings they share. A skin replaces up to 32 materials.
+- **The pilot chooses in the respawn menu**, whose Livery row offers `default` and then every
+  `.skin` file in the aircraft's directory, in order. The choice is the variant of the `skin` user
+  info, `<aircraft>/<livery>`, which the server publishes as the aircraft they fly, so every player
+  sees it. A player who flies one that a client lacks sees the default.
+- **A map parks one with `misc_model`'s `skin` key**: the livery's name, with the aircraft's `.obj`
+  as its `model`. Models of one skin are drawn together as before. Only the model it names is
+  drawn, not the propeller and control surfaces, which are models of their own.
+- **Bots fly the default** until #1200 chooses one; its place is `G_AircraftLivery` in
+  `src/game/aces/g_module.c`.
 
 ## 5. Pitfalls, measurements and tools
 

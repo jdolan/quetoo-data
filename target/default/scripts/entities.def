@@ -1065,6 +1065,7 @@
  angles : The angles of orientation for the model.
  model : The static model name, e.g. trees/mytree.
  scale : The scale for a static model.
+ skin : The name of a skin for the model: a `<skin>.skin` file in the model's directory, whose lines are `material,replacement`, each a material of the model and the material that stands in for it. A material it does not name is as the model has it. For an aircraft it is a livery, e.g. red for models/aircraft/fokker-dr1/red.skin, so that a parked aircraft wears it. Models of one skin are still drawn together.
 */
 
 /*QUAKED misc_vegetation (.2 .6 .3) (-16 -16 -16) (16 16 16)
