@@ -42,15 +42,34 @@ SKINS = {
     'gun': dict(source='Effects/Weapons/3D/gun.png', material='aircraft/raf-se5a/gun', rules=[(r'.', 'gunmetal')]),
 }
 
+# The Vickers on the fuselage is FlightGear's Sopwith Camel's (vickersMG-ver6.ac): its textures are the Camel's,
+# which target/aces/docs/models-raf-se5a.txt says were appended, so their sources are that aircraft's.
+CAMEL = '../../../../../camel-dl/x/sopwithCamel/Models/Textures/'
+TEXTURES = {
+    'wood1': dict(source=CAMEL + 'wood1.rgb', cls='varnish'),
+    'brushed_alloy': dict(source=CAMEL + 'brushed_alloy.rgb', cls='alloy'),
+    'brushed_brass2': dict(source=CAMEL + 'brushed_brass2.rgb', cls='alloy'),
+    'bolt-m8': dict(source=CAMEL + 'bolt-M8.rgb', cls='cast'),
+    'rivet_888888': dict(source=CAMEL + 'rivet.rgb', cls='cast'),
+}
+
 # The fin's lower part, under the fuselage, is painted as wood, apart from the fin's linen.
 REGIONS = [dict(skin='texture', rect=(1350, 1620, 1790, 1960), cls='strut')]
 
-UNIFORM = {k: 0.6 for k in ('ai', 'alt', 'asi', 'tach', 'vsi')}
+UNIFORM = dict({k: 0.6 for k in ('ai', 'alt', 'asi', 'tach', 'vsi')}, palette=0.5)
 
 MATERIALS = [
     (r'texture(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
     (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
     (r'gun', dict(hardness=2.0, specularity=1.5)),
     (r'ai|alt|asi|tach|vsi', dict(hardness=2.0, specularity=2.0)),
+    (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
+    (r'brushed_alloy(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_alloy',
+                                           specularmap='brushed_alloy')),
+    (r'brushed_brass2(_[0-9a-f]{6})?', dict(hardness=4.0, specularity=3.0, normalmap='brushed_brass2',
+                                            specularmap='brushed_brass2')),
+    (r'bolt-m8(_[0-9a-f]{6})?', dict(hardness=3.0, specularity=2.0, normalmap='bolt-m8', specularmap='bolt-m8')),
+    (r'rivet_888888', dict(hardness=3.0, specularity=2.0)),
+    (r'palette', dict(hardness=3.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
 ]

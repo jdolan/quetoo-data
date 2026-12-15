@@ -4,7 +4,7 @@ Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/RAF-S-E-
 as packaged, byte for byte, at
 https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/RAF-S-E-5.zip
 
-raf-se5a.obj, 25,261 triangles, is Models/se5.ac (r12036) with its sub-models placed as Models/se5.xml
+raf-se5a.obj, 25,261 triangles (49,524 with the Vickers, below), is Models/se5.ac (r12036) with its sub-models placed as Models/se5.xml
 (r19792) places them: the cockpit's walls, floor, frames and coaming from
 Models/Interior/interior.ac (r12036); the instrument panel, Interior/Panel/panel.ac (r1657), with
 its five instruments (Instruments/ai, tach, asi, alt and vsi, r12036); and the Lewis gun on its
@@ -36,8 +36,36 @@ The instruments' offsets are the panel's, in Interior/Panel/all-panels.xml, plus
 Interior/Panel/panel.xml; the gun's are Models/Effects/Weapons/3D/all-guns.xml's. Left out: the
 propeller blur and disc (propblur, propdisc); the windscreen's twin panes for FlightGear's HDR
 renderer (HDRvitres, HDRintvitres), which would draw each pane twice; the pilot, from Bertrand
-Augras's X-Plane pilots, which has no stated licence; and the effects. The model has no seat, and no
-Vickers: FlightGear fires only the Lewis. Nothing is decimated.
+Augras's X-Plane pilots, which has no stated licence; and the effects. The model has no seat, and, since
+FlightGear fires only the Lewis, no Vickers: that was added afterwards, from the Camel's (below). Nothing is decimated.
+
+The Vickers. Most S.E.5as carried a synchronised Vickers on the fuselage, offset to the left, just ahead of
+the cockpit, and bg_flight.c fires one from (2.85, 0.12, 0.55). FlightGear's model has none, so raf-se5a.obj
+carries the Sopwith Camel's, Models/vickersMG-ver6.ac of FlightGear's Sopwith Camel (r373, the mesh the Camel's
+own twin Vickers were converted from: models-sopwith-camel.txt). 24,263 triangles, none decimated, with
+cooling-jacket-low and construction left out as the Camel's are. It was converted into this aircraft's frame by
+the command above with one more --add (and the Camel's drops), the Camel's .ac given by its path:
+
+    --add $CAMEL/Models/vickersMG-ver6.ac@-2.1945,-0.12,0.594 \
+    --drop '^vickersMG-ver6[^/]*/(cooling-jacket-low|construction)$'
+
+which puts its muzzle, the front of its muzzle booster on the bore's axis, at 2.849 0.120 0.550 in
+raf-se5a.obj's coordinates (the flight model's point, to a millimetre: the offset is the muzzle's place less
+the gun's own 0.6435 m forward of its origin). The
+gun's faces were then appended to the airframe, not the conversion rerun, because a fresh conversion sits
+0.00753 m higher than this airframe (the aircraft's own frame, which the flight model and parts.cfg are
+measured in): the added faces' vertices were lowered by that, the faces' indices renumbered, and its
+materials left as the converter names them. The gun is in the airframe, and not in a wing: it is 0.05 to 0.18 m
+left of the centre line, inside acbreak.py's cut of 0.28 m. acparts.py, acwheels.py and acbreak.py were run
+again afterwards, in that order, and their proofs held: the control surfaces, wheels, wings and tail are
+as they were, and the airframe is the same plus the gun.
+
+The Vickers' materials are bolt-m8 and bolt-m8_888888, brushed_alloy, brushed_brass2, rivet_888888 and wood1,
+which are the Camel's own textures with their normal and specular maps (copied from sopwith-camel/, with their
+.mat paths pointed here), and palette, the 128 by 16 px palette of its untextured parts' colours, which the
+converter wrote for this aircraft and which is kept as a PNG, with a flat specular map of 0.5. They are the
+gun's alone: no livery repaints them, and no livery needs to. surfaces/raf-se5a.py names their sources in the
+Camel's textures, in TEXTURES, and gives each material's values, so that acsurfaces.py mats writes them.
 
 Glass, 266 triangles of raf-se5a.obj: the windscreen, outside and in (vitres, intvitres), and the glass
 of the artificial horizon, the altimeter, the airspeed indicator, the tachometer and the climb
