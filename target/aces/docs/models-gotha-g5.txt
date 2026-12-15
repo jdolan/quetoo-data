@@ -107,21 +107,22 @@ crisp; and the photographic interior.png from 512x256 to 2048x1024, guns.png fro
 2048x512, and panel.png and seat.png from 256 to 1024, by ultramix-balanced-4x, which keeps their
 grain where the standard model smooths it away.
 
-texture_norm.png, interior_norm.png, panel_norm.png, seat_norm.png and guns_norm.png are
-tangent-space normal maps, the size of their diffuse maps, in Quetoo's convention: red along +u,
-green down the image (Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do not
-use. Their materials are rough (roughness 1) so that the normal maps apply. The relief is the
-diffuse's own luminance less a guided (edge-preserving) blur of itself, at radii of 2 and 8 px on
-texture.png and the guns and 2 and 6 px on the wood, so that grain and detail stand up while the
-flat steps of painted markings stay out; what step remains at a strong colour edge is faded out, so
-the crosses, the snakes and the printed lozenge fabric do not emboss. On texture.png it is confined
-to the texels that faces use, and rib tapes are added, drawn in metres from each texel's place on
-the model, since the diffuse shows none: 0.35 m apart on both wings and their ailerons, from the
-centre line, and 0.25 m on the tailplane and elevator and, horizontal, on the rudder. Each is a tape
-36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between ribs, its
-slopes taken on the full-detail model, through its own UVs, and projected on each face's own tangent
-frame, so that the tapes run straight across UV seams. The engine's and the instruments' textures,
-flat colours and dials, have none.
+The normal and specular maps (*_norm.jpg, *_spec.jpg) are made by scripts/aces/acsurfaces.py from
+scripts/aces/surfaces/gotha-g5.py, out of the textures above before any upscale, smoothly resized.
+Each part of texture.png takes the relief and shine of what it is made of, as the AC3D objects that
+use its texels say: the wings, ailerons, tailplane (ailes2), elevator (profondeur) and rudder
+(direction) are doped linen over ribs; the fuselage and its hump linen, with less of the paint's
+blocky enlargement raised than elsewhere; the tank, holes and spinners metal; the bomb racks, cable
+supports, elevator axles and rods steel; the struts, supports, tail skid and cables paint or wood;
+the wheels rubber and the propellers varnished wood. The rudder's and elevator's horns sample a
+square of the metal palette, which the struts, tank, holes, bomb racks and rods share: that square
+is taken as steel, not as the surfaces' linen. The livery paints no ribs, so the rib tapes and their
+stitching are drawn from each texel's place on the model: 0.35 m apart on both wings, 0.25 m on the
+tailplane, elevator and rudder. Generated linen and wood grain add fine relief, and the same linen is
+laid faintly (2%) into the colour of texture.jpg, remade from texture.png. The interior, panel and
+seat take a faint relief from their own originals; the guns and engines are nearly flat metal. Each
+specular map is its material's base value, dimmed where the paint is grimy; the instruments take one
+value each, and have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
@@ -143,19 +144,12 @@ as its last step (the conversion rewrites the .mat files and, for the textures i
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/gotha-g5
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (above).
+
 Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
 script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
 described above.
-
-Normal maps. The maps described above were first made about six times weaker than they now are,
-which the renderer shows as a nearly smooth surface. The script remakes every one from its diffuse
-map and, for a livery, the model's geometry, by the same method (the diffuse's luminance less a
-guided blur of itself, with the edges of painted markings faded out; rib tapes, stitching and the
-sag between ribs drawn in metres from each texel's place on the model), at the diffuse map's own
-size, 6 times the strength the first generation used (--strength), the ribs at their full share and
-no slope compressed. A strong map spends more of its 8 bits and so bands less than a weak one raised
-by roughness. It does not amplify the old maps, which would band: their 8-bit steps are a degree or
-less. A recipe's factor, in RECIPES, or FACTORS, tunes one texture or one aircraft.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 20 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
@@ -166,10 +160,3 @@ now for every other texture; a material names a texture without its extension, a
 either (Material_Resolve probes png, jpg, tga). A normal map is made from the lossless diffuse map
 the converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps
 are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
-
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
-is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
-where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
-some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
-them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
-again does not multiply the hardness again.

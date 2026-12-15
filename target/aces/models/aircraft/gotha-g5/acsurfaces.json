@@ -1,0 +1,222 @@
+{
+ "materials": {
+  "airtemp": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "asi": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "bank": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "compass": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "engine": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "glass_ffffff": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "guns": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "interior": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "interior_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "mag-switch": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "man": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "rpm": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "seat": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "selector": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "texture": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "texture_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "yoke": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  }
+ },
+ "skins": {
+  "engine": {
+   "classes": {
+    "metal": {
+     "spec_mean": 0.55,
+     "texels": 1718646,
+     "tilt_mean": 0.02,
+     "tilt_p95": 0.16
+    }
+   },
+   "source": "Engine/engine.png"
+  },
+  "guns": {
+   "classes": {
+    "gunmetal": {
+     "spec_mean": 0.447,
+     "texels": 677424,
+     "tilt_mean": 0.6,
+     "tilt_p95": 1.4
+    }
+   },
+   "source": "Effects/Weapons/3D/guns.png"
+  },
+  "interior": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 756338,
+     "tilt_mean": 1.65,
+     "tilt_p95": 3.93
+    }
+   },
+   "source": "Interior/interior.png"
+  },
+  "panel": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 106763,
+     "tilt_mean": 3.27,
+     "tilt_p95": 6.05
+    }
+   },
+   "source": "Interior/Panel/panel.png"
+  },
+  "seat": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 524752,
+     "tilt_mean": 1.63,
+     "tilt_p95": 3.02
+    }
+   },
+   "source": "Interior/Seats/seat.png"
+  },
+  "texture": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.184,
+     "texels": 397778,
+     "tilt_mean": 1.19,
+     "tilt_p95": 2.54
+    },
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 74155,
+     "tilt_mean": 1.12,
+     "tilt_p95": 4.42
+    },
+    "metal": {
+     "spec_mean": 0.549,
+     "texels": 110339,
+     "tilt_mean": 0.62,
+     "tilt_p95": 2.09
+    },
+    "prop": {
+     "spec_mean": 0.446,
+     "texels": 24390,
+     "tilt_mean": 1.33,
+     "tilt_p95": 3.3
+    },
+    "ribbed": {
+     "spec_mean": 0.178,
+     "texels": 953426,
+     "tilt_mean": 11.03,
+     "tilt_p95": 29.82
+    },
+    "strut": {
+     "spec_mean": 0.3,
+     "texels": 157052,
+     "tilt_mean": 0.51,
+     "tilt_p95": 1.08
+    },
+    "tyre": {
+     "spec_mean": 0.093,
+     "texels": 34711,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/gotha-g5/dl/x/Gotha-G-V/Models/texture.png",
+    "tint_spread": 0.0205
+   },
+   "source": "texture.png"
+  }
+ },
+ "textures": {
+  "airtemp": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "asi": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "bank": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "compass": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "mag-switch": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "man": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "rpm": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "selector": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "yoke": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}
