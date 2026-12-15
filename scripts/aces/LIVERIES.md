@@ -334,6 +334,8 @@ its `.skin` (section 4). See its docstring and `liveries/fokker-dr1.py`.
   facing), from one of the skin's paints to another, keeping their light and dark; so the painted
   ribs, the mottle and the crosses stay. Markings that follow the surface (Voss's face) are drawn as
   a function of each texel's place on the model.
+- **Steps skip the instruments.** A step that names no parts or texels reaches the skin's padding too
+  (mipmaps sample it), so give it `not_parts` for the dials and the propeller, which no livery changes.
 - **The shipped diffuse** is repainted for the livery's, so it keeps the upscale's detail and the
   linen tint; the source texture is repainted the same way for its specular map. The normal map is
   the default's.
@@ -393,6 +395,9 @@ other key is left alone. `acsurfaces.py mats` writes only these, without remakin
     our 10.
 - `MATERIALS` must have a pattern for every `.mat` in the directory, or the build fails. A new
   livery's `.mat` needs one.
+- The Dr.I's fuselage (`fabric`) takes no relief from the source's light and dark, only its weave: the dark
+  streaked panels' streaks became bumps. Its rudder has no ribs. Its struts shine at 0.6, painted wood and
+  steel, against the linen's 0.18.
 - The Dr.I's `dr1` is hardness 2, specularity 1.5: the specular map scales the brightness of the
   highlight per texel; specularity is its tightness, one for the whole material.
 
@@ -517,17 +522,36 @@ over one of these parts should not take its material from the recipe.
   - Ca.3: the struts (`montants`) share the metal palette and take metal where they share it.
 - **Pfalz D.III.** The tyres and wheel covers still share the lozenge bands' texels.
 - **The Dr.I's liveries** follow modellers' and historians' accounts, which disagree:
-  - `factory`: olive over the upper surfaces and sides, pale blue below, white cross fields and
-    rudder, and an olive cowling, wheel covers and struts. The cowling's colour varied.
-  - `richthofen`, 425/17: all red, undersides too, with a white rudder. Whether its undersides were
-    red or pale blue, and when its rudder was white, are disputed.
+  - `factory`: the olive-brown streaked over tan that the National Warplane Museum's flying Dr.I wears
+    (Jay's reference; the recipe's `FACTORY` and `FACTORY_DARK`, which `lothar` and `voss` share), pale
+    blue below, white cross fields and rudder, pale blue struts. The earlier green was a guess at olive.
+    The cowling and wheel covers take the same finish; their colour varied.
+  - `richthofen`, 425/17: all red, undersides too, with a white rudder, and the engine cover, wing mount
+    and skid plate red. Whether its undersides were red or pale blue, and when its rudder was white, are
+    disputed.
   - `lothar`, 454/17 in March 1918, after IPMS Stockholm's colour research
-    (https://www.ipmsstockholm.se/home/fokker-dr-i-aces): factory olive and turquoise, red cowling,
-    struts, legs and wheels, a yellow tail from aft of the cockpit, the cross fields overpainted
-    olive. Whether its top wing was yellow is disputed; it is not here.
-  - `voss`, F.I 103/17: factory olive and pale blue, a yellow cowling (after Barry Diggens; some say
+    (https://www.ipmsstockholm.se/home/fokker-dr-i-aces): factory finish and turquoise, red cowling,
+    struts, legs and wheels, a yellow tail from aft of the cockpit, the cross fields overpainted in the
+    factory colour. Whether its top wing was yellow is disputed; it is not here.
+  - `voss`, F.I 103/17: factory finish and pale blue, a yellow cowling (after Barry Diggens; some say
     olive) with the face drawn broadly, not traced from a photograph; its wheel covers are yellow
     because they share the cowling's front ring.
+  - `jacobs`, Josef Jacobs's Dr.I of Jasta 7, 1918 (it is usually given as 450/17; the profile gives no
+    serial): all black, white crosses on the fuselage, a white rudder. From a profile sheet (the IL-2
+    forum's DR1b.jpg, a scan of a book plate). The wings' crosses are the shared black decal on their
+    white patches, so those stay black on white; the profile's white-on-black wing crosses cannot be had.
+  - `jasta26`, a Dr.I of Jasta 26 from the same sheet, with its Maltese cross overpainted by the 1918
+    Balkenkreuz: a black fuselage with white bands, a white X and the cross, a blue cowling, wings' tops,
+    struts and wheels, a pale tail. Neither pilot nor serial is given; the bands' places are measured off
+    the profile and the X is drawn, not traced.
+  - `jasta18`, a Dr.I of Jasta 18 in 1918 (the one France acquired after the Armistice, per the
+    profile's caption): blue to the cockpit with a white dove, pale grey-white aft, blue upper
+    surfaces, struts and wheels. The serial is not given and the colours are read off a printed
+    profile; the dove is drawn from ellipses.
+  - What the tailplane, wheel covers and struts share binds every one of these (section 2). The
+    fuselage's dark olive panels are `DARK_OLIVE`, a different olive from the wings' (`OLIVE`), so a
+    livery repaints both; the struts' strip is its own green and each livery fills it, with its
+    padding, flat.
 - **The D.VII's `goring`**, D.VII (F) 5125/18: white all over, the wings too, painted over the
   lozenge, as Greg VanWyngarden is reported to say (a forum's account); the model's crosses kept, a
   trace of the checks and lozenge left under the white. The D.VII has no surfaces recipe, so the
