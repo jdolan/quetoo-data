@@ -128,6 +128,24 @@ layers of it to a material): the script took pfalz, panel and propeller, from 40
 Lanczos, in float and renormalized for a normal map. It never upscales, so every other texture is at
 the size described above.
 
+Struts, radiator and tank, by `acsurfaces.py split` (the recipe's SPLITS). The texture is a palette in
+places, and the struts and the upper wing's centre-section fittings sampled the wings' lozenge: the
+splayed wooden interplane struts and the wooden inverted-U centre-section struts, the gravity tank
+flush in the centre section to port, the radiator's filler and the fittings beside the flush Teves
+und Braun radiator to starboard (whose own top keeps its louvred texels). The split moved those faces'
+texture coordinates, 4,155 for the struts and 2,847 for the tank and fittings, into two free corners
+of pfalz.jpg (192 by 192 px at 921,498 and 96 by 194 px at 2,1500), keeping their layout at a seventh
+and a tenth of their texel density, and painted them: the struts in the factory's silver-grey
+(silbergrau, 168 168 166), the tank and fittings in bare metal (150 152 155). It costs no video memory;
+the corners were unused. Only pfalz-d3.obj changed, its faces' vt indices and 1,729 new vt lines
+after its others; the control surfaces' OBJs are untouched. The lozenge drawn under the old struts is
+still there, under the wings' own faces. Rerunning the split moves nothing.
+
+    python3 $Q/scripts/aces/acsurfaces.py split $Q/scripts/aces/surfaces/pfalz-d3.py
+
+The Pfalz D.III's struts were wood, and its factory finish silver-grey; whether the struts of a
+lozenge-winged machine kept that grey is not settled here.
+
 Normal and specular maps, by scripts/aces/acsurfaces.py from scripts/aces/surfaces/pfalz-d3.py. The
 faces of pfalz are split by where they lie on the model, since X-Plane's OBJ8 names no parts: the
 wings, tailplane, fin and rudder are doped linen over ribs, the interplane struts paint, the guns

@@ -173,7 +173,13 @@ Two ways, both outside a painting job:
 
    A strut or a wheel cover needs no more than 256 or 512 px.
 
-Either way, the UVs come from the source model:
+For a model with no part names (X-Plane), or a split that needs no reconversion,
+`acsurfaces.py split RECIPE` moves the faces a recipe's `SPLITS` select (by their place, their piece
+of the mesh, and the parts whose texels they sit on) into a free rectangle of the same texture, keeping
+their layout, and paints it. It rewrites only the faces' vt indices, adding vt lines; rerunning it moves
+nothing. The Pfalz D.III's struts and tank were split this way.
+
+Otherwise, the UVs come from the source model:
 - **FlightGear.** Edit the UVs (or the texture) of the AC3D object in a copy of the source, and
   rerun the conversion command in the model notes (`scripts/aces/ac2obj.py`), then
   `scripts/aces/acparts.py` for the control surfaces.
@@ -197,6 +203,10 @@ Either way, the UVs come from the source model:
   wheels and cabane struts, tailplane, cockpit with guns, instruments, propeller. Each wing
   surface (upper and lower, top and bottom) has its own band of `ali`. Draw the overlay for the
   rest.
+- **Pfalz D.III (X-Plane).** One texture, `pfalz`, a palette in places: the struts and the upper
+  wing's centre-section tank and fittings sampled the wings' lozenge until `acsurfaces.py split`
+  moved them into free corners and painted them (see its model notes). The tyres and wheel covers
+  still sample the lozenge bands' texels.
 - **The other FlightGear aircraft.** Mostly one `texture` atlas for the airframe. Their sharing is
   unknown until someone draws the overlay; write a recipe as above.
 

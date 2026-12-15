@@ -46,10 +46,12 @@ untinted one's maps.
 Convention: tangent space, red along +u, green down the image (Quetoo's OBJ loader negates v), no
 heightmap in alpha; normal maps are JPEG at quality 98 with no chroma subsampling, specular maps at 90.
 """
-import argparse, glob, importlib.util, json, os, re, sys
+import argparse, glob, importlib.util, inspect, json, os, re, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage, signal
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ac2obj
@@ -139,19 +141,39 @@ def draw_mask(tris, w, h):
     return np.asarray(img) > 0
 
 
+def pieces(P):
+    """The bounds of each face's piece, the faces it is joined to through shared corners, as {'lo': (n, 3),
+    'hi': (n, 3), 'faces': (n,)}: so that a test can take a whole strut, or a whole tank, at once."""
+    keys, inv = np.unique(np.round(P.reshape(-1, 3), 4), axis=0, return_inverse=True)
+    nf = len(P)
+    rows = np.repeat(np.arange(nf), 3)
+    graph = coo_matrix((np.ones(3 * nf), (rows, nf + inv.reshape(-1))), shape=(nf + len(keys),) * 2)
+    lab = connected_components(graph, directed=False)[1][:nf]
+    lo = np.full((lab.max() + 1, 3), np.inf)
+    hi = np.full((lab.max() + 1, 3), -np.inf)
+    np.minimum.at(lo, lab, P.min(1))
+    np.maximum.at(hi, lab, P.max(1))
+    return {'lo': lo[lab], 'hi': hi[lab], 'faces': np.bincount(lab)[lab]}
+
+
+def run_test(test, P, N, Pf):
+    """A part's or a split's test, of each face's centre and facing, and of its piece if it asks."""
+    if len(inspect.signature(test).parameters) == 3:
+        return np.asarray(test(P, N, pieces(Pf)), bool)
+    return np.asarray(test(P, N), bool)
+
+
 def model_parts(f, parts):
     """{part: [uv triangles]} of a material's faces in the OBJs, for a model whose source has no part
-    names: each face is taken by the first part whose test its centre and facing pass (positions in
-    the OBJ's own axes, x toward the nose, y up, z toward the left wing, as acmaterials' rib sets
-    select them). A part's test of None takes every face left."""
-    c = f.P.mean(1)
-    n = f.N / np.maximum(np.linalg.norm(f.N, axis=1, keepdims=True), 1e-300)
-    P = {'x': c[:, 0], 'y': c[:, 1], 'z': c[:, 2]}
-    N = {'x': n[:, 0], 'y': n[:, 1], 'z': n[:, 2]}
+    names: each face is taken by the first part whose test its centre and facing (and, if it takes a
+    third argument, its piece's bounds: pieces) pass (positions in the OBJ's own axes, x toward the
+    nose, y up, z toward the left wing, as acmaterials' rib sets select them). A part's test of None
+    takes every face left."""
+    P, N = face_tests(f.P, f.N)
     left = np.ones(len(f), bool)
     out = {}
     for name, test, cls in parts:
-        k = left & (np.ones(len(f), bool) if test is None else np.asarray(test(P, N), bool))
+        k = left & (np.ones(len(f), bool) if test is None else run_test(test, P, N, f.P))
         if k.any():
             out[name] = [tuple(map(tuple, t)) for t in f.T[k]]
         left &= ~k
@@ -197,6 +219,12 @@ class Skin:
             c = self.names.index(self.classes[p])
             self.clash |= m & (self.label >= 0) & (self.label != c)
             self.label[m] = c
+        # The texels a split gave its parts are of the split's class, whatever part their faces fall in.
+        for split in getattr(recipe, 'SPLITS', []):
+            if split['skin'] == name:
+                x0, y0, x1, y1 = split['rect']
+                block = self.label[y0:y1, x0:x1]
+                block[block >= 0] = self.names.index(split['cls'])
 
     def mask(self, cls):
         return self.label == self.names.index(cls)
@@ -665,6 +693,10 @@ def build_skin(recipe, name, directory, faces, record):
     if 'parts' not in spec:
         check_uvs(faces, spec['material'], skin, w, h)
     rgb = resized(read_source(os.path.join(os.path.expanduser(recipe.SOURCE), spec['source'])), (w, h))
+    for split in getattr(recipe, 'SPLITS', []):
+        if split['skin'] == name:
+            # The texels a split gave its parts hold its finish, not what the source has there.
+            paint(rgb, split, w, h)
     lum = luminance(rgb)
     pos, _, mpp, count, _, _ = am.rasterize(faces[spec['material']], w, h)
     geom = dict(pos=pos, mpp=mpp, count=count)
@@ -810,6 +842,134 @@ def write_mats(recipe, directory, record):
         record.setdefault('materials', {})[name] = {k: rule[k] for k in ('hardness', 'specularity')}
 
 
+# ---------------------------------------------------------------------------------------------
+# Splits
+
+
+def paint(rgb, split, w, h):
+    """Fill a split's rectangle (texels of the skin at its shipped size) with its finish: one colour,
+    a little uneven, as paint is."""
+    x0, y0, x1, y1 = split['rect']
+    rng = np.random.default_rng(3)
+    noise = ndimage.gaussian_filter(rng.normal(size=(y1 - y0, x1 - x0)).astype(np.float32), 3)
+    noise = noise / max(noise.std(), 1e-6) * split.get('uneven', 0.03)
+    colour = np.array(split['colour'], np.float32) / 255
+    rgb[y0:y1, x0:x1] = np.clip(colour * (1 + noise[..., None]), 0, 1)
+
+
+def face_tests(P, N):
+    """Each face's centre and facing, as model_parts' tests take them."""
+    c = P.mean(1)
+    n = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-300)
+    return ({'x': c[:, 0], 'y': c[:, 1], 'z': c[:, 2]}, {'x': n[:, 0], 'y': n[:, 1], 'z': n[:, 2]})
+
+
+def cmd_split(recipe):
+    """Give parts that share texels with others (a palette's struts, sampling the wings' lozenge) texels
+    of their own: each split in SPLITS moves the UVs of the faces its test selects, of those that sit
+    on the texels of the parts it names, into its rectangle of free texels, keeping their layout, and
+    paints the rectangle with its finish. The OBJs and the shipped diffuse map are rewritten; a
+    second run finds nothing left to move."""
+    directory = os.path.abspath(aircraft_dir(recipe))
+    objs = [o for o in sorted(glob.glob(os.path.join(directory, '*.obj'))) if os.path.basename(o) != 'pilot.obj']
+    for split in recipe.SPLITS:
+        spec = recipe.SKINS[split['skin']]
+        material = spec['material']
+        path = am.find_image(directory, split['skin'])
+        w, h = Image.open(path).size
+        faces = load_faces(directory)
+        f = faces[material]
+        parts = model_parts(f, spec['parts'])
+        worn = np.zeros((h, w), bool)
+        for p in split['wearing']:
+            worn |= draw_mask(parts[p], w, h)
+        # Texels a split already gave its parts are theirs: never moved again.
+        for done in recipe.SPLITS:
+            if done['skin'] == split['skin']:
+                x0, y0, x1, y1 = done['rect']
+                worn[y0:y1, x0:x1] = False
+
+        def selected(P, N, T):
+            Pd, Nd = face_tests(P, N)
+            uv = T.mean(1)
+            uv = uv - np.floor(uv)
+            px = np.clip((uv[:, 0] * w).astype(int), 0, w - 1)
+            py = np.clip(((1 - uv[:, 1]) * h).astype(int), 0, h - 1)
+            return run_test(split['test'], Pd, Nd, P) & worn[py, px]
+
+        sel = selected(f.P, f.N, f.T)
+        if not sel.any():
+            print('%s: nothing left to move' % split['name'])
+            continue
+        # The rectangle must be free of every other face's texels.
+        x0, y0, x1, y1 = split['rect']
+        others = draw_mask([tuple(map(tuple, t)) for t in f.T[~sel]], w, h)
+        if others[y0:y1, x0:x1].any():
+            fail('%s: the rectangle %s is not free' % (split['name'], split['rect']))
+        uv = f.T[sel].reshape(-1, 2)
+        lo, hi = uv.min(0), uv.max(0)
+        margin = 4
+        ru = (x1 - x0 - 2 * margin) / w
+        rv = (y1 - y0 - 2 * margin) / h
+        scale = min(ru / max(hi[0] - lo[0], 1e-9), rv / max(hi[1] - lo[1], 1e-9))
+        origin = np.array([(x0 + margin) / w, 1 - (y1 - margin) / h])
+
+        def moved(t):
+            return origin + (np.asarray(t) - lo) * scale
+
+        total = 0
+        for obj in objs:
+            total += move_uvs(obj, material, selected, moved)
+        print('%s: %d faces moved into %s, %.2f of their texel density' % (split['name'], total, split['rect'],
+                                                                            scale))
+        img = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255
+        paint(img, split, w, h)
+        am.save_jpeg(Image.fromarray(np.round(img * 255).astype(np.uint8), 'RGB'), path)
+
+
+def move_uvs(path, material, selected, moved):
+    """Rewrite the OBJ's faces of `material` that `selected` (P, N, T arrays) picks, each taking new
+    texture coordinates `moved` gives, written after the file's last vt line. Returns the count."""
+    lines = open(path).read().split('\n')
+    v, vt, cur, rows = [], [], None, []
+    for i, line in enumerate(lines):
+        if line.startswith('v '):
+            v.append([float(a) for a in line.split()[1:4]])
+        elif line.startswith('vt '):
+            vt.append([float(a) for a in line.split()[1:3]])
+        elif line.startswith('usemtl '):
+            cur = line.split()[1].strip()
+        elif line.startswith('f ') and cur == material:
+            rows.append(i)
+    if not rows:
+        return 0
+    V, VT = np.array(v), np.array(vt)
+    idx = [[tok.split('/') for tok in lines[i].split()[1:]] for i in rows]
+    if any(len(t) != 3 for t in idx):
+        fail('%s: a face of %s is not a triangle' % (path, material))
+    vi = np.array([[int(a[0]) - 1 for a in t] for t in idx])
+    ti = np.array([[int(a[1]) - 1 for a in t] for t in idx])
+    P, T = V[vi], VT[ti]
+    N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    sel = selected(P, N, T)
+    if not sel.any():
+        return 0
+    new, extra = {}, []
+    for k in np.nonzero(sel)[0]:
+        toks = idx[k]
+        for j in range(3):
+            old = ti[k, j]
+            if old not in new:
+                new[old] = len(VT) + len(extra) + 1
+                extra.append(moved(VT[old]))
+            toks[j][1] = str(new[old])
+        lines[rows[k]] = 'f ' + ' '.join('/'.join(t) for t in toks)
+    last_vt = max(i for i, line in enumerate(lines) if line.startswith('vt '))
+    lines[last_vt + 1:last_vt + 1] = ['vt %.6f %.6f' % (a, b) for a, b in extra]
+    open(path, 'w').write('\n'.join(lines))
+    return int(sel.sum())
+
+
 def cmd_build(recipe):
     directory = os.path.abspath(aircraft_dir(recipe))
     record = {}
@@ -834,10 +994,14 @@ def main():
     p.add_argument('out_dir')
     p = sub.add_parser('build', help='write the normal and specular maps and the .mat values')
     p.add_argument('recipe')
+    p = sub.add_parser('split', help='give the parts SPLITS names texels of their own, in the OBJs')
+    p.add_argument('recipe')
     args = ap.parse_args()
     recipe = load_recipe(args.recipe)
     if args.cmd == 'labels':
         cmd_labels(recipe, args.out_dir)
+    elif args.cmd == 'split':
+        cmd_split(recipe)
     else:
         cmd_build(recipe)
 
