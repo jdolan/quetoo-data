@@ -259,7 +259,8 @@ To change UVs otherwise, edit them in the source model:
   - No rib can be drawn on a palette: a rib placed from one face's position is wrong for every
     other face that shares the texel. The Triplane's wings have no normal map.
   - The D.IV's wings were re-unwrapped (`acunwrap.py`, above) and have ribs; a wings livery for it
-    paints the new layout, which is each wing's planform, top and underside, nose up.
+    paints the new layout, which is each wing's planform, top and underside, nose up. Its recipe's
+    `PAINTS` repaint the undersides off-white and the two broad interplane struts aluminium.
   - The Triplane's could be done the same way: three wings, six planforms, in its wings texture of
     2048 px (the video memory it has now), at about 250 texels a metre. Its palette also leaves
     most of its wing vertices without a tangent, which the unwrap would end. Check first which
@@ -356,9 +357,21 @@ To change UVs otherwise, edit them in the source model:
 
 ### Material values
 
-`acsurfaces.py build` writes each `.mat`'s `roughness` (1 with a normal map, 0 without),
-`hardness` and `specularity` from the recipe's `MATERIALS`, and the `normalmap` and `specularmap`
-keys that tinted copies share. Every other key is left alone.
+`acsurfaces.py build` writes each `.mat`'s `roughness`, `hardness` and `specularity` from the
+recipe's `MATERIALS`, and the `normalmap` and `specularmap` keys that tinted copies share. Every
+other key is left alone. `acsurfaces.py mats` writes only these, without remaking any map.
+- **Roughness** multiplies the normal map's slopes in the shader (`material.glsl`), as the D.VII's
+  hand-made maps take 8. A material with a normal map takes the recipe's `ROUGHNESS` (1 if it has
+  none), or its `MATERIALS` rule's own `roughness`; one without, 0.
+- The fleet's `ROUGHNESS` is calibrated on the D.VII as the engine lights it. `acview.py` renders
+  each aircraft with and without its normal maps (`--flat`), from a front and a rear chase view,
+  under cappy's sun from four bearings, and the RMS of the difference over the wings' pixels, as a
+  share of their brightness, is how much the maps show. The D.VII's is 0.19. Each aircraft's
+  `ROUGHNESS` brings its own to about 0.17, which Jay chose on the D.IV.
+  - Rib height was not what was missing: the ridges' and tapes' flanks are as steep as the D.VII's,
+    its 8 counted. Its maps also bend the leading and trailing edges (25 to 41 degrees along the
+    chord) and carry about 1.75 times our fine relief, so its wings' mean tilt is 16 degrees to
+    our 10.
 - `MATERIALS` must have a pattern for every `.mat` in the directory, or the build fails. A new
   livery's `.mat` needs one.
 - The Dr.I's `dr1` is hardness 2, specularity 1.5: the specular map scales the brightness of the
@@ -422,13 +435,19 @@ A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specular
   - `acmaterials.py --tilt DIR` prints it over the whole image, which unused texels dilute.
   - The Dr.I's ribbed linen is 11.6° mean, 95th percentile 48. The D.VII's wings, as its `.mat`
     roughness of 8 scales them, are about 16° mean, 50 at the 95th percentile.
-- **Preview.** `scripts/aces/acview.py` renders an aircraft as the mesh shader lights it, in broad
-  strokes: per-pixel diffuse, normal and specular maps with mipmaps, `.mat` roughness, hardness
-  and specularity, Blinn-Phong with Toksvig, one sun, no shadows.
+- **Preview.** `scripts/aces/acview.py` renders an aircraft as the mesh shader lights it in the
+  open: per-pixel diffuse, normal and specular maps with mipmaps, `.mat` roughness, hardness and
+  specularity, Blinn-Phong with Toksvig, back faces culled and tangents per vertex as the engine
+  builds them. Its light is cappy's: the sun's colour and intensity, 55 degrees up, and the sky's
+  ambient, which no normal map touches. No shadows or point lights.
+  - An earlier version lit with a white sun from low on one side and drew back faces. It made
+    ribs look far stronger than the game shows them: do not judge relief by a grazing light.
+  - `--sun-azimuth` turns the sun about the aircraft; `--flat` draws the normal maps flat;
+    `--mask MATERIAL` writes which pixels a material covers.
 
       QUETOO=~/Coding/quetoo python3 $Q/scripts/aces/acview.py \
           $Q/target/aces/models/aircraft/fokker-dr1 out.png \
-          --eye 7,6,4 --at 0.5,0,0.3 --fov 45 --sun 0.4,-0.5,0.75
+          --eye 7,6,4 --at 0.5,0,0.3 --fov 45 --sun-azimuth 90
 
   Axes are the game's: x toward the nose, y left, z up, in metres. To compare two versions, copy
   the aircraft's directory and pass `--name fokker-dr1` with the copy. The game looks different:
