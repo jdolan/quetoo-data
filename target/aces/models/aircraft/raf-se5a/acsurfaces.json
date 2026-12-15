@@ -1,0 +1,158 @@
+{
+ "materials": {
+  "ai": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "alt": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "asi": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "glass_e6e6e6": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "glass_ffffff": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "gun": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "interior": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "interior_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "tach": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "texture": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "texture_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "vsi": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  }
+ },
+ "skins": {
+  "gun": {
+   "classes": {
+    "gunmetal": {
+     "spec_mean": 0.448,
+     "texels": 176217,
+     "tilt_mean": 0.31,
+     "tilt_p95": 0.69
+    }
+   },
+   "source": "Effects/Weapons/3D/gun.png"
+  },
+  "interior": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 527217,
+     "tilt_mean": 1.3,
+     "tilt_p95": 2.89
+    }
+   },
+   "source": "Interior/interior.png"
+  },
+  "panel": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.299,
+     "texels": 112054,
+     "tilt_mean": 1.82,
+     "tilt_p95": 3.9
+    }
+   },
+   "source": "Interior/Panel/panel.png"
+  },
+  "texture": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.18,
+     "texels": 683577,
+     "tilt_mean": 1.59,
+     "tilt_p95": 3.28
+    },
+    "metal": {
+     "spec_mean": 0.549,
+     "texels": 157195,
+     "tilt_mean": 0.98,
+     "tilt_p95": 2.06
+    },
+    "prop": {
+     "spec_mean": 0.45,
+     "texels": 25817,
+     "tilt_mean": 3.68,
+     "tilt_p95": 9.41
+    },
+    "ribbed": {
+     "spec_mean": 0.179,
+     "texels": 1390378,
+     "tilt_mean": 11.59,
+     "tilt_p95": 47.72
+    },
+    "strut": {
+     "spec_mean": 0.297,
+     "texels": 210260,
+     "tilt_mean": 0.32,
+     "tilt_p95": 0.94
+    },
+    "tyre": {
+     "spec_mean": 0.094,
+     "texels": 20210,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/se5a/dl/x/RAF-S-E-5/Models/texture.png",
+    "tint_spread": 0.0202
+   },
+   "source": "texture.png"
+  }
+ },
+ "textures": {
+  "ai": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "alt": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "asi": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "tach": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "vsi": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}
