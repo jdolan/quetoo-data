@@ -3,7 +3,8 @@
 values, made from the original textures of its source model and from what each part is made of.
 
 A recipe, scripts/aces/surfaces/<aircraft>.py, says where the source model is, what each of its parts
-is made of (a class: ribbed fabric, metal, wood, ...), and how each class looks. Then:
+is made of (a class: ribbed fabric, metal, wood, ...), and how each class looks. Where the paint makes
+part of one object another material, REGIONS gives a rectangle of the skin another class. Then:
 
     python3 acsurfaces.py labels surfaces/fokker-dr1.py OUT_DIR
     python3 acsurfaces.py build surfaces/fokker-dr1.py
@@ -220,7 +221,9 @@ class Skin:
             self.clash |= m & (self.label >= 0) & (self.label != c)
             self.label[m] = c
         # The texels a split gave its parts are of the split's class, whatever part their faces fall in.
-        for split in getattr(recipe, 'SPLITS', []):
+        # So are a region's, where the paint makes part of one object another material, such as a fin
+        # whose lower part is painted as wood.
+        for split in getattr(recipe, 'SPLITS', []) + getattr(recipe, 'REGIONS', []):
             if split['skin'] == name:
                 x0, y0, x1, y1 = split['rect']
                 block = self.label[y0:y1, x0:x1]
