@@ -541,7 +541,7 @@ over one of these parts should not take its material from the recipe.
     because they share the cowling's front ring.
   - `jacobs`, Josef Jacobs's Dr.I of Jasta 7, 1918 (it is usually given as 450/17; the profile gives no
     serial): all black, white crosses on the fuselage, a white rudder. From a profile sheet (the IL-2
-    forum's DR1b.jpg, a scan of a book plate). The wings' crosses are the shared black decal on their
+    forum's DR1b.jpg, a scan of a book plate). The fuselage crosses are drawn crisp over a black field. The wings' crosses are the shared black decal on their
     white patches, so those stay black on white; the profile's white-on-black wing crosses cannot be had.
   - `jasta26`, a Dr.I of Jasta 26 from the same sheet, with its Maltese cross overpainted by the 1918
     Balkenkreuz: a black fuselage with white bands, a white X and the cross, a blue cowling, wings' tops,
@@ -550,7 +550,7 @@ over one of these parts should not take its material from the recipe.
   - `jasta18`, a Dr.I of Jasta 18 in 1918 (the one France acquired after the Armistice, per the
     profile's caption): blue to the cockpit with a white dove, pale grey-white aft, blue upper
     surfaces, struts and wheels. The serial is not given and the colours are read off a printed
-    profile; the dove is drawn from ellipses.
+    profile; the dove is drawn from polygons after the profile's pose (wings up, fanned tail).
   - What the tailplane, wheel covers and struts share binds every one of these (section 2). The
     fuselage's dark olive panels are `DARK_OLIVE`, a different olive from the wings' (`OLIVE`), so a
     livery repaints both; the struts' strip is its own green and each livery fills it, with its

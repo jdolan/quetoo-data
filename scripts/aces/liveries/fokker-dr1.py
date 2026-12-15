@@ -3,6 +3,7 @@ cowling and wheels, the rest of the upper surfaces and the forward fuselage oliv
 blue. The parts that share texels limit what a livery can paint apart (LIVERIES.md, section 2): the
 cowling's front ring is the wheel covers' disc, and the struts are one strip."""
 import numpy as np
+from PIL import Image, ImageDraw
 
 AIRCRAFT = 'fokker-dr1'
 
@@ -19,6 +20,7 @@ FACTORY, FACTORY_DARK = (146, 116, 68), (100, 76, 42)
 # A livery's.
 WHITE, YELLOW, CREAM = (232, 230, 222), (222, 182, 40), (236, 232, 214)
 JET = (40, 38, 40)                      # Jacobs's black
+WHITE_CROSS = (240, 238, 230)
 BLAU = (52, 102, 186)                   # Jasta 26's and Jasta 18's blue
 PALE = (212, 221, 218)                  # their pale grey-white
 HULL = r'/fuselage/hull$'
@@ -140,23 +142,66 @@ def jasta26_x(P, N):
     return colour, on.astype(np.float32)
 
 
+def dove_picture():
+    """A white bird in flight, nose-left, after the profile of Jasta 18's: the far wing raised forward, the
+    near wing swept up and back, a round head with its beak, a body, a fanned tail and a trailing foot.
+    Drawn at four times its size and reduced, for smooth edges."""
+    k = 4
+    im = Image.new('RGBA', (330 * k, 265 * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    white = (244, 243, 238, 255)
+
+    def poly(points, close=True):
+        d.polygon([((x - 188) * k, (y - 90) * k) for x, y in points], fill=white)
+    poly([(195, 128), (232, 128), (262, 158), (300, 200), (292, 228), (250, 205)])             # far wing
+    poly([(292, 205), (330, 168), (385, 128), (450, 108), (512, 96), (488, 124), (470, 150),
+          (450, 168), (432, 200), (392, 232), (352, 262)])                                       # near wing
+    poly([(250, 232), (285, 214), (332, 218), (385, 250), (410, 290), (395, 312), (350, 290),
+          (300, 268), (262, 252)])                                                               # body
+    d.ellipse([(238 - 188) * k, (222 - 90) * k, (284 - 188) * k, (262 - 90) * k], fill=white)  # head
+    poly([(246, 236), (212, 240), (244, 250)])                                                   # beak
+    poly([(385, 255), (440, 240), (498, 222), (492, 236), (500, 252), (486, 266), (500, 282),
+          (460, 288), (430, 298), (410, 300)])                                                   # fanned tail
+    d.line([((330 - 188) * k, (345 - 90) * k), ((405 - 188) * k, (318 - 90) * k)], fill=white, width=5 * k)
+    return im
+
+
+DOVE = dove_picture()
+
+
+def stamp(image, x0, x1, y0, y1, P, N):
+    """An RGBA picture laid on both sides of the fuselage between x0 (aft) and x1 (nose), y0 (low) and y1
+    (high), its left end toward the nose. Returns its colour and coverage."""
+    a = np.asarray(image, np.float32) / 255
+    h, w = a.shape[:2]
+    t = (x1 - P['x']) / (x1 - x0)                 # the nose end first, on either side: a bird faces forward
+    col = np.clip((t * (w - 1)).round().astype(int), 0, w - 1)
+    row = np.clip(((y1 - P['y']) / (y1 - y0) * (h - 1)).round().astype(int), 0, h - 1)
+    inside = (t >= 0) & (t <= 1) & (P['y'] >= y0) & (P['y'] <= y1) & (np.abs(N['z']) > 0.7)
+    px = a[row, col]
+    return px[..., :3], np.where(inside, px[..., 3], 0.0).astype(np.float32)
+
+
 def dove(P, N):
-    """A white bird on either side of Jasta 18's forward fuselage, wings up: drawn from a few
-    ellipses, broadly as the profile shows it, not traced."""
-    u, v = (P['x'] - 0.55) / 1.3, (P['y'] + 0.12) / 1.3     # scaled up, nose toward +u
-    def ell(cu, cv, ru, rv, deg):
-        a = np.radians(deg)
-        s_, t_ = (u - cu) * np.cos(a) + (v - cv) * np.sin(a), -(u - cu) * np.sin(a) + (v - cv) * np.cos(a)
-        return (s_ / ru) ** 2 + (t_ / rv) ** 2 < 1
-    body = ell(0.0, 0.0, 0.20, 0.07, -10)
-    head = ell(0.22, 0.04, 0.05, 0.045, 0)
-    beak = ell(0.285, 0.035, 0.035, 0.012, -10)
-    tail = ell(-0.24, -0.03, 0.11, 0.035, -20)
-    wing = ell(-0.07, 0.17, 0.20, 0.05, 135) | ell(0.0, 0.19, 0.17, 0.04, 110)
-    on = (body | head | beak | tail | wing) & (np.abs(N['z']) > 0.7)
-    colour = np.zeros(on.shape + (3,), np.float32)
-    colour[on] = (0.94, 0.94, 0.92)
-    return colour, on.astype(np.float32)
+    return stamp(DOVE, 0.10, 0.95, -0.22, 0.44, P, N)
+
+
+def jacobs_cross(P, N):
+    """Jacobs's fuselage cross on either side: a crisp white cross (about 0.5 m, its arms 0.15 wide) over a black
+    field that covers the old black cross and its white border, with smooth edges."""
+    cx, cy, half, arm, field = -0.69, 0.045, 0.255, 0.075, 0.34
+    u, v = P['x'] - cx, P['y'] - cy
+    soft = 0.004
+
+    def inside(d):
+        return np.clip(0.5 + d / soft, 0, 1)
+    box = np.minimum(inside(field - np.abs(u)), inside(field - np.abs(v)))
+    bars = np.maximum(np.minimum(inside(half - np.abs(u)), inside(arm - np.abs(v))),
+                      np.minimum(inside(arm - np.abs(u)), inside(half - np.abs(v))))
+    side = (np.abs(N['z']) > 0.7).astype(np.float32)
+    cover = np.where(bars > 0.0, 1.0, box) * side
+    colour = np.array(JET, np.float32) / 255 * (1 - bars[..., None]) + np.array(WHITE_CROSS, np.float32) / 255 * bars[..., None]
+    return colour, cover.astype(np.float32)
 
 
 def band(lo, hi):
@@ -232,12 +277,8 @@ _LIVERIES = {
         *panels(JET),
         dict(op='recolour', **{'from': BLUE}, to=JET),
         dict(op='recolour', **{'from': RED}, to=WHITE, parts=r'/fuselage/rudder$', where=rudder),
-        # White crosses on black: the black ground about each, then the cross itself white and its
-        # white border black.
-        dict(op='field', to=JET, parts=HULL, where=lambda P, N: aft(P, N) & sides(P, N)),
-        dict(op='recolour', **{'from': (12, 12, 12)}, to=WHITE, parts=HULL, contrast=0.0,
-             where=lambda P, N: aft(P, N) & sides(P, N)),
-        dict(op='recolour', **{'from': WHITE}, to=JET, parts=HULL, where=lambda P, N: aft(P, N) & sides(P, N)),
+        # White crosses on black: drawn crisp over a black field that covers each old cross and its border.
+        dict(op='draw', draw=jacobs_cross, parts=HULL, where=lambda P, N: aft(P, N) & sides(P, N)),
     ] + bare_metal(JET) + struts(JET, legs=JET)},
     'jasta26': {'dr1': [
         dict(op='recolour', **{'from': RED}, to=BLAU),
