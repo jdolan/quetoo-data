@@ -63,6 +63,10 @@ before you paint.
     turns the rows the right way up.
   - The Upscayl upscales are in `up/` (the Dr.I's, as `up/dr1_dr1.png` at 4096 px) or in
     `<aircraft>/up/`.
+- **The shipped livery is not always the default.** The Breguet 14 ships the French army's livery,
+  `Liveries/2048x2048/army.png`, where its AC3D objects name `texture.png` (the Latecoere
+  airline's). The model notes say which one shipped. A recipe names the livery as the skin's
+  `source` and the objects' texture as `texture`. Paint over the one that shipped.
 - **The object tree.** To see an AC3D model's objects with the paths the recipes use, run from the
   model's directory. With `--list` it writes nothing; the output directory is a placeholder:
 
