@@ -50,7 +50,7 @@ SKINS = {
 UNIFORM = {k: 0.6 for k in ('alt', 'divers', 'fuelselector', 'pump', 'turn')}
 
 MATERIALS = [
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
+    (r'texture(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel|seat', dict(hardness=2.0, specularity=1.5)),
     (r'alt|divers|fuelselector|pump|turn', dict(hardness=2.0, specularity=2.0)),
     (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),

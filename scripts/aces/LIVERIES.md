@@ -643,6 +643,11 @@ over one of these parts should not take its material from the recipe.
 - **The SPAD XIII's `fonck`**, Rene Fonck's machine of SPA 103, 1918 (Commons photograph 'Rene Fonck Spad XIII Spa
   103 en 1918'): French roundels and rudder, the stork on both sides. The stork's pose (wings swept out, SPA 3's are
   raised) and size (0.62 m) are guesses; no personal marking is painted, and the rudder's S 4523 is the default's.
+- **The SPAD VII's `guynemer`**, S254 'Vieux Charles' of N3 / SPA 3, 1917: SPA 3's stork (wings raised) and the
+  name in brush script, over the default's camouflage, French roundels and rudder. The Commons photographs of the
+  museum's Vieux Charles show a stork and a red 2 on a pale fuselage. Guessed: the stork's colour (white), size
+  (0.66 m) and place, the name's script, size and place; the museum's 2, the serial and the real camouflage are not
+  painted.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The
