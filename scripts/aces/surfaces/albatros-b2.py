@@ -1,5 +1,5 @@
 """The Albatros B.II: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, TAPE
+from common import CLASSES, RIDGE
 
 AIRCRAFT = 'albatros-b2'
 
@@ -24,12 +24,12 @@ SKINS = {
             (r'.', 'strut'),
         ],
         ribs=[
-            dict(TAPE, name='upper wing', objects=r'/(ailesH|aileron[DG])$', span='z', mirror=True, spacing=0.30,
+            dict(RIDGE, name='upper wing', objects=r'/(ailesH|aileron[DG])$', span='z', mirror=True, spacing=0.30,
                  offset=0.0),
-            dict(TAPE, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.48),
-            dict(TAPE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
+            dict(RIDGE, name='lower wing', objects=r'/ailesB$', span='z', mirror=True, spacing=0.30, offset=0.48),
+            dict(RIDGE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
                  spacing=0.25, offset=0.0),
-            dict(TAPE, name='rudder', objects=r'/direction$', span='y', spacing=0.22, offset=0.0),
+            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.22, offset=0.0),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/albatros-b2/interior',

@@ -75,13 +75,13 @@ use its texels say: the wings, ailerons, tailplane (ailes2), elevator (profondeu
 (direction) are doped linen over ribs; the fuselage painted plywood, smooth with a faint grain; the
 cowl, engine, radiators, tanks, vents, spinner and holes metal; the struts, axles, cables and tail
 skid (bequille) paint or wood; the wheels rubber and the propeller varnished wood. The livery paints
-no ribs, so the rib tapes and their stitching are drawn from each texel's place on the model: 0.30 m
-apart on both wings (the lower wing's offset 0.48 m), 0.25 m on the tailplane and elevator, 0.22 m on
-the rudder. Generated linen and wood grain add fine relief, and the same linen is laid faintly (2%)
-into the colour of texture.jpg, remade from texture.png. The interior, panel, seat and compass take
-a faint relief from their own originals; the compass's card and marks are flat. Each specular map is
-its material's base value, dimmed where the paint is grimy; the instruments take one value each, and
-have no normal map.
+no ribs, so smooth ridges, the D.VII's style (the fabric rounded over each rib, with no tape or
+stitching), are drawn from each texel's place on the model: 0.30 m apart on both wings (the lower
+wing's offset 0.48 m), 0.25 m on the tailplane and elevator, 0.22 m on the rudder. Generated linen
+and wood grain add fine relief, and the same linen is laid faintly (2%) into the colour of
+texture.jpg, remade from texture.png. The interior, panel, seat and compass take a faint relief from
+their own originals; the compass's card and marks are flat. Each specular map is its material's base
+value, dimmed where the paint is grimy; the instruments take one value each, and have no normal map.
 
 Control horns, by `acsurfaces.py split` (the recipe's SPLITS). The elevator's two horns and the
 rudder's horn bar sampled the propeller's wood, and gave the propeller the tail's linen where they
