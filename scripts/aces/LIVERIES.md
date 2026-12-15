@@ -537,6 +537,12 @@ over one of these parts should not take its material from the recipe.
   livery repaints that swatch: `black-prince` (Marcus Alexander), `black-roger` (Ellis Reid; some
   say 'Black George'), `black-death` (John Sharman), `black-sheep` (Gerald Nash). Accounts disagree
   on their serials, so each keeps the default's, N533, which may not be right even for the default.
+- **The SPAD XIII's `guynemer`**, n.2, S.504, of SPA 3: the default's camouflage (its colours are not
+  recorded), the American roundels' blue and white swapped for French ones, the rudder's stripes
+  in the French order, the 94th's hat in the ring, number, upper-wing stripe and the wheel covers'
+  star painted out, and SPA 3's stork, wings low, with a white 2 on each side of the fuselage. The
+  stork is drawn, not traced; whether S.504 bore the name 'Vieux Charles' is disputed, and it has
+  none here.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

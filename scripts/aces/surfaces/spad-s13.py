@@ -73,7 +73,7 @@ SKINS = {
 }
 
 MATERIALS = [
-    (r'ali|stab|fuso', dict(hardness=2.0, specularity=1.5)),
+    (r'(ali|stab|fuso)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'dentro', dict(hardness=2.0, specularity=1.5)),
     (r'cockpit', dict(hardness=3.0, specularity=2.0)),
     (r'panel', dict(hardness=2.0, specularity=2.0)),

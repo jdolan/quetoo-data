@@ -19,6 +19,10 @@ Each step repaints some of the skin's texels:
   that follow the surface (a face on a cowling).
 - `text`: a rectangle of the skin painted over and written across, for a name a palette paints in a
   swatch of its own (the Triplane's).
+- `erase`: the texels painted out with what lies about them, for a marking the livery does not have.
+
+A white, grey or black `from` is matched by brightness among unsaturated texels. A step's `texels`
+is a test of each texel's place in the skin (column, row), for a marking the model's UVs place.
 
 A step's texels are those of its `parts` (a pattern of the AC3D objects, as the surfaces recipe names
 them), and of its `where`, a test of each texel's place and facing on the model (the OBJ's axes: x
@@ -66,6 +70,9 @@ def paint_of(rgb, colour, tol):
     three of its brightness."""
     h0, s0, v0 = hsv(np.array(colour, np.float32)[None] / 255)
     h, s, v = hsv(rgb)
+    if s0[0] < 0.15:
+        # White, grey or black has no hue: the texels as unsaturated, and about as bright.
+        return (s < 0.2) & (np.abs(v - v0[0]) < 0.25)
     dh = np.abs((h - h0[0] + 180) % 360 - 180)
     return (dh < tol) & (s > 0.4 * s0[0]) & (v > v0[0] / 3) & (v < v0[0] * 3)
 
@@ -167,6 +174,9 @@ class Painter:
             m &= self.skin.objects(step['parts'])
         if step.get('where'):
             m &= self.used & np.asarray(step['where'](self.P, self.N), bool)
+        if step.get('texels'):
+            Y, X = np.mgrid[0:self.h, 0:self.w]
+            m &= np.asarray(step['texels'](X, Y), bool)
         return m
 
     def apply(self, rgb, steps):
@@ -200,6 +210,13 @@ class Painter:
                     # the cross itself and its own white border stay: only the paint about them changes
                     f = box & m & ~dark & (luminance(rgb) < step.get('light', 0.75))
                     out[f] = to
+            elif kind == 'erase':
+                # What lies about the texels, carried in from the nearest of them and softened, as a
+                # marking painted out with the paint around it.
+                _, (iy, ix) = ndimage.distance_transform_edt(m, return_indices=True)
+                fill = out[iy, ix]
+                soft = np.stack([ndimage.uniform_filter(fill[..., c], step.get('soften', 9)) for c in range(3)], -1)
+                out[m] = soft[m]
             elif kind == 'text':
                 out = paint_text(out, step)
             elif kind == 'draw':
