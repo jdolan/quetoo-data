@@ -2745,6 +2745,8 @@
  fog_near : The distance at which the fog begins; unset, 0.
  fog_far : The distance at which the fog hides everything; unset, no fog.
  fog_haze : The elevation, in degrees, to which the fog hazes the sky above the horizon, so that the fogged distance meets the sky in its color; unset, 8.
+ fog_edge : The distance over which the land fades into the sky behind it as it nears the horizontal bounds of the world, so that the world's edge melts into the sky. Works with or without fog_far; unset or 0, there is no fading.
+ fog_horizon : Two distances from the viewer: where the land begins to fade into the sky behind it, and where it is lost in it (e.g. 4096 8192), so that the world melts into the sky toward the horizon from anywhere in it, however large. Where it meets fog_edge, the stronger shows; unset, there is no horizon.
  gravity : Gravity for the level; unset, the movement's applies, 800 for most.
  gameplay : The gameplay mode, one of deathmatch, team_deathmatch, instagib, team_instagib, arena, team_arena (default deathmatch).
  movement : The player movement, one of quetoo, race, quake, quake2, quake3 (default quetoo, or race in the race module).

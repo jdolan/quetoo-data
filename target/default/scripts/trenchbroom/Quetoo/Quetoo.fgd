@@ -969,6 +969,8 @@
 	fog_near(float) : "The distance at which the fog begins; unset, 0"
 	fog_far(float) : "The distance at which the fog hides everything; unset, no fog"
 	fog_haze(float) : "The elevation, in degrees, to which the fog hazes the sky above the horizon, so that the fogged distance meets the sky in its color" : "8"
+	fog_edge(float) : "The distance over which the land fades into the sky behind it as it nears the horizontal bounds of the world, so that the world's edge melts into the sky; unset or 0, there is no fading"
+	fog_horizon(string) : "Two distances from the viewer: where the land begins to fade into the sky behind it, and where it is lost in it (e.g. 4096 8192), so that the world melts into the sky toward the horizon from anywhere in it. Where it meets fog_edge, the stronger shows; unset, there is no horizon"
 	gravity(integer) : "Gravity for the level; unset, the movement's applies, 800 for most"
 	gameplay(choices) : "The gameplay mode" : "deathmatch" =
 	[
