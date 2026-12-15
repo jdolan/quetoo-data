@@ -1,5 +1,5 @@
 """The Fokker E.III: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, TAPE
+from common import CLASSES, RIDGE
 
 AIRCRAFT = 'fokker-e3'
 
@@ -27,10 +27,10 @@ SKINS = {
             (r'.', 'strut'),
         ],
         ribs=[
-            dict(TAPE, name='wing', objects=r'/(ailes|ailes[DG][123])$', span='z', mirror=True, spacing=0.30,
+            dict(RIDGE, name='wing', objects=r'/(ailes|ailes[DG][123])$', span='z', mirror=True, spacing=0.30,
                  offset=0.37),
-            dict(TAPE, name='elevator', objects=r'/profondeur$', span='z', mirror=True, spacing=0.22, offset=0.0),
-            dict(TAPE, name='rudder', objects=r'/direction$', span='y', spacing=0.2, offset=0.0),
+            dict(RIDGE, name='elevator', objects=r'/profondeur$', span='z', mirror=True, spacing=0.22, offset=0.0),
+            dict(RIDGE, name='rudder', objects=r'/direction$', span='y', spacing=0.2, offset=0.0),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/fokker-e3/interior',
