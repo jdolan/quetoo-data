@@ -81,16 +81,30 @@ upscayl-standard-4x, which keeps markings and lettering crisp without inking out
 the photographic metal, wood, leather, wicker, horsehair, cord, thread, screw and rivet textures (32
 to 256 px, to 128 to 1024) by ultramix-balanced-4x, which keeps their grain.
 
-The *_norm.png are tangent-space normal maps, the size of their diffuse maps, in Quetoo's
-convention: red along +u, green down the image (Quetoo's OBJ loader negates v), and no heightmap in
-alpha, which meshes do not use. The tinted textures take their base's by their materials' normalmap
-key, since a tint changes only the colour, and every material with one is rough (roughness 1) so
-that it applies. The relief is the diffuse's own luminance less a guided (edge-preserving) blur of
-itself, at radii of 2, 8 and 16 px on the liveries, whose rib tapes, stitching and panel lines are
-painted on, and of 2 and 6 px on the metal, wood, leather, wicker, horsehair, cord, screws and
-rivets. On the liveries it is confined to the texels that the full meshes' faces use, and what step
-remains at a strong colour edge is faded out, so the roundels, letters and numbers do not emboss.
-The instruments' faces, panel-shot, quadrant, thread and palette.png have none.
+The normal and specular maps (*_norm.jpg, *_spec.jpg) are made by scripts/aces/acsurfaces.py from
+scripts/aces/surfaces/sopwith-camel.py, out of the textures above before any upscale, smoothly
+resized. Each part of the liveries takes the relief and shine of what it is made of, as the AC3D
+objects that use its texels say: on camel_plan, the wings, ailerons, tailplane and elevator are doped
+linen over ribs; on camel_side, the fin and rudder are, the cowl, the cover plates, the fuel tank, the
+duct, the air intake and the cartridge chute are metal, and the rest of the fuselage is linen; on
+camel_side_brown, the wheels' covers are linen. The paint shows the ribs as lines, 0.26 m apart on
+the wings and 0.24 m on the tailplane: the rib tapes and their stitching are laid on them as an even
+comb on each island, fitted on the distance from the centre line, since both wings share each
+panel's texels. The elevator's UVs spread across the whole of camel_plan, so it has no ribs of its
+own; the fin and rudder, which the paint does not rib, take them at 0.18 m from the model. Generated
+linen and wood grain add fine relief, and the same linen is laid faintly (2%) into the colour of the
+three liveries, remade from their upscales. The photographic material textures (wood, leather,
+horsehair, wicker, cord, brushed alloy and brass, cast metal, bolts, rivets and screws) each take
+one class's relief from their own originals and its shine; their tinted copies share their maps by
+the normalmap and specularmap keys. The instruments' faces, panel-shot, quadrant, thread and
+palette.png take one specular value each, and have no normal map.
+
+Axle, by `acsurfaces.py split` (the recipe's SPLITS). The undercarriage's axle and its fittings
+sampled the lower wing's top, its rib lines and the roundel's edge with them. The split moved those
+200 faces' texture coordinates into a free corner of camel_plan.jpg (600 by 380 px at 1440,1416),
+keeping their layout at 0.95 of their texel density, and painted it the wing's khaki green (PC10,
+68 83 74). It costs no video memory; the corner was unused. Only sopwith-camel.obj changed, its
+faces' vt indices and 83 new vt lines after its others. Rerunning the split moves nothing.
 
 These derivatives stay under the GPL, version 2 or later, as their sources are.
 
@@ -112,23 +126,12 @@ as its last step (the conversion rewrites the .mat files and, for the textures i
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/sopwith-camel
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (above).
+
 Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
 script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
 described above.
-
-Normal maps. The maps described above were first made about six times weaker than they now are,
-which the renderer shows as a nearly smooth surface. The script remakes every one from its diffuse
-map and, for a livery, the model's geometry, by the same method (the diffuse's luminance less a
-guided blur of itself, with the edges of painted markings faded out; rib tapes, stitching and the
-sag between ribs drawn in metres from each texel's place on the model), at the diffuse map's own
-size, 6 times the strength the first generation used (--strength), the ribs at their full share and
-no slope compressed. A strong map spends more of its 8 bits and so bands less than a weak one raised
-by roughness. It does not amplify the old maps, which would band: their 8-bit steps are a degree or
-less. A recipe's factor, in RECIPES, or FACTORS, tunes one texture or one aircraft.
-
-brushed_brass_ffebad_norm.png, horsehair_5f4026_norm.png, rivet_888888_norm.png, screw-brass-
-csk_norm.png, slot_screw_norm.png had no recorded recipe, so the script gave them
-its default (the material textures' bands, strength 6, no ribs).
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 68 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
@@ -141,10 +144,3 @@ extension, and the engine finds either (Material_Resolve probes png, jpg, tga). 
 from the lossless diffuse map the converter wrote, before acmaterials.py makes that a JPEG; run on a
 directory whose diffuse maps are JPEG already, it keeps its normal maps (--regenerate remakes them
 from the JPEG).
-
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
-is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
-where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
-some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
-them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
-again does not multiply the hardness again.
