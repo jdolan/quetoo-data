@@ -119,3 +119,12 @@ def lettered(text, font, cx, cy, height, P, N, colour=(238, 236, 229, 255), only
     scale = height / (cap[3] - cap[1])
     w, h = image.width * scale, image.height * scale
     return side(image, cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2, P, N, only=only)
+
+
+def on_plane(image, cx, cz, size, P, N, mask):
+    """A picture laid flat on a wing, centred on (x, z) = (cx, cz) and `size` metres across, its top toward the
+    nose; `mask` says which texels it may land on (the wing's top or its underside)."""
+    t = (P['z'] - cz) / size + 0.5
+    s = (cx + size / 2 - P['x']) / size
+    rgb, a = sample(image, t, s)
+    return rgb, np.where(mask, a, 0).astype(np.float32)

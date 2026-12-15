@@ -47,7 +47,7 @@ SKINS = {
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'fuel', 'turn')}
 
 MATERIALS = [
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
+    (r'texture(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
     (r'rhone9c', dict(hardness=3.0, specularity=2.0)),
     (r'alt|asi|fuel|turn', dict(hardness=2.0, specularity=2.0)),

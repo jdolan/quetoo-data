@@ -23,6 +23,7 @@ Each step repaints some of the skin's texels:
   in rings of equal width) painted in its place, as large as the cross (`scale` of its width, 0.6), for a
   nation's marking other than the cross.
 - `patch`: the texels painted over with clean paint from `offset` texels away, which keeps the weave and grain.
+- `disc`: concentric discs of `colours` about `at` (x, y, radius in texels), crisp, for a wheel cover.
 - `inpaint`: the texels filled in from their edges inward with a colour boundary carried through (OpenCV; the tools venv has it), the paint's grain laid back on.
 - `erase`: the texels painted out with what lies about them, for a marking the livery does not have, with the paint's grain laid back over it with `grain`.
 
@@ -273,6 +274,17 @@ class Painter:
                     sigma = fine[ring].std(0)
                     rng = np.random.default_rng(1)
                     out[m] = np.clip(out[m] + rng.normal(0, 1, (int(m.sum()), 3)) * sigma, 0, 1)
+            elif kind == 'disc':
+                # Concentric discs of `colours` (outer to inner, in rings of equal width) about `at` (x, y, radius) in texels,
+                # drawn crisp, for a disc in a skin's own layout (a wheel cover's).
+                cx, cy, r = step['at']
+                Y, X = np.mgrid[0:self.h, 0:self.w]
+                d = np.hypot(X - cx, Y - cy)
+                n = len(step['colours'])
+                for k, col in enumerate(step['colours']):
+                    rk = r * (1 - k / n)
+                    a = np.clip(rk - d + 0.5, 0, 1)[..., None] * m[..., None]
+                    out = out * (1 - a) + (np.array(col, np.float32) / 255) * a
             elif kind == 'inpaint':
                 # The texels filled in from their edges inward (OpenCV's Navier-Stokes inpainting), which carries a
                 # colour boundary through them, as `erase`'s nearest-colour fill cannot; the grain of the paint

@@ -230,6 +230,38 @@ def horse(w=420, h=520, colour=BLACK):
     return c.done()
 
 
+def red_star(w=400, h=400, colour=(200, 32, 34)):
+    """A five-pointed star, one point up, filling the picture."""
+    c = Canvas(w, h)
+    r = min(w, h) / 2 * 0.99
+    c.poly(star(w / 2, h / 2 + r * 0.04, r), colour)
+    return c.done()
+
+
+def rose(w=300, h=420):
+    """A rose in profile: a pink bloom of overlapping petals round a darker heart, on a green stem with two leaves,
+    leaning a little to the right."""
+    c = Canvas(w, h)
+    GREEN, DARK = (52, 112, 58), (36, 84, 44)
+    c.poly(tube([(150, 190), (160, 280), (176, 400)], 14, 8), GREEN)                     # the stem
+    c.ellipse(112, 292, 52, 22, GREEN, -35)                                               # the leaves
+    c.ellipse(112, 292, 40, 5, DARK, -35)
+    c.ellipse(206, 336, 50, 20, GREEN, 38)
+    c.ellipse(206, 336, 38, 4, DARK, 38)
+    c.poly([(128, 176), (172, 176), (166, 206), (134, 206)], DARK)                         # the calyx
+    cx, cy = 150, 112
+    for i in range(6):                                                                      # outer petals
+        a = math.radians(i * 60 + 12)
+        c.ellipse(cx + 54 * math.cos(a), cy + 46 * math.sin(a), 52, 44, (214, 78, 112), math.degrees(a))
+    for i in range(5):                                                                      # middle petals
+        a = math.radians(i * 72 + 40)
+        c.ellipse(cx + 30 * math.cos(a), cy + 26 * math.sin(a), 38, 32, (194, 52, 92), math.degrees(a))
+    c.ellipse(cx, cy, 34, 30, (166, 34, 76))                                                # the heart
+    c.ellipse(cx + 6, cy - 2, 20, 17, (136, 22, 60))
+    c.ellipse(cx + 8, cy - 4, 9, 8, (104, 14, 46))
+    return c.done()
+
+
 if __name__ == '__main__':
     import sys
     arg = sys.argv[3] if len(sys.argv) > 3 else None
