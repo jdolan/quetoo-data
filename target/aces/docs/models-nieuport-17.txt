@@ -180,20 +180,27 @@ that is the specular), for ali, fuso, dentro, cockpit, propeller, rhone, mirror 
 FUSO_NML.png and so on). ali's, fuso's and dentro's are faint, a mean tilt of 0.8 to 1.4 degrees, but
 drawn where the wings' ribs and the fuselage's seams, panels and stitching are, in Quetoo's convention
 (the curl of their gradient field is a quarter to a half of what it is with green flipped). They are
-smoothed by a texel (their 8-bit steps would otherwise terrace) and raised: ALI_NML.png's 22 times,
-over the wings and the tailplane, FUSO_NML.png's 6 times, DENTRO_NML.png's 3 times. cockpit's,
-propeller's and rhone's are saturated beyond a unit normal in most of the texels they cover, and are not
-used. Each texture's faces are split by where they lie on the model, since X-Plane's OBJ8 names no
-parts: the wings, tailplane and rudder are doped linen, the rest of the fuselage linen, the cowl and the
-panels ahead of the cockpit sheet metal, the struts and wires paint, the undercarriage paint and rubber,
-the gun gunmetal, the cockpit's walls wood and linen, the dials and the clock flat, the mirror and the
-engine fittings, and the propeller varnished wood. Relief beyond the authored maps is made from the
-package's own textures, smoothly resized, never the upscales: generated linen on the fabric, grain on the
-struts and the propeller, a little of the paint's detail on the rest. The same linen is laid faintly (2%)
-into the colour of ali.jpg (remade from its upscale) and fuso.jpg (from the package's FUSO.png). Each
-specular map is its material's base value, dimmed where the paint is grimy; the aircraft had none, and
-the engine used the diffuse's brightness. The windscreen's glass keeps its values. The mean tilt of
-ali_norm is 12.2 degrees (p95 37), fuso_norm's 4.0.
+smoothed by a texel (their 8-bit steps would otherwise terrace) and raised: FUSO_NML.png's 6 times, over
+the fuselage but the rudder, DENTRO_NML.png's 3 times. ALI_NML.png's ribs, crisp lines and stitched
+tapes, are not used: the wings, tailplane and rudder take smooth ridges instead, the D.VII's style (the
+fabric rounded over each rib, with no tape or stitching), drawn from each texel's place on the model.
+The wings' are under the lines ALI.png paints for them on the wings' tops (the recipe's N17_UPPER and
+N17_LOWER, with the one line each wing's paint misses taken from the author's map or the other side),
+the tailplane's 0.19 m apart from 0.17 m off the centre line, and the rudder's 0.223 m apart from 0.43 m
+up, as FUSO.png and FUSO_NML.png draw them. The paint's own detail stays off the wings, where it would
+raise the painted lines into seams over the ridges. cockpit's, propeller's and rhone's are saturated
+beyond a unit normal in most of the texels they cover, and are not used. Each texture's faces are split
+by where they lie on the model, since X-Plane's OBJ8 names no parts: the wings, tailplane and rudder are
+doped linen, the rest of the fuselage linen, the cowl and the panels ahead of the cockpit sheet metal,
+the struts and wires paint, the undercarriage paint and rubber, the gun gunmetal, the cockpit's walls
+wood and linen, the dials and the clock flat, the mirror and the engine fittings, and the propeller
+varnished wood. Relief beyond the authored maps is made from the package's own textures, smoothly
+resized, never the upscales: generated linen on the fabric, grain on the struts and the propeller, a
+little of the paint's detail on the rest. The same linen is laid faintly (2%) into the colour of ali.jpg
+(remade from its upscale) and fuso.jpg (from the package's FUSO.png). Each specular map is its
+material's base value, dimmed where the paint is grimy; the aircraft had none, and the engine used the
+diffuse's brightness. The windscreen's glass keeps its values. The mean tilt of ali_norm is 10.5 degrees
+(the wings' p95 29), fuso_norm's 3.6.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 13 here, the diffuse
 and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their colour channels
@@ -236,5 +243,6 @@ its pitch at 1/1200 per rpm.
 Verified with the renders of src/tools/aircraftfu.py in its hidden window (scratchpad n17/): three
 quarters, side, top and front; the cockpit; the elevator, rudder and ailerons each at full deflection both
 ways; and the hit boxes. Not verified: a pass in the game itself (it was not launched), the engine sound
-and the normal maps as the renderer draws them (aircraftfu does not draw them), the liveries' absence,
-and the ribs' alignment with the painted lines.
+and the normal maps as the renderer draws them (aircraftfu does not draw them; scripts/aces/acview.py
+does, in broad strokes), and the liveries' absence. The wings' ridges are laid under the painted lines
+by measure.
