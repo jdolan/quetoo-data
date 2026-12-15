@@ -22,7 +22,8 @@ Each step repaints some of the skin's texels:
 - `roundel`: each black cross the step's texels hold painted out and a disc of `colours` (outer to inner,
   in rings of equal width) painted in its place, as large as the cross (`scale` of its width, 0.6), for a
   nation's marking other than the cross.
-- `erase`: the texels painted out with what lies about them, for a marking the livery does not have.
+- `patch`: the texels painted over with clean paint from `offset` texels away, which keeps the weave and grain.
+- `erase`: the texels painted out with what lies about them, for a marking the livery does not have, with the paint's grain laid back over it with `grain`.
 
 A white, grey or black `from` is matched by brightness among unsaturated texels. A step's `texels`
 is a test of each texel's place in the skin (column, row), for a marking the model's UVs place.
@@ -30,9 +31,12 @@ is a test of each texel's place in the skin (column, row), for a marking the mod
 A step's texels are those of its `parts` (a pattern of the AC3D objects, as the surfaces recipe names
 them), less those of its `not_parts`, and those of its `where`, a test of each texel's place and facing on
 the model (the OBJ's axes: x toward the nose, y up, z toward the left wing). A step with neither `parts`
-nor `where` takes the skin's unused texels too, the padding that mipmaps reach. `but_crosses` leaves out the skin's black crosses:
-black shapes that lie along two orthogonal arms, upright or turned, with their corners empty. A texel that several faces use takes the largest's
-place, as acsurfaces.py takes it.
+nor `where` takes the skin's unused texels too, the padding that mipmaps reach. `but_crosses` leaves out
+the skin's black crosses: black shapes that lie along two orthogonal arms, upright or turned, with their corners
+empty. `but_black` leaves out every large black or grey shape instead, a cross's pieces on other panels too. Both
+keep `cross_margin` texels about them (2) so that a white border stays, and `halo` takes only the texels
+within that margin that are not black, to paint a border. A texel that several faces use takes the largest's place, as
+acsurfaces.py takes it.
 
 The shipped diffuse map is repainted for the livery's own (<skin>-<livery>.jpg); the source texture,
 resized smoothly to the shipped size, is repainted the same way for its specular map, each class's
@@ -99,7 +103,7 @@ def is_cross(ys, xs):
     return False
 
 
-def crosses(rgb, used, dark=0.25):
+def crosses(rgb, used, dark=0.25, margin=2):
     """The texels of the black crosses a skin is painted with: black shapes (dark and grey, not a dark
     colour), apart from one another (4-connected), that are crosses (is_cross), as a checker's square,
     a stripe or a panel's outline is not. With a texel about them, so that their edges stay."""
@@ -111,7 +115,18 @@ def crosses(rgb, used, dark=0.25):
         ys, xs = np.nonzero(lab[sl] == k)
         if len(ys) >= 300:
             keep[k] = is_cross(ys.astype(float), xs.astype(float))
-    return ndimage.binary_dilation(keep[lab], iterations=2)
+    return ndimage.binary_dilation(keep[lab], iterations=margin)
+
+
+def blacks(rgb, used, dark=0.3, margin=2, size=250):
+    """The texels of every large black or grey shape of a skin, whole or in part (a cross cut by a seam into
+    pieces on two panels), with `margin` texels about them."""
+    h_, s_, v_ = hsv(rgb)
+    d = used & (luminance(rgb) < dark) & (s_ < 0.15)
+    lab, n = ndimage.label(d)
+    keep = np.bincount(lab.ravel(), minlength=n + 1) >= size
+    keep[0] = False
+    return ndimage.binary_dilation(keep[lab], iterations=margin)
 
 
 def paint_text(rgb, step):
@@ -192,7 +207,13 @@ class Painter:
         for step in steps:
             m = self.texels(step)
             if step.get('but_crosses'):
-                m &= ~crosses(rgb, self.used)
+                m &= ~crosses(rgb, self.used, margin=step.get('cross_margin', 2))
+            if step.get('but_black'):
+                m &= ~blacks(rgb, self.used, margin=step.get('cross_margin', 2))
+            if step.get('halo'):
+                # the texels of a black shape's border, within a margin of it
+                inner = blacks(rgb, self.used, margin=0)
+                m &= blacks(rgb, self.used, margin=step.get('cross_margin', 2)) & ~inner
             kind = step['op']
             if kind in ('recolour', 'fill'):
                 if kind == 'recolour':
@@ -244,6 +265,27 @@ class Painter:
                 fill = out[iy, ix]
                 soft = np.stack([ndimage.uniform_filter(fill[..., c], step.get('soften', 9)) for c in range(3)], -1)
                 out[m] = soft[m]
+                if step.get('grain'):
+                    # the grain of the paint about it, laid back on what was smoothed
+                    ring = ndimage.binary_dilation(m, iterations=24) & ~ndimage.binary_dilation(m, iterations=4)
+                    fine = np.stack([out[..., c] - ndimage.uniform_filter(out[..., c], 5) for c in range(3)], -1)
+                    sigma = fine[ring].std(0)
+                    rng = np.random.default_rng(1)
+                    out[m] = np.clip(out[m] + rng.normal(0, 1, (int(m.sum()), 3)) * sigma, 0, 1)
+            elif kind == 'patch':
+                # The texels painted over with clean paint from `offset` (dx, dy) texels away, so that the weave
+                # and grain stay; a texel whose source is itself painted out or dark is smoothed from its surroundings.
+                dx, dy = step['offset']
+                Y, X = np.mgrid[0:self.h, 0:self.w]
+                sy, sx = np.clip(Y + dy, 0, self.h - 1), np.clip(X + dx, 0, self.w - 1)
+                src = out[sy, sx]
+                bad = ndimage.binary_dilation(m | (luminance(out) < step.get('dark', 0.35)), iterations=3)[sy, sx]
+                _, (iy, ix) = ndimage.distance_transform_edt(m, return_indices=True)
+                soft = np.stack([ndimage.uniform_filter(out[iy, ix][..., c], step.get('soften', 15)) for c in range(3)], -1)
+                fill = np.where(bad[..., None], soft, src)
+                a = ndimage.gaussian_filter(m.astype(np.float32), step.get('feather', 3))[..., None]
+                a = np.where(m[..., None], np.maximum(a, 0.0), a)
+                out = np.where(m[..., None], fill, out * (1 - a) + fill * a)
             elif kind == 'text':
                 out = paint_text(out, step)
             elif kind == 'draw':

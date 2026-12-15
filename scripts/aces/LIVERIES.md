@@ -337,6 +337,14 @@ its `.skin` (section 4). See its docstring and `liveries/fokker-dr1.py`.
   facing), from one of the skin's paints to another, keeping their light and dark; so the painted
   ribs, the mottle and the crosses stay. Markings that follow the surface (Voss's face) are drawn as
   a function of each texel's place on the model.
+- **Markings with white borders, cut by seams.** A step's `but_crosses` keeps the old crosses; where a
+  cross's border or its pieces lie on several panels (the D.VII's wings), `but_black` keeps every large black
+  or grey shape, `cross_margin` says how many texels about it stay, and a `halo` step whitens that margin
+  (the border) after the new paint is laid. `liveries/marks.py` holds what the newer liveries share for the
+  `draw` step: soft-edged discs, lettering, and pictures laid on the fuselage's sides, reading right on both.
+- **Painting out a marking on a grained paint.** `erase` smooths, which shows as a smear on linen; `grain=True`
+  lays the grain back. `patch` copies clean paint from an `offset` away instead, keeping the weave (the
+  Nieuport 17's horses).
 - **Steps skip the instruments.** A step that names no parts or texels reaches the skin's padding too
   (mipmaps sample it), so give it `not_parts` for the dials and the propeller, which no livery changes.
 - **The shipped diffuse** is repainted for the livery's, so it keeps the upscale's detail and the
@@ -587,6 +595,16 @@ over one of these parts should not take its material from the recipe.
   star painted out, and SPA 3's stork, wings low, with a white 2 on each side of the fuselage. The
   stork is drawn, not traced; whether S.504 bore the name 'Vieux Charles' is disputed, and it has
   none here.
+- **The D.VII's `udet`**, Ernst Udet's Jasta 4 machine of 1918 (OAW-built, serial not given): the
+  red fuselage, the white LO! (Eleonore 'Lo' Zink) and the red and white striped upper wing are in every account
+  (Windsock's profiles as listed on rc-network's table of D.VII markings, Eduard's notes, the Osprey text quoted on
+  Finescale's forum). Guessed: the stripe width (0.28 m) and that they run along the chord; the LO!'s size and place
+  (aft of the cockpit, in an italic sans); Du doch nicht!! in white on the elevators' tops, upright to a man behind
+  the tail (the accounts say elevators or tailplane; it moves with the elevators; its texels are shared with the
+  undersides, which show it too); the nose, struts and wheel covers red (some say the cowl was black; the
+  all-red finish is said to be short-lived), the fin red and the rudder left white with its cross. Skipped: the
+  wings' lozenge undersides stay; a faint grey-green arc remains at one cross arm's end, on texels the aileron's
+  underside shares.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

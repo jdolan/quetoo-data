@@ -127,7 +127,60 @@ def number(P, N):
     return stamp(NUMBER, -1.55, -0.45, 0.0, 0.40, P, N)
 
 
+def lettering(text, size, font, colour=(238, 237, 230, 255)):
+    """A picture of `text` in `font`, tight about its letters, with room for none: `size` texels tall."""
+    f = ImageFont.truetype(font, size)
+    box = f.getbbox(text, anchor='ls')
+    im = Image.new('RGBA', (box[2] - box[0] + 8, box[3] - box[1] + 8), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((4 - box[0], 4 - box[1]), text, font=f, fill=colour, anchor='ls')
+    return im
+
+
+UDET_RED = (178, 30, 26)
+LO = lettering('LO!', 800, '/System/Library/Fonts/Supplemental/Arial Bold Italic.ttf')
+DDN = lettering('Du doch nicht!!', 400, '/System/Library/Fonts/Supplemental/Arial Bold Italic.ttf')
+
+
+def lo(P, N):
+    """LO! on both sides of the fuselage, aft of the cockpit, reading nose-right as the picture is laid."""
+    return stamp(LO, -1.95, -0.85, 0.02, 0.02 + 1.1 * LO.height / LO.width, P, N)
+
+
+def upper_wing_top(P, N):
+    return (P['y'] > 1.0) & (N['y'] > -0.75)           # its top and its edges, not its underside
+
+
+def stripes(P, N, width=0.28, edge=0.006):
+    """Red and white stripes across the upper wing's top, along its chord, the red ones drawn with a
+    smooth edge. Returns the red and the red's coverage."""
+    u = np.mod(P['z'], 2 * width)
+    sd = np.where(u < width, np.minimum(u, width - u), -np.minimum(u - width, 2 * width - u))
+    cover = np.clip(0.5 + sd / edge, 0, 1).astype(np.float32)
+    return np.broadcast_to(np.array(UDET_RED, np.float32) / 255, P['z'].shape + (3,)), cover
+
+
+def elevators_top(P, N):
+    return (P['x'] < -2.5) & (P['y'] > 0.3) & (P['y'] < 0.7) & (N['y'] > 0.5)
+
+
+def ddn(P, N):
+    """Du doch nicht!! across the elevators' tops, upright and reading left to right to a man behind the tail
+    (up is toward the nose, the left is the aircraft's right, -z), 2.3 m by its height."""
+    w = 2.3
+    h = w * DDN.height / DDN.width
+    a = np.asarray(DDN, np.float32) / 255
+    t = (-P['z'] + w / 2) / w
+    r = (P['x'] - (-2.88 - h / 2)) / h                # 0 at the aft edge of the letters, 1 at the fore edge
+    col = np.clip((t * (a.shape[1] - 1)).round().astype(int), 0, a.shape[1] - 1)
+    row = np.clip(((1 - r) * (a.shape[0] - 1)).round().astype(int), 0, a.shape[0] - 1)
+    px = a[row, col]
+    inside = (t >= 0) & (t <= 1) & (r >= 0) & (r <= 1)
+    return px[..., :3], np.where(inside, px[..., 3], 0).astype(np.float32)
+
+
 ABOUT = {
+    'udet': "Ernst Udet's D.VII of Jasta 4, 1918: a red fuselage, tail, nose and struts, LO! in white on "
+            "the fuselage, Du doch nicht!! on the elevators and a red and white striped upper wing.",
     'goring': "Hermann Goering's D.VII (F) 5125/18, autumn 1918: white all over, painted over the lozenge, "
               "the crosses kept.",
     'hantelmann': "Georg von Hantelmann's D.VII of Jasta 15, 1918: a red nose, a blue fuselage and a white skull "
@@ -155,6 +208,14 @@ def merged(*recipes):
 
 
 LIVERIES = {
+    'udet': merged(checks(UDET_RED), {
+        'hull': [dict(op='recolour', **{'from': NAVY}, to=UDET_RED, contrast=0.8),
+                 dict(op='draw', draw=lo, where=fuselage)],
+        'wings': [dict(op='fill', to=WHITE, contrast=0.08, where=upper_wing_top, but_black=True, cross_margin=6),
+                  dict(op='draw', draw=stripes, where=upper_wing_top, but_black=True, cross_margin=6),
+                  dict(op='fill', to=WHITE, contrast=0.08, where=upper_wing_top, halo=True, cross_margin=9),
+                  dict(op='draw', draw=ddn, where=elevators_top)],
+        'floaters': [dict(op='recolour', **{'from': NAVY}, to=UDET_RED, contrast=0.6)]}),
     'goring': {'hull': WHITEN, 'wings': WHITEN,
                # The struts, axle wing and wheel covers white too; the tyres stay as they are.
                'floaters': [dict(op='recolour', **{'from': BLUE}, to=WHITE, contrast=0.3)]},
