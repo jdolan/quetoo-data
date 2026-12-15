@@ -1,0 +1,159 @@
+{
+ "materials": {
+  "alt": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "glass_ffffff": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "interior": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "interior_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "oilpress": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "seat": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "tach": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "texture": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "texture_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "yoke": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  }
+ },
+ "skins": {
+  "interior": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 517652,
+     "tilt_mean": 0.54,
+     "tilt_p95": 1.85
+    }
+   },
+   "source": "Interior/interior.png"
+  },
+  "panel": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.279,
+     "texels": 18373,
+     "tilt_mean": 1.74,
+     "tilt_p95": 3.97
+    }
+   },
+   "source": "Interior/Panel/panel.png"
+  },
+  "seat": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 637732,
+     "tilt_mean": 1.28,
+     "tilt_p95": 2.77
+    }
+   },
+   "source": "Interior/Seat/seat.png"
+  },
+  "texture": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.169,
+     "texels": 514492,
+     "tilt_mean": 2.12,
+     "tilt_p95": 5.72
+    },
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 32485,
+     "tilt_mean": 0.59,
+     "tilt_p95": 1.26
+    },
+    "metal": {
+     "spec_mean": 0.543,
+     "texels": 241357,
+     "tilt_mean": 0.27,
+     "tilt_p95": 0.84
+    },
+    "prop": {
+     "spec_mean": 0.429,
+     "texels": 60312,
+     "tilt_mean": 2.57,
+     "tilt_p95": 6.7
+    },
+    "ribbed": {
+     "spec_mean": 0.179,
+     "texels": 988455,
+     "tilt_mean": 12.4,
+     "tilt_p95": 42.69
+    },
+    "strut": {
+     "spec_mean": 0.299,
+     "texels": 16441,
+     "tilt_mean": 0.37,
+     "tilt_p95": 0.95
+    },
+    "tyre": {
+     "spec_mean": 0.099,
+     "texels": 47972,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/sva5/dl/x/Ansaldo-SVA5/Models/texture.png",
+    "tint_spread": 0.0196
+   },
+   "source": "texture.png"
+  },
+  "yoke": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.481,
+     "texels": 99384,
+     "tilt_mean": 0.65,
+     "tilt_p95": 1.75
+    }
+   },
+   "source": "Interior/Panel/Instruments/yoke/yoke.png"
+  }
+ },
+ "textures": {
+  "alt": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "oilpress": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "tach": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}
