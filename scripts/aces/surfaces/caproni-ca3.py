@@ -1,5 +1,5 @@
 """The Caproni Ca.3: what each of its parts is made of, and how each looks. See acsurfaces.py."""
-from common import CLASSES, TAPE
+from common import CLASSES, RIDGE
 
 AIRCRAFT = 'caproni-ca3'
 
@@ -30,11 +30,11 @@ SKINS = {
             (r'.', 'strut'),
         ],
         ribs=[
-            dict(TAPE, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', mirror=True,
+            dict(RIDGE, name='wings', objects=r'/(ailes[HB]|aileron[DG][BH])$', span='z', mirror=True,
                  spacing=0.38, offset=0.0),
-            dict(TAPE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
+            dict(RIDGE, name='tailplane and elevator', objects=r'/(ailes2|profondeur)$', span='z', mirror=True,
                  spacing=0.3, offset=0.0),
-            dict(TAPE, name='rudders', objects=r'/direction[CDG]$', span='y', spacing=0.25, offset=0.14),
+            dict(RIDGE, name='rudders', objects=r'/direction[CDG]$', span='y', spacing=0.25, offset=0.14),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/caproni-ca3/interior',

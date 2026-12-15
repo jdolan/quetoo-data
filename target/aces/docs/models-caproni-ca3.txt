@@ -94,15 +94,16 @@ use its texels say: the wings, ailerons, tailplane (ailes2), elevator (profondeu
 (supports) linen, with less of the paint's mottle raised than elsewhere, since it is paint; the
 radiators, tanks, pipes, holes and rim metal; the fittings, pulleys and bomb racks steel; the struts
 (montants) and cables paint or wood; the wheels rubber; and the propellers and their hubs (bol),
-painted as their wood, varnished wood. The control horns of the ailerons, elevator and rudders
-sample one strip of the metal palette, which the tanks, struts and fittings share: that strip is
-taken as steel, not as the surfaces' linen. The livery paints no ribs, so the rib tapes and their
-stitching are drawn from each texel's place on the model: 0.38 m apart on both wings, 0.3 m on the
-tailplane and elevator, 0.25 m on the rudders. Generated linen and wood grain add fine relief, and
-the same linen is laid faintly (2%) into the colour of texture.jpg, remade from texture.png. The
-interior, panel and seat take a faint relief from their own originals, the rails and grilles as
-steel; the engines and guns are nearly flat metal. Each specular map is its material's base value,
-dimmed where the paint is grimy; the rev counters take one value, and have no normal map.
+painted as their wood, varnished wood. The control horns of the ailerons, elevator and rudders sample
+one strip of the metal palette, which the tanks, struts and fittings share: that strip is taken as
+steel, not as the surfaces' linen. The livery paints no ribs, so smooth ridges, the D.VII's style
+(the fabric rounded over each rib, with no tape or stitching), are drawn from each texel's place on
+the model: 0.38 m apart on both wings, 0.3 m on the tailplane and elevator, 0.25 m on the rudders.
+Generated linen and wood grain add fine relief, and the same linen is laid faintly (2%) into the
+colour of texture.jpg, remade from texture.png. The interior, panel and seat take a faint relief from
+their own originals, the rails and grilles as steel; the engines and guns are nearly flat metal. Each
+specular map is its material's base value, dimmed where the paint is grimy; the rev counters take one
+value, and have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
