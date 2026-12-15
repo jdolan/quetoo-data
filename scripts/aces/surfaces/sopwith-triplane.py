@@ -62,7 +62,7 @@ REGIONS = [
 UNIFORM = {'dash': 0.5, 'gauges': 0.6, 'pump': 0.5, 'sight': 0.6, 'wings': 0.18, 'wires': 0.3}
 
 MATERIALS = [
-    (r'wings|fuselage|gear|wires', dict(hardness=2.0, specularity=1.5)),
+    (r'wings|fuselage(-[A-Za-z0-9_-]+)?|gear|wires', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
     (r'gun|tank', dict(hardness=2.5, specularity=2.0)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
     (r'cockpit', dict(hardness=2.0, specularity=1.5)),

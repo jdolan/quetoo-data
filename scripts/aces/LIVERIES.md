@@ -532,6 +532,11 @@ over one of these parts should not take its material from the recipe.
   lozenge, as Greg VanWyngarden is reported to say (a forum's account); the model's crosses kept, a
   trace of the checks and lozenge left under the white. The D.VII has no surfaces recipe, so the
   livery keeps the default's specular maps, and `but_crosses` finds its crosses by their shape.
+- **The Triplane's Black Flight.** The default is Collishaw's 'Black Maria'. The flight's other four
+  differ only by the name, which the fuselage's palette paints in a swatch of its own, so each
+  livery repaints that swatch: `black-prince` (Marcus Alexander), `black-roger` (Ellis Reid; some
+  say 'Black George'), `black-death` (John Sharman), `black-sheep` (Gerald Nash). Accounts disagree
+  on their serials, so each keeps the default's, N533, which may not be right even for the default.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

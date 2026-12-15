@@ -17,6 +17,8 @@ Each step repaints some of the skin's texels:
   field is painted.
 - `draw`: a function of each texel's place on the model gives a colour and a coverage, for markings
   that follow the surface (a face on a cowling).
+- `text`: a rectangle of the skin painted over and written across, for a name a palette paints in a
+  swatch of its own (the Triplane's).
 
 A step's texels are those of its `parts` (a pattern of the AC3D objects, as the surfaces recipe names
 them), and of its `where`, a test of each texel's place and facing on the model (the OBJ's axes: x
@@ -101,6 +103,43 @@ def crosses(rgb, used, dark=0.25):
     return ndimage.binary_dilation(keep[lab], iterations=2)
 
 
+def paint_text(rgb, step):
+    """A rectangle of the skin (texels at the shipped size) painted over with its ground (`ground`,
+    or the rectangle's own median), and `text` written across it in `font`, no larger than fits (or than `cap` texels a capital): in
+    small capitals with `smallcaps`, each word's first letter a full capital and the rest four fifths
+    of one, as the Triplane's names are painted."""
+    from PIL import ImageDraw, ImageFont
+    x0, y0, x1, y1 = step['rect']
+    out = rgb.copy()
+    ground = np.array(step['ground'], np.float32) / 255 if 'ground' in step else \
+        np.median(rgb[y0:y1, x0:x1].reshape(-1, 3), 0)
+    out[y0:y1, x0:x1] = ground
+    w, h = x1 - x0, y1 - y0
+    for size in range(h * 4, 4, -1):
+        big = ImageFont.truetype(step['font'], size)
+        small = ImageFont.truetype(step['font'], int(size * 0.8)) if step.get('smallcaps') else big
+        pieces, x = [], 0
+        for i, ch in enumerate(step['text']):
+            first = i == 0 or not step['text'][i - 1].isalpha()
+            f = big if first or not step.get('smallcaps') else small
+            c = ch.upper() if step.get('smallcaps') else ch
+            pieces.append((x, c, f))
+            x += f.getlength(c)
+        top = big.getbbox('B')
+        if x <= w * step.get('fill', 0.95) and top[3] - top[1] <= step.get('cap', h * 0.8):
+            break
+    canvas = Image.new('L', (w, h), 0)
+    d = ImageDraw.Draw(canvas)
+    ox = (w - x) / 2
+    base = (h + (top[3] - top[1])) / 2                          # the capitals' baseline, centred
+    for px, c, f in pieces:
+        d.text((ox + px, base), c, font=f, fill=255, anchor='ls')
+    a = np.asarray(canvas, np.float32)[..., None] / 255
+    colour = np.array(step.get('colour', (240, 238, 230)), np.float32) / 255
+    out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - a) + colour * a
+    return out
+
+
 class Painter:
     """One skin's texels, their parts and their places, and the steps that repaint them. Without a
     surfaces recipe for the skin, its steps name places, not parts."""
@@ -161,6 +200,8 @@ class Painter:
                     # the cross itself and its own white border stay: only the paint about them changes
                     f = box & m & ~dark & (luminance(rgb) < step.get('light', 0.75))
                     out[f] = to
+            elif kind == 'text':
+                out = paint_text(out, step)
             elif kind == 'draw':
                 colour, cover = step['draw'](self.P, self.N)
                 k = m & self.used & (cover > 0)
