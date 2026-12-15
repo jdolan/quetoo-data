@@ -612,6 +612,15 @@ over one of these parts should not take its material from the recipe.
   (forward of the roundel, white), the RFC roundel on the fuselage's sides (its size, 0.41 m, and place), and
   that the paint is the default's khaki. Not painted: the blue and white hub segments Eduard's notes give 56
   Squadron's wheels, and the aircraft's own cockpit and exhaust changes.
+- **The Nieuport 17's `nungesser`**, N1895 of the French escadrille N65, 1916, chosen over Bishop's (an
+  RFC machine whose markings changed): the black heart edged white, with coffin, two candles and a skull and
+  crossbones, from a photograph of Nungesser beside his machine (Wikimedia Commons, 'Charles Nungesser et son
+  emblème') and a colour profile of N1895 (Commons, Ni-17 Nungesser). The emblem is drawn from polygons, not
+  traced; its size (0.50 m wide) and place (where the Italian horse was) are guessed. The default is Italian
+  (a silver fuselage, Baracca's horse, a green, white and red rudder): the horse is patched out, the rudder
+  blue, white and red, its serial N 1895 (the 2614's place), French roundels drawn on the wings' tops and
+  undersides (their size and place guessed; the Italian wing tips' green and red greyed), and the profile's
+  striped fuselage band is not painted. Whether the heart was black or red is disputed; it is black here.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The
