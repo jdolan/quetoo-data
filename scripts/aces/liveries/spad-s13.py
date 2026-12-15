@@ -167,3 +167,20 @@ LIVERIES['luke'] = {
 }
 # <</luke>>
 
+# <<fonck>>
+STORK_103 = emblems.stork(wings='level')
+
+
+def fonck_marks(P, N):
+    """SPA 103's stork, flying toward the nose, wings swept out, 0.62 m from beak to feet."""
+    return marks.emblem(STORK_103, -0.55, 0.20, 0.62, P, N, nose='left')
+
+
+ABOUT['fonck'] = "Rene Fonck's SPAD XIII of SPA 103, the Storks, 1918: French roundels and rudder, SPA 103's stork."
+LIVERIES['fonck'] = {
+    'ali': FRENCH_ROUNDELS + WING_STRIPE,
+    'fuso': [dict(op='inpaint', texels=boxes(*OLD_MARKS, STAR)),
+             dict(op='draw', draw=fonck_marks),
+             dict(op='draw', draw=french_rudder)],
+}
+# <</fonck>>
