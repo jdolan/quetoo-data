@@ -180,9 +180,11 @@ class Skin:
             classes = {p: cls for p, test, cls in spec['parts']}
             self.classes = {p: classes[p] for p in objs}
         else:
-            objs = source_objects(recipe, os.path.basename(spec['source']))
+            # The texture the AC3D objects name, where the source drawn from is another (a livery).
+            texture = os.path.basename(spec.get('texture', spec['source']))
+            objs = source_objects(recipe, texture)
             if not objs:
-                fail('%s: no source object uses %s' % (name, spec['source']))
+                fail('%s: no source object uses %s' % (name, texture))
             self.classes = {p: classify(p, spec['rules']) for p in objs}
         self.masks = {p: draw_mask(t, w, h) for p, t in objs.items()}
         for c in set(self.classes.values()):
