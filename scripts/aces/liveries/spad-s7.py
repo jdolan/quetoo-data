@@ -45,3 +45,25 @@ LIVERIES['guynemer'] = {
 }
 # <</guynemer>>
 
+# <<baracca>>
+HORSE = emblems.horse()
+
+
+def baracca_marks(P, N):
+    """The black cavallino rampante, rearing toward the nose, aft of the cockpit."""
+    return marks.emblem(HORSE, -0.55, 0.21, 0.37, P, N, nose='right')
+
+
+ABOUT['baracca'] = ("Francesco Baracca's SPAD VII of the 91a Squadriglia, 1917-18: Italian cockades and rudder, the "
+                    "black prancing horse on the fuselage.")
+LIVERIES['baracca'] = {
+    'texture': [
+        # Italian cockades: green outermost, red at the heart; the rudder's blue becomes green.
+        dict(op='recolour', **{'from': RED}, to=GREEN_I, texels=in_roundels),
+        dict(op='recolour', **{'from': BLUE}, to=RED, texels=in_roundels),
+        dict(op='recolour', **{'from': BLUE}, to=GREEN_I, texels=boxes(*RUDDERS)),
+        dict(op='inpaint', texels=boxes(*OLD_V)),
+        dict(op='draw', draw=baracca_marks),
+    ],
+}
+# <</baracca>>

@@ -648,6 +648,10 @@ over one of these parts should not take its material from the recipe.
   museum's Vieux Charles show a stork and a red 2 on a pale fuselage. Guessed: the stork's colour (white), size
   (0.66 m) and place, the name's script, size and place; the museum's 2, the serial and the real camouflage are not
   painted.
+- **The SPAD VII's `baracca`**, Francesco Baracca's machine of the 91a Squadriglia: the black cavallino rampante
+  on both sides (drawn, not traced; 0.37 m wide, its place guessed), Italian cockades on the upper wing and a green,
+  white and red rudder. No reference image was fetched; the cockade's proportions, the rudder's order and Baracca's
+  serial (not painted) are guesses.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The
