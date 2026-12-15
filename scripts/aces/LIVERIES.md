@@ -556,6 +556,23 @@ over one of these parts should not take its material from the recipe.
   lozenge, as Greg VanWyngarden is reported to say (a forum's account); the model's crosses kept, a
   trace of the checks and lozenge left under the white. The D.VII has no surfaces recipe, so the
   livery keeps the default's specular maps, and `but_crosses` finds its crosses by their shape.
+- **The D.VII's `hantelmann`, `jasta12` and `dutch251`**, from a profile sheet of D.VII colour schemes
+  (a scan of a book plate, small; its captions are hard to read). The D.VII's hull.jpg has the fuselage as
+  four long checked strips, the tail's checks are in wings.jpg's corners, and the nose, struts and wheels
+  are one navy: a livery repaints the checks and the navy by place, and draws its markings (`draw`,
+  `stamp` in the recipe) as pictures laid on the fuselage's sides by position.
+  - `hantelmann`: Georg von Hantelmann, Jasta 15: a red nose to the cockpit, a blue fuselage, a white
+    skull and crossbones, drawn broadly. The sheet's two-tone blue diagonal and the lozenge on the tailplane's
+    underside are not painted; the tail is blue.
+  - `jasta12`: blue with a white lightning bolt. The caption's pilot name is illegible to me, so there is none; the
+    nose is blue, not the sheet's pale cowling.
+  - `dutch251`: the Dutch army's 251 of 1918, dark green all over with a white number and the orange disc
+    in place of every cross (the new `roundel` step; the discs on the wings are stretched by the wings'
+    UVs). The sheet's other Dutch machines (F-302, D-25) wear the same green with tricolour roundels.
+  - Skipped: Wolff's Jasta 13 and Gabriel's Jasta 11 (their diagonal colour breaks and stripes would be
+    painted by place, which needs more than the four checked strips give), Beaulieu-Marconnay's and
+    Beckmann's (lettered, with lozenge fuselages the hull's texture does not have), and every machine with a
+    different tailplane colour from its fuselage: the tops and undersides share texels.
 - **The Triplane's Black Flight.** The default is Collishaw's 'Black Maria'. The flight's other four
   differ only by the name, which the fuselage's palette paints in a swatch of its own, so each
   livery repaints that swatch: `black-prince` (Marcus Alexander), `black-roger` (Ellis Reid; some

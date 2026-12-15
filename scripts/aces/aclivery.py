@@ -19,6 +19,9 @@ Each step repaints some of the skin's texels:
   that follow the surface (a face on a cowling).
 - `text`: a rectangle of the skin painted over and written across, for a name a palette paints in a
   swatch of its own (the Triplane's).
+- `roundel`: each black cross the step's texels hold painted out and a disc of `colours` (outer to inner,
+  in rings of equal width) painted in its place, as large as the cross (`scale` of its width, 0.6), for a
+  nation's marking other than the cross.
 - `erase`: the texels painted out with what lies about them, for a marking the livery does not have.
 
 A white, grey or black `from` is matched by brightness among unsaturated texels. A step's `texels`
@@ -215,6 +218,25 @@ class Painter:
                     # the cross itself and its own white border stay: only the paint about them changes
                     f = box & m & ~dark & (luminance(rgb) < step.get('light', 0.75))
                     out[f] = to
+            elif kind == 'roundel':
+                found = m & crosses(rgb, self.used)
+                _, (iy, ix) = ndimage.distance_transform_edt(found, return_indices=True)
+                soft = np.stack([ndimage.uniform_filter(out[iy, ix][..., c], step.get('soften', 9))
+                                 for c in range(3)], -1)
+                out[found] = soft[found]
+                lab, n = ndimage.label(found)
+                Y, X = np.mgrid[0:self.h, 0:self.w]
+                cols = [np.array(c, np.float32) / 255 for c in step['colours']]
+                for sl in ndimage.find_objects(lab):
+                    cy, cx = (sl[0].start + sl[0].stop) / 2, (sl[1].start + sl[1].stop) / 2
+                    size = max(sl[0].stop - sl[0].start, sl[1].stop - sl[1].start)
+                    r = size * step.get('scale', 0.6)
+                    box = (slice(max(int(cy - r) - 2, 0), int(cy + r) + 3), slice(max(int(cx - r) - 2, 0), int(cx + r) + 3))
+                    d = np.hypot(Y[box] - cy, X[box] - cx) / r
+                    for k in range(len(cols) - 1, -1, -1):
+                        # the ring k, from the outside, is where d lies between k/n and 1 (k = 0 is the outermost)
+                        inside = d < 1.0 - k / len(cols)
+                        out[box][inside] = cols[k]
             elif kind == 'erase':
                 # What lies about the texels, carried in from the nearest of them and softened, as a
                 # marking painted out with the paint around it.
