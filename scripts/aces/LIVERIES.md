@@ -528,6 +528,10 @@ over one of these parts should not take its material from the recipe.
   - `voss`, F.I 103/17: factory olive and pale blue, a yellow cowling (after Barry Diggens; some say
     olive) with the face drawn broadly, not traced from a photograph; its wheel covers are yellow
     because they share the cowling's front ring.
+- **The D.VII's `goring`**, D.VII (F) 5125/18: white all over, the wings too, painted over the
+  lozenge, as Greg VanWyngarden is reported to say (a forum's account); the model's crosses kept, a
+  trace of the checks and lozenge left under the white. The D.VII has no surfaces recipe, so the
+  livery keeps the default's specular maps, and `but_crosses` finds its crosses by their shape.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

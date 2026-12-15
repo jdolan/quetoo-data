@@ -5,7 +5,6 @@ cowling's front ring is the wheel covers' disc, and the struts are one strip."""
 import numpy as np
 
 AIRCRAFT = 'fokker-dr1'
-SKIN = 'dr1'
 
 # The skin's own paints, as the shipped diffuse has them.
 # STRUTS is the undercarriage legs' strip; the interplane and cabane struts' is OLIVE.
@@ -82,18 +81,18 @@ ABOUT = {
 }
 
 LIVERIES = {
-    'factory': [
+    'factory': {'dr1': [
         dict(op='recolour', **{'from': RED}, to=OLIVE),
         dict(op='recolour', **{'from': RED}, to=BLUE, parts=r'_bottom$|/fuselage/hull$', where=under),
         dict(op='recolour', **{'from': RED}, to=WHITE, parts=r'/fuselage/rudder$', where=rudder),
         dict(op='field', to=WHITE, parts=r'/fuselage/hull$', where=lambda P, N: aft(P, N) & sides(P, N)),
-    ],
-    'richthofen': [
+    ]},
+    'richthofen': {'dr1': [
         dict(op='recolour', **{'from': OLIVE}, to=RED),
         dict(op='recolour', **{'from': BLUE}, to=RED),
         dict(op='recolour', **{'from': RED}, to=WHITE, parts=r'/fuselage/rudder$', where=rudder),
-    ],
-    'lothar': [
+    ]},
+    'lothar': {'dr1': [
         dict(op='recolour', **{'from': RED}, to=OLIVE),
         dict(op='recolour', **{'from': RED}, to=BLUE, parts=r'_bottom$|/fuselage/hull$', where=under),
         # Jasta 11's red: the cowling, the wheel covers, the struts and the legs.
@@ -105,8 +104,8 @@ LIVERIES = {
         dict(op='recolour', **{'from': RED}, to=YELLOW, parts=r'/fuselage/hull$', where=aft),
         dict(op='recolour', **{'from': RED}, to=YELLOW, parts=r'/(hstab|left_elevator|right_elevator|rudder)$'),
         dict(op='field', to=OLIVE, parts=r'/fuselage/(hull|rudder)$', where=lambda P, N: (aft(P, N) & sides(P, N)) | rudder(P, N)),
-    ],
-    'voss': [
+    ]},
+    'voss': {'dr1': [
         dict(op='recolour', **{'from': RED}, to=OLIVE),
         dict(op='recolour', **{'from': RED}, to=BLUE, parts=r'_bottom$|/fuselage/hull$', where=under),
         dict(op='recolour', **{'from': RED}, to=WHITE, parts=r'/fuselage/rudder$', where=rudder),
@@ -115,5 +114,5 @@ LIVERIES = {
         # The cowling's front ring is the wheel covers' disc: yellow, so the wheel covers are too.
         dict(op='recolour', **{'from': RED}, to=YELLOW, parts=r'/disk_[lr][io]$'),
         dict(op='draw', draw=voss_face, where=cowl),
-    ],
+    ]},
 }

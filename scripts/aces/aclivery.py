@@ -3,9 +3,11 @@
 
     aclivery.py LIVERIES [LIVERY ...]
 
-A livery recipe, scripts/aces/liveries/<aircraft>.py, names the surfaces recipe whose skin it repaints
-(scripts/aces/surfaces/<aircraft>.py, for its classes and parts) and, per livery, a list of steps. Each
-step repaints some of the skin's texels:
+A livery recipe, scripts/aces/liveries/<aircraft>.py, gives per livery the skins it repaints (each
+a texture of the aircraft, and the material of that name) and, per skin, a list of steps. The
+aircraft's surfaces recipe, scripts/aces/surfaces/<aircraft>.py, gives a skin's parts and classes;
+where it has none (the D.VII's), steps name places only and the default's specular map is kept.
+Each step repaints some of the skin's texels:
 
 - `recolour`: the texels of one paint (`from`, a colour the skin is painted in, matched by hue and
   saturation, light or dark) become another (`to`), keeping their light and dark (the paint's mottle,
@@ -18,14 +20,15 @@ step repaints some of the skin's texels:
 
 A step's texels are those of its `parts` (a pattern of the AC3D objects, as the surfaces recipe names
 them), and of its `where`, a test of each texel's place and facing on the model (the OBJ's axes: x
-toward the nose, y up, z toward the left wing). A texel that several faces use takes the largest's
+toward the nose, y up, z toward the left wing). `but_crosses` leaves out the skin's black crosses:
+black shapes that lie along two orthogonal arms, upright or turned, with their corners empty. A texel that several faces use takes the largest's
 place, as acsurfaces.py takes it.
 
 The shipped diffuse map is repainted for the livery's own (<skin>-<livery>.jpg); the source texture,
 resized smoothly to the shipped size, is repainted the same way for its specular map, each class's
 base value dimmed by its grime, as acsurfaces.py makes the default's. The normal map is the
 default's. Then <skin>-<livery>.mat (the default's, with its own diffuse and specular maps and the
-default's normal map) and <livery>.skin, which names it in place of the default's material.
+default's normal map) for each skin, and <livery>.skin, which names them in place of the default's.
 """
 import argparse, os, re, sys
 import numpy as np
@@ -65,15 +68,54 @@ def paint_of(rgb, colour, tol):
     return (dh < tol) & (s > 0.4 * s0[0]) & (v > v0[0] / 3) & (v < v0[0] * 3)
 
 
-class Painter:
-    """One skin's texels, their parts and their places, and the steps that repaint them."""
+def is_cross(ys, xs):
+    """Whether a shape's texels are a cross, upright or turned: at some angle, all but a few lie
+    within two orthogonal arms through its middle, a fifth of its size wide each side, and none in
+    its corners, and it is about as long as it is wide."""
+    y, x = ys - ys.mean(), xs - xs.mean()
+    for a in np.radians(np.arange(0, 90, 5)):
+        u, v = x * np.cos(a) + y * np.sin(a), -x * np.sin(a) + y * np.cos(a)
+        lu, lv = np.abs(u).max(), np.abs(v).max()
+        if not 0.6 < lu / max(lv, 1e-6) < 1.7:
+            continue
+        L = max(lu, lv)
+        arms = (np.abs(u) < 0.22 * L) | (np.abs(v) < 0.22 * L)
+        corners = (np.abs(u) > 0.45 * L) & (np.abs(v) > 0.45 * L)
+        if arms.mean() > 0.9 and corners.mean() < 0.03:
+            return True
+    return False
 
-    def __init__(self, recipe, surfaces, directory, w, h):
-        self.recipe, self.w, self.h = recipe, w, h
+
+def crosses(rgb, used, dark=0.25):
+    """The texels of the black crosses a skin is painted with: black shapes (dark and grey, not a dark
+    colour), apart from one another (4-connected), that are crosses (is_cross), as a checker's square,
+    a stripe or a panel's outline is not. With a texel about them, so that their edges stay."""
+    h_, s_, v_ = hsv(rgb)
+    d = used & (luminance(rgb) < dark) & (s_ < 0.35)
+    lab, n = ndimage.label(d)
+    keep = np.zeros(n + 1, bool)
+    for k, sl in enumerate(ndimage.find_objects(lab), 1):
+        ys, xs = np.nonzero(lab[sl] == k)
+        if len(ys) >= 300:
+            keep[k] = is_cross(ys.astype(float), xs.astype(float))
+    return ndimage.binary_dilation(keep[lab], iterations=2)
+
+
+class Painter:
+    """One skin's texels, their parts and their places, and the steps that repaint them. Without a
+    surfaces recipe for the skin, its steps name places, not parts."""
+
+    def __init__(self, aircraft, surfaces, skin, directory, w, h):
+        self.w, self.h = w, h
         faces = S.load_faces(directory)
-        spec = surfaces.SKINS[recipe.SKIN]
-        self.skin = S.Skin(surfaces, recipe.SKIN, w, h, faces)
-        pos, nrm, mpp, count, index, _ = am.rasterize(S.skin_faces(faces, spec), w, h)
+        material = 'aircraft/%s/%s' % (aircraft, skin)
+        if surfaces and skin in surfaces.SKINS:
+            self.skin = S.Skin(surfaces, skin, w, h, faces)
+            f = S.skin_faces(faces, surfaces.SKINS[skin])
+        else:
+            self.skin = None
+            f = faces[material]
+        pos, nrm, mpp, count, index, _ = am.rasterize(f, w, h)
         self.P = {'x': pos[..., 0], 'y': pos[..., 1], 'z': pos[..., 2]}
         self.N = {'x': nrm[..., 0], 'y': nrm[..., 1], 'z': nrm[..., 2]}
         self.used = count > 0
@@ -81,6 +123,8 @@ class Painter:
     def texels(self, step):
         m = np.ones((self.h, self.w), bool)
         if step.get('parts'):
+            if self.skin is None:
+                fail('a step names parts of a skin that no surfaces recipe has')
             m &= self.skin.objects(step['parts'])
         if step.get('where'):
             m &= self.used & np.asarray(step['where'](self.P, self.N), bool)
@@ -90,6 +134,8 @@ class Painter:
         out = rgb.copy()
         for step in steps:
             m = self.texels(step)
+            if step.get('but_crosses'):
+                m &= ~crosses(rgb, self.used)
             kind = step['op']
             if kind in ('recolour', 'fill'):
                 if kind == 'recolour':
@@ -125,14 +171,14 @@ class Painter:
         return out
 
 
-def write_mat(directory, skin, livery, aircraft):
+def write_mat(directory, skin, livery, aircraft, spec_map):
     """The default's material, with the livery's diffuse and specular maps and the default's normal map."""
     text = open(os.path.join(directory, skin + '.mat')).read()
     body = am.BLOCK.search(text).group(1)
     name = '%s-%s' % (skin, livery)
     body = am.set_key(body, 'diffusemap', 'aircraft/%s/%s' % (aircraft, name))
     body = am.set_key(body, 'normalmap', 'aircraft/%s/%s_norm' % (aircraft, skin))
-    body = am.set_key(body, 'specularmap', 'aircraft/%s/%s_spec' % (aircraft, name))
+    body = am.set_key(body, 'specularmap', 'aircraft/%s/%s' % (aircraft, spec_map))
     with open(os.path.join(directory, name + '.mat'), 'w') as f:
         f.write('{' + body + '}\n')
 
@@ -143,36 +189,51 @@ def main():
     ap.add_argument('liveries', nargs='*')
     args = ap.parse_args()
     recipe = S.load_recipe(args.recipe)
-    surfaces = S.load_recipe(os.path.join(HERE, 'surfaces', recipe.AIRCRAFT + '.py'))
-    directory = os.path.normpath(S.aircraft_dir(surfaces))
-    skin = recipe.SKIN
-    path = am.find_image(directory, skin)
-    w, h = Image.open(path).size
-    shipped = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255
-    spec = surfaces.SKINS[skin]
-    source = S.resized(S.read_source(os.path.join(os.path.expanduser(surfaces.SOURCE), spec['source'])), (w, h))
-    painter = Painter(recipe, surfaces, directory, w, h)
+    path = os.path.join(HERE, 'surfaces', recipe.AIRCRAFT + '.py')
+    surfaces = S.load_recipe(path) if os.path.exists(path) else None
+    directory = os.path.normpath(os.path.join(HERE, '..', '..', 'target', 'aces', 'models', 'aircraft',
+                                              recipe.AIRCRAFT))
+    painters, images = {}, {}
     for livery in args.liveries or list(recipe.LIVERIES):
         if not re.fullmatch(r'[A-Za-z0-9_-]{1,31}', livery) or livery == 'default':
             fail('%s is not a livery name' % livery)
-        steps = recipe.LIVERIES[livery]
-        name = '%s-%s' % (skin, livery)
-        rgb = painter.apply(shipped, steps)
-        am.save_jpeg(Image.fromarray(np.round(rgb * 255).astype(np.uint8), 'RGB'), os.path.join(directory, name + '.jpg'))
-        src = painter.apply(source, steps)
-        sp = np.zeros((h, w), np.float32)
-        used = painter.skin.label >= 0
-        for cls in painter.skin.names:
-            m = painter.skin.mask(cls)
-            if m.any():
-                cs = surfaces.CLASSES[cls]
-                sp[m] = (cs['spec'] * S.grime(src, m, cs.get('grime', 0.35)))[m]
-        S.write_spec(np.clip(S.pad(sp, used), 0, 1), os.path.join(directory, name + '_spec.jpg'))
-        write_mat(directory, skin, livery, recipe.AIRCRAFT)
+        lines = []
+        for skin, steps in recipe.LIVERIES[livery].items():
+            path = am.find_image(directory, skin)
+            if skin not in painters:
+                w, h = Image.open(path).size
+                shipped = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255
+                source = None
+                if surfaces and skin in surfaces.SKINS:
+                    src = os.path.join(os.path.expanduser(surfaces.SOURCE), surfaces.SKINS[skin]['source'])
+                    source = S.resized(S.read_source(src), (w, h))
+                painters[skin] = Painter(recipe.AIRCRAFT, surfaces, skin, directory, w, h)
+                images[skin] = (shipped, source)
+            painter, (shipped, source) = painters[skin], images[skin]
+            h, w = shipped.shape[:2]
+            name = '%s-%s' % (skin, livery)
+            rgb = painter.apply(shipped, steps)
+            am.save_jpeg(Image.fromarray(np.round(rgb * 255).astype(np.uint8), 'RGB'),
+                         os.path.join(directory, name + '.jpg'))
+            if source is not None:
+                # The surfaces recipe's classes, dimmed by the repainted source's grime.
+                src = painter.apply(source, steps)
+                sp = np.zeros((h, w), np.float32)
+                used = painter.skin.label >= 0
+                for cls in painter.skin.names:
+                    m = painter.skin.mask(cls)
+                    if m.any():
+                        cs = surfaces.CLASSES[cls]
+                        sp[m] = (cs['spec'] * S.grime(src, m, cs.get('grime', 0.35)))[m]
+                S.write_spec(np.clip(S.pad(sp, used), 0, 1), os.path.join(directory, name + '_spec.jpg'))
+                spec_map = name + '_spec'
+            else:
+                spec_map = skin + '_spec'         # no recipe to remake it from: the default's
+            write_mat(directory, skin, livery, recipe.AIRCRAFT, spec_map)
+            lines.append('aircraft/%s/%s,aircraft/%s/%s' % (recipe.AIRCRAFT, skin, recipe.AIRCRAFT, name))
+            print('%s: %s.jpg, %s.mat' % (livery, name, name))
         with open(os.path.join(directory, livery + '.skin'), 'w') as f:
-            f.write('# %s\n%s\n' % (recipe.ABOUT[livery], 'aircraft/%s/%s,aircraft/%s/%s' % (
-                recipe.AIRCRAFT, skin, recipe.AIRCRAFT, name)))
-        print('%s: %s.jpg, %s_spec.jpg, %s.mat, %s.skin' % (livery, name, name, name, livery))
+            f.write('# %s\n%s\n' % (recipe.ABOUT[livery], '\n'.join(lines)))
 
 
 if __name__ == '__main__':
