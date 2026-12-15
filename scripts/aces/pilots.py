@@ -6,11 +6,19 @@ The figure is the seated pilot of FlightGear's ww1_pilot_old, without its contro
 goggle glass (lunettesTr). Its origin is the seat. Every aircraft's FlightGear Models/Pilot/
 all-pilots.xml places it, as x-m aft, y-m right and z-m up from the aircraft model's origin, which
 is what ac2obj.py's --add takes. This script reruns each aircraft's conversion with the figure
-added at each seated crew position (standing gunners are left out), so that the figure lands in the
-same frame, with the same centring, as the aircraft's own OBJ, and then takes the figure's faces
-out of the result: they are the faces of its material. The rest of the result is compared with the
-aircraft's shipped OBJ, triangle for triangle, to prove that the frame did not move; adding a figure
-could move it, if the figure stuck out of the aircraft's bounding box.
+added at each crew position in CREW, so that the figure lands in the same frame, with the same
+centring, as the aircraft's own OBJ, and then takes the figure's faces out of the result: they are the
+faces of its material. The rest of the result is compared, triangle for triangle, with the union of
+the aircraft's shipped OBJs (every OBJ in its directory but pilot.obj and the propellers, which the
+conversion never carries), to prove that the frame did not move; adding a figure could move it, if
+the figure stuck out of the aircraft's bounding box. The airframe's control surfaces, wheels, wings
+and tail are lifted into OBJs of their own, so the airframe alone no longer holds every triangle.
+
+A gunner who stands at a ring mount is placed as if on a stool: the seated figure is raised until its
+head and shoulders show above the coaming and its lap is below it. The Gotha's nose and rear gunners
+are raised 0.10 m from their all-pilots.xml height, the Handley Page's nose gunner 0.16 m from the
+pilot's height, and its rear gunner, in the closed rear cabin, 0.75 m from the cabin floor. Every
+figure faces forward: --add has no heading, so the Gotha's rear gunner, who faces aft, faces forward.
 
 The Camel's own pilot is a group in camel.ac, which the Camel's conversion drops, and the Dr.I's is
 FGData's generic pilot, so neither has a ww1_pilot_old placement. The Camel's figure is seated where
@@ -25,7 +33,7 @@ Usage: python3 scripts/aces/pilots.py WORK [name ...]
 The conversion commands are each aircraft's own, kept with the sources (SOURCES/glass/<name>/), and
 read the inputs they were written against, so this runs where they do. Needs Pillow, for ac2obj.py.
 """
-import os, re, shlex, shutil, subprocess, sys
+import glob, os, re, shlex, shutil, subprocess, sys
 
 SOURCES = '/Users/jdolan/Coding/aces-sources'
 SCRATCH = '/private/tmp/claude-1082/-Users-jdolan-Coding-quetoo/9e2fd0f5-788a-4d63-971b-e03e97c40e6a/scratchpad'
@@ -37,19 +45,22 @@ DROP = r'^ww1_pilot_old(#[0-9]+)?/(manche|lunettesTr)$'
 MATERIAL = 'ww1_pilot_old'
 SHARED = 'aircraft/pilot/' + MATERIAL
 
-# Seated crew, in FlightGear's model frame: x aft, y right, z up, metres.
+# Crew, in FlightGear's model frame: x aft, y right, z up, metres. Pilots are from each model's
+# Models/Pilot/all-pilots.xml. Where that lists no observer or gunner (the Caudrons', Breguet's and
+# Albatros's observers, and the Handley Page's gunners) the seat is read off the airframe's cockpit
+# openings, and the figure is placed by eye and checked with acview.py --pilot.
 CREW = {
-    'albatros-b2': [(-2.04, 0.0, 0.0)],
-    'breguet-14': [(-1.390, 0.010, 0.140)],
+    'albatros-b2': [(-2.04, 0.0, 0.0), (-0.60, 0.0, 0.0)],
+    'breguet-14': [(-1.390, 0.010, 0.140), (-0.22, 0.0, 0.140)],
     'caproni-ca3': [(-3.95982, -0.28849, -0.18502), (-3.95982, 0.28849, -0.18502)],
     'sopwith-camel': [(0.276, 0.02, -0.20)],
-    'caudron-g3': [(-1.010, 0.0, 0.085)],
-    'caudron-g4': [(-1.567, 0.0, 0.080)],
+    'caudron-g3': [(-1.010, 0.0, 0.085), (-1.52, 0.0, 0.085)],
+    'caudron-g4': [(-1.567, 0.0, 0.080), (-2.95, 0.0, 0.080)],
     'airco-dh2': [(-2.813, 0.016, -0.123)],
     'fokker-dr1': [(1.0, 0.04, -0.57)],
     'fokker-e3': [(-1.780, 0.0, 0.090)],
-    'gotha-g5': [(-4.04435, -0.17981, -0.09947)],
-    'handley-page-o400': [(-8.010, 0.270, -0.780)],
+    'gotha-g5': [(-4.04435, -0.17981, -0.09947), (-5.42, 0.0, 0.25), (-1.65, 0.0, 0.25)],
+    'handley-page-o400': [(-8.010, 0.270, -0.780), (-8.88, 0.0, -0.62), (-0.50, 0.0, -0.73)],
     'nieuport-11': [(-1.317, 0.016, -0.106)],
     'raf-se5a': [(-0.269, 0.016, -0.106)],
     'spad-s7': [(-1.348, 0.0, -0.117)],
@@ -60,6 +71,12 @@ CREW = {
 # arguments; 'script' the script that holds the ac2obj.py command, when that is another.
 GLASS = SCRATCH + '/glass'
 DR1 = SCRATCH + '/restore/dr1/work/convert.sh'
+# The conversions' folders and output names, where they differ from the aircraft's.
+STEM = {'albatros-b2': 'albatros', 'breguet-14': 'breguet14', 'handley-page-o400': 'hp-o400'}
+
+
+def stem(name):
+    return STEM.get(name, name)
 
 
 def add_figure(text, crew):
@@ -90,8 +107,8 @@ def convert(name, work):
         open(script, 'w').write(add_figure(open(DR1).read(), crew))
         cmd = ['bash', script, out]
     else:
-        wrapper = open('%s/%s/convert.sh' % (GLASS, name)).read()
-        orig = '%s/%s/convert-orig.sh' % (GLASS, name)
+        wrapper = open('%s/%s/convert.sh' % (GLASS, stem(name))).read()
+        orig = '%s/%s/convert-orig.sh' % (GLASS, stem(name))
         if os.path.exists(orig):
             script = where + '/convert-orig.sh'
             open(script, 'w').write(add_figure(open(orig).read(), crew))
@@ -138,14 +155,27 @@ def bounds(positions):
     return [(min(p[k] for p in pts), max(p[k] for p in pts)) for k in range(3)]
 
 
+def shipped_objs(name):
+    """Returns the aircraft's shipped OBJs, every one in its directory but pilot.obj. Its airframe
+    has had parts lifted out into OBJs of their own (control surfaces, wheels, wings and tail), so
+    the conversion is compared with all of them together."""
+    where = '%s/%s' % (AIRCRAFT, name)
+    paths = sorted(p for p in glob.glob(where + '/*.obj') if not os.path.basename(p).startswith(('pilot', 'propeller')))
+    if not paths:
+        sys.exit('%s: no shipped OBJs' % name)
+    return [read_obj(p) for p in paths]
+
+
 def shift(obj, shipped):
     """Returns how far the conversion's airframe lies from the shipped one, along each axis. A
-    conversion is centred on its whole aircraft's bounds, which the shipped OBJ's, made in an earlier
+    conversion is centred on its whole aircraft's bounds, which the shipped OBJs', made in an earlier
     run, differ from by a few millimetres, so the figure moves by the same to land in the shipped one.
-    The airframe's own bounds are used: the figure is not in them."""
+    The airframe's own bounds are used: the figure is not in them. shipped is the list of the
+    shipped OBJs, read by read_obj."""
     v, vt, vn, groups = obj
     used = {c[0] for m, faces in groups.items() if not m.endswith('/' + MATERIAL) for f in faces for c in f}
-    a, b = bounds([v[i] for i in sorted(used)]), bounds(shipped[0])
+    a = bounds([v[i] for i in sorted(used)])
+    b = bounds([p for o in shipped for p in o[0]])
     lo = [a[k][0] - b[k][0] for k in range(3)]
     hi = [a[k][1] - b[k][1] for k in range(3)]
     if any(abs(lo[k] - hi[k]) > 0.002 or abs(lo[k]) > 0.02 for k in range(3)):
@@ -155,7 +185,7 @@ def shift(obj, shipped):
 
 def extract(name, out, comment, delta):
     """Writes the figure's faces out of the conversion as pilot.obj, moved by delta, and returns its triangles."""
-    obj = read_obj('%s/%s.obj' % (out, name))
+    obj = read_obj('%s/%s.obj' % (out, stem(name)))
     v, vt, vn, groups = obj
     mats = [m for m in groups if m.endswith('/' + MATERIAL)]
     if len(mats) != 1:
@@ -190,15 +220,15 @@ def main():
     work, names = sys.argv[1], sys.argv[2:] or sorted(CREW)
     for name in names:
         out = convert(name, work)
-        obj = read_obj('%s/%s.obj' % (out, name))
-        shipped_obj = read_obj('%s/%s/%s.obj' % (AIRCRAFT, name, name))
-        delta = shift(obj, shipped_obj)
+        obj = read_obj('%s/%s.obj' % (out, stem(name)))
+        shipped = shipped_objs(name)
+        delta = shift(obj, shipped)
         n, mat = extract(name, out, 'the ww1_pilot_old figure seated in %s, by scripts/aces/pilots.py' % name, delta)
-        shipped = triangle_keys(shipped_obj)
+        shipped = set().union(*(triangle_keys(o) for o in shipped))
         rest = triangle_keys(obj, skip=(mat,), delta=delta)
         print('%-11s shifted %s; %d seats, %5d pilot triangles; the rest vs shipped: %d / %d triangles match, %d only here, %d only shipped' % (
             name, ['%.4f' % d for d in delta], len(CREW[name]), n, len(rest & shipped), len(shipped), len(rest - shipped), len(shipped - rest)))
-        if name == 'spad-s7' or not os.path.exists(AIRCRAFT + '/pilot/' + MATERIAL + '.png'):
+        if name == 'spad-s7' or not any(os.path.exists(AIRCRAFT + '/pilot/' + MATERIAL + e) for e in ('.png', '.jpg')):
             os.makedirs(AIRCRAFT + '/pilot', exist_ok=True)
             shutil.copy('%s/%s.png' % (out, MATERIAL), AIRCRAFT + '/pilot/')
             mat_text = open('%s/%s.mat' % (out, MATERIAL)).read().replace(mat, SHARED)
