@@ -1,17 +1,31 @@
 #!/usr/bin/env python3
-"""A software preview of an aces aircraft as the mesh shader lights it, in broad strokes: diffuse,
-normal and specular maps sampled per pixel with mipmaps, the normal map scaled by the material's
-roughness, Blinn-Phong specular of the specular map times hardness to the power (1 + specularity)^4,
-Toksvig-reduced as material.glsl reduces it, under one sun and an ambient sky. No shadows.
+"""A software preview of an aces aircraft as the mesh shader lights it: diffuse, normal and specular
+maps sampled per pixel with mipmaps, the normal map's xy scaled by the material's roughness
+(material.glsl), Blinn-Phong specular of the specular map times hardness to the power
+(1 + specularity)^4, Toksvig-reduced from mips 0 and 1, as the engine lights a mesh in the open:
 
-    acview.py AIRCRAFT_DIR OUT.png --eye X,Y,Z --at X,Y,Z [--sun X,Y,Z] [--fov DEG] [--size WxH]
-              [--name AIRCRAFT]
+- the sun (light.glsl's directional lights), whose lambert and highlight take the normal map: by
+  default cappy's light_sun, color 1 0.95 0.85 at intensity 0.9, from 55 degrees up;
+- the ambient light, which does not: the sky cubemap's sixth mip along the vertex normal,
+  (2 + sky)^2 times the worldspawn's ambient (cappy's 0.05) times the sky exposure (1 in the open),
+  from target/default/sky/miramar.jpg, about 0.3 a channel;
+- back faces culled, as the opaque mesh pipeline culls them (not an alpha-tested material's);
+- tangents as Winding_Tangents makes them: per vertex (position, UV and normal), the sum of its
+  triangles' that have area in the texture. A vertex with none has no tangent, which the shader
+  cannot use; its pixels are lit by their vertex normal, or painted magenta (--mark-tangentless).
 
-It is for comparing maps and material values without the game; the game's own lighting, shadows and
-sky differ. Game axes: x nose, y left, z up (the OBJ is written v X Z Y). The pilot is left out. The
-propeller and its hub are placed by the aircraft table in the quetoo checkout's bg_flight.c, read by
-its src/tools/aircraftfu.py: the checkout beside quetoo-data's, or $QUETOO. --name gives the
-aircraft's name for a copy of its directory under another name, to compare two versions.
+No shadows, point lights, fog or bloom. --flat draws every normal map flat, to see what the maps add;
+--mask writes which pixels a material covers.
+
+    acview.py AIRCRAFT_DIR OUT.png --eye X,Y,Z --at X,Y,Z [--sun X,Y,Z | --sun-azimuth DEG]
+              [--fov DEG] [--size WxH] [--name AIRCRAFT] [--flat] [--mark-tangentless]
+              [--mask MATERIAL]
+
+Game axes: x nose, y left, z up (the OBJ is written v X Z Y). The pilot is left out. The propeller and
+its hub are placed by the aircraft table in the quetoo checkout's bg_flight.c, read by its
+src/tools/aircraftfu.py: the checkout beside quetoo-data's, or $QUETOO. --name gives the aircraft's
+name for a copy of its directory under another name, to compare two versions. --sun-azimuth keeps the
+sun's elevation and turns it about the aircraft: 0 ahead, 90 to the left, 180 behind.
 """
 import argparse, glob, os, re, sys
 import numpy as np
@@ -25,6 +39,14 @@ sys.path.insert(0, os.path.join(QUETOO, 'src', 'tools'))
 import aircraftfu
 
 BLOCK = re.compile(r'\{(.*?)\}', re.S)
+
+# cappy's light: its light_sun at 3313 197 1138, aimed at 3600 -300 319, and its worldspawn's ambient.
+SUN = (-0.289, 0.500, 0.824)
+SUN_COLOR = (1.0, 0.95, 0.85)
+SUN_INTENSITY = 0.9
+AMBIENT = 0.05
+SKY = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'default', 'sky',
+                   'miramar.jpg')
 
 
 def mat_values(path):
@@ -113,6 +135,26 @@ class Material:
         self.blend = surface.startswith('blend')
 
 
+class Sky:
+    """The sky cubemap's light by elevation, at its sixth mip: so coarse that its faces' broad bands
+    are all that count: the zenith, the sky and the clouds about the horizon, and the nadir. A
+    4 by 3 cross, as R_LoadImage cuts one."""
+
+    def __init__(self, path):
+        a = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255
+        f = a.shape[1] // 4
+        mid = a[f:2 * f]
+        self.elevations = np.radians([-90.0, -22.5, 22.5, 90.0])
+        self.colors = np.array([a[2 * f:, f:2 * f].reshape(-1, 3).mean(0),
+                                mid[f // 2:3 * f // 4].reshape(-1, 3).mean(0),
+                                mid[f // 4:f // 2].reshape(-1, 3).mean(0),
+                                a[:f, f:2 * f].reshape(-1, 3).mean(0)])
+
+    def __call__(self, n):
+        e = np.arcsin(np.clip(n[:, 2], -1, 1))
+        return np.stack([np.interp(e, self.elevations, self.colors[:, c]) for c in range(3)], 1)
+
+
 def load_obj(path, offset=(0.0, 0.0, 0.0)):
     v, vt, vn, rows, mats, cur = [], [], [], [], [], None
     for line in open(path):
@@ -132,19 +174,37 @@ def load_obj(path, offset=(0.0, 0.0, 0.0)):
                 rows.append((idx[0], idx[i], idx[i + 1]))
                 mats.append(cur)
     T = np.array(rows)
-    return np.array(v)[T[..., 0]], np.array(vt)[T[..., 1]], np.array(vn)[T[..., 2]], mats
+    return np.array(v)[T[..., 0]], np.array(vt)[T[..., 1]], np.array(vn)[T[..., 2]], mats, T
 
 
-def tangents(P, UV, N):
-    """Per face, as Quetoo builds them: along +s and +t (t = -v, down the image)."""
+def tangents(P, UV, N, key):
+    """Winding_Tangents: per vertex (key: one id per distinct position, UV and normal of a material's
+    face group), the sum of the s and t directions of its triangles that have area in the texture
+    (their UVs taken as floats, t = -v), the tangent made orthogonal to the vertex normal and the
+    bitangent the normal's cross with it, turned to agree with t. Per corner: tangent, bitangent, and
+    whether the vertex has any."""
+    uv = UV.astype(np.float32).astype(np.float64)
     e1, e2 = P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]
-    x1, x2 = UV[:, 1, 0] - UV[:, 0, 0], UV[:, 2, 0] - UV[:, 0, 0]
-    y1, y2 = -(UV[:, 1, 1] - UV[:, 0, 1]), -(UV[:, 2, 1] - UV[:, 0, 1])
+    x1, x2 = uv[:, 1, 0] - uv[:, 0, 0], uv[:, 2, 0] - uv[:, 0, 0]
+    y1, y2 = -(uv[:, 1, 1] - uv[:, 0, 1]), -(uv[:, 2, 1] - uv[:, 0, 1])
     det = x1 * y2 - x2 * y1
-    det = np.where(np.abs(det) < 1e-12, 1e-12, det)
-    sdir = (e1 * y2[:, None] - e2 * y1[:, None]) / det[:, None]
-    tdir = (e2 * x1[:, None] - e1 * x2[:, None]) / det[:, None]
-    return sdir, tdir
+    ok = det != 0
+    r = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
+    sdir = (e1 * y2[:, None] - e2 * y1[:, None]) * r[:, None]
+    tdir = (e2 * x1[:, None] - e1 * x2[:, None]) * r[:, None]
+    n = key.max() + 1
+    S, T, NV = np.zeros((n, 3)), np.zeros((n, 3)), np.zeros((n, 3))
+    have = np.zeros(n, bool)
+    for j in range(3):
+        np.add.at(S, key[ok, j], sdir[ok])
+        np.add.at(T, key[ok, j], tdir[ok])
+        have[key[ok, j]] = True
+        NV[key[:, j]] = N[:, j]
+    S = S - NV * (S * NV).sum(1, keepdims=True)
+    S /= np.maximum(np.linalg.norm(S, axis=1, keepdims=True), 1e-30)
+    B = np.cross(NV, S)
+    B[(B * T).sum(1) < 0] *= -1
+    return S[key], B[key], have[key]
 
 
 def main():
@@ -153,12 +213,20 @@ def main():
     ap.add_argument('out')
     ap.add_argument('--eye', required=True)
     ap.add_argument('--at', required=True)
-    ap.add_argument('--sun', default='0.4,-0.5,0.75')
+    ap.add_argument('--sun', help='toward the sun, in game axes (default: cappy\'s)')
+    ap.add_argument('--sun-azimuth', type=float, help='cappy\'s sun turned to this bearing: 0 ahead, 90 left')
+    ap.add_argument('--sun-color', default='%g,%g,%g' % SUN_COLOR)
+    ap.add_argument('--sun-intensity', type=float, default=SUN_INTENSITY)
+    ap.add_argument('--ambient', type=float, default=AMBIENT, help='the worldspawn\'s ambient')
+    ap.add_argument('--exposure', type=float, default=1.0, help='the sky exposure, 0.25 to 1')
+    ap.add_argument('--sky', default=SKY)
     ap.add_argument('--fov', type=float, default=40.0)
     ap.add_argument('--size', default='800x520')
     ap.add_argument('--ss', type=int, default=2)
-    ap.add_argument('--ambient', type=float, default=0.35)
     ap.add_argument('--name', help='the aircraft, if not the directory\'s name')
+    ap.add_argument('--flat', action='store_true', help='draw every normal map flat')
+    ap.add_argument('--mark-tangentless', action='store_true', help='paint pixels with no tangent magenta')
+    ap.add_argument('--mask', help='also write OUT\'s name with -mask: white where this material is drawn')
     args = ap.parse_args()
     directory = os.path.abspath(args.directory)
     name = args.name or os.path.basename(directory)
@@ -168,18 +236,27 @@ def main():
     table = aircraftfu.parse_aircraft_table(open(os.path.join(QUETOO, 'src', 'game', 'aces', 'bg_flight.c')).read())
     craft = next(a for a in table if a.name == name)
     hubs = {m: hub for m, hub, spin in craft.propellers}
-    P, UV, NN, M = [], [], [], []
-    for path in sorted(glob.glob(os.path.join(directory, '*.obj'))):
+    P, UV, NN, M, K = [], [], [], [], []
+    for f, path in enumerate(sorted(glob.glob(os.path.join(directory, '*.obj')))):
         base = os.path.basename(path)[:-4]
         if base == 'pilot':
             continue
         prop = next((h for m, h in hubs.items() if base == m or base == m + '-hub'), None)
-        p, uv, n, mats = load_obj(path, prop or (0.0, 0.0, 0.0))
+        p, uv, n, mats, idx = load_obj(path, prop or (0.0, 0.0, 0.0))
+        names = sorted(set(mats))
+        mid = np.array([names.index(m) for m in mats])
+        # The engine dedupes vertices per face group (an OBJ's material): position, UV and normal.
+        rows = np.concatenate([np.full(idx.shape[:2] + (1,), f), np.repeat(mid[:, None, None], 3, 1), idx], 2)
+        K.append(rows.reshape(-1, 5))
         P.append(p); UV.append(uv); NN.append(n); M.extend(mats)
     P, UV, NN = np.concatenate(P), np.concatenate(UV), np.concatenate(NN)
     M = np.array(M)
+    key = np.unique(np.concatenate(K), axis=0, return_inverse=True)[1].reshape(-1, 3)
     mats = {m: Material(directory, name, m) for m in set(M)}
-    sdir, tdir = tangents(P, UV, NN)
+    VT, VB, VOK = tangents(P, UV, NN, key)
+    tangentless = ~VOK.all(1)
+    sky = Sky(args.sky)
+    sun_color = np.array([float(x) for x in args.sun_color.split(',')]) * args.sun_intensity
 
     eye = np.array([float(x) for x in args.eye.split(',')])
     at = np.array([float(x) for x in args.at.split(',')])
@@ -196,6 +273,10 @@ def main():
     sy = -yc / np.maximum(zc, near) * f + H / 2
     keep &= (sx.max(1) >= 0) & (sx.min(1) < W) & (sy.max(1) >= 0) & (sy.min(1) < H)
     keep &= np.array([not mats[m].blend for m in M])
+    # As the opaque mesh pipeline draws: back faces culled (by their normals, which the converters
+    # made the winding agree with), but for alpha-tested materials, which cull none.
+    front = (NN.mean(1) * (eye - P.mean(1))).sum(1) > 0
+    keep &= front | np.array([mats[m].alpha_test for m in M])
 
     zb = np.full((H, W), np.inf, np.float32)
     tri = np.full((H, W), -1, np.int32)
@@ -253,11 +334,18 @@ def main():
     pos = (b[:, :, None] * P[t]).sum(1)
     view = eye - pos
     view /= np.linalg.norm(view, axis=1, keepdims=True)
-    # Faces drawn from behind (two-sided surfaces written once, interiors) light as their front.
+    # An alpha-tested face seen from behind lights as its front.
     back = (vn * view).sum(1) < 0
     vn[back] = -vn[back]
-    sun = np.array([float(x) for x in args.sun.split(',')])
+    if args.sun:
+        sun = np.array([float(x) for x in args.sun.split(',')])
+    else:
+        sun = np.array(SUN, float)
+        if args.sun_azimuth is not None:
+            a, h = np.radians(args.sun_azimuth), np.hypot(sun[0], sun[1])
+            sun = np.array([np.cos(a) * h, np.sin(a) * h, sun[2]])
     sun /= np.linalg.norm(sun)
+    ambient = (2.0 + sky(vn)) ** 2 * args.ambient * args.exposure
     half = (sun + view)
     half /= np.linalg.norm(half, axis=1, keepdims=True)
     col = np.zeros((len(t), 3), np.float32)
@@ -267,17 +355,20 @@ def main():
         lod = np.log2(np.maximum(np.maximum(du[k], dv[k]) * mat.size, 1e-6))
         alb = sample(mat.dif, u[k], v[k], lod)[:, :3]
         n0 = sample(mat.nrm, u[k], v[k], lod)
+        if args.flat:
+            n0 = np.tile(np.array([0.0, 0.0, 1.0], np.float32), (len(n0), 1))
         rough = np.array([mat.roughness, mat.roughness, 1.0], np.float32)
         nt = n0 * rough
-        T = sdir[t[k]]
-        B = tdir[t[k]]
         N = vn[k]
-        T = T - N * (T * N).sum(1, keepdims=True)
-        T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
-        Bo = np.cross(N, T)
-        Bo[(Bo * B).sum(1) < 0] *= -1
+        bb = b[k][:, :, None]
+        T = (bb * VT[t[k]]).sum(1)
+        Bo = (bb * VB[t[k]]).sum(1)
         n = T * nt[:, :1] + Bo * nt[:, 1:2] + N * nt[:, 2:3]
         n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+        # A vertex with no tangent: the shader's normalize of nothing is not a number. Lit here by
+        # the vertex normal alone, or marked.
+        bad = tangentless[t[k]]
+        n[bad] = N[bad]
         sp = sample(mat.spec, u[k], v[k], lod) * mat.hardness
         power = (1.0 + mat.specularity) ** 4
         # material.glsl: Toksvig from mip 0 and mip 1, whatever the pixel's own level.
@@ -287,16 +378,29 @@ def main():
             ln = np.clip(np.linalg.norm(nl, axis=1), 1e-3, 1)
             tk.append(1.0 / (1.0 + power * (1.0 / ln - 1.0)))
         power = power * np.minimum(tk[0], tk[1])
+        if args.flat:
+            power = np.full(k.sum(), (1.0 + mat.specularity) ** 4)
         ndl = np.clip((n * sun).sum(1), 0, 1)
         ndh = np.clip((n * half[k]).sum(1), 0, 1)
-        lit = alb * (args.ambient + ndl[:, None])
-        spec = sp * (ndh ** power)[:, None] * (ndl > 0)[:, None]
+        lit = alb * (ambient[k] + sun_color * ndl[:, None])
+        spec = sun_color * sp * (ndh ** power)[:, None] * (ndl > 0)[:, None]
         col[k] = lit + spec
+        if args.mark_tangentless and mat.roughness > 0:
+            col[np.nonzero(k)[0][bad]] = (1.0, 0.0, 1.0)
     img[hit] = col
     out = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
     if args.ss > 1:
         out = out.resize((W0, H0), Image.LANCZOS)
     out.save(args.out)
+    if args.mask:
+        mask = np.zeros((H, W), np.uint8)
+        mask[hit] = np.where(M[t] == args.mask, 255, 0)
+        mask = Image.fromarray(mask)
+        if args.ss > 1:
+            mask = mask.resize((W0, H0), Image.BOX)
+        mask.save(os.path.splitext(args.out)[0] + '-mask.png')
+    if tangentless[t].any():
+        print('acview: %.1f%% of the aircraft\'s pixels have no tangent' % (100.0 * tangentless[t].mean()))
 
 
 if __name__ == '__main__':
