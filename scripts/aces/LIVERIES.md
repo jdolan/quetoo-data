@@ -665,6 +665,9 @@ over one of these parts should not take its material from the recipe.
   was a reference only. Disputed or guessed: the red's value, the wings (some profiles have red tops), the struts and
   wheels (left black and grey), the serial's size and font. Not painted: Hermann Goering's Jasta 27 D.V and Collishaw's
   Camel, for which nothing documented was found (see the report of this batch).
+- **The Albatros D.Va's `schleich`**, Schleich's black Albatros: the default's black with a white band behind the
+  cockpit (from the Commons photograph 'Schleich Albatros seite'); the photograph also shows a pale lower side and rear
+  that are not painted. The band's width (0.12 m) and place are guesses, and no serial is painted.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

@@ -53,3 +53,25 @@ LIVERIES['richthofen'] = {
 }
 # <</richthofen>>
 
+# <<schleich>>
+WHITE = (236, 234, 226)
+
+
+def band(P, N):
+    """The white band all round the fuselage just aft of the cockpit, 0.12 m wide."""
+    d = 0.06 - np.abs(P['x'] - 0.30)
+    c = np.clip(0.5 + d / 0.004, 0, 1).astype(np.float32)
+    return np.broadcast_to(np.array(WHITE, np.float32) / 255, P['x'].shape + (3,)), c
+
+
+ABOUT['schleich'] = ("Eduard Ritter von Schleich's black Albatros D.Va, 'the Black Knight', Jasta 21 and 32b: the black "
+                     "fuselage with a white band behind the cockpit, the edelweiss and the serial painted out.")
+LIVERIES['schleich'] = {
+    'fuselage': [
+        dict(op='fill', to=FIELD, contrast=0, texels=repaint(EDELWEISS)),
+        dict(op='text', rect=SERIALS[0], text=' ', font=NARROW),
+        dict(op='text', rect=SERIALS[1], text=' ', font=NARROW),
+        dict(op='draw', draw=band, parts=r'^fuselage and fins$'),
+    ],
+}
+# <</schleich>>
