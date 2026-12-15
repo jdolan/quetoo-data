@@ -77,7 +77,8 @@ RUDDER_HINGE = 'RearFin_holders_hp.001'
 TRAVEL = {'elevator': 15, 'rudder': 15, 'aileron': 15}
 
 # Where the pilot sits, in the airframe's coordinates, and the eye, which is not seen from outside.
-SEAT = (0.62, 0.0, 0.385)
+# The seat puts the figure's eyes at the eye, as every other aircraft's are: its head 5 cm above it.
+SEAT = (0.62, 0.0, 0.135)
 EYE = (0.5, 0.0, 1.0)
 
 # The windscreen's pane is textured by the FBX as the cockpit's, opaque. It is glass: blended.
