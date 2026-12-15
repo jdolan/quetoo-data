@@ -189,3 +189,34 @@ LIVERIES['brown'] = {
 }
 # <</brown>>
 
+# <<aero148>>
+D_PLATE, D_RUDDER = serial_marks('D9516')
+PC10 = (66, 82, 66)
+
+
+def triangle(P, N):
+    """The 148th Aero Squadron's white triangle, apex up, aft of the roundel: 0.40 m a side."""
+    cx, cy, s = -0.78, -0.02, 0.40
+    h = s * 0.866
+    x, y = P['x'] - cx, P['y'] - (cy - h / 3)               # the centroid at (cx, cy)
+    d1 = y                                                   # the base
+    d2 = (h - y) * 0.5 - np.abs(x) * 0.866 + 0.0             # the two sides, as signed distances inside
+    d = np.minimum(d1, (h - y) * 0.5 - np.abs(x) * 0.866)
+    d = np.minimum(d, (2 * h / 3 - (y - h / 3) * 0 - y) * 0 + d)   # (no further cut)
+    ok = np.abs(N['z']) > 0.7
+    return marks.colours((236, 234, 228), P['x'].shape), np.where(ok, marks.cover(d), 0).astype(np.float32)
+
+
+ABOUT['aero148'] = ("A Sopwith Camel of the 148th Aero Squadron, 1918, as photographed at Petit Synthe: the white triangle "
+                    "aft of the roundel and the serial D9516, on the default's green with the cowl painted to match.")
+LIVERIES['aero148'] = {
+    'camel_side': painted_out() + [
+        dict(op='recolour', **{'from': (230, 230, 230)}, to=PC10, contrast=0.6, tol=40,
+             texels=boxes((0, 380, 500, 820), (0, 1250, 500, 1650))),
+        dict(op='fill', to=PC10, contrast=0.5, parts=COWL_PARTS),
+        dict(op='draw', draw=triangle, parts=r'/fuselage-aft$'),
+        dict(op='draw', draw=D_PLATE, parts=r'/fuselage-aft$'),
+        dict(op='draw', draw=D_RUDDER, parts=r'/rudder-surface$'),
+    ],
+}
+# <</aero148>>

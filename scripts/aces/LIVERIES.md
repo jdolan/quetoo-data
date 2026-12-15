@@ -655,6 +655,11 @@ over one of these parts should not take its material from the recipe.
 - **The Camel's `brown`**, Roy Brown's B7270 of 209 Squadron, April 1918: the default's green with B7270 and a red
   cowl. The cowl is from the Commons photographs of a museum Camel marked as Brown's; no source found says the real
   B7270 had one. The default's roundel and rudder stay, and its wheel covers are already orange red.
+- **The Camel's `aero148`**, an American Camel of the 148th Aero Squadron, D9516, 1918, from the Commons photograph of
+  the squadron's line at Petit Synthe: the white triangle aft of the roundel, D9516 on the plate and rudder, the
+  default's roundel and rudder. The photograph shows greys, so the green (the fuselage's) and the cowl's matching it
+  are guesses; the triangle's size (0.40 m) is read off the photograph. Springs' own machine was not documented to
+  hand, so this is the squadron's, not his.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The
