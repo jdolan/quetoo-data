@@ -1,24 +1,12 @@
 {
 	diffusemap aces/water
 	contents "water"
-	surface "liquid blend_33"
+	surface "liquid blend_66"
 	{
 		texture aces/water_fx
 		blend src_alpha one
-		color 1.25 1.25 1.25 1.00
-		scroll.s 0.050
-		scroll.t 0.050
-		scale.s 0.500
-		scale.t 0.500
-		warp 0.30 0.30
-		lighting 0.33 flat
-	}
-	{
-		texture aces/water_fx
-		blend src_alpha one
-		color 1.25 1.25 1.25 1.00
-		scroll.s -0.050
-		scroll.t -0.050
+		color 1.25 1.25 1.25 .5
+		
 		scale.s 0.660
 		scale.t 0.660
 		warp 0.30 0.30
