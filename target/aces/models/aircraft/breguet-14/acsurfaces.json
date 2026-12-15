@@ -1,0 +1,209 @@
+{
+ "materials": {
+  "alt": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "compass": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "controleur": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "fuel": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "glass_a1a13b": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "glass_cccccc": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "glass_ffffff": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "interior": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "interior_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "oilpress": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "oiltemp": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "pedals-yoke": {
+   "hardness": 3.0,
+   "specularity": 2.0
+  },
+  "press": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "seat": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "tach": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "temp": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "texture": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "texture_b2b2b2_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  }
+ },
+ "skins": {
+  "interior": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.299,
+     "texels": 2839757,
+     "tilt_mean": 0.77,
+     "tilt_p95": 2.21
+    }
+   },
+   "source": "Interior/interior.png"
+  },
+  "panel": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 753412,
+     "tilt_mean": 0.69,
+     "tilt_p95": 1.73
+    }
+   },
+   "source": "Interior/Panel/panel.png"
+  },
+  "pedals-yoke": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.498,
+     "texels": 1578621,
+     "tilt_mean": 0.52,
+     "tilt_p95": 1.41
+    }
+   },
+   "source": "Interior/Panel/Instruments/pedals-yoke/pedals-yoke.png"
+  },
+  "seat": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 3580571,
+     "tilt_mean": 0.44,
+     "tilt_p95": 1.05
+    }
+   },
+   "source": "Interior/Seat/seat.png"
+  },
+  "texture": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.179,
+     "texels": 717873,
+     "tilt_mean": 1.52,
+     "tilt_p95": 3.57
+    },
+    "metal": {
+     "spec_mean": 0.545,
+     "texels": 135438,
+     "tilt_mean": 0.23,
+     "tilt_p95": 0.68
+    },
+    "prop": {
+     "spec_mean": 0.449,
+     "texels": 54460,
+     "tilt_mean": 3.43,
+     "tilt_p95": 8.55
+    },
+    "ribbed": {
+     "spec_mean": 0.175,
+     "texels": 1236086,
+     "tilt_mean": 9.79,
+     "tilt_p95": 37.02
+    },
+    "strut": {
+     "spec_mean": 0.295,
+     "texels": 108602,
+     "tilt_mean": 0.48,
+     "tilt_p95": 1.06
+    },
+    "tyre": {
+     "spec_mean": 0.093,
+     "texels": 47655,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/dl-Breguet-14/x/Breguet-14/Models/Liveries/2048x2048/army.png",
+    "tint_spread": 0.0201
+   },
+   "source": "Liveries/2048x2048/army.png"
+  }
+ },
+ "textures": {
+  "alt": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "compass": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "controleur": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "fuel": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "oilpress": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "oiltemp": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "press": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "tach": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "temp": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}
