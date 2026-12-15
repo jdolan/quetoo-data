@@ -660,6 +660,11 @@ over one of these parts should not take its material from the recipe.
   default's roundel and rudder. The photograph shows greys, so the green (the fuselage's) and the cowl's matching it
   are guesses; the triangle's size (0.40 m) is read off the photograph. Springs' own machine was not documented to
   hand, so this is the squadron's, not his.
+- **The Albatros D.Va's `richthofen`**, the red D.V 1177/17 of Jasta 11, 1917: red fuselage, tail, spinner and
+  undercarriage, crosses kept, D.1177/17 on the rudder, the default's wings. The source folder's 'red baron' repaint
+  was a reference only. Disputed or guessed: the red's value, the wings (some profiles have red tops), the struts and
+  wheels (left black and grey), the serial's size and font. Not painted: Hermann Goering's Jasta 27 D.V and Collishaw's
+  Camel, for which nothing documented was found (see the report of this batch).
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

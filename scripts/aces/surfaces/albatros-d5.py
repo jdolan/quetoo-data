@@ -101,7 +101,7 @@ REGIONS = [dict(skin='wings_right', rect=(1930, 40, 2048, 170), cls='fittings')]
 UNIFORM = {'ias': 0.5, 'instruments': 0.6}
 
 MATERIALS = [
-    (r'wings_left|wings_right|fuselage', dict(hardness=2.0, specularity=1.5)),
+    (r'(wings_left|wings_right|fuselage)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),
     (r'parts|cockpit', dict(hardness=2.0, specularity=1.5)),
     (r'wheels', dict(hardness=2.0, specularity=1.5)),
     (r'propeller', dict(hardness=2.5, specularity=2.0)),
