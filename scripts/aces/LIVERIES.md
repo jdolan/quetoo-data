@@ -324,6 +324,25 @@ To change UVs otherwise, edit them in the source model:
   grain laid faintly (2%) into the linen and the struts by `acsurfaces.py build` (the recipe's
   `diffuse` key).
 
+### Painting with `aclivery.py`
+
+`scripts/aces/aclivery.py LIVERIES [LIVERY ...]` paints liveries from a recipe,
+`scripts/aces/liveries/<aircraft>.py`, and writes each one's diffuse and specular maps, its `.mat` and
+its `.skin` (section 4). See its docstring and `liveries/fokker-dr1.py`.
+- **It repaints, it does not paint from nothing.** Each step changes the texels of some parts (the
+  surfaces recipe's objects), or of some places on the model (a test of each texel's position and
+  facing), from one of the skin's paints to another, keeping their light and dark; so the painted
+  ribs, the mottle and the crosses stay. Markings that follow the surface (Voss's face) are drawn as
+  a function of each texel's place on the model.
+- **The shipped diffuse** is repainted for the livery's, so it keeps the upscale's detail and the
+  linen tint; the source texture is repainted the same way for its specular map. The normal map is
+  the default's.
+- **Shared texels still bind.** On the Dr.I the tailplane's and elevators' tops and undersides share
+  texels, and so do the cowling's front ring and the wheel covers: a livery paints each pair one
+  colour.
+- **The surfaces recipe's `MATERIALS`** must match the livery's material too (`dr1(-...)?`), or a
+  later `acsurfaces.py build` stops at it.
+
 ### Normal and specular maps
 
 - **Normal map: share it.** `dr1_norm.jpg` is the airframe's relief, not the paint's:
@@ -497,6 +516,18 @@ over one of these parts should not take its material from the recipe.
     cockpit's top band metal fittings.
   - Ca.3: the struts (`montants`) share the metal palette and take metal where they share it.
 - **Pfalz D.III.** The tyres and wheel covers still share the lozenge bands' texels.
+- **The Dr.I's liveries** follow modellers' and historians' accounts, which disagree:
+  - `factory`: olive over the upper surfaces and sides, pale blue below, white cross fields and
+    rudder, and an olive cowling, wheel covers and struts. The cowling's colour varied.
+  - `richthofen`, 425/17: all red, undersides too, with a white rudder. Whether its undersides were
+    red or pale blue, and when its rudder was white, are disputed.
+  - `lothar`, 454/17 in March 1918, after IPMS Stockholm's colour research
+    (https://www.ipmsstockholm.se/home/fokker-dr-i-aces): factory olive and turquoise, red cowling,
+    struts, legs and wheels, a yellow tail from aft of the cockpit, the cross fields overpainted
+    olive. Whether its top wing was yellow is disputed; it is not here.
+  - `voss`, F.I 103/17: factory olive and pale blue, a yellow cowling (after Barry Diggens; some say
+    olive) with the face drawn broadly, not traced from a photograph; its wheel covers are yellow
+    because they share the cowling's front ring.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

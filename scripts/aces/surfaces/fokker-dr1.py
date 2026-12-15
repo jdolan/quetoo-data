@@ -93,7 +93,7 @@ UNIFORM = {'palette': 0.5, 'benzin': 0.6, 'spring': 0.7, 'dr1trans': 0.18}
 # Each .mat, by the first pattern its name matches: hardness and specularity, and the untinted
 # texture whose maps a tinted one shares.
 MATERIALS = [
-    (r'dr1|dr1trans', dict(hardness=2.0, specularity=1.5)),
+    (r'dr1(-[A-Za-z0-9_-]+)?|dr1trans', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
     (r'leather', dict(hardness=1.5, specularity=1.5)),
     (r'wood1_808080', dict(hardness=2.0, specularity=1.5, normalmap='wood1', specularmap='wood1')),
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1',
