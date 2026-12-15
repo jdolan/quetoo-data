@@ -1,0 +1,234 @@
+{
+ "materials": {
+  "cockpit": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "dash": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "fuselage": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "gauges": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "gear": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "gun": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "propeller": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "pump": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "sight": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "sightglass_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "tank": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "windscreen_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "wings": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "wires": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  }
+ },
+ "skins": {
+  "cockpit": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.472,
+     "texels": 159639,
+     "tilt_mean": 0.74,
+     "tilt_p95": 2.08
+    },
+    "interior": {
+     "spec_mean": 0.297,
+     "texels": 1709081,
+     "tilt_mean": 2.54,
+     "tilt_p95": 6.61
+    }
+   },
+   "source": "objects/cockpit_shell_texture.png"
+  },
+  "fuselage": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.17,
+     "texels": 1061635,
+     "tilt_mean": 0.8,
+     "tilt_p95": 1.6
+    },
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 52941,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    },
+    "metal": {
+     "spec_mean": 0.546,
+     "texels": 11758,
+     "tilt_mean": 0.27,
+     "tilt_p95": 1.05
+    },
+    "strut": {
+     "spec_mean": 0.3,
+     "texels": 201912,
+     "tilt_mean": 0.9,
+     "tilt_p95": 3.11
+    },
+    "tyre": {
+     "spec_mean": 0.1,
+     "texels": 42,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "objects/fuse_and_dark_colors_texture.png"
+  },
+  "gear": {
+   "classes": {
+    "strut": {
+     "spec_mean": 0.296,
+     "texels": 267181,
+     "tilt_mean": 0.43,
+     "tilt_p95": 0.96
+    },
+    "tyre": {
+     "spec_mean": 0.102,
+     "texels": 800906,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "objects/undercarriage_02.png"
+  },
+  "gun": {
+   "classes": {
+    "gunmetal": {
+     "spec_mean": 0.447,
+     "texels": 494393,
+     "tilt_mean": 0.21,
+     "tilt_p95": 0.52
+    },
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 116395,
+     "tilt_mean": 1.32,
+     "tilt_p95": 3.03
+    },
+    "prop": {
+     "spec_mean": 0.45,
+     "texels": 105615,
+     "tilt_mean": 4.09,
+     "tilt_p95": 8.63
+    }
+   },
+   "source": "objects/vickers_texture_01.png"
+  },
+  "propeller": {
+   "classes": {
+    "metal": {
+     "spec_mean": 0.547,
+     "texels": 469516,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.01
+    },
+    "prop": {
+     "spec_mean": 0.445,
+     "texels": 673153,
+     "tilt_mean": 1.36,
+     "tilt_p95": 3.54
+    }
+   },
+   "source": "objects/prop_motor_texture.png"
+  },
+  "tank": {
+   "classes": {
+    "metal": {
+     "spec_mean": 0.549,
+     "texels": 1842967,
+     "tilt_mean": 0.12,
+     "tilt_p95": 0.6
+    },
+    "prop": {
+     "spec_mean": 0.453,
+     "texels": 41344,
+     "tilt_mean": 1.58,
+     "tilt_p95": 5.0
+    }
+   },
+   "source": "objects/fuel_tank_pressure_prop_texture.png"
+  },
+  "wings": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.178,
+     "texels": 2572192,
+     "tilt_mean": 0.77,
+     "tilt_p95": 1.59
+    },
+    "metal": {
+     "spec_mean": 0.551,
+     "texels": 116982,
+     "tilt_mean": 0.23,
+     "tilt_p95": 0.77
+    }
+   },
+   "source": "objects/wings_and_light_color_texture.png"
+  },
+  "wires": {
+   "classes": {
+    "strut": {
+     "spec_mean": 0.3,
+     "texels": 6827,
+     "tilt_mean": 0.22,
+     "tilt_p95": 0.69
+    }
+   },
+   "source": "objects/Bracing_Wire_Texture.png"
+  }
+ },
+ "textures": {
+  "dash": {
+   "spec_mean": 0.5,
+   "uniform": true
+  },
+  "gauges": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "pump": {
+   "spec_mean": 0.5,
+   "uniform": true
+  },
+  "sight": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}

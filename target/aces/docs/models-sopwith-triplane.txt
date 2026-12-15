@@ -177,18 +177,31 @@ as its last step (the conversion rewrites the .mat files and, for the textures i
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/sopwith-triplane
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (below).
+
 Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
 script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
 described above.
 
-Normal maps. This aircraft shipped with none. The script makes them for the fuselage (the wood),
-cockpit, gear, tank, gun and propeller from the diffuse maps, at 6 times the first generation's
-strength. It draws no ribs, and the wings (flat paint) have no map: the converted UVs are a palette,
-in which 80 to 100 per cent of the texels that the textures use are shared by two or more faces from
-different places on the model (a mapped aircraft such as the SPAD VII has 0 to 20), so a rib drawn
-in metres from a texel's place on the model would be wrong for all but one of them. Re-unwrapping
-the wings would allow them. The cockpit's is milder (strength 4), since it is seen from inches away.
-The mean tilt of the maps is low because most of each texture is flat paint.
+Normal and specular maps, by scripts/aces/acsurfaces.py from scripts/aces/surfaces/sopwith-triplane.py,
+in place of acmaterials.py's. The SketchUp UVs are a palette, in which 80 to 100 per cent of the
+texels that the textures use are shared by two or more faces from different places on the model, so
+each texture is classed by its swatches, by what each is painted as (the recipe's REGIONS), not by
+where its faces lie: on wings, the dark and light paint is linen and the aluminium strip metal; on
+fuselage, the sides, underside, markings and the rudder's stripes are linen, the wood swatch the
+struts (its photograph's own grain their relief), the black swatch paint, the tyres' grey rubber, the
+cockpit's green and the leather cuff interior, and the aluminium strip metal; on gear, the tread is
+rubber and the rest paint; the gun is gunmetal but for its wood and the ammunition box's leather; the
+propeller's texture is varnished wood but for the engine's swatches, metal; the tank is metal but for
+the fuel pump's little propeller; the cockpit is wood, leather and fabric, with its metal and brass
+fittings along the top; and the wires are paint. No rib can be drawn on a palette, so the wings have
+none; their swatches are flat colour, so the linen keeps its weave and little detail. Relief is made
+from the archive's own textures, smoothly resized, never the upscales, which are not kept, so the
+diffuse maps are not remade and take no linen in their colour. Each specular map is its material's
+base value, dimmed where the paint is grimy; the dash, gauges, pump and sight take one value each,
+and have no normal map. Every texture has a specular map, and the wings and the wires have normal
+maps for the first time.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 13 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
@@ -200,10 +213,3 @@ extension, and the engine finds either (Material_Resolve probes png, jpg, tga). 
 from the lossless diffuse map the converter wrote, before acmaterials.py makes that a JPEG; run on a
 directory whose diffuse maps are JPEG already, it keeps its normal maps (--regenerate remakes them
 from the JPEG).
-
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
-is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
-where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
-some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
-them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
-again does not multiply the hardness again.
