@@ -730,7 +730,8 @@ def build_skin(recipe, name, directory, faces, record):
     geom = dict(pos=pos, mpp=mpp, count=count)
     print('%s: %dx%d, from %s' % (name, w, h, spec['source']))
 
-    detail = detail_slopes(rgb, spec.get('bands', am.FABRIC))
+    # A skin whose steps are relief, not markings (an engine's fins), keeps them: edge_fade (1.0, 2.0).
+    detail = detail_slopes(rgb, spec.get('bands', am.FABRIC), spec.get('edge_fade', (0.02, 0.06)))
     sx = np.zeros((h, w), np.float32)
     sy = np.zeros((h, w), np.float32)
     used = skin.label >= 0
