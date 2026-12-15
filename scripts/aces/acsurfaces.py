@@ -696,11 +696,14 @@ def class_relief(skin, cls, spec, detail, h, w):
         sy += gy * spec['weave'] * fade
         tint += hw * spec.get('tint_weave', 0.0) * fade
     if spec.get('grain'):
-        # Each part's grain runs along its own longest axis.
+        # Each part's grain runs along its own longest axis. Where parts share texels (a palette's
+        # cables), the first takes them: grains summed would be as strong as the parts are many.
+        done = np.zeros((h, w), bool)
         for p, pm in skin.masks.items():
-            pm = pm & m
+            pm = pm & m & ~done
             if skin.classes[p] != cls or not pm.any():
                 continue
+            done |= pm
             hg = grain(h, w, principal_angle(pm), spec.get('grain_period', 7.0))
             gx, gy = am.grad(hg)
             f = fade_edges(pm)
