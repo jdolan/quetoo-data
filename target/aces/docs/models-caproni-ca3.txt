@@ -141,3 +141,15 @@ material names a texture without its extension, and the engine finds either (Mat
 png, jpg, tga). A normal map is made from the lossless diffuse map the converter wrote, before
 acmaterials.py makes that a JPEG; run on a directory whose diffuse maps are JPEG already, it keeps
 its normal maps (--regenerate remakes them from the JPEG).
+
+The wheels of caproni-ca3 are lifted out of caproni-ca3.obj, by scripts/aces/acwheels.py, into OBJs
+of their own: wheels (5120 triangles, radius 0.37385 m); wheels-2 (1472 triangles, radius 0.3668 m).
+They are the tyres, which are found as the meshes that are flat round discs with their axle along y,
+down at the airframe's lowest point, and what lies within each tyre's own cylinder: the spokes, the
+covers and the hub. The axle between the wheels, its fairing, the legs and the struts stay in the
+airframe. parts.cfg says where each axle is (its pivot and axis, in the airframe's coordinates) and
+the radius of its tyres, which the client game divides the distance that the aircraft rolls by to
+turn them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials,
+and the airframe is the same less them: the script proves it, face for face, before it writes
+either. Run in the data's checkout, with Q its path, after acparts.py:
+    python3 $Q/scripts/aces/acwheels.py WORK caproni-ca3

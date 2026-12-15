@@ -133,3 +133,15 @@ where it was 0 the material has hardness 1.5 and specularity 1 (so a surface tha
 some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
 them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
 again does not multiply the hardness again.
+
+The wheels of fokker-dr1 are lifted out of fokker-dr1.obj, by scripts/aces/acwheels.py, into OBJs of
+their own: wheels (1232 triangles, radius 0.31879 m). They are the tyres, which are found as the
+meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
+what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
+wheels, its fairing, the legs and the struts stay in the airframe. parts.cfg says where each axle is
+(its pivot and axis, in the airframe's coordinates) and the radius of its tyres, which the client
+game divides the distance that the aircraft rolls by to turn them. Each part's faces are the
+airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
+the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
+path, after acparts.py:
+    python3 $Q/scripts/aces/acwheels.py WORK fokker-dr1

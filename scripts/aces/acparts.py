@@ -18,7 +18,8 @@ aircraft's conversion is proved before anything is written: the new airframe and
 hold exactly the faces the old airframe held, corner for corner and material for material, and each
 part holds exactly the triangles its AC3D objects triangulate to. Nothing but *.obj and parts.cfg is
 written; no texture or .mat is touched. Run again, it reassembles the original from the airframe and
-its parts first, so it can be run over a converted aircraft.
+its parts first, so it can be run over a converted aircraft. That includes the wheels that acwheels.py
+lifts, which it gives back to the airframe, with the parts.cfg it writes afresh: run acwheels.py after it.
 
 FlightGear's signs are those of its own flight model, which says nothing of ours, so the sign of each
 surface comes from its geometry: each turns so that, at full positive deflection, the elevator's
@@ -30,7 +31,9 @@ FlightGear moves by animations of their own stay in the airframe, as do surfaces
 parts.cfg is a list of blocks, as model.cfg is, one per part:
   part     the part's name, and its model's: models/aircraft/<aircraft>/<part>.obj
   model    omitted for a part that only turns the parts nested in it
-  driver   elevator, aileron or rudder: the deflection, from -1 to 1, that turns it
+  driver   elevator, aileron or rudder: the deflection, from -1 to 1, that turns it; or wheels, which
+           acwheels.py writes, which has a radius, in metres, and no table, and which the ground turns,
+           as the aircraft rolls on it
   pivot    a point on its hinge line, in the airframe's own coordinates (x toward the nose, y toward the
            left wing, z up)
   axis     the hinge line's direction, there

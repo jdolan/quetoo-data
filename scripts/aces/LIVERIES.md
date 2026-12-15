@@ -31,9 +31,11 @@ look in the game.
 Each aircraft is a directory, `target/aces/models/aircraft/<aircraft>/`:
 
 - `<aircraft>.obj` is the airframe. `aileron-left.obj`, `elevator.obj` and the other control
-  surfaces are lifted out of it by `scripts/aces/acparts.py`. `propeller.obj` and
+  surfaces are lifted out of it by `scripts/aces/acparts.py`, and `wheels.obj` (the main wheels,
+  both of them, tyres, spokes and hubs) by `scripts/aces/acwheels.py`. `propeller.obj` and
   `propeller-hub.obj` hold the propeller. `pilot.obj` is the shared pilot figure.
-- `parts.cfg` and `model.cfg` say how the control surfaces turn and where the eye is.
+- `parts.cfg` and `model.cfg` say how the control surfaces turn, how the wheels roll, and where the
+  eye is.
 - Each OBJ face group names a material: `usemtl aircraft/<aircraft>/<name>`. That is
   `<name>.mat` beside it, whose `diffusemap` is `<name>.jpg` (or `.png`).
 - `<name>_norm.jpg` and `<name>_spec.jpg` are its normal and specular maps. The engine finds them by
@@ -237,7 +239,8 @@ wrong paint (wood), split them. Where the paint is right but the class is not (a
 To change UVs otherwise, edit them in the source model:
 - **FlightGear.** Edit the UVs (or the texture) of the AC3D object in a copy of the source, and
   rerun the conversion command in the model notes (`scripts/aces/ac2obj.py`), then
-  `scripts/aces/acparts.py` for the control surfaces.
+  `scripts/aces/acparts.py` for the control surfaces and then `scripts/aces/acwheels.py` for the
+  wheels.
   - When rerunning a converter, copy only the `.obj` files over the aircraft's directory. Its
     textures are the upscaled ones, which the converter would overwrite.
   - The Dr.I's conversion read prepared copies of the AC3D files: absolute texture paths,
