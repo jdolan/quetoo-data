@@ -605,6 +605,13 @@ over one of these parts should not take its material from the recipe.
   all-red finish is said to be short-lived), the fin red and the rudder left white with its cross. Skipped: the
   wings' lozenge undersides stay; a faint grey-green arc remains at one cross arm's end, on texels the aileron's
   underside shares.
+- **The S.E.5a's `mccudden`**, B4863 of 56 Squadron, autumn 1917, chosen over Mannock's: its serial and
+  letter G are given (CombatACE, Encore's kit), the squadron's white fuselage band is dated (it replaced a
+  dumbbell on 25 September 1917), while Mannock's S.E.5a serials (E1295, D278, D276) and letters are argued over.
+  Guessed: the band's width (0.30 m) and place (ahead of the tailplane, all round), the G's size and place
+  (forward of the roundel, white), the RFC roundel on the fuselage's sides (its size, 0.41 m, and place), and
+  that the paint is the default's khaki. Not painted: the blue and white hub segments Eduard's notes give 56
+  Squadron's wheels, and the aircraft's own cockpit and exhaust changes.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

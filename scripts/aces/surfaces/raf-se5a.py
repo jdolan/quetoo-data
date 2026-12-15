@@ -48,7 +48,7 @@ REGIONS = [dict(skin='texture', rect=(1350, 1620, 1790, 1960), cls='strut')]
 UNIFORM = {k: 0.6 for k in ('ai', 'alt', 'asi', 'tach', 'vsi')}
 
 MATERIALS = [
-    (r'texture', dict(hardness=2.0, specularity=1.5)),
+    (r'texture(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and its liveries'
     (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
     (r'gun', dict(hardness=2.0, specularity=1.5)),
     (r'ai|alt|asi|tach|vsi', dict(hardness=2.0, specularity=2.0)),
