@@ -138,3 +138,54 @@ LIVERIES = {
         ],
     },
 }
+
+
+def serial_pictures(serial):
+    """The serial's picture for the fuselage's plate, and the rudder's two (its first letter, and its figures)."""
+    return (marks.lettering(serial, 400, SANS, colour=INK), marks.lettering(serial[0], 400, SANS, colour=INK),
+            marks.lettering(serial[1:], 400, SANS, colour=INK))
+
+
+def serial_marks(serial):
+    plate, letter, figures = serial_pictures(serial)
+
+    def on_plate(P, N):
+        h = 0.085
+        w = h * plate.width / plate.height
+        return marks.side(plate, -1.425 - w / 2, -1.425 + w / 2, 0.125 - h * 1.18 / 2, 0.125 + h * 1.18 / 2, P, N)
+
+    def on_rudder(P, N):
+        items = []
+        for pic, cy, h in ((letter, 0.612, 0.125), (figures, 0.427, 0.125)):
+            w = h * pic.width / pic.height
+            items.append(marks.side(pic, -2.555 - w / 2, -2.555 + w / 2, cy - h / 2, cy + h / 2, P, N))
+        return marks.layers(*items)
+    return on_plate, on_rudder
+
+
+COWL_PARTS = r'/(cowl|tank-fuel|fuselage-duct|engine-air-intake|cartridge-chute|fuselage-cover-plate-[PS])$'
+
+
+def painted_out():
+    """The default's letters, bars, serial plates and rudder serial painted out (as barker does)."""
+    return [dict(op='erase', texels=painted(LETTERS, keep_circles=ROUNDELS), soften=11, grain=True),
+            dict(op='erase', texels=painted(PLATES, bright=False, margin=3), soften=5),
+            dict(op='erase', texels=painted(RUDDER_TEXT, bright=False, margin=3), soften=5)]
+
+
+# <<brown>>
+BROWN_PLATE, BROWN_RUDDER = serial_marks('B7270')
+RED_COWL = (176, 34, 30)
+ABOUT['brown'] = ("Roy Brown's Sopwith Camel B7270 of 209 Squadron, April 1918: the default's green with a red cowl, B7270 "
+                  "on the fuselage's plate and the rudder.")
+LIVERIES['brown'] = {
+    'camel_side': painted_out() + [
+        dict(op='recolour', **{'from': (230, 230, 230)}, to=RED_COWL, contrast=0.6, tol=40,
+             texels=boxes((0, 380, 500, 820), (0, 1250, 500, 1650))),
+        dict(op='fill', to=RED_COWL, contrast=0.5, parts=COWL_PARTS),
+        dict(op='draw', draw=BROWN_PLATE, parts=r'/fuselage-aft$'),
+        dict(op='draw', draw=BROWN_RUDDER, parts=r'/rudder-surface$'),
+    ],
+}
+# <</brown>>
+
