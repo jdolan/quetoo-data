@@ -1,6 +1,6 @@
 """The Caudron G.4: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 from acmaterials import G4_LOWER, G4_UPPER
-from common import CLASSES, TAPE
+from common import CLASSES, RIDGE
 
 AIRCRAFT = 'caudron-g4'
 
@@ -29,12 +29,12 @@ SKINS = {
         # The livery paints no ribs: they are drawn from the model, at the stations of the wings' own
         # ribs (acmaterials.py's) and at acmaterials.py's spacings on the tail.
         ribs=[
-            dict(TAPE, name='upper wing', objects=r'/(ailetissusH|aileron[DG]tissus)$', span='z', mirror=True,
+            dict(RIDGE, name='upper wing', objects=r'/(ailetissusH|aileron[DG]tissus)$', span='z', mirror=True,
                  stations=G4_UPPER),
-            dict(TAPE, name='lower wing', objects=r'/ailetissusB$', span='z', mirror=True, stations=G4_LOWER),
-            dict(TAPE, name='tailplane and elevator', objects=r'/proftissus$', span='z', mirror=True,
+            dict(RIDGE, name='lower wing', objects=r'/ailetissusB$', span='z', mirror=True, stations=G4_LOWER),
+            dict(RIDGE, name='tailplane and elevator', objects=r'/proftissus$', span='z', mirror=True,
                  spacing=0.29, offset=0.268),
-            dict(TAPE, name='fins and rudders', objects=r'/(derivetissus|derivecouvre|dir[DG]couvre[EI])$', span='y',
+            dict(RIDGE, name='fins and rudders', objects=r'/(derivetissus|derivecouvre|dir[DG]couvre[EI])$', span='y',
                  spacing=0.2, offset=0.0),
         ],
     ),
