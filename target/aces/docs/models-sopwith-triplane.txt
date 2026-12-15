@@ -188,20 +188,21 @@ Normal and specular maps, by scripts/aces/acsurfaces.py from scripts/aces/surfac
 in place of acmaterials.py's. The SketchUp UVs are a palette, in which 80 to 100 per cent of the
 texels that the textures use are shared by two or more faces from different places on the model, so
 each texture is classed by its swatches, by what each is painted as (the recipe's REGIONS), not by
-where its faces lie: on wings, the dark and light paint is linen and the aluminium strip metal; on
-fuselage, the sides, underside, markings and the rudder's stripes are linen, the wood swatch the
+where its faces lie: on fuselage, the sides, underside, markings and the rudder's stripes are linen, the wood swatch the
 struts (its photograph's own grain their relief), the black swatch paint, the tyres' grey rubber, the
 cockpit's green and the leather cuff interior, and the aluminium strip metal; on gear, the tread is
 rubber and the rest paint; the gun is gunmetal but for its wood and the ammunition box's leather; the
 propeller's texture is varnished wood but for the engine's swatches, metal; the tank is metal but for
 the fuel pump's little propeller; the cockpit is wood, leather and fabric, with its metal and brass
-fittings along the top; and the wires are paint. No rib can be drawn on a palette, so the wings have
-none; their swatches are flat colour, so the linen keeps its weave and little detail. Relief is made
+fittings along the top. No rib can be drawn on a palette. The linen takes no relief at all: its
+swatches are flat paint, sampled by tiny triangles whose UVs jump from one to the next, at about 260
+texels a metre, and generated linen there was a coarse relief, random from triangle to triangle, that
+the engine showed as white noise on the wings' roundels and tailplane and around the cockpit. So the
+wings and the wires have no normal map, as before, and one specular value each. Relief is made
 from the archive's own textures, smoothly resized, never the upscales, which are not kept, so the
 diffuse maps are not remade and take no linen in their colour. Each specular map is its material's
-base value, dimmed where the paint is grimy; the dash, gauges, pump and sight take one value each,
-and have no normal map. Every texture has a specular map, and the wings and the wires have normal
-maps for the first time.
+base value, dimmed where the paint is grimy; the wings, wires, dash, gauges, pump and sight take one
+value each, and have no normal map. Every texture has a specular map.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 13 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their

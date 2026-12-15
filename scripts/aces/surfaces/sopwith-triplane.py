@@ -11,11 +11,14 @@ AIRCRAFT = 'sopwith-triplane'
 
 SOURCE = '~/Coding/aces-sources/triplane/x/sopwith_triplane_v.1.0_XP_10.51'
 
-# The wings' and fuselage's swatches are flat colour, whose upscaler mottle the linen's full detail
-# would raise into blisters: the linen keeps its weave and little detail. The struts' swatch is a
-# photograph of wood, whose own grain is their relief: the generated grain is laid only on a strut
-# part's own texels, and these are the fuselage's.
-CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=3.0), strut=dict(CLASSES['strut'], detail=5.0))
+# The swatches are flat paint, sampled by tiny triangles whose UVs jump from one to the next, and at
+# about 260 texels a metre, half most aircraft's. Generated linen there is a coarse, random relief from
+# triangle to triangle, which the engine showed as white noise on the wings' roundels and tailplane and
+# around the cockpit: the linen takes no relief at all. The struts' swatch is a photograph of wood,
+# whose own grain is their relief: the generated grain is laid only on a strut part's own texels, and
+# these are the fuselage's.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=0.0, weave=0.0, tint_weave=0.0),
+               strut=dict(CLASSES['strut'], detail=5.0))
 
 
 def skin(texture, material, cls):
@@ -24,19 +27,15 @@ def skin(texture, material, cls):
 
 
 SKINS = {
-    'wings': skin('wings_and_light_color_texture', 'wings', 'fabric'),
     'fuselage': skin('fuse_and_dark_colors_texture', 'fuselage', 'fabric'),
     'gear': skin('undercarriage_02', 'gear', 'strut'),
     'gun': skin('vickers_texture_01', 'gun', 'gunmetal'),
     'propeller': skin('prop_motor_texture', 'propeller', 'prop'),
     'tank': skin('fuel_tank_pressure_prop_texture', 'tank', 'metal'),
     'cockpit': skin('cockpit_shell_texture', 'cockpit', 'interior'),
-    'wires': skin('Bracing_Wire_Texture', 'wires', 'strut'),
 }
 
 REGIONS = [
-    # The wings' aluminium strip.
-    dict(skin='wings', rect=(53, 1840, 2016, 2016), cls='metal'),
     # The fuselage's swatches: the struts' wood, the black, the tyres' grey, the cockpit's green, the
     # leather cuff and the cowl's aluminium; the rest, the sides, underside, markings and the rudder's
     # stripes, is linen.
@@ -59,7 +58,8 @@ REGIONS = [
     dict(skin='cockpit', rect=(0, 0, 2048, 470), cls='fittings'),
 ]
 
-UNIFORM = {'dash': 0.5, 'gauges': 0.6, 'pump': 0.5, 'sight': 0.6}
+# The wings and wires, all flat linen and paint, have no normal map, as before: one shine each.
+UNIFORM = {'dash': 0.5, 'gauges': 0.6, 'pump': 0.5, 'sight': 0.6, 'wings': 0.18, 'wires': 0.3}
 
 MATERIALS = [
     (r'wings|fuselage|gear|wires', dict(hardness=2.0, specularity=1.5)),

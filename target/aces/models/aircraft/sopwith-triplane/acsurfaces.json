@@ -80,8 +80,8 @@
     "fabric": {
      "spec_mean": 0.17,
      "texels": 1061635,
-     "tilt_mean": 0.8,
-     "tilt_p95": 1.6
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
     },
     "interior": {
      "spec_mean": 0.3,
@@ -183,34 +183,6 @@
     }
    },
    "source": "objects/fuel_tank_pressure_prop_texture.png"
-  },
-  "wings": {
-   "classes": {
-    "fabric": {
-     "spec_mean": 0.178,
-     "texels": 2572192,
-     "tilt_mean": 0.77,
-     "tilt_p95": 1.59
-    },
-    "metal": {
-     "spec_mean": 0.551,
-     "texels": 116982,
-     "tilt_mean": 0.23,
-     "tilt_p95": 0.77
-    }
-   },
-   "source": "objects/wings_and_light_color_texture.png"
-  },
-  "wires": {
-   "classes": {
-    "strut": {
-     "spec_mean": 0.3,
-     "texels": 6827,
-     "tilt_mean": 0.22,
-     "tilt_p95": 0.69
-    }
-   },
-   "source": "objects/Bracing_Wire_Texture.png"
   }
  },
  "textures": {
@@ -228,6 +200,14 @@
   },
   "sight": {
    "spec_mean": 0.6,
+   "uniform": true
+  },
+  "wings": {
+   "spec_mean": 0.18,
+   "uniform": true
+  },
+  "wires": {
+   "spec_mean": 0.3,
    "uniform": true
   }
  }
