@@ -1,6 +1,6 @@
 """The Caudron G.3: what each of its parts is made of, and how each looks. See acsurfaces.py."""
 import os
-from common import CLASSES, TAPE
+from common import CLASSES, RIDGE
 
 AIRCRAFT = 'caudron-g3'
 
@@ -29,13 +29,13 @@ SKINS = {
         ],
         # The livery paints no ribs: they are drawn from the model, at acmaterials.py's spacings.
         ribs=[
-            dict(TAPE, name='upper wing', objects=r'/(ailetissusH|aileron[DG]tissus)$', span='z', mirror=True,
+            dict(RIDGE, name='upper wing', objects=r'/(ailetissusH|aileron[DG]tissus)$', span='z', mirror=True,
                  spacing=0.3, offset=0.0),
-            dict(TAPE, name='lower wing', objects=r'/ailetissusB$', span='z', mirror=True, spacing=0.3,
+            dict(RIDGE, name='lower wing', objects=r'/ailetissusB$', span='z', mirror=True, spacing=0.3,
                  offset=0.0),
-            dict(TAPE, name='tailplane and elevator', objects=r'/proftissus$', span='z', mirror=True,
+            dict(RIDGE, name='tailplane and elevator', objects=r'/proftissus$', span='z', mirror=True,
                  spacing=0.25, offset=0.0),
-            dict(TAPE, name='fins and rudders', objects=r'/derivetissus$', span='y', spacing=0.2, offset=0.0),
+            dict(RIDGE, name='fins and rudders', objects=r'/derivetissus$', span='y', spacing=0.2, offset=0.0),
         ],
     ),
     'interior': dict(source='Interior/interior.png', material='aircraft/caudron-g3/interior',
