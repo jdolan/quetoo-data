@@ -38,8 +38,9 @@ face uses:
 - detail: the diffuse's luminance less an edge-preserving (guided) blur of itself, so that weave,
   grain and scratches stand up while the flat steps of painted markings stay out; what step remains
   at a strong colour edge is faded out.
-- ribs: rib tapes, their stitching and the fabric's sag between them, drawn in metres from each
-  texel's place on the model, so they cross every UV seam straight. Rib sets are known for the
+- ribs: rib tapes, their stitching and the fabric's sag between them, or smooth ridges where the
+  fabric is rounded over each rib, drawn in metres from each texel's place on the model, so they
+  cross every UV seam straight. Rib sets are known for the
   aircraft in RECIPES; for any other the livery gets its detail only.
 
 Convention: tangent space, red along +u, green down the image (Quetoo's OBJ loader negates v), no
@@ -580,6 +581,9 @@ def profile(P, rs, soft):
         d = (u - np.round(u)) * rs['spacing']                   # metres to the nearest rib
         bay = rs['spacing']
     hgt = bump(d, rs.get('tape', 0.018), soft) * rs.get('tape_height', 0.0012)
+    if rs.get('ridge'):
+        # A rib under the fabric, with no tape over it: a smooth ridge, a Gaussian of deviation `ridge`.
+        hgt = hgt + np.exp(-0.5 * (d / rs['ridge']) ** 2) * rs.get('ridge_height', 0.003)
     hgt = hgt - (1 - np.cos(2 * np.pi * d / bay)) * 0.5 * rs.get('sag', 0.004)
     if rs.get('stitch'):
         c = P[rs['chord']] / rs['stitch']

@@ -34,3 +34,11 @@ CLASSES = {
 # stitches along the chord. strength scales their slopes.
 TAPE = dict(chord='x', tape=0.02, tape_soft=0.008, tape_height=0.0018, sag=0.002, stitch=0.065,
             stitch_height=0.0006, strength=8.0)
+
+# Smooth ridges, the Fokker D.VII's own maps' style: the fabric rounded over each rib and sagging a
+# little between them, with no tape, stitching or seam. Measured from the D.VII's upper wing as the
+# engine shades it (its normal map times its roughness of 8): each ridge about 14 cm wide, its
+# flanks at most 27 to 28 degrees, 5.4 cm apart at their steepest, and the bays between them within
+# 3 degrees of flat. A Gaussian of deviation 2.7 cm and 2.9 mm high, at a strength of 8, is that
+# ridge, and 0.5 mm of sag, that bay.
+RIDGE = dict(chord='x', tape_height=0.0, ridge=0.027, ridge_height=0.0029, sag=0.0005, strength=8.0)
