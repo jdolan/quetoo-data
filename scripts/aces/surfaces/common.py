@@ -26,6 +26,8 @@ CLASSES = {
     'tyre': dict(colour=(40, 40, 40), about='rubber tyres; flat, dull', spec=0.1, grime=0.3),
     'fabric': dict(colour=(240, 200, 40), about='doped linen over the fuselage frame; faint weave',
                    detail=16.0, weave=0.025, tint_weave=0.02, spec=0.18, grime=0.5),
+    'plywood': dict(colour=(200, 150, 90), about='plywood skin, painted or varnished; smooth, faint grain',
+                    detail=4.0, grain=0.01, spec=0.3, grime=0.4),
 }
 
 # Rib tapes: half-width, its rounded shoulders, height and the sag between ribs, in metres, and the

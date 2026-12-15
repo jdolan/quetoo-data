@@ -68,25 +68,29 @@ cropped after so that its edges match as the GPU samples them: interior.png (r83
 into grain, where ultramix-balanced-4x keeps the blocks, and keeps the dials' and the placards'
 lettering crisp. turn.png, two flat colours, is kept as it is.
 
-texture_norm.png, interior_norm.png, panel_norm.png, seat_norm.png and compass_norm.png are
-tangent-space normal maps, the size of their diffuse maps, in Quetoo's convention: red along +u,
-green down the image (Quetoo's OBJ loader negates v), and no heightmap in alpha, which meshes do not
-use. Their materials are rough (roughness 1) so that the normal maps apply. The dials, the brass
-placards, whose lettering must not emboss, and turn.png have none.
+The normal and specular maps (*_norm.jpg, *_spec.jpg) are made by scripts/aces/acsurfaces.py from
+scripts/aces/surfaces/albatros-b2.py, out of the textures above before any upscale, smoothly resized.
+Each part of texture.png takes the relief and shine of what it is made of, as the AC3D objects that
+use its texels say: the wings, ailerons, tailplane (ailes2), elevator (profondeur) and rudder
+(direction) are doped linen over ribs; the fuselage painted plywood, smooth with a faint grain; the
+cowl, engine, radiators, tanks, vents, spinner and holes metal; the struts, axles, cables and tail
+skid (bequille) paint or wood; the wheels rubber and the propeller varnished wood. The livery paints
+no ribs, so the rib tapes and their stitching are drawn from each texel's place on the model: 0.30 m
+apart on both wings (the lower wing's offset 0.48 m), 0.25 m on the tailplane and elevator, 0.22 m on
+the rudder. Generated linen and wood grain add fine relief, and the same linen is laid faintly (2%)
+into the colour of texture.jpg, remade from texture.png. The interior, panel, seat and compass take
+a faint relief from their own originals; the compass's card and marks are flat. Each specular map is
+its material's base value, dimmed where the paint is grimy; the instruments take one value each, and
+have no normal map.
 
-- texture_norm.png is made at 4096 px, from texture.png doubled by Lanczos, and averaged down to
-  2048, confined to the texels that faces use. Its fine detail is the diffuse's luminance less a
-  guided (edge-preserving) blur of itself, at radii of 2 and 8 of the 4096 px, with what step
-  remains at a strong colour edge faded out, so the crosses do not emboss. Its rib tapes are drawn
-  in metres from each texel's place on the model, since the diffuse shows none: about 0.3 m apart on
-  both wings and the ailerons, the upper wing's from its centre line and the lower wing's from its
-  roots; 0.25 m on the tailplane, off the plywood fuselage; 0.22 m, horizontal, on the rudder. Each
-  is a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging 4 mm between
-  ribs. Their slopes are taken on the full model and projected on each face's own tangent frame.
-- interior_norm.png, panel_norm.png and seat_norm.png are the wood's grain, the diffuse's luminance
-  less a guided blur of itself at radii of 3 and 8 px.
-- compass_norm.png is the same for the compass's leather, brass and wood; its card, the texture's
-  bottom right quarter, is left flat, as the other dials are.
+Control horns, by `acsurfaces.py split` (the recipe's SPLITS). The elevator's two horns and the
+rudder's horn bar sampled the propeller's wood, and gave the propeller the tail's linen where they
+overlapped. The split moved those faces' texture coordinates, 876 in all, out of the propeller's
+patch (800,1790 to 1540,2048, which the propeller and the tail skid keep) into a free corner of
+texture.jpg (280 by 280 px at 1660,970), keeping their layout at 0.43 of their texel density, and
+painted it steel (110 112 115). It costs no video memory; the corner was unused. Only elevator.obj and
+rudder.obj changed, their faces' vt indices and 74 new vt lines after the others in each. Rerunning
+the split moves nothing.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
@@ -107,19 +111,12 @@ as its last step (the conversion rewrites the .mat files and, for the textures i
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/albatros-b2
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (above).
+
 Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
 script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
 described above.
-
-Normal maps. The maps described above were first made about six times weaker than they now are,
-which the renderer shows as a nearly smooth surface. The script remakes every one from its diffuse
-map and, for a livery, the model's geometry, by the same method (the diffuse's luminance less a
-guided blur of itself, with the edges of painted markings faded out; rib tapes, stitching and the
-sag between ribs drawn in metres from each texel's place on the model), at the diffuse map's own
-size, 6 times the strength the first generation used (--strength), the ribs at their full share and
-no slope compressed. A strong map spends more of its 8 bits and so bands less than a weak one raised
-by roughness. It does not amplify the old maps, which would band: their 8-bit steps are a degree or
-less. A recipe's factor, in RECIPES, or FACTORS, tunes one texture or one aircraft.
 
 compass_norm.png had no recorded recipe, so the script gave them its default (the material textures'
 bands, strength 6, no ribs).
@@ -133,10 +130,3 @@ now for every other texture; a material names a texture without its extension, a
 either (Material_Resolve probes png, jpg, tga). A normal map is made from the lossless diffuse map
 the converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps
 are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
-
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
-is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
-where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
-some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
-them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
-again does not multiply the hardness again.
