@@ -94,7 +94,7 @@ UNIFORM = {'asi': 0.6, 'asi_adada9': 0.6, 'asi_ffffc7': 0.6, 'camel-psi': 0.6, '
            'thread': 0.3, 'thread_a6a5a3': 0.3, 'palette': 0.5}
 
 MATERIALS = [
-    (r'camel_plan|camel_side|camel_side_brown', dict(hardness=2.0, specularity=1.5)),
+    (r'(camel_plan|camel_side|camel_side_brown)(-[A-Za-z0-9_-]+)?', dict(hardness=2.0, specularity=1.5)),     # and their liveries'
     (r'wood1(_[0-9a-f]{6})?', dict(hardness=2.5, specularity=2.0, normalmap='wood1', specularmap='wood1')),
     (r'leather|horsehair_5f4026', dict(hardness=1.5, specularity=1.5)),
     (r'wicker-small_a97617|woundstring', dict(hardness=1.5, specularity=1.5)),

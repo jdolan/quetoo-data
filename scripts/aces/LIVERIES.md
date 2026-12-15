@@ -621,6 +621,15 @@ over one of these parts should not take its material from the recipe.
   blue, white and red, its serial N 1895 (the 2614's place), French roundels drawn on the wings' tops and
   undersides (their size and place guessed; the Italian wing tips' green and red greyed), and the profile's
   striped fuselage band is not painted. Whether the heart was black or red is disputed; it is black here.
+- **The Camel's `barker`**, B6313 in its 66 Squadron form (Italy, 1918), from the model-kit article on
+  largescaleplanes (Hobbycraft 1/32) and Wikipedia-level accounts: a black cowl and forward fuselage, a band of four
+  white and three black stripes forward of the tail, a black tail with a red heart pierced by an arrow, B6313 on
+  the fuselage's plate and the rudder. Disputed or guessed: the black nose is said to be a trick of the light in
+  photographs, and no photograph of 66 Squadron's B6313 is known to show the heart (the heart is one modeller's
+  account, and its arrow's slant and size are guessed); the band's width (0.07 m a stripe) and place; the
+  rudder keeps the tricolour; the default's roundel stays; B6313's earlier 28 Squadron forms (a large 1 and
+  small c, an N in Italy, a white square) are not painted; the wheel covers, pennants and victory notches are not
+  painted. The wings are the default's green.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The
