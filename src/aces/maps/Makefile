@@ -44,7 +44,7 @@ bsp: all
 # root volume with, so that it still halves evenly into blocks. Each cell is two brushes of eight sides,
 # five faces and three axial bevels, so 88 cells across use 24% of MAX_BSP_BRUSH_SIDES, which the water
 # raised from 0x20000 to 0x80000 in quemap, and MAX_BSP_BRUSHES to 0x10000. The water, the cells refined
-# for it and the buildings' hulls bring the brushes to 62% and their sides to 64%, and the planes, nearest
+# for it and the buildings' hulls bring the brushes to 63% and their sides to 65%, and the planes, nearest
 # their limit, to 80% of MAX_BSP_PLANES.
 #
 # There is no distance fog: the trees and buildings dissolve where r_entityDistance stops drawing them,
@@ -59,19 +59,21 @@ bsp: all
 # anywhere; and the band stops short of the aerodromes, the nearer of whose ends is 900 m from a wall,
 # so that they stay clear. Where the two meet, the stronger shows.
 #
-# The rivers run down the floors of the heightmap's ravines, from a few hundred metres below each head to
-# the edge, and the south ravine's into the hollow 174 m deep where it meets the west one. They are
-# carved into the terrain where the terrain map's blue is, and filled with water. terrainfu brushes plans
-# each one relative to the ground it runs on, its water a little below its banks, falling down its course
-# and never rising; the heightmap stays the land's shape. It splits the cells that the water touches, and a
-# cell more about them, into four by four, 46 m across, and moves the vertices nearest each river onto its
-# middle, so that it runs along their edges. The ground at the vertices in the river, and the water at those
-# on its banks, are set so that the shore falls on the river's edge as the ground texture paints it: a
-# median 0.8 m from it, and within 3 m of it nine times in ten. Where a narrow river runs between two rows
-# of vertices, or two meet, the water still reaches a vertex beside it. The water is one surface through a
-# height at each vertex, sloping with the river and tilting a little toward its banks, so aces/water is
-# Quake 2's water2 without its reflection: each sloped triangle of it is a plane of its own, far more than
-# the 64 that MAX_BSP_REFLECTIONS holds.
+# The rivers run down the floors of the heightmap's ravines, from the foot of each head to the edge, and
+# the south ravine's into the hollow 174 m deep where it meets the west one. The long ravine's two halves
+# drain to opposite edges, and their rivers rise 146 m apart, either side of the divide between them: one
+# body of water could not fall both ways from it. The south ravine's rises just below the road across its
+# head. They are carved into the terrain where the terrain map's blue is, and filled with water.
+# terrainfu brushes plans each one relative to the ground it runs on, its water a little below its banks,
+# falling down its course and never rising; the heightmap stays the land's shape. It splits the cells that
+# the water touches, and a cell more about them, into four by four, 46 m across, and moves the vertices
+# nearest each river onto its middle, so that it runs along their edges. The ground at the vertices in the
+# river, and the water at those on its banks, are set so that the shore falls on the river's edge as the
+# ground texture paints it: a median 0.8 m from it, and within 3 m of it nine times in ten. Where a narrow
+# river runs between two rows of vertices, or two meet, the water still reaches a vertex beside it. The
+# water is one surface through a height at each vertex, sloping with the river and tilting a little toward
+# its banks, so aces/water is Quake 2's water2 without its reflection: each sloped triangle of it is a
+# plane of its own, far more than the 64 that MAX_BSP_REFLECTIONS holds.
 #
 # The ground is one texture over the whole terrain, painted from the heightmap and the terrain map:
 # fields, woods, roads and rivers, with its normal map and specular map beside it. Its material lays the
@@ -148,6 +150,7 @@ heightmap:
 
 # the committed terrain map's roads and woods are the farmland of terrainfu map for the heightmap before its
 # aerodromes were levelled, with the wood the spawn points face. Its rivers were drawn again alone, by terrainfu
-# map for the heightmap as it is, with the woods filled in where the old ones ran. This makes the whole map anew
+# map for the heightmap as it is, with the woods filled in where the old ones ran, and the south ravine's
+# stopped short of the road across its head, which was laid for the rivers before. This makes the whole map anew
 terrain:
 	$(TERRAINFU) map cappy-heightmap.png cappy-terrain.png --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --wood 4079 61 400
