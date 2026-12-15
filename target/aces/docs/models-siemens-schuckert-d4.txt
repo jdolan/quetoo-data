@@ -145,7 +145,7 @@ the Albatros's. remacri-4x, the Pfalz's and the Albatros's, was tried on all fou
 hexagons of the lozenge fabric (fuselage, wings) and the engine's fins ultrasharp-4x draws clean, even
 edges and a smooth surface where remacri-4x rounds the hexagon corners and speckles the fins with bright
 dots; neither misreads any lettering, since there is none but the cross, which both keep. So ultrasharp-4x
-was chosen for all, as the SPAD's was. The package has no normal maps, so none is made.
+was chosen for all, as the SPAD's was. The package has no normal maps.
 
 The textures' alpha: fuselage.png and engine.png are written with it, and alpha tested (surface
 "alpha_test"), since their faces cover clear texels (12,520 of 892,315 for the fuselage, 2,007,041 of
@@ -165,19 +165,31 @@ as its last step (the conversion rewrites the .mat files and, for the textures i
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/siemens-schuckert-d4
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (below).
+
 Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
 script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
 described above.
 
-Normal maps. This aircraft shipped with none. The script makes them for the engine (its cooling
-fins) and fuselage (its wood) from the diffuse maps, at 6 times the first generation's strength. It
-draws no ribs, and the wings (flat paint and hexagon fabric) have no map: the converted UVs are a
-palette, in which 80 to 100 per cent of the texels that the textures use are shared by two or more
-faces from different places on the model (a mapped aircraft such as the SPAD VII has 0 to 20), so a
-rib drawn in metres from a texel's place on the model would be wrong for all but one of them. Re-
-unwrapping the wings would allow them. The interior material, an alias of the fuselage texture, has
-roughness 0.3 (ROUGHNESS in acmaterials.py), since it is seen from inches away. The mean tilt of the
-maps is low because most of each texture is flat paint.
+Normal and specular maps, by scripts/aces/acsurfaces.py from scripts/aces/surfaces/siemens-schuckert-d4.py,
+in place of acmaterials.py's. The converted UVs are a palette, in which 80 to 100 per cent of the
+texels that the textures use are shared by two or more faces from different places on the model, so
+each texture is classed by its swatches, by what each is painted as (the recipe's REGIONS), not by
+where its faces lie: on wings, the lozenge's strip is linen and the cables' and struts' swatches
+paint; on fuselage, which the interior material shares, the blue skin is painted plywood, the cowl's
+grey (which the cockpit's walls share) metal, the elevator's, the axle wing's and the rudder's
+swatches linen, the struts', undercarriage's, ventral fin's and tail skid's paint, the wheels'
+swatch rubber and the coaming's and cockpit's wood interior; on engine, which the propeller
+material shares, the blade's swatch is varnished wood and the rest metal, its cooling fins kept as
+relief (their light and dark steps are not faded as a marking's would be); and the spandau
+gunmetal. No rib can be drawn on a palette, so the wings have none; their hexagons are flat colour,
+so the linen keeps its weave and little detail. Relief is made from the archive's own textures,
+smoothly resized, never the upscales, and the same linen is laid faintly (2%) into the colour of
+wings.jpg, remade from voilure_paint's ultrasharp-4x upscale; fuselage.png and engine.png keep their
+colour, since an alpha-tested PNG takes no tint. Each specular map is its material's base value,
+dimmed where the paint is grimy. Every texture has a specular map, and the wings and the guns have
+normal maps for the first time.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 4 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
@@ -188,10 +200,3 @@ a material names a texture without its extension, and the engine finds either (M
 probes png, jpg, tga). A normal map is made from the lossless diffuse map the converter wrote,
 before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps are JPEG already, it
 keeps its normal maps (--regenerate remakes them from the JPEG).
-
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
-is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
-where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
-some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
-them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
-again does not multiply the hardness again.

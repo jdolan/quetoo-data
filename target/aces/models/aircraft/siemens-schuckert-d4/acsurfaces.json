@@ -1,0 +1,120 @@
+{
+ "materials": {
+  "engine": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "fuselage": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "interior": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "propeller": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "spandau": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "wings": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  }
+ },
+ "skins": {
+  "engine": {
+   "classes": {
+    "metal": {
+     "spec_mean": 0.532,
+     "texels": 3907924,
+     "tilt_mean": 0.39,
+     "tilt_p95": 2.52
+    },
+    "prop": {
+     "spec_mean": 0.457,
+     "texels": 286380,
+     "tilt_mean": 1.83,
+     "tilt_p95": 5.77
+    }
+   },
+   "source": "objects/moteur_paint.png"
+  },
+  "fuselage": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.18,
+     "texels": 214668,
+     "tilt_mean": 0.97,
+     "tilt_p95": 2.12
+    },
+    "interior": {
+     "spec_mean": 0.298,
+     "texels": 108965,
+     "tilt_mean": 3.03,
+     "tilt_p95": 6.85
+    },
+    "metal": {
+     "spec_mean": 0.55,
+     "texels": 175136,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    },
+    "plywood": {
+     "spec_mean": 0.299,
+     "texels": 386174,
+     "tilt_mean": 0.33,
+     "tilt_p95": 0.66
+    },
+    "strut": {
+     "spec_mean": 0.3,
+     "texels": 50085,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    },
+    "tyre": {
+     "spec_mean": 0.1,
+     "texels": 71768,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "objects/fuselage_paint.png"
+  },
+  "spandau": {
+   "classes": {
+    "gunmetal": {
+     "spec_mean": 0.45,
+     "texels": 199126,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "objects/spandau_paint.png"
+  },
+  "wings": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.176,
+     "texels": 464433,
+     "tilt_mean": 0.99,
+     "tilt_p95": 2.13
+    },
+    "strut": {
+     "spec_mean": 0.3,
+     "texels": 27444,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/siemens-schuckert-d4/up/voilure_paint_ultrasharp-4x.png",
+    "tint_spread": 0.0197
+   },
+   "source": "objects/voilure_paint.png"
+  }
+ }
+}
