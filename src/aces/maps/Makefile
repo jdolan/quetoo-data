@@ -45,11 +45,19 @@ bsp: all
 # five faces and three axial bevels, so 88 cells across use 24% of MAX_BSP_BRUSH_SIDES, which the water
 # raised from 0x20000 to 0x80000 in quemap, and MAX_BSP_BRUSHES to 0x10000. The water, the cells refined
 # for it and the buildings' hulls bring the brushes to 62% and their sides to 64%, and the planes, nearest
-# their limit, to 80% of MAX_BSP_PLANES. There is no fog: the trees and buildings dissolve where
-# r_entityDistance stops drawing them, and the nearest wall is 4.6 km from the spawn points. Toward the
-# walls the land fades into the sky behind it over its last 900 m, fog_edge, rather than end. The fade
-# gathers along the line of sight, so the edge melts away from anywhere; and the band stops short of
-# the aerodromes, the nearer of whose ends is 900 m from a wall, so that they stay clear.
+# their limit, to 80% of MAX_BSP_PLANES.
+#
+# There is no distance fog: the trees and buildings dissolve where r_entityDistance stops drawing them,
+# 4096 m away. From there the land fades into the sky behind it with its distance from the eye,
+# fog_horizon, until it is lost in it at 8192 m. So what the scenery is drawn for stays clear, as does
+# an aircraft or an aerodrome within 4 km, and the bare land beyond the scenery melts away. From the
+# middle of the map the nearest wall, 8112 m off, is lost in the haze at any height, so the square of
+# the land does not show; and the two sides' ranks, 13 km apart, begin lost to each other, and come out
+# of the haze as they close, clear within 4 km of each other. Toward the walls the land also fades into
+# the sky over its last 900 m, fog_edge, rather than end, which hides the wall 1.6 km behind the ranks,
+# where the haze has not begun. The fade gathers along the line of sight, so the edge melts away from
+# anywhere; and the band stops short of the aerodromes, the nearer of whose ends is 900 m from a wall,
+# so that they stay clear. Where the two meet, the stronger shows.
 #
 # The rivers run down the floors of the heightmap's ravines, from a few hundred metres below each head to
 # the edge, and the south ravine's into the hollow 174 m deep where it meets the west one. They are
@@ -100,7 +108,8 @@ CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) -
 	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS) \
 	--water cappy-terrain.png --water-texture aces/water
 CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Cappy" \
-	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key trace_epsilon 0.01 --key voxels 0
+	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" \
+	--key trace_epsilon 0.01 --key voxels 0
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
 CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) --terrain cappy-terrain.png \
 	--max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 --keep-out 6637.1 1290.5 600 --seed 6)
