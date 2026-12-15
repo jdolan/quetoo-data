@@ -1,0 +1,24 @@
+Aircraft Hanger, a canvas aerodrome hangar for aces.
+
+The mesh is an OBJ, "Aircraft Hanger v1", exported from Blender 4.0.2 and supplied by Jay: 56 vertices
+and 23 faces, Y up, as modelled 46.3 m wide, 60.8 m long and 23.9 m tall. Its three materials, Floor,
+Hanger_Walls and Metal_Support_Beams, are kept as three materials here. Its texture zip is not used:
+the hangar is painted for aces, in olive drab, from noise, by a script that uses no outside images.
+
+It is turned to face +X with the door, so that its width lies along Y and its length along X, and it is
+scaled uniformly by 0.49 to read as a WWI aeroplane shed. At that scale the footprint is 29.9 m by 22.7 m,
+the ridge stands 11.7 m above the ground, and the door opening is 10.2 m wide and 6.6 m high, enough for
+a single-seat fighter's span (the Camel's 8.5 m, the D.VII's 8.9 m) with room to spare. It stands on
+z = 0 with the floor at z = 0, its footprint centred on the origin.
+
+Each wall that meets the ground is carried 0.75 m below it by a skirt, which continues the wall's
+texture down, so that it does not float on sloping ground.
+
+Normals are faceted across edges sharper than 40 degrees and smooth within them.
+
+The UVs are box-projected from the scaled positions at a fixed texel density: one repeat of the walls
+and roof per 3 m, of the floor per 4 m, and of the beams per 1.5 m. Each skin is 512 x 512, and each
+material is mostly matte, with no normal or specular maps.
+
+The files are hangar.obj, walls.mat, walls.png, floor.mat, floor.png, beams.mat and beams.png, beside
+each other in models/mapobjects/buildings/hangar/. The hangar is 83 triangles.
