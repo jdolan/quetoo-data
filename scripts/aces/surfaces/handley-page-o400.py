@@ -1,0 +1,63 @@
+"""The Handley Page O/400: what each of its parts is made of, and how each looks. See acsurfaces.py. An
+AI bomber, so less polished than the fighters."""
+from common import CLASSES, TAPE
+
+AIRCRAFT = 'handley-page-o400'
+
+# FGAddon's Handley-Page-O-400/Models, converted as target/aces/docs/models-handley-page-o400.txt says.
+# Its upper wing is aileH, aileHG and aileHD, its lower aileB, aileBG and aileBD, its two tailplanes and
+# elevators profondeurH and profondeurB, its fins derive and its rudders directionD and directionG.
+SOURCE = '~/Coding/aces-sources/hp-o400/dl/x/Handley-Page-O-400/Models'
+I = 'Interior/Panel/Instruments/'
+FILES = [('hpO400.ac', 'hpO400'), ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
+         (I + 'alt/alt.ac', 'alt'), (I + 'Pedals/pedals.ac', 'pedals'), (I + 'Yoke/yoke.ac', 'yoke')]
+DROPS = [r'^hpO400/(propdisc|propblur)[GD]$', r'/HDR[^/]*$']
+
+SKINS = {
+    'texture': dict(
+        source='texture.png', material='aircraft/handley-page-o400/texture', diffuse=SOURCE + '/texture.png',
+        rules=[
+            (r'/(aile[HB][DG]?|aileron[DG]|profondeur[BH]|derive|direction[DG])$', 'ribbed'),
+            (r'/(fuselage|porte)$', 'fabric'),
+            (r'/(moteurs|echappe|tourtrous|trous[DG]?|bol[DG])$', 'metal'),
+            (r'/roue[DG][12]$', 'tyre'),
+            (r'/helice[DG]$', 'prop'),
+            (r'.', 'strut'),
+        ],
+        ribs=[
+            dict(TAPE, name='upper wing', objects=r'/(aileH[DG]?|aileron[DG])$', span='z', mirror=True,
+                 spacing=0.33, offset=0.0),
+            dict(TAPE, name='lower wing', objects=r'/aileB[DG]?$', span='z', mirror=True, spacing=0.33,
+                 offset=0.71),
+            dict(TAPE, name='tailplanes', objects=r'/profondeur[BH]$', span='z', mirror=True, spacing=0.25,
+                 offset=0.0),
+            dict(TAPE, name='fins and rudders', objects=r'/(derive|direction[DG])$', span='y', spacing=0.25,
+                 offset=0.0),
+        ],
+    ),
+    'interior': dict(source='Interior/interior.png', material='aircraft/handley-page-o400/interior',
+                     rules=[(r'.', 'interior')]),
+    'panel': dict(source='Interior/Panel/panel.png', material='aircraft/handley-page-o400/panel',
+                  rules=[(r'.', 'interior')]),
+    'alt': dict(source=I + 'alt/alt.png', material='aircraft/handley-page-o400/alt',
+                rules=[(r'/(main_face|inner_face)$', 'gauge'), (r'.', 'fittings')]),
+    'pedals': dict(source=I + 'Pedals/pedals.png', material='aircraft/handley-page-o400/pedals',
+                   rules=[(r'.', 'fittings')]),
+    'yoke': dict(source=I + 'Yoke/yoke.png', material='aircraft/handley-page-o400/yoke', rules=[(r'.', 'fittings')]),
+}
+
+# The right rudder's edges sample the olive swatch of a fitting under the nose (antenne), and the
+# elevators' hinge edges the struts' strip: both are the fittings' and struts' paint, not linen. The
+# cabin's bars sample its floor and frames, so they are taken as the floor is.
+REGIONS = [dict(skin='texture', rect=(1884, 977, 1984, 1133), cls='strut'),
+           dict(skin='texture', rect=(277, 1810, 294, 2034), cls='strut')]
+
+UNIFORM = {'asi': 0.6, 'turn': 0.6}
+
+MATERIALS = [
+    (r'texture', dict(hardness=2.0, specularity=1.5)),
+    (r'interior|panel', dict(hardness=2.0, specularity=1.5)),
+    (r'alt|pedals|yoke', dict(hardness=2.5, specularity=2.0)),
+    (r'asi|turn', dict(hardness=2.0, specularity=2.0)),
+    (r'.*glass.*', dict(hardness=3.0, specularity=6.0)),
+]

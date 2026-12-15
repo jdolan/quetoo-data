@@ -1,0 +1,166 @@
+{
+ "materials": {
+  "alt": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "asi": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "glass_ffffff": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "interior": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "interior_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "pedals": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "texture": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "texture_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "turn": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "yoke": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  }
+ },
+ "skins": {
+  "alt": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.499,
+     "texels": 1573091,
+     "tilt_mean": 0.85,
+     "tilt_p95": 2.83
+    },
+    "gauge": {
+     "spec_mean": 0.566,
+     "texels": 777324,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "Interior/Panel/Instruments/alt/alt.png"
+  },
+  "interior": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.299,
+     "texels": 2887894,
+     "tilt_mean": 0.7,
+     "tilt_p95": 2.25
+    }
+   },
+   "source": "Interior/interior.png"
+  },
+  "panel": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.299,
+     "texels": 54520,
+     "tilt_mean": 1.96,
+     "tilt_p95": 4.12
+    }
+   },
+   "source": "Interior/Panel/panel.png"
+  },
+  "pedals": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.499,
+     "texels": 74709,
+     "tilt_mean": 0.81,
+     "tilt_p95": 2.72
+    }
+   },
+   "source": "Interior/Panel/Instruments/Pedals/pedals.png"
+  },
+  "texture": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.18,
+     "texels": 478056,
+     "tilt_mean": 2.59,
+     "tilt_p95": 5.43
+    },
+    "metal": {
+     "spec_mean": 0.546,
+     "texels": 253225,
+     "tilt_mean": 0.26,
+     "tilt_p95": 0.67
+    },
+    "prop": {
+     "spec_mean": 0.445,
+     "texels": 24615,
+     "tilt_mean": 1.42,
+     "tilt_p95": 3.42
+    },
+    "ribbed": {
+     "spec_mean": 0.18,
+     "texels": 1177224,
+     "tilt_mean": 10.12,
+     "tilt_p95": 27.02
+    },
+    "strut": {
+     "spec_mean": 0.3,
+     "texels": 199370,
+     "tilt_mean": 0.45,
+     "tilt_p95": 1.03
+    },
+    "tyre": {
+     "spec_mean": 0.093,
+     "texels": 17246,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/hp-o400/dl/x/Handley-Page-O-400/Models/texture.png",
+    "tint_spread": 0.0205
+   },
+   "source": "texture.png"
+  },
+  "yoke": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 279862,
+     "tilt_mean": 0.92,
+     "tilt_p95": 2.46
+    }
+   },
+   "source": "Interior/Panel/Instruments/Yoke/yoke.png"
+  }
+ },
+ "textures": {
+  "asi": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "turn": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}

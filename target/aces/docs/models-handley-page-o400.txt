@@ -80,22 +80,23 @@ clean; panel.png from 128 to 512, and pedals.png and yoke.png from 256 to 1024, 
 ultramix-balanced-4x, which keeps their grain.
 
 texture_norm.png, interior_norm.png, panel_norm.png, pedals_norm.png, yoke_norm.png and
-alt_norm.png are tangent-space normal maps, the size of their diffuse maps, in Quetoo's
-convention: red along +u, green down the image (Quetoo's OBJ loader negates v), and no heightmap
-in alpha, which meshes do not use. Their materials are rough (roughness 1) so that they apply.
-Each is confined to the texels that faces use, and is of two kinds:
-
-- Fine detail, from the diffuse: its luminance less a guided (edge-preserving) blur of itself, at
-  radii of 2 and 8 px (3 and 8 on the cockpit's wood, 2 and 6 on the panel, pedals, yoke and
-  altimeter), with what step remains at a strong colour edge faded out. The dials' printed faces,
-  and interior.png's floor, a smooth gradient with a blocky light patch, are left flat; asi.png's
-  faces use little but its dial, and turn.png is plain, so neither has one.
-- Rib tapes on texture.png, drawn in metres from each texel's place on the model, since the diffuse
-  shows none: about 0.33 m apart on the wings (an estimate), the upper wing's from its centre line
-  and the lower wing's from the fuselage's sides, and 0.25 m on the tailplanes, the fins and the
-  rudders. Each is a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric
-  sagging 4 mm between ribs, its slopes taken on the model, at full detail, and projected on each
-  face's own tangent frame.
+The normal and specular maps (*_norm.jpg, *_spec.jpg) are made by scripts/aces/acsurfaces.py from
+scripts/aces/surfaces/handley-page-o400.py, out of the textures above before any upscale, smoothly
+resized. Each part of texture.png takes the relief and shine of what it is made of, as the AC3D
+objects that use its texels say: the wings (aileH, aileB and their halves), ailerons, both
+tailplanes and elevators (profondeurH, profondeurB), the fins (derive) and the rudders (directionD,
+directionG) are doped linen over ribs; the fuselage and door linen; the engine nacelles, exhausts,
+holes and spinners metal; the struts, axles, tail skid, the fitting under the nose (antenne) and the
+cables paint or wood; the wheels rubber and the propellers varnished wood. The right rudder's edges
+sample the nose fitting's olive swatch, and the elevators' hinge edges the struts' strip: both are
+taken as paint, not linen. The livery paints no ribs, so the rib tapes and their stitching are drawn
+from each texel's place on the model: 0.33 m apart on both wings (the lower wing's offset 0.71 m),
+0.25 m on the tailplanes, elevators, fins and rudders. Generated linen and wood grain add fine
+relief, and the same linen is laid faintly (2%) into the colour of texture.jpg, remade from
+texture.png. The cabin's interior and panel take a faint relief from their own originals, its bars
+taken as its floor is, since they sample it; the altimeter's faces are flat, and its case, the
+pedals and the control wheel are steel. Each specular map is its material's base value, dimmed where
+the paint is grimy; the airspeed and turn indicators take one value each, and have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
@@ -117,19 +118,12 @@ as its last step (the conversion rewrites the .mat files and, for the textures i
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/handley-page-o400
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (above).
+
 Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
 script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
 described above.
-
-Normal maps. The maps described above were first made about six times weaker than they now are,
-which the renderer shows as a nearly smooth surface. The script remakes every one from its diffuse
-map and, for a livery, the model's geometry, by the same method (the diffuse's luminance less a
-guided blur of itself, with the edges of painted markings faded out; rib tapes, stitching and the
-sag between ribs drawn in metres from each texel's place on the model), at the diffuse map's own
-size, 6 times the strength the first generation used (--strength), the ribs at their full share and
-no slope compressed. A strong map spends more of its 8 bits and so bands less than a weak one raised
-by roughness. It does not amplify the old maps, which would band: their 8-bit steps are a degree or
-less. A recipe's factor, in RECIPES, or FACTORS, tunes one texture or one aircraft.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 14 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
@@ -140,10 +134,3 @@ now for every other texture; a material names a texture without its extension, a
 either (Material_Resolve probes png, jpg, tga). A normal map is made from the lossless diffuse map
 the converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps
 are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
-
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
-is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
-where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
-some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
-them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
-again does not multiply the hardness again.
