@@ -2758,6 +2758,11 @@
  frag_limit : The frag limit; unset, 30.
  capture_limit : The capture limit, in CTF; unset, 8.
  time_limit : The time limit in minutes; unset, 20.
+ allow_icons : Whether pilots may have markers of the places on their screens, as g_allowIcons; unset, 1.
+ allow_auto_mixture : Whether pilots may hold a mixture lever at its ideal, as g_allowAutoMixture; unset, 1.
+ allow_auto_radiator : Whether pilots may hold a radiator at its automatic setting, as g_allowAutoRadiator; unset, 1.
+ allow_auto_level : Whether pilots may engage the auto-level, as g_allowAutoLevel; unset, 1.
+ allow_map : Whether pilots may view a map of the level, as g_allowMap; unset, 1.
  music : A comma-delimited list of music tracks; unset, all tracks are shuffled.
  author : The creator of the map, and any other credits. Metadata only: the game does not read it.
  version : The version of the map, as major.minor.build. Metadata only: the game does not read it.
