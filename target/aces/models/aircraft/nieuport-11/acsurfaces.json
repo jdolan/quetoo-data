@@ -1,0 +1,152 @@
+{
+ "materials": {
+  "alt": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "asi": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "fuel": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "glass_ffffff": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "interior": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "interior_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "rhone9c": {
+   "hardness": 3.0,
+   "specularity": 2.0
+  },
+  "texture": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "texture_8c9098_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "turn": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  }
+ },
+ "skins": {
+  "interior": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 170908,
+     "tilt_mean": 1.7,
+     "tilt_p95": 3.84
+    }
+   },
+   "source": "Interior/interior.png"
+  },
+  "panel": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.302,
+     "texels": 32433,
+     "tilt_mean": 1.46,
+     "tilt_p95": 3.33
+    }
+   },
+   "source": "Interior/Panel/panel.png"
+  },
+  "rhone9c": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.494,
+     "texels": 307861,
+     "tilt_mean": 0.26,
+     "tilt_p95": 0.68
+    }
+   },
+   "source": "Engine/rhone9C.png"
+  },
+  "texture": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.179,
+     "texels": 890001,
+     "tilt_mean": 1.84,
+     "tilt_p95": 3.93
+    },
+    "gunmetal": {
+     "spec_mean": 0.453,
+     "texels": 1943,
+     "tilt_mean": 0.37,
+     "tilt_p95": 1.07
+    },
+    "metal": {
+     "spec_mean": 0.546,
+     "texels": 144279,
+     "tilt_mean": 0.22,
+     "tilt_p95": 0.64
+    },
+    "prop": {
+     "spec_mean": 0.449,
+     "texels": 15182,
+     "tilt_mean": 2.39,
+     "tilt_p95": 6.56
+    },
+    "ribbed": {
+     "spec_mean": 0.179,
+     "texels": 1698393,
+     "tilt_mean": 11.25,
+     "tilt_p95": 50.03
+    },
+    "strut": {
+     "spec_mean": 0.298,
+     "texels": 50835,
+     "tilt_mean": 0.35,
+     "tilt_p95": 1.0
+    },
+    "tyre": {
+     "spec_mean": 0.094,
+     "texels": 41288,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/nieuport11/dl/x/Nieuport-11/Models/texture.png",
+    "tint_spread": 0.0197
+   },
+   "source": "texture.png"
+  }
+ },
+ "textures": {
+  "alt": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "asi": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "fuel": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "turn": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}
