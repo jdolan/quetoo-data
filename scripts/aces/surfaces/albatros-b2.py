@@ -3,6 +3,11 @@ from common import CLASSES, RIDGE
 
 AIRCRAFT = 'albatros-b2'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.101 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 2
+
 # FGAddon's Albatros-BII/Models, converted as target/aces/docs/models-albatros-b2.txt says. Its
 # tailplane is ailes2, its elevator profondeur, its rudder direction and its tail skid bequille; its
 # fuselage is skinned in plywood. The compass was converted from a turned copy; its UVs are the original's. The instruments' faces take

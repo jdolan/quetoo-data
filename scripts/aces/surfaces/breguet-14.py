@@ -3,6 +3,11 @@ from common import CLASSES, TAPE
 
 AIRCRAFT = 'breguet-14'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.142 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 1.25
+
 # FGAddon's Breguet-14/Models, converted as target/aces/docs/models-breguet-14.txt says. The
 # instruments' scaled copies are left out: their faces take textures of their own, flat.
 SOURCE = '~/Coding/aces-sources/dl-Breguet-14/x/Breguet-14/Models'

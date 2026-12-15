@@ -2,42 +2,52 @@
  "materials": {
   "cockpit": {
    "hardness": 2.0,
+   "roughness": 2,
    "specularity": 1.5
   },
   "fuselage": {
    "hardness": 2.0,
+   "roughness": 2,
    "specularity": 1.5
   },
   "ias": {
    "hardness": 2.0,
+   "roughness": 0.0,
    "specularity": 2.0
   },
   "instruments": {
    "hardness": 2.0,
+   "roughness": 0.0,
    "specularity": 2.0
   },
   "parts": {
    "hardness": 2.0,
+   "roughness": 2,
    "specularity": 1.5
   },
   "propeller": {
    "hardness": 2.5,
+   "roughness": 2,
    "specularity": 2.0
   },
   "screen_glass": {
    "hardness": 3.0,
+   "roughness": 0.0,
    "specularity": 6.0
   },
   "wheels": {
    "hardness": 2.0,
+   "roughness": 2,
    "specularity": 1.5
   },
   "wings_left": {
    "hardness": 2.0,
+   "roughness": 2,
    "specularity": 1.5
   },
   "wings_right": {
    "hardness": 2.0,
+   "roughness": 2,
    "specularity": 1.5
   }
  },

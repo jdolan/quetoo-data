@@ -8,6 +8,11 @@ from common import CLASSES, TAPE
 
 AIRCRAFT = 'pfalz-d3'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.118 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 1.75
+
 SOURCE = '~/Coding/aces-sources/pfalz-d3/x/Pfalz-DIII'
 
 

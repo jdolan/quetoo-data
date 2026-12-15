@@ -4,6 +4,11 @@ from common import CLASSES, TAPE
 
 AIRCRAFT = 'handley-page-o400'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.102 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 2
+
 # FGAddon's Handley-Page-O-400/Models, converted as target/aces/docs/models-handley-page-o400.txt says.
 # Its upper wing is aileH, aileHG and aileHD, its lower aileB, aileBG and aileBD, its two tailplanes and
 # elevators profondeurH and profondeurB, its fins derive and its rudders directionD and directionG.

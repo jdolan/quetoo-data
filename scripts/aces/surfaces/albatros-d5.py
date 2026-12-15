@@ -9,6 +9,11 @@ from common import CLASSES, TAPE
 
 AIRCRAFT = 'albatros-d5'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.104 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 2
+
 SOURCE = '~/Coding/aces-sources/albatros-d5a/x/Albatros_DVa'
 UP = '~/Coding/aces-sources/albatros-d5a/up/'
 

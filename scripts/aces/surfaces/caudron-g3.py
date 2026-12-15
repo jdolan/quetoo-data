@@ -4,6 +4,11 @@ from common import CLASSES, RIDGE
 
 AIRCRAFT = 'caudron-g3'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.098 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 2.25
+
 # FGAddon's Caudron-G3/Models, converted as target/aces/docs/models-caudron-g3.txt says, from the
 # prepared copy of g3.ac (its fabric made opaque; its UVs are the original's). The engine's turned
 # cylinder blocks take the engine's texture as rhone.ac does; blocpiston.ac stands for them. Its linen

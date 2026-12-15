@@ -3,6 +3,11 @@ from common import CLASSES, TAPE
 
 AIRCRAFT = 'spad-s7'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.133 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 1.5
+
 # FGAddon's SPAD-VII/Models, converted as target/aces/docs/models-spad-s7.txt says. The
 # instruments' faces take textures of their own, flat.
 SOURCE = '~/Coding/aces-sources/fg-src/spad7/Models'

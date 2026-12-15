@@ -4,9 +4,15 @@ from common import CLASSES, RIDGE
 
 AIRCRAFT = 'gotha-g5'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.078 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 3
+
 # The fuselage's paint is a blocky enlargement, which the linen's full detail raises into a hammered
 # skin.
-CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=6.0))
+# ROUGHNESS multiplies this too: 2 at roughness 3 draws as 6 did at 1.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=2.0))
 
 # FGAddon's Gotha-G-V/Models, converted as target/aces/docs/models-gotha-g5.txt says. Its tailplane is
 # ailes2, its elevator profondeur and its rudder direction. The instruments' faces take textures of

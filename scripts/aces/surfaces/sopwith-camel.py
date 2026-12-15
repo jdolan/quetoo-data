@@ -3,6 +3,11 @@ from common import CLASSES, TAPE
 
 AIRCRAFT = 'sopwith-camel'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.139 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 1.25
+
 # FGAddon's sopwithCamel/Models, converted as target/aces/docs/models-sopwith-camel.txt says. Only
 # camel.ac takes the liveries; the instruments, guns, engine and cockpit take the photographic
 # material textures, each of one class.

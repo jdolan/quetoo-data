@@ -6,6 +6,11 @@ from common import CLASSES, TAPE
 
 AIRCRAFT = 'spad-s13'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.087 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 2.5
+
 # SPAD_XIII.zip, extracted: X-Plane's own `SPAD XIII` directory. Each texture here is the original
 # that the shipped one was upscaled from.
 SOURCE = '~/Coding/aces-sources/spad13/x/SPAD XIII'

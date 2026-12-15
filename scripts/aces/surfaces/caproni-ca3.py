@@ -3,8 +3,14 @@ from common import CLASSES, RIDGE
 
 AIRCRAFT = 'caproni-ca3'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.085 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 2.5
+
 # The nacelle's and booms' paint is mottled, which the linen's full detail raises into a hammered skin.
-CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=6.0))
+# ROUGHNESS multiplies this too: 2.4 at roughness 2.5 draws as 6 did at 1.
+CLASSES = dict(CLASSES, fabric=dict(CLASSES['fabric'], detail=2.4))
 
 # FGAddon's Caproni-Ca3/Models, converted as target/aces/docs/models-caproni-ca3.txt says, with its
 # turned copies (the pusher engine and the tail gun's rail) in ca3/src, whose UVs are the originals'.

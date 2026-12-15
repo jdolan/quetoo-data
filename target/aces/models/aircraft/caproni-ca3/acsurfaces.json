@@ -2,34 +2,42 @@
  "materials": {
   "engine": {
    "hardness": 2.5,
+   "roughness": 2.5,
    "specularity": 2.0
   },
   "glass_ffffff": {
    "hardness": 3.0,
+   "roughness": 0.0,
    "specularity": 6.0
   },
   "gun": {
    "hardness": 2.5,
+   "roughness": 2.5,
    "specularity": 2.0
   },
   "interior": {
    "hardness": 2.0,
+   "roughness": 2.5,
    "specularity": 1.5
   },
   "panel": {
    "hardness": 2.0,
+   "roughness": 2.5,
    "specularity": 1.5
   },
   "rpm": {
    "hardness": 2.0,
+   "roughness": 0.0,
    "specularity": 2.0
   },
   "seat": {
    "hardness": 2.0,
+   "roughness": 2.5,
    "specularity": 1.5
   },
   "texture": {
    "hardness": 2.0,
+   "roughness": 2.5,
    "specularity": 1.5
   }
  },
@@ -106,8 +114,8 @@
     "fabric": {
      "spec_mean": 0.18,
      "texels": 493267,
-     "tilt_mean": 1.47,
-     "tilt_p95": 3.06
+     "tilt_mean": 0.93,
+     "tilt_p95": 1.91
     },
     "fittings": {
      "spec_mean": 0.499,

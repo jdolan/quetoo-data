@@ -4,6 +4,11 @@ from common import CLASSES, RIDGE
 
 AIRCRAFT = 'caudron-g4'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.099 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 2
+
 # FGAddon's Caudron-G4/Models, converted as target/aces/docs/models-caudron-g4.txt says (from a copy of
 # g4.ac with its fabric made opaque; its UVs are the original's). The engines' turned cylinder blocks
 # take the engine's texture as blocpiston.ac does. Its linen is the *tissus and *couvre* objects; the

@@ -10,6 +10,11 @@ from common import CLASSES, RIDGE
 
 AIRCRAFT = 'nieuport-17'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.098 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 2.25
+
 # Nieuport XVII_12_0_4.zip, extracted, and the upscales its notes describe.
 SOURCE = '~/Coding/aces-sources/nieuport-n17/x/Nieuport XVII_12_0_4'
 UP = '~/Coding/aces-sources/nieuport-n17/up/'

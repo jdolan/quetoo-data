@@ -3,6 +3,11 @@ from common import CLASSES, TAPE
 
 AIRCRAFT = 'ansaldo-sva5'
 
+# The relief as the engine draws it: the maps' slopes times this. acview's engine-lit renders put
+# the change the maps make to the wings at 0.128 of their brightness at 1; this brings it to about
+# 0.17, the D.IV's (the D.VII's is 0.19). See LIVERIES.md.
+ROUGHNESS = 1.5
+
 # FGAddon's Ansaldo-SVA5/Models, converted as target/aces/docs/models-ansaldo-sva5.txt says. Its
 # tailplane is ailes2, its elevator profondeur, its fin derive, its rudder direction and its tail skid
 # pate. The instruments' faces take textures of their own, flat.
