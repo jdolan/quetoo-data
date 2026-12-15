@@ -97,12 +97,21 @@ bsp: all
 # clip that aircraft strike, of ten brush sides when it is turned off the axes. The pass runs once the
 # buildings' manifest is there.
 #
+# Four hangars stand at the back of each aerodrome, which the roads' pass never draws: sceneryfu finds the
+# back of a field behind its ground spawn points, and arcs them there, 180 m about a point on the field's
+# middle line, over 140 degrees, their doors toward that point. The arc is as far forward as keeps them 8 m
+# apart and 15 m from the spawn points and from the strip the aircraft taxi out along, so the two in the middle
+# stand across the back of the field, and the two at the ends beside it, on the levelled ground to within
+# 0.8 m. A fifth would stand at the arc's middle, up the slope behind the field's back. For this the pass
+# merges cappy-entities.map itself, to find the aerodromes, rather than the last pass in the pipeline.
+#
 # cappy-entities.map holds the entities placed by hand: the spawn points, the sun, the Camel box, and the trees'
 # misc_vegetations. Each side's team spawns in the air at its own end, 13 km apart, in two ranks of four
 # at 1400 m, above the highest ground: the Entente's, team 1, in the west, facing east, and the Central
 # Powers', team 2, in the east, facing west. Each also starts eight on the ground, lined up 35 m apart at
 # the far end of its aerodrome, a func_aerodrome over its levelled field, facing down its 737 m: the
-# Entente at Bertangles, the Central Powers at Cappy. Trees and buildings keep 600 m from each field.
+# Entente at Bertangles, the Central Powers at Cappy. Trees and buildings keep 600 m from each field, but
+# for the hangars at its back.
 CAPPY_SIZE = 16224 16224
 CAPPY_Z = 0 800
 CAPPY_CELL = 184
@@ -113,14 +122,15 @@ CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" 
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" \
 	--key trace_epsilon 0.01 --key voxels 0
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
-CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --buildings $(BUILDINGS) --terrain cappy-terrain.png \
-	--max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 --keep-out 6637.1 1290.5 600 --seed 6)
+CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --include cappy-entities.map --buildings $(BUILDINGS) \
+	--terrain cappy-terrain.png --max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 \
+	--keep-out 6637.1 1290.5 600 --aerodrome-buildings 4 --seed 6)
 
 $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-entities.map $(BUILDINGS) $(DEPENDS)
 	set -o pipefail; \
 	$(TERRAINFU) brushes $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
 	$(CAPPY_BUILDINGS) \
-	| $(SCENERYFU) --include cappy-entities.map -o $@
+	| $(SCENERYFU) $(if $(BUILDINGS),,--include cappy-entities.map) -o $@
 
 # the client game scatters the trees from the terrain map, which ships beside the map
 $(GAME)/maps/%-terrain.png: %-terrain.png
