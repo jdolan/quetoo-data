@@ -1,13 +1,17 @@
-# Rotary engine sounds: sources
+# Aircraft engine sounds: sources
+
+Every engine sound in this directory, where it came from, and on what terms. This is their one
+record: the FlightGear sounds' records, which were `target/aces/docs/sounds-*.txt`, are folded in
+below.
+
+## The rotaries, from the Shuttleworth Trust's engine runs
 
 The rotary engines' sounds are cut from the Shuttleworth Trust's own engine-run videos on YouTube,
 or synthesized from measurements of them. Jay Dolan's note on their licence: "don't worry about
 taking clips from the Shuttleworth Collection their stuff is all public domain." YouTube lists no
 licence of its own for these videos (`yt-dlp` reports `NA`).
 
-The FlightGear sounds beside these keep their own records, in `target/aces/docs/sounds-*.txt`.
-
-## Videos
+### Videos
 
 | Video | Uploader | Aircraft and engine |
 |---|---|---|
@@ -17,7 +21,7 @@ The FlightGear sounds beside these keep their own records, in `target/aces/docs/
 
 The audio was downloaded alone, with `yt-dlp -f bestaudio`, and decoded to mono at 44.1 kHz.
 
-## Files
+### Files
 
 Each loop is the stretch of a ground run at full or part throttle where the engine held its speed
 steadiest. Its speed was measured from its firing frequency: a nine-cylinder four-stroke rotary
@@ -50,7 +54,7 @@ was cut (BGGceGFTWf8, 4:30 to 4:31), swelling with its two-bladed propeller and,
 revolution, as the Pup's swish did, at 605.6 rpm. Its period is a whole number of samples
 (131072, 2.972 s), so it loops without a seam.
 
-## Where each engine is heard
+### Where each engine is heard
 
 The client game (`src/cgame/aces/cg_module.c`) gives each rotary the engine it flew, or the nearest
 one recorded:
@@ -60,10 +64,46 @@ one recorded:
   Gnome Monosoupape and the Fokker E.III's Oberursel U.I, which none of these videos records;
 - the Le Rhone 9J: the Nieuport 17, and the Fokker Dr.I, whose Oberursel Ur.II copied it.
 
-## Measured only
+### Measured only
 
 Historical Aviation Film Unit's "Sopwith Camel Rotary Engine Rock 'n' Roll"
 (https://www.youtube.com/watch?v=u3DXEsC4Pq8), of a Gnome-engined Camel, reserves its rights. None of
 it is in these files. Its blips, at 0:42 to 0:46, were measured to set how the client game cuts and
 catches an engine: its firing stops and starts within 0.1 to 0.15 s, and blipped, it is 11 to 13 dB
 quieter.
+
+## The Clerget of FlightGear's Sopwith Camel
+
+`fokker-dr1/engine.wav` is `sopwithCamel/Sounds/yasim/leclerget.wav`, unmodified: mono, 16 bit, at
+44.1 kHz. It is the Clerget rotary of FlightGear's Sopwith Camel (YASim), by AJ MacLeod and Vivian
+Meazza, from FlightGear's aircraft download:
+https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2024/sopwithCamel.zip
+
+It was the Fokker Dr.I's, and every rotary's, until the Shuttleworth Trust's recordings replaced
+it. It is now heard only from the Siemens-Schuckert D.IV's counter-rotary Siemens-Halske Sh.III,
+which none of those videos records. It is looped, and pitched in proportion to the engine's speed,
+at its own pitch at 1800 rpm, the D.IV's rated speed of its cylinders against its crankshaft, from
+0.3 to 1.4. `Sounds/yasim/sopwithCamel-sound.xml` pitches it at 0.3 plus 0.0008 times the rpm, to
+at most 1, which reaches its own pitch near full power as well.
+
+Licence: the GNU General Public License, version 2 or later,
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html. FlightGear distributes aircraft under the
+GPL, version 2 or later (https://www.flightgear.org/about/policy/), and `sopwithCamel.zip` has no
+licence file of its own, so FlightGear's terms cover it.
+
+## The SPAD VII's Hispano-Suiza, from FlightGear's SPAD-VII
+
+`spad-s7/running.wav` is `Sounds/running.wav`, and `spad-s7/slowrunning.wav` is
+`Sounds/slowrunning.wav`, unmodified: mono, 16 bit, at 44.1 and 22.05 kHz. They are the engine of
+FlightGear's SPAD-VII by Emmanuel Baranger, in FGAddon:
+https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/SPAD-VII/Sounds/
+(Subversion: https://svn.code.sf.net/p/flightgear/fgaddon/trunk/Aircraft/SPAD-VII, revision 21878).
+
+Every inline engine is heard with them. Each is looped, and pitched by the engine's speed as
+`Sounds/spadvii-sound.xml` pitches it: running at 0.00066 times the rpm, and slowrunning, below
+1100 rpm, at 0.0006 times it.
+
+Licence: the GNU General Public License, version 2,
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html. `Aircraft/SPAD-VII` holds the GPL, version
+2, as its COPYING, and FGAddon hosts aircraft under the GPL, version 2 or later:
+https://www.flightgear.org/about/policy/
