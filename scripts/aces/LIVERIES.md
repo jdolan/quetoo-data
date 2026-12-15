@@ -95,6 +95,19 @@ A recipe, `scripts/aces/surfaces/<aircraft>.py`, says where the source is.
   model, with `parts`.
 - See `surfaces/fokker-dr1.py`, `surfaces/spad-s13.py` and the docstring of `acsurfaces.py`.
   `surfaces/common.py` holds the classes the recipes share.
+- **`REGIONS`** gives a rectangle of a skin another class, whatever objects or faces sample it. It
+  changes the class (relief and shine) only, never the UVs or the paint. It is for:
+  - part of one object painted as another material: the S.E.5a's fin is linen above the
+    fuselage and wood below it;
+  - a palette, classed by what each swatch is painted as: the Triplane and the D.IV (section 2);
+  - a strip or square of a metal palette that control horns share with struts, tanks or cables,
+    which is steel, not the surfaces' linen: the Breguet 14, Caproni Ca.3, Fokker E.III, Gotha G.V
+    and Handley Page O/400.
+- **`aliases`.** A skin's `aliases` are other materials whose `diffusemap` is the skin's, at other
+  values: the Albatros D.Va's `cockpit` (on `parts`), the D.IV's `interior` (on `fuselage`) and
+  `propeller` (on `engine`). Their faces are classed, rasterized and UV-checked with the skin's own.
+  Their `.mat` files find the maps through the diffuse map's name, so they need only a `MATERIALS`
+  pattern.
 
 To draw the overlay for an aircraft that has no recipe yet, write one with a single catch-all class:
 the outlines, names and `shared:` lines are what a painter needs.
@@ -173,13 +186,31 @@ Two ways, both outside a painting job:
 
    A strut or a wheel cover needs no more than 256 or 512 px.
 
-`acsurfaces.py split RECIPE` moves the faces a recipe's `SPLITS` select (by their place, their piece
-of the mesh, and the parts or rectangles of texels they sit on) into a free rectangle of the same
-texture, keeping their layout, and paints it. It rewrites only the faces' vt indices, adding vt lines;
-rerunning it moves nothing. The Pfalz D.III's struts and tank were split this way. On a FlightGear
-model, a split also names the AC3D objects it moves faces of (`objects`), whose source UVs no longer
-hold for the texels they left; the D.H.2's control horns and tank straps were split this way, with no
-reconversion.
+`acsurfaces.py split RECIPE` moves the faces a recipe's `SPLITS` select into a free rectangle of the
+same texture, keeping their layout, and paints it one colour. It rewrites only the faces' vt indices,
+adding vt lines; rerunning it moves nothing.
+- **What it selects.** A split's `test` takes each face's place (and, with a third parameter, its
+  piece of the mesh). Its `wearing` names the texels the faces sit on: parts (X-Plane), AC3D object
+  patterns (FlightGear), or rectangles `(x0, y0, x1, y1)`. A rectangle catches faces whose centres
+  fall between the shared part's outlines, such as horns between a propeller's blades.
+- **On a FlightGear model** a split also names the AC3D objects it moves faces of (`objects`). Their
+  source UVs no longer hold for the texels they left, so the labels forget those texels and take the
+  moved faces' rectangle from the OBJs. No reconversion is needed.
+- **A remade diffuse keeps the split's paint.** A skin with a `diffuse` key is remade from its
+  upscale at every build, and the split's rectangle is painted into it before the linen tint.
+- **Split so far**, each described in its model notes:
+  - the Pfalz D.III's struts and centre-section tank and fittings;
+  - the D.H.2's control horns, tank straps and nose fittings;
+  - the Albatros B.II's and the SVA.5's control horns;
+  - the Camel's axle and its fittings.
+
+**Check every aircraft's horns.** Emmanuel Baranger's FlightGear models (the D.H.2, B.II, SVA.5,
+Breguet, Ca.3, Gotha, O/400 and others) often put the control horns, and sometimes the fittings,
+on the propeller's or the tail skid's wood, or on a strip of the metal palette. Ribbed linen comes first
+in `CLASSES`, so it takes those shared texels and gives the propeller, skid or tank linen and ribs.
+Read the overlay's magenta list (the `shared:` lines) on every aircraft. Where the horns wear the
+wrong paint (wood), split them. Where the paint is right but the class is not (a metal strip),
+`REGIONS` the strip.
 
 To change UVs otherwise, edit them in the source model:
 - **FlightGear.** Edit the UVs (or the texture) of the AC3D object in a copy of the source, and
@@ -201,6 +232,10 @@ To change UVs otherwise, edit them in the source model:
 - **Sopwith Triplane, Siemens-Schuckert D.IV.** Their UVs are a palette: 80–100% of the texels
   their textures use are shared by faces from different places on the model. Per-part painting is
   hopeless there without re-unwrapping.
+  - Their recipes give each texture one class and use `REGIONS` to class each swatch by what it
+    is painted as (the struts' wood, the cowl's grey, the tyres' tread), not by where its faces lie.
+  - No rib can be drawn on a palette: a rib placed from one face's position is wrong for every
+    other face that shares the texel. Their wings have linen weave and no ribs.
 - **SPAD XIII, Nieuport 17 (X-Plane).** One texture per part group: wings, fuselage with cowl, fin,
   wheels and cabane struts, tailplane, cockpit with guns, instruments, propeller. Each wing
   surface (upper and lower, top and bottom) has its own band of `ali`. Draw the overlay for the
@@ -209,8 +244,9 @@ To change UVs otherwise, edit them in the source model:
   wing's centre-section tank and fittings sampled the wings' lozenge until `acsurfaces.py split`
   moved them into free corners and painted them (see its model notes). The tyres and wheel covers
   still sample the lozenge bands' texels.
-- **The other FlightGear aircraft.** Mostly one `texture` atlas for the airframe. Their sharing is
-  unknown until someone draws the overlay; write a recipe as above.
+- **The other FlightGear aircraft.** Mostly one `texture` atlas for the airframe. Every aircraft but
+  the D.VII has a recipe now: draw its overlay before you paint. Each model's notes list what its
+  recipe classes specially, and section 6 lists the classes that are guesses.
 
 ## 3. The pipeline
 
@@ -227,6 +263,9 @@ To change UVs otherwise, edit them in the source model:
     The tool fits the spacing, or takes the recipe's `spacing`, and the phase that lays an even
     comb on them, island by island (`comb`). This is the SPAD XIII's wings, 0.156 m apart, and its
     tailplane, 0.258 m.
+    - Where both wings share each panel's texels (the Camel's), give the comb `mirror=True`. It is
+      then fitted on the distance from the centre line. Without it the span's direction is fitted on
+      texels that belong to either wing, and the Camel's comb found 0.15 to 0.45 m on the same paint.
   - A spacing in metres from each texel's place on the model, where nothing is painted: the
     tails.
   - The source author's own normal map (`authored`), smoothed by a texel and raised. This is the
@@ -326,6 +365,17 @@ A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specular
   and seams in the right places. Raised many times, their 8-bit steps terrace into contour lines,
   hence the smoothing. Some are not normal maps at all: the N17's cockpit, propeller and engine
   maps are saturated beyond a unit normal, and are not used.
+- **Generated grain is one part's per texel.** Where parts of a grain class share texels, the
+  first part to reach a texel lays its grain there, never the sum. Summed, the SVA.5's twelve
+  cables on one strip took twelve times the grain, as dark streaks in the colour, and the Dr.I's
+  struts six times.
+- **Grain follows parts, not `REGIONS`.** Generated grain lands only on the texels of parts whose
+  own class has grain. A texel that `REGIONS` moves into such a class from another part gets none.
+  Give that class some `detail` in the recipe instead: the Triplane's wood swatch is a photograph,
+  so its strut class takes `detail=5.0` and the photograph's grain is the relief.
+- **Colour steps fade.** Detail fades out at every strong step of colour, so that crosses and
+  numbers do not emboss. On a skin whose steps are relief (the D.IV's engine, whose cooling fins
+  are painted as light and dark steps), set the skin's `edge_fade=(1.0, 2.0)` to keep them.
 - **`acmaterials.py --regenerate`** remade maps from JPEG diffuses. For an aircraft with a recipe
   it now does nothing.
 - **Tilt.** A normal map's strength is its mean tilt from flat, over the texels faces use.
@@ -347,3 +397,28 @@ A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specular
 - **Scratch only.** The tools that rendered the before-and-after sheets (five views side by side)
   and the flat texture sheets are in a scratch directory and will be lost; `acview.py` is the part
   worth keeping.
+
+## 6. Guesses
+
+These classes rest on the paint, a part's place or a judgement, not on a source. A livery painted
+over one of these parts should not take its material from the recipe.
+
+- **Control horns as steel.** No source found names the horns' material for any of these aircraft.
+  The D.H.2's, Albatros B.II's and SVA.5's horns sampled wood and were split and painted steel
+  (110 112 115). The Breguet's, Ca.3's, E.III's, Gotha's and O/400's already sampled grey metal,
+  and only their class was changed. Jay has not decided whether to keep steel.
+- **Fuselages.** The SVA.5's and the Gotha's are linen; either may have been plywood. The B.II's is
+  plywood, from the old model notes, not researched. The Camel's forward sides and top decking are
+  linen, with only the cowl and cover plates metal.
+- **Albatros D.Va tail.** The tailplane, elevator and rudder are linen with no ribs, and the fins
+  plywood. How its tailplane was built is not known here.
+- **Parts named by position only.** The D.H.2's tank straps (`anneaux`) and nose fittings
+  (`elevators`); the O/400's fitting under the nose (`antenne`), classed as paint.
+- **S.E.5a lower fin.** Wood because the paint shows wood.
+- **Swatches that parts share** (palettes and metal strips):
+  - D.IV: the cowl's grey is shared with the cockpit walls (metal); the fin's white with a fuselage
+    band (plywood); the wheels' dark swatch with other dark parts (rubber).
+  - Triplane: the black swatch is paint; the gun's orange swatch leather (the ammunition box); the
+    cockpit's top band metal fittings.
+  - Ca.3: the struts (`montants`) share the metal palette and take metal where they share it.
+- **Pfalz D.III.** The tyres and wheel covers still share the lozenge bands' texels.
