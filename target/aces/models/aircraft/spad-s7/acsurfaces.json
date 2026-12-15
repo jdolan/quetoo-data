@@ -1,0 +1,160 @@
+{
+ "materials": {
+  "alt": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "divers": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "fuelselector": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "glass_ffffff": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "interior": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "interior_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "pump": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "seat": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "texture": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "texture_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "turn": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  }
+ },
+ "skins": {
+  "interior": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.299,
+     "texels": 2803286,
+     "tilt_mean": 1.46,
+     "tilt_p95": 6.31
+    }
+   },
+   "source": "Interior/interior.png"
+  },
+  "panel": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 20153,
+     "tilt_mean": 2.02,
+     "tilt_p95": 4.44
+    }
+   },
+   "source": "Interior/Panel/panel.png"
+  },
+  "seat": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 3580571,
+     "tilt_mean": 0.64,
+     "tilt_p95": 2.16
+    }
+   },
+   "source": "Interior/Seat/seat.png"
+  },
+  "texture": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.178,
+     "texels": 545891,
+     "tilt_mean": 1.16,
+     "tilt_p95": 2.41
+    },
+    "gunmetal": {
+     "spec_mean": 0.428,
+     "texels": 22114,
+     "tilt_mean": 0.76,
+     "tilt_p95": 2.06
+    },
+    "metal": {
+     "spec_mean": 0.55,
+     "texels": 40750,
+     "tilt_mean": 0.29,
+     "tilt_p95": 0.86
+    },
+    "prop": {
+     "spec_mean": 0.451,
+     "texels": 52184,
+     "tilt_mean": 3.72,
+     "tilt_p95": 9.22
+    },
+    "ribbed": {
+     "spec_mean": 0.177,
+     "texels": 1243992,
+     "tilt_mean": 11.3,
+     "tilt_p95": 47.73
+    },
+    "strut": {
+     "spec_mean": 0.287,
+     "texels": 111456,
+     "tilt_mean": 0.39,
+     "tilt_p95": 1.0
+    },
+    "tyre": {
+     "spec_mean": 0.099,
+     "texels": 47832,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/up/spad7_texture.png",
+    "tint_spread": 0.02
+   },
+   "source": "texture.png"
+  }
+ },
+ "textures": {
+  "alt": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "divers": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "fuelselector": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "pump": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "turn": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}
