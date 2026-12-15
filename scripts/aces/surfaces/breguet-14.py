@@ -38,6 +38,10 @@ SKINS = {
                         material='aircraft/breguet-14/pedals-yoke', rules=[(r'.', 'fittings')]),
 }
 
+# The control horns of the ailerons, elevator and rudder sample a square of the metal palette, which
+# the cables, axles, spinner and exhausts share: it is steel, not the surfaces' linen.
+REGIONS = [dict(skin='texture', rect=(1846, 1852, 1980, 1986), cls='fittings')]
+
 # The instruments' faces: flat, with a glint for their glass.
 UNIFORM = {k: 0.6 for k in ('alt', 'compass', 'controleur', 'fuel', 'oilpress', 'oiltemp', 'press', 'tach',
                             'temp')}
