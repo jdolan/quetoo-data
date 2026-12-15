@@ -1,0 +1,85 @@
+{
+ "materials": {
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "pfalz": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "propeller": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "screen_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  }
+ },
+ "skins": {
+  "panel": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.302,
+     "texels": 3146115,
+     "tilt_mean": 1.51,
+     "tilt_p95": 5.56
+    }
+   },
+   "source": "cockpit/-PANELS-/Panel.png"
+  },
+  "pfalz": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.166,
+     "texels": 942498,
+     "tilt_mean": 1.35,
+     "tilt_p95": 3.67
+    },
+    "gunmetal": {
+     "spec_mean": 0.449,
+     "texels": 58397,
+     "tilt_mean": 0.05,
+     "tilt_p95": 0.45
+    },
+    "metal": {
+     "spec_mean": 0.493,
+     "texels": 233529,
+     "tilt_mean": 0.05,
+     "tilt_p95": 0.09
+    },
+    "ribbed": {
+     "spec_mean": 0.173,
+     "texels": 1768035,
+     "tilt_mean": 9.55,
+     "tilt_p95": 42.87
+    },
+    "strut": {
+     "spec_mean": 0.285,
+     "texels": 1494,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    },
+    "tyre": {
+     "spec_mean": 0.1,
+     "texels": 1558,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "Pfalz_DIII.png"
+  },
+  "propeller": {
+   "classes": {
+    "prop": {
+     "spec_mean": 0.448,
+     "texels": 215459,
+     "tilt_mean": 2.44,
+     "tilt_p95": 5.91
+    }
+   },
+   "source": "objects/prop.png"
+  }
+ }
+}

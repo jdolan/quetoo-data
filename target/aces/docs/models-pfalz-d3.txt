@@ -120,21 +120,28 @@ as its last step (the conversion rewrites the .mat files and, for the textures i
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/pfalz-d3
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (below).
+
 Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory (four
 layers of it to a material): the script took pfalz, panel and propeller, from 4096 to 2048 px, by
 Lanczos, in float and renormalized for a normal map. It never upscales, so every other texture is at
 the size described above.
 
-Normal maps. The maps described above were first made about six times weaker than they now are,
-which the renderer shows as a nearly smooth surface. The script remakes every one from its diffuse
-map and, for a livery, the model's geometry, by the same method (the diffuse's luminance less a
-guided blur of itself, with the edges of painted markings faded out; rib tapes, stitching and the
-sag between ribs drawn in metres from each texel's place on the model), at the diffuse map's own
-size, 6 times the strength the first generation used (--strength), the ribs at their full share and
-no slope compressed. A strong map spends more of its 8 bits and so bands less than a weak one raised
-by roughness. It does not amplify the old maps, which would band: their 8-bit steps are a degree or
-less. A recipe's factor, in RECIPES, or FACTORS, tunes one texture or one aircraft. The maps for
-panel_norm.png, pfalz_norm.png, propeller_norm.png are new: this aircraft had none.
+Normal and specular maps, by scripts/aces/acsurfaces.py from scripts/aces/surfaces/pfalz-d3.py. The
+faces of pfalz are split by where they lie on the model, since X-Plane's OBJ8 names no parts: the
+wings, tailplane, fin and rudder are doped linen over ribs, the interplane struts paint, the guns
+gunmetal, the nose metal, the wheels rubber and linen, and the rest, the plywood fuselage and what
+of the cockpit takes this texture, linen. The texture reuses its islands as a palette in places
+(the cockpit's drawings, a tyre in the wing's strip), so the class that a shared texel takes is the
+one listed first. Relief is made from the archive's own textures, smoothly resized, never the
+upscales. The livery shades its ribs faintly under the lozenge, 0.278 m apart where they show
+clearest, on the upper wing: the rib tapes and their stitching are laid on them as an even comb on
+each large island. Generated linen and wood grain add fine relief. panel, which X-Plane draws on the
+cockpit's faces, is taken as the cockpit's interior. Each specular map is its material's base
+value, dimmed where the paint is grimy; the aircraft had none. The upscales the diffuse maps were
+made from are not kept, so they are not remade, and take no linen in their colour. The windscreen's
+glass keeps its values.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 5 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
@@ -146,9 +153,3 @@ texture; a material names a texture without its extension, and the engine finds 
 converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps are
 JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
 
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
-is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
-where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
-some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
-them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
-again does not multiply the hardness again.
