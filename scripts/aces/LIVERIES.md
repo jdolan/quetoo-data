@@ -178,13 +178,34 @@ Two ways, both outside a painting job:
    this costs no video memory. Paint the new region; nothing is painted there now.
 2. **Give the part a texture of its own.** That is a new material with its own `.mat`. Every
    material is its own texture array of four layers (diffuse, normal, specular, tint) at its
-   diffuse map's size, 4 bytes a texel before mipmaps:
+   diffuse map's size, 4 bytes a texel before mipmaps (a third more with them):
    - 64 MB at 2048 px;
+   - 32 MB at 2048 by 1024;
    - 16 MB at 1024 px;
    - 4 MB at 512 px;
    - 1 MB at 256 px.
 
    A strut or a wheel cover needs no more than 256 or 512 px.
+3. **Re-unwrap a palette's wings.** `acunwrap.py RECIPE` gives the faces of one material UVs of
+   their own, from the recipe's `UNWRAP`: each wing's top and underside a planform seen from above,
+   at one scale, and the material's other faces' texels copied below them. It bakes the images
+   the recipe names from the old layout into the new and rewrites the OBJs. The Siemens-Schuckert
+   D.IV's wings were unwrapped so, into a texture of 2048 by 1024 (half their old one's video
+   memory), and now have ribs.
+   - **Top and underside apart.** A wing with thickness has different faces above and below, and
+     one set of texels for both takes whichever is drawn last: the D.IV's showed patches of the
+     wrong hexagons. Its skins drawn both ways (the inner side of each, facing into the wing) are
+     classed by place, nearer the top or the bottom, not by the way they face.
+   - **Faces on edge** (leading and trailing edges, tips) are unrolled from the skin by their depth
+     below it, so that they keep an area, and a tangent. Their colours are not baked from the
+     palette, which maps each to a sliver: spread over the unrolled face, a sliver's steps of
+     colour were saw teeth along the D.IV's leading edges. They take the skin's edge colour.
+   - **Once only.** It runs on the converter's OBJs and refuses one it has rewritten. Its bakes of
+     the package's texture and its upscale go beside the upscales in `~/Coding/aces-sources`, and
+     the recipe's `source` and `diffuse` point at them. To redo it, convert the model again and
+     restore the old diffuse first.
+   - Its layout puts the other faces' texels at the foot of the texture, where the recipe's
+     `REGIONS` class them; it prints their rectangles.
 
 `acsurfaces.py split RECIPE` moves the faces a recipe's `SPLITS` select into a free rectangle of the
 same texture, keeping their layout, and paints it one colour. It rewrites only the faces' vt indices,
@@ -236,7 +257,13 @@ To change UVs otherwise, edit them in the source model:
   - Their recipes give each texture one class and use `REGIONS` to class each swatch by what it
     is painted as (the struts' wood, the cowl's grey, the tyres' tread), not by where its faces lie.
   - No rib can be drawn on a palette: a rib placed from one face's position is wrong for every
-    other face that shares the texel. Their wings have linen weave and no ribs.
+    other face that shares the texel. The Triplane's wings have no normal map.
+  - The D.IV's wings were re-unwrapped (`acunwrap.py`, above) and have ribs; a wings livery for it
+    paints the new layout, which is each wing's planform, top and underside, nose up.
+  - The Triplane's could be done the same way: three wings, six planforms, in its wings texture of
+    2048 px (the video memory it has now), at about 250 texels a metre. Its palette also leaves
+    most of its wing vertices without a tangent, which the unwrap would end. Check first which
+    material its roundels are in.
 - **SPAD XIII, Nieuport 17 (X-Plane).** One texture per part group: wings, fuselage with cowl, fin,
   wheels and cabane struts, tailplane, cockpit with guns, instruments, propeller. Each wing
   surface (upper and lower, top and bottom) has its own band of `ali`. Draw the overlay for the
@@ -268,12 +295,23 @@ To change UVs otherwise, edit them in the source model:
       then fitted on the distance from the centre line. Without it the span's direction is fitted on
       texels that belong to either wing, and the Camel's comb found 0.15 to 0.45 m on the same paint.
   - A spacing in metres from each texel's place on the model, where nothing is painted: the
-    tails.
+    tails, and most FlightGear models' wings. Or explicit stations, where the model's own ribs or
+    the paint's lines are measured once (the G.4's, the Nieuport 17's).
   - The source author's own normal map (`authored`), smoothed by a texel and raised. This is the
-    Nieuport 17's `ALI_NML.png` (22 times), `FUSO_NML.png` (6) and `DENTRO_NML.png` (3).
+    Nieuport 17's `FUSO_NML.png` (6 times) and `DENTRO_NML.png` (3).
 
   A livery that moves or drops the painted lines disagrees with the relief of the first two.
   Authored and spaced ribs do not depend on the paint.
+- **Two styles of rib**, from `surfaces/common.py`:
+  - `TAPE`: a stitched tape over each rib, with crisp shoulders, and the fabric's sag between.
+  - `RIDGE`: smooth ridges, the Fokker D.VII's own maps' style: the fabric rounded over each rib,
+    sagging a little between, with no tape, stitching or seam. Calibrated on the D.VII's upper
+    wing as the engine shades it (its normal map times its roughness of 8): each ridge about
+    14 cm wide, its flanks at most 27 to 28 degrees, the bays within 3 degrees of flat. A
+    Gaussian of 2.7 cm deviation, 2.9 mm high, at strength 8; 0.5 mm of sag.
+  - `RIDGE` is for the aircraft that entered service in 1914 or 1915 (the Albatros B.II, the
+    Caudron G.3 and G.4, the Caproni Ca.3, the Fokker E.III), and for those Jay chose by eye
+    (the Nieuport 11 and 17, the Siemens-Schuckert D.IV and the Gotha G.V). The rest keep `TAPE`.
 - **Sizes and formats.** No texture over 2048 px.
   - Opaque textures are JPEG: diffuse and specular at quality 90, normal maps at 98 with no chroma
     subsampling.
@@ -288,8 +326,8 @@ To change UVs otherwise, edit them in the source model:
 ### Normal and specular maps
 
 - **Normal map: share it.** `dr1_norm.jpg` is the airframe's relief, not the paint's:
-  - rib tapes, stitching and sag, where the original's paint shows them (or where the author's
-    map has them);
+  - rib tapes, stitching and sag, or smooth ridges, where the original's paint shows them (or at
+    the model's own stations);
   - generated linen and wood grain;
   - a little of the original's fine detail.
 
@@ -427,3 +465,13 @@ over one of these parts should not take its material from the recipe.
     cockpit's top band metal fittings.
   - Ca.3: the struts (`montants`) share the metal palette and take metal where they share it.
 - **Pfalz D.III.** The tyres and wheel covers still share the lozenge bands' texels.
+- **Rib styles and stations.**
+  - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
+    articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The
+    Ca.3's series was in service from August 1915, as the Ca.1, though Wikipedia dates the Ca.3
+    itself 1916. The D.H.2 (February 1916) and the Nieuport 11 (January 1916) fall just after;
+    Jay chose the Nieuport 11, the Nieuport 17, the D.IV and the Gotha.
+  - The D.IV's ribs are 0.30 m apart, a guess: no drawing to hand gives its rib spacing.
+  - The Nieuport 17's are at the lines its paint draws on the wings' tops. Each wing's paint misses
+    one (+0.71 m on the upper, +1.26 m on the lower), taken from the author's map or the other
+    side.
