@@ -86,9 +86,10 @@ The normal and specular maps (*_norm.jpg, *_spec.jpg) are made by scripts/aces/a
 scripts/aces/surfaces/caudron-g3.py, out of the textures above before any upscale, smoothly resized.
 Each part of texture.png takes the relief and shine of what it is made of, as the AC3D objects that
 use its texels say: the wings', ailerons', tailplane's and fins' fabric (the *tissus objects) and the
-rudders and their covers are doped linen over ribs, the nacelle linen, the cowl, the radiator holes,
-the spinner and the window frames metal, the booms, struts, cables and fittings paint, the wheels
-rubber and the propeller varnished wood. The livery paints no ribs, so the rib tapes and their
+rudders' covers are doped linen over ribs, the nacelle linen, the cowl, the radiator holes, the
+spinner and the window frames metal, the booms, struts, cables, fittings and the control surfaces'
+own wooden frames (aileronD, profondeur, derive, directionD ...), which sample the struts' wood,
+paint or wood, the wheels rubber and the propeller varnished wood. The livery paints no ribs, so the rib tapes and their
 stitching are drawn from each texel's place on the model: 0.30 m apart on both wings and the
 ailerons, 0.25 m on the tailplane and elevator, 0.20 m on the fins and rudders. Generated linen and
 wood grain add fine relief, and the same linen is laid faintly (2%) into the colour of texture.jpg,

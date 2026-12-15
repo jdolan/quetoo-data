@@ -6,7 +6,9 @@ AIRCRAFT = 'caudron-g3'
 
 # FGAddon's Caudron-G3/Models, converted as target/aces/docs/models-caudron-g3.txt says, from the
 # prepared copy of g3.ac (its fabric made opaque; its UVs are the original's). The engine's turned
-# cylinder blocks take the engine's texture as rhone.ac does; blocpiston.ac stands for them.
+# cylinder blocks take the engine's texture as rhone.ac does; blocpiston.ac stands for them. Its linen
+# is the *tissus and *couvre objects; the control surfaces' own objects (aileronD, profondeur, derive,
+# directionD ...) are their wooden frames, which sample the struts' wood, as the struts do.
 SOURCE = '~/Coding/aces-sources/caudron-g3/dl/x/Caudron-G3/Models'
 FILES = [(os.path.expanduser('~/Coding/aces-sources/caudron-g3/work/Models/g3.ac'), 'g3'),
          ('Interior/interior.ac', 'interior'), ('Interior/Panel/panel.ac', 'panel'),
@@ -18,8 +20,7 @@ SKINS = {
     'texture': dict(
         source='texture.png', material='aircraft/caudron-g3/texture', diffuse=SOURCE + '/texture.png',
         rules=[
-            (r'tissus[BH]?$|/aileron[DG]$|/(derive|profondeur|direction[DG]|derivecouvre|dir[DG]couvre)$',
-             'ribbed'),
+            (r'tissus[BH]?$|/(derivecouvre|dir[DG]couvre)$', 'ribbed'),
             (r'/fuselage$', 'fabric'),
             (r'/(capot|trous|bol|tourvitres)$', 'metal'),
             (r'/roue[DG]$', 'tyre'),
