@@ -143,3 +143,16 @@ airframe's own, unchanged, in its coordinates and materials, and the airframe is
 the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
 path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK breguet-14
+
+The wings and tail of breguet-14 are lifted out of breguet-14.obj, by scripts/aces/acbreak.py, into
+OBJs of their own: wing-left (10595 triangles); wing-right (10601 triangles); tail (1256 triangles).
+They are found by where they lie: the tail is every face aft of x = -2.32 m, the wings every other
+face more than 0.47 m to a side of the centre line, so that the fuselage, its centre section and
+cabane, the engine and the undercarriage stay in the airframe. A wing carries its interplane struts,
+wires, guns and engine nacelles. parts.cfg gives each a pivot, at its centre of mass, which it
+tumbles about when it separates, and the control surfaces and wheels that lie within it have it as
+their parent, so that they go with it. Each part's faces are the airframe's own, unchanged, in its
+coordinates and materials, and the airframe is the same less them: the script proves it, face for
+face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
+acwheels.py:
+    python3 $Q/scripts/aces/acbreak.py WORK breguet-14
