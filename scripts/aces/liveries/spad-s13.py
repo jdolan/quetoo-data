@@ -148,4 +148,22 @@ LIVERIES['rickenbacker'] = {
 }
 # <</rickenbacker>>
 
+# <<luke>>
+EAGLE = emblems.eagle_27th()
+
+
+def luke_marks(P, N):
+    """The 27th's eagle, stooping toward the nose, 0.56 m wide, with Luke's 26 aft of it."""
+    return marks.layers(marks.emblem(EAGLE, -0.52, 0.215, 0.56, P, N, nose='right'),
+                        marks.lettered('26', NUMBER_FONT, -1.08, 0.21, 0.40, P, N))
+
+
+ABOUT['luke'] = ("Frank Luke's SPAD XIII of the 27th Aero Squadron, 1918: the squadron's eagle and the number 26, "
+                 "American roundels and rudder.")
+LIVERIES['luke'] = {
+    'ali': WING_STRIPE,
+    'fuso': [dict(op='inpaint', texels=boxes(*OLD_MARKS)),
+             dict(op='draw', draw=luke_marks)],
+}
+# <</luke>>
 

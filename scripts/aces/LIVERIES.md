@@ -636,6 +636,10 @@ over one of these parts should not take its material from the recipe.
   are not recorded), American roundels, rudder and upper-wing stripe and 1, with the hat in the ring and the 1 on the
   fuselage redrawn crisp. The hat's design is from memory of the insignia; its size (0.43 m tall) and the 1's
   (0.46 m) and their places are guesses.
+- **The SPAD XIII's `luke`**, Frank Luke's machine of the 27th Aero Squadron, 1918: the squadron's eagle (after the
+  insignia drawing on Wikimedia Commons) and a 26 (from the Commons photograph of the Phoenix Sky Harbor replica,
+  whose pale blue cowl and chequered band are not painted). Guessed: which machine, its number, the eagle's size
+  (0.56 m wide) and place; the camouflage, American roundels and rudder are the default's.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The
