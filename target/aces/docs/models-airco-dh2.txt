@@ -69,9 +69,9 @@ scripts/aces/surfaces/airco-dh2.py, out of the textures above before any upscale
 Each part of texture.png takes the relief and shine of what it is made of, as the AC3D objects that
 use its texels say: the wings, ailerons, tailplane (derive), elevator (profondeur) and rudder
 (direction; the D.H.2 has no fin) are doped linen over ribs, the nacelle linen, the Lewis gun
-gunmetal, the nacelle's holes and the ammunition drums' rack metal, the tank straps (anneaux) and the
-fittings at the nose (elevators) steel, the booms, struts, tail skid, lacing and cables varnished wood
-or paint, the wheels rubber and the propeller varnished wood. The wings paint their ribs as thin dark
+gunmetal, the nacelle's holes and the ammunition drums' rack metal, the control horns, the tank
+straps (anneaux) and the fittings at the nose (elevators) wood, the booms, struts, tail skid, lacing
+and cables varnished wood or paint, the wheels rubber and the propeller varnished wood. The wings paint their ribs as thin dark
 lines, 0.2575 m apart; the rib tapes and their stitching are drawn on them, fitted island by island.
 The tail paints none, so its tapes are drawn from each texel's place on the model: 0.22 m apart on
 the tailplane and elevator, 0.2 m on the rudder. Generated linen and wood grain add fine relief, and
@@ -85,8 +85,10 @@ horns of the ailerons, elevator and rudder sampled the propeller's wood, and the
 fittings at the nose sat beside it, painted as wood. The split moved those faces' texture coordinates,
 680 in all, out of the propeller's patch (1795,505 to 2048,775, which the propeller and the tail skid
 keep) into a free corner of texture.jpg (230 by 230 px at 1810,1040), keeping their layout at 0.95 of
-their texel density, and painted it steel (110 112 115). It costs no video memory; the corner was
-unused. Only their faces' vt indices changed, with new vt lines after the others: 110 in
+their texel density, and painted it with the same wood, a copy of the patch (1800,515 to 2040,765)
+resized: the aircraft was wood throughout but for its steel-tube booms, as the one source found says
+(https://flyingmachines.ru/Site2/Crafts/Craft25435.htm). Their texels are their own, so the
+propeller no longer takes their linen. It costs no video memory; the corner was unused. Only their faces' vt indices changed, with new vt lines after the others: 110 in
 airco-dh2.obj and 20 in each of aileron-left.obj, aileron-right.obj, elevator.obj and rudder.obj.
 Rerunning the split moves nothing.
 

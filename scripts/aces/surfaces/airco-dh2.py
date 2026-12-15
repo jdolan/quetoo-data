@@ -21,7 +21,6 @@ SKINS = {
             (r'/fuselage$', 'fabric'),
             (r'/gun$', 'gunmetal'),
             (r'/(trous|portemunitions)$', 'metal'),
-            (r'/(anneaux|elevators)$', 'fittings'),
             (r'/roue[DG]$', 'tyre'),
             (r'/helice$', 'prop'),
             (r'.', 'strut'),
@@ -49,13 +48,15 @@ def horns_and_fittings(P, N):
     return (abs(P['x']) > 0.1) & ~((P['x'] < -2.5) & (P['y'] < 0.0))
 
 
-# The control horns of the ailerons, elevator and rudder sample the propeller's wood, and the arches
-# and nose fittings sit beside it, painted as wood: give them steel of their own. They leave the patch
-# of wood the propeller and tail skid keep, whole: some of the horns' faces lie between its blades.
+# The control horns of the ailerons, elevator and rudder sample the propeller's wood, and the tank
+# straps and nose fittings sit beside it, painted as wood; the propeller's linen came of the horns'
+# class. Give them texels of their own, painted with the same wood: the D.H.2 was built of wood
+# throughout but for its steel-tube booms. They leave the patch of wood the propeller and tail skid
+# keep, whole: some of the horns' faces lie between its blades.
 SPLITS = [
     dict(name='horns and fittings', skin='texture', objects=r'/(aileron[DG]H|direction|profondeur|anneaux|elevators)$',
          wearing=[(1795, 505, 2048, 775)], test=horns_and_fittings, rect=(1810, 1040, 2040, 1270),
-         colour=(110, 112, 115), cls='fittings'),
+         copy=(1800, 515, 2040, 765), cls='strut'),
 ]
 
 UNIFORM = {k: 0.6 for k in ('alt', 'asi', 'rpm')}

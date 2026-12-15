@@ -885,8 +885,15 @@ def write_mats(recipe, directory, record):
 
 def paint(rgb, split, w, h):
     """Fill a split's rectangle (texels of the skin at its shipped size) with its finish: one colour,
-    a little uneven, as paint is."""
+    a little uneven, as paint is; or, with `copy`, another rectangle of the same skin resized into it,
+    such as the wood its faces sampled before they were split."""
     x0, y0, x1, y1 = split['rect']
+    if 'copy' in split:
+        cx0, cy0, cx1, cy1 = split['copy']
+        patch = rgb[cy0:cy1, cx0:cx1]
+        zoom = ((y1 - y0) / patch.shape[0], (x1 - x0) / patch.shape[1], 1)
+        rgb[y0:y1, x0:x1] = np.clip(ndimage.zoom(patch, zoom, order=1)[:y1 - y0, :x1 - x0], 0, 1)
+        return
     rng = np.random.default_rng(3)
     noise = ndimage.gaussian_filter(rng.normal(size=(y1 - y0, x1 - x0)).astype(np.float32), 3)
     noise = noise / max(noise.std(), 1e-6) * split.get('uneven', 0.03)

@@ -200,7 +200,8 @@ adding vt lines; rerunning it moves nothing.
   upscale at every build, and the split's rectangle is painted into it before the linen tint.
 - **Split so far**, each described in its model notes:
   - the Pfalz D.III's struts and centre-section tank and fittings;
-  - the D.H.2's control horns, tank straps and nose fittings;
+  - the D.H.2's control horns, tank straps and nose fittings, painted with a copy of the wood they
+    sampled (`copy`, a rectangle of the skin resized into the split's, instead of `colour`);
   - the Albatros B.II's and the SVA.5's control horns;
   - the Camel's axle and its fittings.
 
@@ -403,10 +404,14 @@ A livery's `.mat` would be the `dr1.mat` with its own `diffusemap` and `specular
 These classes rest on the paint, a part's place or a judgement, not on a source. A livery painted
 over one of these parts should not take its material from the recipe.
 
-- **Control horns as steel.** No source found names the horns' material for any of these aircraft.
-  The D.H.2's, Albatros B.II's and SVA.5's horns sampled wood and were split and painted steel
-  (110 112 115). The Breguet's, Ca.3's, E.III's, Gotha's and O/400's already sampled grey metal,
-  and only their class was changed. Jay has not decided whether to keep steel.
+- **Control horns.** No source found names the horns' material for any of these aircraft.
+  - The D.H.2's horns, tank straps and nose fittings sampled the propeller's wood. They were split
+    and painted with a copy of that wood, since the one source found says the aircraft was wood
+    throughout but for its steel-tube booms.
+  - The Albatros B.II's and SVA.5's horns sampled wood and were split and painted steel
+    (110 112 115). Jay keeps them so, but no source supports steel.
+  - The Breguet's, Ca.3's, E.III's, Gotha's and O/400's already sampled grey metal, and only their
+    class was changed.
 - **Fuselages.** The SVA.5's and the Gotha's are linen; either may have been plywood. The B.II's is
   plywood, from the old model notes, not researched. The Camel's forward sides and top decking are
   linen, with only the cowl and cover plates metal.
