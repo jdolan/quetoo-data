@@ -78,26 +78,22 @@ photographic panel.png and oberursel-ui.png (Models/Engine/Oberursel-UI.png, r99
 by ultramix-balanced-4x, which keeps their grain where the standard model smooths it away. The
 tachometer's small print, illegible at 256 px, stays so.
 
-texture_norm.png, interior_norm.png and panel_norm.png are tangent-space normal maps, the size of
-their diffuse maps, in Quetoo's convention: red along +u, green down the image (Quetoo's OBJ loader
-negates v), and no heightmap in alpha, which meshes do not use. They are made from the full meshes,
-the airframe and both propeller files. Their materials are rough (roughness 1) so that the normal
-maps apply. The relief is of two kinds, and on texture.png and interior.png it is confined to the
-texels that faces use:
-
-- Fine detail, from the diffuse: its luminance less a guided (edge-preserving) blur of itself, at
-  radii of 2 and 8 px on texture.png and of 3 and 8 on the wood and the panel, so that grain,
-  scratches and weave stand up while the flat steps of painted markings stay out; what step
-  remains at a strong colour edge is faded out, so the crosses and their white fields do not
-  emboss.
-- Rib tapes, drawn in metres from each texel's place on the model, since the diffuse shows none:
-  0.30 m apart on the wing, from its roots at the fuselage's sides (an estimate, as for the period);
-  0.22 m on the all-moving elevator, from its centre line; 0.2 m, horizontal, on the all-moving
-  rudder. Each is a tape 36 mm wide, raised 1.2 mm and stitched every 65 mm, with the fabric sagging
-  4 mm between ribs. Their slopes are taken on the full model and projected on each face's own
-  tangent frame, so they run straight across its UV seams.
-
-The dials, the compass, the engine and the glassless instrument cases have no normal map.
+The normal and specular maps (*_norm.jpg, *_spec.jpg) are made by scripts/aces/acsurfaces.py from
+scripts/aces/surfaces/fokker-e3.py, out of the textures above before any upscale, smoothly resized.
+Each part of texture.png takes the relief and shine of what it is made of, as the AC3D objects that
+use its texels say: the wing (ailes) and its warping panels (ailesD1 to 3, ailesG1 to 3), the
+elevator (profondeur) and the rudder (direction) are doped linen over ribs; the fuselage linen; the
+cowl, its side panels (protection) and holes metal; the gun gunmetal; the handles steel; the pylon,
+undercarriage, axles, tail skid and cables paint; the wheels rubber and the propeller varnished
+wood. The rudder's post samples the handles' strip of metal, which is taken as steel, not as the
+rudder's linen. The livery paints no ribs, so the rib tapes and their stitching are drawn from each
+texel's place on the model: 0.30 m apart on the wing, 0.37 m off the centre line, 0.22 m on the
+elevator, 0.2 m on the rudder. Generated linen and wood grain add fine relief, and the same linen is
+laid faintly (2%) into the colour of texture.jpg, remade from texture.png. The interior, panel and
+compass take a faint relief from their own originals; the cockpit's bracing and stick sample the
+seat's paint and are taken as it is, and the compass's card and marks are flat. The engine is nearly
+flat metal. Each specular map is its material's base value, dimmed where the paint is grimy; the
+instruments take one value each, and have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
@@ -120,19 +116,12 @@ as its last step (the conversion rewrites the .mat files and, for the textures i
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/fokker-e3
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (above).
+
 Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory; the
 script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
 described above.
-
-Normal maps. The maps described above were first made about six times weaker than they now are,
-which the renderer shows as a nearly smooth surface. The script remakes every one from its diffuse
-map and, for a livery, the model's geometry, by the same method (the diffuse's luminance less a
-guided blur of itself, with the edges of painted markings faded out; rib tapes, stitching and the
-sag between ribs drawn in metres from each texel's place on the model), at the diffuse map's own
-size, 6 times the strength the first generation used (--strength), the ribs at their full share and
-no slope compressed. A strong map spends more of its 8 bits and so bands less than a weak one raised
-by roughness. It does not amplify the old maps, which would band: their 8-bit steps are a degree or
-less. A recipe's factor, in RECIPES, or FACTORS, tunes one texture or one aircraft.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 12 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
@@ -143,10 +132,3 @@ now for every other texture; a material names a texture without its extension, a
 either (Material_Resolve probes png, jpg, tga). A normal map is made from the lossless diffuse map
 the converter wrote, before acmaterials.py makes that a JPEG; run on a directory whose diffuse maps
 are JPEG already, it keeps its normal maps (--regenerate remakes them from the JPEG).
-
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
-is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
-where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
-some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
-them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
-again does not multiply the hardness again.

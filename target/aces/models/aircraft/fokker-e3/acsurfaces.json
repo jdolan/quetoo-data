@@ -1,0 +1,185 @@
+{
+ "materials": {
+  "alt": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "asi": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "compass": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "glass_ffffff": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "interior": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "interior_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "oberursel-ui": {
+   "hardness": 3.0,
+   "specularity": 2.0
+  },
+  "panel": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "tach": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "texture": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "texture_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "turn": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  }
+ },
+ "skins": {
+  "compass": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 17557,
+     "tilt_mean": 0.35,
+     "tilt_p95": 0.98
+    },
+    "gauge": {
+     "spec_mean": 0.605,
+     "texels": 194359,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    },
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 245691,
+     "tilt_mean": 0.83,
+     "tilt_p95": 2.55
+    }
+   },
+   "source": "Interior/Panel/Instruments/compass/compass.png"
+  },
+  "interior": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.299,
+     "texels": 1702036,
+     "tilt_mean": 1.25,
+     "tilt_p95": 2.81
+    }
+   },
+   "source": "Interior/interior.png"
+  },
+  "oberursel-ui": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.494,
+     "texels": 324816,
+     "tilt_mean": 0.24,
+     "tilt_p95": 0.67
+    }
+   },
+   "source": "Engine/Oberursel-UI.png"
+  },
+  "panel": {
+   "classes": {
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 795860,
+     "tilt_mean": 3.25,
+     "tilt_p95": 5.96
+    }
+   },
+   "source": "Interior/Panel/panel.png"
+  },
+  "texture": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.181,
+     "texels": 610094,
+     "tilt_mean": 1.57,
+     "tilt_p95": 3.39
+    },
+    "fittings": {
+     "spec_mean": 0.496,
+     "texels": 7447,
+     "tilt_mean": 0.88,
+     "tilt_p95": 2.41
+    },
+    "gunmetal": {
+     "spec_mean": 0.434,
+     "texels": 137425,
+     "tilt_mean": 0.87,
+     "tilt_p95": 2.4
+    },
+    "metal": {
+     "spec_mean": 0.551,
+     "texels": 179638,
+     "tilt_mean": 0.82,
+     "tilt_p95": 2.01
+    },
+    "prop": {
+     "spec_mean": 0.45,
+     "texels": 18303,
+     "tilt_mean": 2.93,
+     "tilt_p95": 7.55
+    },
+    "ribbed": {
+     "spec_mean": 0.18,
+     "texels": 1481123,
+     "tilt_mean": 11.93,
+     "tilt_p95": 50.48
+    },
+    "strut": {
+     "spec_mean": 0.3,
+     "texels": 21832,
+     "tilt_mean": 0.43,
+     "tilt_p95": 0.93
+    },
+    "tyre": {
+     "spec_mean": 0.094,
+     "texels": 20210,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/fokker-e3/dl/x/Fokker-Eindecker-EIII/Models/texture.png",
+    "tint_spread": 0.0198
+   },
+   "source": "texture.png"
+  }
+ },
+ "textures": {
+  "alt": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "asi": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "tach": {
+   "spec_mean": 0.6,
+   "uniform": true
+  },
+  "turn": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}
