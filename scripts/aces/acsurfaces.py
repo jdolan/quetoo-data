@@ -198,6 +198,8 @@ class Skin:
     def __init__(self, recipe, name, w, h, faces):
         spec = recipe.SKINS[name]
         self.names = list(recipe.CLASSES)
+        self.shape = (h, w)
+        self.splits = [x for x in getattr(recipe, 'SPLITS', []) if x['skin'] == name]
         if 'parts' in spec:
             objs = model_parts(faces[spec['material']], spec['parts'])
             classes = {p: cls for p, test, cls in spec['parts']}
@@ -210,6 +212,13 @@ class Skin:
                 fail('%s: no source object uses %s' % (name, texture))
             self.classes = {p: classify(p, spec['rules']) for p in objs}
         self.masks = {p: draw_mask(t, w, h) for p, t in objs.items()}
+        if 'parts' not in spec:
+            # The source's UVs predate a split: the objects it moved no longer use the texels they wore.
+            self.worn = {x['name']: split_worn(self, x, h, w) for x in self.splits}
+            for split in self.splits:
+                for p in self.masks:
+                    if re.search(split['objects'], p):
+                        self.masks[p] &= ~self.worn[split['name']]
         for c in set(self.classes.values()):
             if c not in self.names:
                 fail('%s: class %s is not in CLASSES' % (name, c))
@@ -227,14 +236,19 @@ class Skin:
             if split['skin'] == name:
                 x0, y0, x1, y1 = split['rect']
                 block = self.label[y0:y1, x0:x1]
-                block[block >= 0] = self.names.index(split['cls'])
+                if 'parts' not in spec and 'test' in split:
+                    # No source object's UVs reach a split's rectangle: the model's faces there say.
+                    block[:] = np.where(draw_mask(faces[spec['material']].T, w, h)[y0:y1, x0:x1],
+                                        self.names.index(split['cls']), block)
+                else:
+                    block[block >= 0] = self.names.index(split['cls'])
 
     def mask(self, cls):
         return self.label == self.names.index(cls)
 
     def objects(self, pattern):
         """The union of the masks of the objects whose path matches."""
-        out = np.zeros(self.label.shape, bool)
+        out = np.zeros(self.shape, bool)
         found = False
         for p, m in self.masks.items():
             if re.search(pattern, p):
@@ -760,17 +774,20 @@ def build_skin(recipe, name, directory, faces, record):
                 cls, m.sum(), report[cls]['tilt_mean'], report[cls]['tilt_p95'], report[cls]['spec_mean']))
     record.setdefault('skins', {})[name] = dict(source=spec['source'], classes=report)
     if spec.get('diffuse'):
-        tint_diffuse(spec['diffuse'], path, tint, record['skins'][name])
+        tint_diffuse(spec['diffuse'], path, tint, record['skins'][name], skin.splits)
 
 
-def tint_diffuse(source, path, tint, record):
-    """Remake the diffuse map from its own source (the upscale it was made from), with the weave and
-    grain laid into it: so that a rerun gives the same map, never a twice-tinted one."""
+def tint_diffuse(source, path, tint, record, splits=()):
+    """Remake the diffuse map from its own source (the upscale it was made from), with its splits'
+    finishes painted and the weave and grain laid into it: so that a rerun gives the same map, never
+    a twice-tinted one."""
     if not path.endswith('.jpg'):
         fail('%s: only an opaque (JPEG) diffuse map takes a tint' % path)
     img = Image.open(os.path.expanduser(source)).convert('RGB')
     h, w = tint.shape
     rgb = np.asarray(img.resize((w, h), Image.LANCZOS)).astype(np.float32) / 255
+    for split in splits:
+        paint(rgb, split, w, h)
     rgb = np.clip(rgb * (1 + tint[..., None]), 0, 1)
     am.save_jpeg(Image.fromarray(np.round(rgb * 255).astype(np.uint8), 'RGB'), path)
     record['diffuse'] = dict(source=source, tint_spread=round(float(tint[tint != 0].std()), 4)
@@ -862,6 +879,22 @@ def paint(rgb, split, w, h):
     rgb[y0:y1, x0:x1] = np.clip(colour * (1 + noise[..., None]), 0, 1)
 
 
+def split_worn(skin, split, h, w):
+    """The texels an AC3D skin's split takes its faces from: those of the source objects that its
+    `wearing` patterns match, and its rectangles (x0, y0, x1, y1), less every split's rectangle."""
+    worn = np.zeros((h, w), bool)
+    for p in split['wearing']:
+        if isinstance(p, tuple):
+            x0, y0, x1, y1 = p
+            worn[y0:y1, x0:x1] = True
+        else:
+            worn |= skin.objects(p)
+    for done in skin.splits:
+        x0, y0, x1, y1 = done['rect']
+        worn[y0:y1, x0:x1] = False
+    return worn
+
+
 def face_tests(P, N):
     """Each face's centre and facing, as model_parts' tests take them."""
     c = P.mean(1)
@@ -884,15 +917,19 @@ def cmd_split(recipe):
         w, h = Image.open(path).size
         faces = load_faces(directory)
         f = faces[material]
-        parts = model_parts(f, spec['parts'])
-        worn = np.zeros((h, w), bool)
-        for p in split['wearing']:
-            worn |= draw_mask(parts[p], w, h)
-        # Texels a split already gave its parts are theirs: never moved again.
-        for done in recipe.SPLITS:
-            if done['skin'] == split['skin']:
-                x0, y0, x1, y1 = done['rect']
-                worn[y0:y1, x0:x1] = False
+        if 'parts' in spec:
+            parts = model_parts(f, spec['parts'])
+            worn = np.zeros((h, w), bool)
+            for p in split['wearing']:
+                worn |= draw_mask(parts[p], w, h)
+            # Texels a split already gave its parts are theirs: never moved again.
+            for done in recipe.SPLITS:
+                if done['skin'] == split['skin']:
+                    x0, y0, x1, y1 = done['rect']
+                    worn[y0:y1, x0:x1] = False
+        else:
+            # An AC3D source names its parts: `wearing` is a list of patterns of its objects' paths.
+            worn = Skin(recipe, split['skin'], w, h, faces).worn[split['name']]
 
         def selected(P, N, T):
             Pd, Nd = face_tests(P, N)

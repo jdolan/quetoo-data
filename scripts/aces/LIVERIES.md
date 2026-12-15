@@ -173,13 +173,15 @@ Two ways, both outside a painting job:
 
    A strut or a wheel cover needs no more than 256 or 512 px.
 
-For a model with no part names (X-Plane), or a split that needs no reconversion,
 `acsurfaces.py split RECIPE` moves the faces a recipe's `SPLITS` select (by their place, their piece
-of the mesh, and the parts whose texels they sit on) into a free rectangle of the same texture, keeping
-their layout, and paints it. It rewrites only the faces' vt indices, adding vt lines; rerunning it moves
-nothing. The Pfalz D.III's struts and tank were split this way.
+of the mesh, and the parts or rectangles of texels they sit on) into a free rectangle of the same
+texture, keeping their layout, and paints it. It rewrites only the faces' vt indices, adding vt lines;
+rerunning it moves nothing. The Pfalz D.III's struts and tank were split this way. On a FlightGear
+model, a split also names the AC3D objects it moves faces of (`objects`), whose source UVs no longer
+hold for the texels they left; the D.H.2's control horns and tank straps were split this way, with no
+reconversion.
 
-Otherwise, the UVs come from the source model:
+To change UVs otherwise, edit them in the source model:
 - **FlightGear.** Edit the UVs (or the texture) of the AC3D object in a copy of the source, and
   rerun the conversion command in the model notes (`scripts/aces/ac2obj.py`), then
   `scripts/aces/acparts.py` for the control surfaces.
