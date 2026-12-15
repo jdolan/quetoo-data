@@ -342,6 +342,8 @@ its `.skin` (section 4). See its docstring and `liveries/fokker-dr1.py`.
   or grey shape, `cross_margin` says how many texels about it stay, and a `halo` step whitens that margin
   (the border) after the new paint is laid. `liveries/marks.py` holds what the newer liveries share for the
   `draw` step: soft-edged discs, lettering, and pictures laid on the fuselage's sides, reading right on both.
+- **Painting out a marking across a colour boundary.** `inpaint` fills the texels in from their edges inward (OpenCV, which the tools venv has), so a camouflage boundary that ran under the marking runs on through the patch, and lays the surrounding grain back. `erase` carries the nearest colour in and leaves streaks there.
+- **Emblems.** `liveries/emblems.py` draws pictures from smooth outlines (Catmull-Rom curves through placed points, filled at four times the size and reduced): the 94th's hat in the ring, the 27th's eagle, the storks of SPA 3 and SPA 103, the cavallino rampante. `marks.emblem` lays one on the fuselage's sides facing the nose on both, and `marks.lettered` writes a number or name that reads right on both. A fuselage's side is only about 0.45 m tall aft of the cockpit (and the same on the SPAD XIII and VII): a marking taller than that is cut off where the side turns into the belly.
 - **Painting out a marking on a grained paint.** `erase` smooths, which shows as a smear on linen; `grain=True`
   lays the grain back. `patch` copies clean paint from an `offset` away instead, keeping the weave (the
   Nieuport 17's horses).
@@ -630,6 +632,10 @@ over one of these parts should not take its material from the recipe.
   rudder keeps the tricolour; the default's roundel stays; B6313's earlier 28 Squadron forms (a large 1 and
   small c, an N in Italy, a white square) are not painted; the wheel covers, pennants and victory notches are not
   painted. The wings are the default's green.
+- **The SPAD XIII's `rickenbacker`**, S4523 of the 94th Aero Squadron, 1918: the default's camouflage (its colours
+  are not recorded), American roundels, rudder and upper-wing stripe and 1, with the hat in the ring and the 1 on the
+  fuselage redrawn crisp. The hat's design is from memory of the insignia; its size (0.43 m tall) and the 1's
+  (0.46 m) and their places are guesses.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

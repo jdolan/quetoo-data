@@ -3,6 +3,7 @@ Squadron: the French factory's camouflage, American roundels and rudder stripes,
 and the number 1."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import marks, emblems
 
 AIRCRAFT = 'spad-s13'
 
@@ -119,3 +120,32 @@ LIVERIES = {
         ],
     },
 }
+
+
+# The default's hat in the ring and its 1, on both sides of the fuselage (texels of fuso.jpg: the left side's, then
+# the right's), the star on the wheel covers, and the 94th's 1 and stripe on the upper wing.
+OLD_MARKS = [(1226, 164, 1378, 352), (1442, 162, 1525, 336), (996, 672, 1150, 862), (852, 672, 934, 846)]
+STAR = (1150, 1170, 1440, 1470)
+WING_STRIPE = [dict(op='erase', texels=boxes((1240, 30, 1380, 392))), dict(op='erase', texels=stripe, soften=15)]
+FRENCH_ROUNDELS = [dict(op='recolour', **{'from': BLUE}, to=WHITE, texels=in_roundels),
+                   dict(op='recolour', **{'from': WHITE}, to=BLUE, texels=in_roundels)]
+
+# <<rickenbacker>>
+HAT = emblems.hat_in_ring()
+
+
+def rickenbacker_marks(P, N):
+    """The 94th's hat in the ring, 0.43 m tall, and a large white 1 aft of it: both sides of the fuselage."""
+    return marks.layers(marks.emblem(HAT, -0.47, 0.185, 0.49, P, N, nose='left'),
+                        marks.lettered('1', NUMBER_FONT, -0.98, 0.21, 0.46, P, N))
+
+
+ABOUT['rickenbacker'] = ("Eddie Rickenbacker's SPAD XIII S4523 of the 94th Aero Squadron, 1918: the hat in the ring, "
+                         "the 1, American roundels and rudder.")
+LIVERIES['rickenbacker'] = {
+    'fuso': [dict(op='inpaint', texels=boxes(*OLD_MARKS)),
+             dict(op='draw', draw=rickenbacker_marks)],
+}
+# <</rickenbacker>>
+
+

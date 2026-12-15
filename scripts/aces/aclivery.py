@@ -23,6 +23,7 @@ Each step repaints some of the skin's texels:
   in rings of equal width) painted in its place, as large as the cross (`scale` of its width, 0.6), for a
   nation's marking other than the cross.
 - `patch`: the texels painted over with clean paint from `offset` texels away, which keeps the weave and grain.
+- `inpaint`: the texels filled in from their edges inward with a colour boundary carried through (OpenCV; the tools venv has it), the paint's grain laid back on.
 - `erase`: the texels painted out with what lies about them, for a marking the livery does not have, with the paint's grain laid back over it with `grain`.
 
 A white, grey or black `from` is matched by brightness among unsaturated texels. A step's `texels`
@@ -272,6 +273,23 @@ class Painter:
                     sigma = fine[ring].std(0)
                     rng = np.random.default_rng(1)
                     out[m] = np.clip(out[m] + rng.normal(0, 1, (int(m.sum()), 3)) * sigma, 0, 1)
+            elif kind == 'inpaint':
+                # The texels filled in from their edges inward (OpenCV's Navier-Stokes inpainting), which carries a
+                # colour boundary through them, as `erase`'s nearest-colour fill cannot; the grain of the paint
+                # about them is laid back on it, as `erase` does with `grain`.
+                import cv2
+                big = ndimage.binary_dilation(m, iterations=step.get('grow', 2))
+                img8 = np.round(out * 255).astype(np.uint8)
+                filled = cv2.inpaint(img8, big.astype(np.uint8) * 255, step.get('radius', 9), cv2.INPAINT_NS)
+                filled = filled.astype(np.float32) / 255
+                filled = np.stack([ndimage.gaussian_filter(filled[..., c], step.get('soften', 1.5)) for c in range(3)], -1)
+                rng = np.random.default_rng(1)
+                ring = ndimage.binary_dilation(big, iterations=24) & ~ndimage.binary_dilation(big, iterations=4)
+                fine = np.stack([out[..., c] - ndimage.uniform_filter(out[..., c], 5) for c in range(3)], -1)
+                sigma = fine[ring].std(0)
+                a = ndimage.gaussian_filter(big.astype(np.float32), 1.5)[..., None]
+                new = filled + (rng.normal(0, 1, filled.shape).astype(np.float32) * sigma if step.get('grain', True) else 0)
+                out = np.clip(np.where(big[..., None], new, out * (1 - a) + new * a), 0, 1)
             elif kind == 'patch':
                 # The texels painted over with clean paint from `offset` (dx, dy) texels away, so that the weave
                 # and grain stay; a texel whose source is itself painted out or dark is smoothed from its surroundings.

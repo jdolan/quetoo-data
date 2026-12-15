@@ -93,3 +93,29 @@ def polygon_picture(polys, size, box):
     for colour, pts in polys:
         d.polygon([((x - x0) / (x1 - x0) * w * 4, (y1 - y) / (y1 - y0) * h * 4) for x, y in pts], fill=tuple(colour) + (255,))
     return big.resize((w, h), Image.LANCZOS)
+
+
+def emblem(image, cx, cy, width, P, N, nose='left', only=None):
+    """A picture laid on the fuselage's sides, centred on (cx, cy) and `width` metres across, facing the nose on
+    both sides: `nose` is the edge of the picture that points toward the nose ('left' for a bird flying left)."""
+    height = width * image.height / image.width
+    t = (cx + width / 2 - P['x']) / width if nose == 'left' else (P['x'] - (cx - width / 2)) / width
+    s = (cy + height / 2 - P['y']) / height
+    rgb, a = sample(image, t, s)
+    ok = np.abs(N['z']) > 0.7
+    if only == 'left':
+        ok &= N['z'] > 0
+    elif only == 'right':
+        ok &= N['z'] < 0
+    return rgb, np.where(ok, a, 0).astype(np.float32)
+
+
+def lettered(text, font, cx, cy, height, P, N, colour=(238, 236, 229, 255), only=None, size=256):
+    """`text` on the fuselage's sides, centred on (cx, cy) and `height` metres tall in its capitals, reading toward
+    the tail on the left side and toward the nose on the right, as to a man standing by each."""
+    image = lettering(text, size, font, colour)
+    f = ImageFont.truetype(font, size)
+    cap = f.getbbox('H', anchor='ls')
+    scale = height / (cap[3] - cap[1])
+    w, h = image.width * scale, image.height * scale
+    return side(image, cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2, P, N, only=only)
