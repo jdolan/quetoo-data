@@ -677,6 +677,9 @@ over one of these parts should not take its material from the recipe.
   linen, the aluminium cowling, a red rose, a rudder lettered N 556. The museum says it carries, with no historical
   foundation, the insignia of Commander de Rose. Guessed: the rose's drawing and size, the rudder's number; the
   wing-edge binding is not painted.
+- **The Nieuport 11's `redair`**, a Red Air Fleet Nieuport XI, c. 1919, after Copper State Models' 'Nieuport XI late' box
+  art: pale green over red-brown, a red star and XI, 1546 on the rudder. The decal option and the machine were not
+  found. Guessed: the unit and date, the stars on the wings, every colour and size.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The

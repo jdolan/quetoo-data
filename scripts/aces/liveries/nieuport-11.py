@@ -124,3 +124,62 @@ LIVERIES['rose'] = {
 }
 # <</rose>>
 
+# <<redair>>
+RB, GREEN_P = (176, 90, 62), (158, 172, 142)
+STAR = emblems.red_star()
+
+
+def nose(P, N):
+    """The fuselage's red-brown: forward of a diagonal behind the cockpit."""
+    return P['x'] > 0.40 + 0.9 * (P['y'] - 0.15)
+
+
+def top(P, N):
+    return N['y'] > 0.3
+
+
+def tips(P, N):
+    return (N['y'] > 0.3) & (np.abs(P['z']) > 3.55)
+
+
+def fuselage_marks(P, N):
+    """A red star, 0.40 m across, under the cockpit's rear, and a white XI aft of it, on each side."""
+    return marks.layers(marks.emblem(STAR, -0.12, 0.13, 0.40, P, N, nose='left'),
+                        marks.lettered('XI', SERIF, -0.78, 0.15, 0.30, P, N))
+
+
+def upper_star(P, N):
+    flat = (P['y'] > 0.5) & (N['y'] > 0.7)
+    items = [marks.on_plane(STAR, 1.62, z, 0.95, P, N, flat) for z in (3.0, -3.0)]
+    return marks.layers(*items)
+
+
+def lower_star(P, N):
+    flat = (P['y'] < 0.0) & (N['y'] < -0.7)
+    items = [marks.on_plane(STAR, 1.30, z, 0.52, P, N, flat) for z in (2.95, -2.95)]
+    return marks.layers(*items)
+
+
+ABOUT['redair'] = ("A Nieuport XI of the Russian Civil War's Red Air Fleet, c. 1919, after a model-kit box illustration "
+                   "(Copper State Models' Nieuport XI late): green over red-brown, a red star and XI on the fuselage, a French "
+                   "tricolour rudder numbered 1546, red-brown wheel covers.")
+LIVERIES['redair'] = {
+    'texture': rudder_blue() + rudder_text([('1546', 1318, 1366)]) + [
+        # the fuselage: pale green over red-brown
+        dict(op='fill', to=GREEN_P, contrast=0.35, parts=r'/fuselage$'),
+        dict(op='fill', to=RB, contrast=0.35, parts=r'/fuselage$', where=nose),
+        dict(op='inpaint', texels=cubes),
+        # wings and tailplane: pale green tops with red-brown tips, red-brown tailplane, clear undersides
+        dict(op='fill', to=GREEN_P, contrast=0.35, parts=r'/(ailes[HB]|aileron[DG])$', where=top, texels=outside(*ROUNDELS)),
+        dict(op='fill', to=RB, contrast=0.35, parts=r'/(ailes[HB]|aileron[DG])$', where=tips, texels=outside(*ROUNDELS)),
+        dict(op='fill', to=RB, contrast=0.35, parts=r'/(ailes2|profondeur)$', texels=outside(*ROUNDELS)),
+        dict(op='fill', to=LINEN, contrast=0.35, parts=r'/(ailes[HB]|aileron[DG])$', where=lambda P, N: N['y'] < -0.3,
+             texels=outside(*ROUNDELS)),
+        dict(op='inpaint', texels=ellipses(*ROUNDELS, grow=6)),
+        dict(op='disc', at=WHEEL, colours=[RB]),
+        dict(op='draw', draw=fuselage_marks, parts=r'/fuselage$'),
+        dict(op='draw', draw=upper_star, parts=r'/(ailes[HB]|aileron[DG])$'),
+        dict(op='draw', draw=lower_star, parts=r'/(ailes[HB]|aileron[DG])$'),
+    ],
+}
+# <</redair>>
