@@ -1,0 +1,200 @@
+{
+ "materials": {
+  "cockpit": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "fuselage": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "ias": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "instruments": {
+   "hardness": 2.0,
+   "specularity": 2.0
+  },
+  "parts": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "propeller": {
+   "hardness": 2.5,
+   "specularity": 2.0
+  },
+  "screen_glass": {
+   "hardness": 3.0,
+   "specularity": 6.0
+  },
+  "wheels": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "wings_left": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  },
+  "wings_right": {
+   "hardness": 2.0,
+   "specularity": 1.5
+  }
+ },
+ "skins": {
+  "fuselage": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.17,
+     "texels": 705156,
+     "tilt_mean": 1.24,
+     "tilt_p95": 3.26
+    },
+    "metal": {
+     "spec_mean": 0.55,
+     "texels": 85904,
+     "tilt_mean": 0.03,
+     "tilt_p95": 0.2
+    },
+    "plywood": {
+     "spec_mean": 0.28,
+     "texels": 884706,
+     "tilt_mean": 0.42,
+     "tilt_p95": 0.89
+    },
+    "strut": {
+     "spec_mean": 0.283,
+     "texels": 142372,
+     "tilt_mean": 0.45,
+     "tilt_p95": 0.92
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/albatros-d5a/up/Albatros_DVa_fuselage_remacri-4x.png",
+    "tint_spread": 0.0213
+   },
+   "source": "objects/Albatros_DVa_fuselage.png"
+  },
+  "parts": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.498,
+     "texels": 3305,
+     "tilt_mean": 0.12,
+     "tilt_p95": 0.66
+    },
+    "gunmetal": {
+     "spec_mean": 0.476,
+     "texels": 192392,
+     "tilt_mean": 0.49,
+     "tilt_p95": 1.33
+    },
+    "interior": {
+     "spec_mean": 0.3,
+     "texels": 231772,
+     "tilt_mean": 1.67,
+     "tilt_p95": 5.29
+    },
+    "metal": {
+     "spec_mean": 0.545,
+     "texels": 775376,
+     "tilt_mean": 0.4,
+     "tilt_p95": 1.27
+    }
+   },
+   "source": "objects/Parts.png"
+  },
+  "propeller": {
+   "classes": {
+    "prop": {
+     "spec_mean": 0.448,
+     "texels": 2672464,
+     "tilt_mean": 3.53,
+     "tilt_p95": 8.8
+    }
+   },
+   "source": "../../prop/prop.png"
+  },
+  "wheels": {
+   "classes": {
+    "fabric": {
+     "spec_mean": 0.172,
+     "texels": 1529369,
+     "tilt_mean": 1.38,
+     "tilt_p95": 3.75
+    },
+    "tyre": {
+     "spec_mean": 0.1,
+     "texels": 113386,
+     "tilt_mean": 0.0,
+     "tilt_p95": 0.0
+    }
+   },
+   "source": "objects/wheels.png"
+  },
+  "wings_left": {
+   "classes": {
+    "ribbed": {
+     "spec_mean": 0.173,
+     "texels": 2125956,
+     "tilt_mean": 9.01,
+     "tilt_p95": 36.71
+    },
+    "strut": {
+     "spec_mean": 0.285,
+     "texels": 159581,
+     "tilt_mean": 0.45,
+     "tilt_p95": 0.98
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/albatros-d5a/up/Albatros_DVa_left_wings_remacri-4x.png",
+    "tint_spread": 0.0205
+   },
+   "source": "objects/Albatros_DVa_left_wings.png"
+  },
+  "wings_right": {
+   "classes": {
+    "fittings": {
+     "spec_mean": 0.5,
+     "texels": 11640,
+     "tilt_mean": 0.33,
+     "tilt_p95": 1.0
+    },
+    "metal": {
+     "spec_mean": 0.55,
+     "texels": 81316,
+     "tilt_mean": 0.84,
+     "tilt_p95": 2.05
+    },
+    "ribbed": {
+     "spec_mean": 0.174,
+     "texels": 2642604,
+     "tilt_mean": 9.17,
+     "tilt_p95": 37.16
+    },
+    "strut": {
+     "spec_mean": 0.28,
+     "texels": 53806,
+     "tilt_mean": 0.44,
+     "tilt_p95": 1.03
+    }
+   },
+   "diffuse": {
+    "source": "~/Coding/aces-sources/albatros-d5a/up/Albatros_DVa_right_wings_remacri-4x.png",
+    "tint_spread": 0.02
+   },
+   "source": "objects/Albatros_DVa_right_wings.png"
+  }
+ },
+ "textures": {
+  "ias": {
+   "spec_mean": 0.5,
+   "uniform": true
+  },
+  "instruments": {
+   "spec_mean": 0.6,
+   "uniform": true
+  }
+ }
+}

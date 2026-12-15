@@ -249,6 +249,9 @@ as its last step (the conversion rewrites the .mat files and, for the textures i
 
     python3 $Q/scripts/aces/acmaterials.py $Q/target/aces/models/aircraft/albatros-d5
 
+It now leaves this aircraft alone: the sizes and formats below are as it left them, and the maps and
+material values are acsurfaces.py's (below).
+
 Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in video memory (four
 layers of it to a material): the script took fuselage, wings_left, wings_right, parts and ias, from
 4096 to 2048 px, and instruments, from 4096 by 3072 to 2048 by 1536, and the author's fuselage,
@@ -256,20 +259,25 @@ wings_left, wings_right and parts normal maps with their diffuse maps, by Lanczo
 renormalized for a normal map. It never upscales, so every other texture is at the size described
 above.
 
-Normal maps. The author's maps, described above, are replaced. In the engine the D.Va looked flat:
-the fuselage's mean tilt was 1.4 degrees, the wings' a fine weave that aliases, and on both wings
-the green channel was OpenGL's, inverted against Quetoo's (green down the image; checked by whether
-the map's slopes integrate, which they do for the generated maps and the fuselage's and not for the
-wings'). Their materials were wired correctly: the names match, the cockpit alias resolves
-parts_norm. The script now makes all four from the diffuse maps and the model, at 6 times the first
-generation's strength with ribs at their full share. The wings carry rib tapes, 0.34 m apart (0.035
-m upper, 0.277 m lower from the centre line), fitted to the tapes painted on the liveries, so that
-the drawn ribs sit in them, with stitching, and the lozenges' fabric detail; the fuselage, dark
-paint, takes its mottle relative to local brightness so that the white markings do not crinkle;
-parts takes its wood's grain. No panel lines or plywood seams are drawn: the textures show none and
-no reference gives them. The cockpit material, a .mat-only alias of parts, shares parts_norm.png and
-is seen from inches away: the script gives it roughness 0.3 (ROUGHNESS in acmaterials.py); the
-exterior parts material and the wings keep 1.
+Normal and specular maps, by scripts/aces/acsurfaces.py from scripts/aces/surfaces/albatros-d5.py,
+in place of the author's and of acmaterials.py's. Each texture's faces are split by where they lie on
+the model, since X-Plane's OBJ8 names no parts. On wings_left and wings_right the wings are doped
+linen over ribs, the interplane and centre-section struts paint, the radiator's grille in the upper
+wing's centre section metal, and the plates where the centre-section struts meet that wing, a grey
+square of their own, fittings. On fuselage the fuselage and its fins, above and below, are painted
+plywood, smooth with a faint grain; the tailplane, elevator and rudder linen with no ribs, since the
+livery paints none; the spinner metal; and the undercarriage's struts and axle paint. On parts, a
+palette in places, the elevator's horns are fittings, the Spandaus gunmetal, what lies wholly before
+the cockpit (the engine, its cowl and fittings) metal, and the rest, the cockpit and the fuselage's
+inside, wood and leather; the cockpit material, parts' alias, samples it too and shares its maps.
+The wheels' covers are linen and their tyres rubber, and the propeller varnished wood. Relief is made
+from the archive's own textures, smoothly resized, never the upscales. The liveries paint the wings'
+rib tapes as pale lines, 0.34 m apart: the tapes and their stitching are laid on them as an even comb
+on each large island, which the paint fits at 0.337 to 0.343 m. Generated linen and wood grain add
+fine relief, and the same linen is laid faintly (2%) into the colour of wings_left.jpg,
+wings_right.jpg and fuselage.jpg, remade from the remacri-4x upscales above. Each specular map is its
+material's base value, dimmed where the paint is grimy; ias and instruments take one value each, and
+have no normal map. The cockpit takes roughness 1, as parts does, since the new maps are faint.
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 12 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their
@@ -280,10 +288,3 @@ material names a texture without its extension, and the engine finds either (Mat
 png, jpg, tga). A normal map is made from the lossless diffuse map the converter wrote, before
 acmaterials.py makes that a JPEG; run on a directory whose diffuse maps are JPEG already, it keeps
 its normal maps (--regenerate remakes them from the JPEG).
-
-Materials. Every material with a normal map, named by a normalmap key or found by the _norm suffix,
-is rough (roughness 1) so that the map applies. Hardness is multiplied by 3 where it was not 0, and
-where it was 0 the material has hardness 1.5 and specularity 1 (so a surface that had no sheen has
-some). Glass (surface "blend_100") and every other key are as ac2obj.py and the conversion wrote
-them. acmaterials.json, beside the .mat files, records what the script wrote, so that running it
-again does not multiply the hardness again.
