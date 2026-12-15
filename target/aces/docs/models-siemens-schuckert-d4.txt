@@ -172,24 +172,44 @@ Sizes. No texture is larger than 2048 px, the most an aircraft texture takes in 
 script caps any that is, by Lanczos, and never upscales. None here needed it, so each is at the size
 described above.
 
-Normal and specular maps, by scripts/aces/acsurfaces.py from scripts/aces/surfaces/siemens-schuckert-d4.py,
-in place of acmaterials.py's. The converted UVs are a palette, in which 80 to 100 per cent of the
-texels that the textures use are shared by two or more faces from different places on the model, so
-each texture is classed by its swatches, by what each is painted as (the recipe's REGIONS), not by
-where its faces lie: on wings, the lozenge's strip is linen and the cables' and struts' swatches
-paint; on fuselage, which the interior material shares, the blue skin is painted plywood, the cowl's
-grey (which the cockpit's walls share) metal, the elevator's, the axle wing's and the rudder's
-swatches linen, the struts', undercarriage's, ventral fin's and tail skid's paint, the wheels'
-swatch rubber and the coaming's and cockpit's wood interior; on engine, which the propeller
-material shares, the blade's swatch is varnished wood and the rest metal, its cooling fins kept as
-relief (their light and dark steps are not faded as a marking's would be); and the spandau
-gunmetal. No rib can be drawn on a palette, so the wings have none; their hexagons are flat colour,
-so the linen keeps its weave and little detail. Relief is made from the archive's own textures,
-smoothly resized, never the upscales, and the same linen is laid faintly (2%) into the colour of
-wings.jpg, remade from voilure_paint's ultrasharp-4x upscale; fuselage.png and engine.png keep their
-colour, since an alpha-tested PNG takes no tint. Each specular map is its material's base value,
-dimmed where the paint is grimy. Every texture has a specular map, and the wings and the guns have
-normal maps for the first time.
+The wings' UVs, by scripts/aces/acunwrap.py from the recipe's UNWRAP (below), after the conversion: the
+converter's wings shared the lozenge's strip, upper and lower wing on the same texels, so no rib could
+be drawn on them. Each wing's top and underside is now a planform of its own, seen from above, nose up,
+in a wings texture of 2048 by 1024 px, at about 200 texels a metre (the strip had 210 to 220). The faces
+of each skin drawn both ways keep one set of texels, classed by place; the leading and trailing edges
+and the tips are unrolled from the skin, and take its edge's colour. The other faces of the material
+keep what they sampled, at half scale, along the foot of the texture: the lozenge of the two broad
+interplane struts, and the cables' and the other struts' swatches. It baked wings.jpg, the package's
+voilure_paint.png and its upscale into the new layout, the last two into
+~/Coding/aces-sources/siemens-schuckert-d4/unwrapped/, from which acsurfaces.py makes the maps and
+remakes the diffuse. It rewrote siemens-schuckert-d4.obj and the six ailerons' OBJs (aileron-left.obj,
+aileron-right.obj, aileron-left-wing2.obj, aileron-left-wing2-2.obj, aileron-right-wing2.obj,
+aileron-right-wing2-2.obj), their wing faces' vt only; no position, normal or face changed. The wings
+material takes half the video memory it did: 32 MB for its four layers before mipmaps, 43 with them,
+from 64 and 85. It runs once, on the converter's OBJs: to convert again, copy only the OBJs, restore the
+old wings.jpg (from the commit before the unwrap), and run it again before acsurfaces.py.
+
+Normal and specular maps, by scripts/aces/acsurfaces.py from
+scripts/aces/surfaces/siemens-schuckert-d4.py, in place of acmaterials.py's. The converted UVs are a
+palette, in which 80 to 100 per cent of the texels that the textures use are shared by two or more faces
+from different places on the model, so each texture is classed by its swatches, by what each is painted
+as (the recipe's REGIONS), not by where its faces lie: on wings, the planforms are linen over ribs, the
+interplane struts' lozenge linen and the cables' and struts' swatches paint; on fuselage, which the
+interior material shares, the blue skin is painted plywood, the cowl's grey (which the cockpit's walls
+share) metal, the elevator's, the axle wing's and the rudder's swatches linen, the struts',
+undercarriage's, ventral fin's and tail skid's paint, the wheels' swatch rubber and the coaming's and
+cockpit's wood interior; on engine, which the propeller material shares, the blade's swatch is varnished
+wood and the rest metal, its cooling fins kept as relief (their light and dark steps are not faded as a
+marking's would be); and the spandau gunmetal. The wings' ribs are smooth ridges, the style of the
+D.VII's maps (the fabric rounded over each rib, with no tape or stitching), 0.30 m apart from the centre
+line: a guess, as no drawing to hand gives the D.IV's spacing. Their hexagons are flat colour, so the
+linen keeps its weave and little detail. Relief is made from the archive's own textures (the wings' from
+its unwrapped voilure_paint.png), smoothly resized, never the upscales, and the same linen is laid
+faintly (2%) into the colour of wings.jpg, remade from voilure_paint's unwrapped ultrasharp-4x upscale;
+fuselage.png and engine.png keep their colour, since an alpha-tested PNG takes no tint. Each specular
+map is its material's base value, dimmed where the paint is grimy. Every texture has a specular map, and
+the wings and the guns have normal maps for the first time. The wings' mean tilt is 9.9 degrees (p95
+27.7).
 
 Formats, by scripts/aces/acmaterials.py. Textures that need no alpha channel are JPEG: 4 here, the
 diffuse and specular maps at quality 90 and the normal maps at 98 with no chroma subsampling (their

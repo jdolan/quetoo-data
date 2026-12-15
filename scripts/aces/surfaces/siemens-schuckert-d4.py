@@ -2,9 +2,10 @@
 
 X-Plane's OBJ8 names no parts, and this aircraft's UVs are a palette: 80 to 100 per cent of the texels
 its textures use are shared by faces from different places on the model. So each texture is classed by
-its swatches, what each is painted as (REGIONS), not by where its faces lie, and no rib can be drawn:
-a rib drawn in metres from a texel's place would be wrong for all but one of the faces that share it."""
-from common import CLASSES, TAPE
+its swatches, what each is painted as (REGIONS), not by where its faces lie, and no rib can be drawn
+on it: a rib drawn in metres from a texel's place would be wrong for all but one of the faces that
+share it. The wings' faces are given UVs of their own (UNWRAP), so they have ribs."""
+from common import CLASSES, RIDGE
 
 AIRCRAFT = 'siemens-schuckert-d4'
 
@@ -12,17 +13,40 @@ AIRCRAFT = 'siemens-schuckert-d4'
 # faint detail, faded at every step as if it were a marking, would lose. Its metal keeps them; the
 # cowl's metal is flat paint, which takes no relief either way.
 # The lozenge's hexagons are flat colour, whose upscaler mottle the linen's full detail raises into
-# blisters: the linen keeps its weave and little detail.
-CLASSES = dict(CLASSES, metal=dict(CLASSES['metal'], detail=6.0), fabric=dict(CLASSES['fabric'], detail=3.0))
+# blisters: the linen keeps its weave and little detail, on the wings and elsewhere.
+CLASSES = dict(CLASSES, metal=dict(CLASSES['metal'], detail=6.0), fabric=dict(CLASSES['fabric'], detail=3.0),
+               ribbed=dict(CLASSES['ribbed'], detail=3.0))
 
 SOURCE = '~/Coding/aces-sources/siemens-schuckert-d4/x/Siemens Schuckert D-IV to upload'
 UP = '~/Coding/aces-sources/siemens-schuckert-d4/up/'
 
+# The wings' own layout (acunwrap.py): each wing's top and underside a planform seen from above, in a
+# texture of 2048 by 1024, at about 200 texels a metre (the palette's strip had 210 to 220), half the
+# video memory of the palette's 2048 px; the struts' and cables' swatches, and the lozenge the two
+# broad interplane struts sample, copied at half their scale below them. Baked from the package's
+# texture, its upscale and the shipped diffuse, the first two into UNW.
+UNW = '~/Coding/aces-sources/siemens-schuckert-d4/unwrapped/'
+UNWRAP = dict(
+    material='aircraft/siemens-schuckert-d4/wings',
+    size=(2048, 1024),
+    # The lozenge's strip, which the wings' faces sample; the struts' swatches are below it.
+    palette=(0.0, 0.0, 1.0, 0.3),
+    planforms=[('upper wing', (0.95, 1.15)), ('lower wing', (-0.40, -0.05))],
+    keep=0.5,
+    images=[('wings.jpg', 'wings.jpg'),
+            (SOURCE + '/objects/voilure_paint.png', UNW + 'voilure_paint.png'),
+            (UP + 'voilure_paint_ultrasharp-4x.png', UNW + 'voilure_paint_ultrasharp-4x.png')],
+)
+
 SKINS = {
-    # The lozenge's strip is the wings, ailerons and the rest of the fabric; below it, the cables' and
-    # the struts' swatches.
-    'wings': dict(source='objects/voilure_paint.png', material='aircraft/siemens-schuckert-d4/wings',
-                  diffuse=UP + 'voilure_paint_ultrasharp-4x.png', parts=[('wings', None, 'fabric')]),
+    # The wings' and ailerons' planforms, above; below them, the lozenge of the two broad interplane
+    # struts, and the cables' and the other struts' swatches. From UNWRAP's bakes of the package's
+    # texture and its upscale. The ribs are smooth ridges, at a spacing guessed (0.30 m), as the
+    # D.IV's drawings to hand do not give it.
+    'wings': dict(source='../../unwrapped/voilure_paint.png', material='aircraft/siemens-schuckert-d4/wings',
+                  diffuse=UNW + 'voilure_paint_ultrasharp-4x.png', parts=[('wings', None, 'ribbed')],
+                  ribs=[dict(RIDGE, name='wings', objects=r'^wings$', span='z', mirror=True, spacing=0.30,
+                             offset=0.0)]),
     # The fuselage's texture, which the cockpit's material shares: the blue plywood skin is the rest.
     'fuselage': dict(source='objects/fuselage_paint.png', material='aircraft/siemens-schuckert-d4/fuselage',
                      aliases=['aircraft/siemens-schuckert-d4/interior'], parts=[('fuselage', None, 'plywood')]),
@@ -35,7 +59,9 @@ SKINS = {
 }
 
 REGIONS = [
-    dict(skin='wings', rect=(110, 750, 1900, 1240), cls='strut'),
+    # UNWRAP's layout: the interplane struts' lozenge, then the cables' and struts' swatches.
+    dict(skin='wings', rect=(16, 891, 215, 1004), cls='fabric'),
+    dict(skin='wings', rect=(231, 891, 699, 1008), cls='strut'),
     # The cowl's grey, which the cockpit's walls share.
     dict(skin='fuselage', rect=(1335, 55, 1995, 515), cls='metal'),
     # The lozenge of the elevator and the axle's wing, and the rudder's white.

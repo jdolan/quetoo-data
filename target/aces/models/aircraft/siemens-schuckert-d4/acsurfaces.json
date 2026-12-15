@@ -98,23 +98,29 @@
   "wings": {
    "classes": {
     "fabric": {
+     "spec_mean": 0.184,
+     "texels": 5232,
+     "tilt_mean": 0.63,
+     "tilt_p95": 1.59
+    },
+    "ribbed": {
      "spec_mean": 0.176,
-     "texels": 464433,
-     "tilt_mean": 0.99,
-     "tilt_p95": 2.13
+     "texels": 1307553,
+     "tilt_mean": 9.87,
+     "tilt_p95": 27.66
     },
     "strut": {
-     "spec_mean": 0.3,
-     "texels": 27444,
+     "spec_mean": 0.298,
+     "texels": 7336,
      "tilt_mean": 0.0,
      "tilt_p95": 0.0
     }
    },
    "diffuse": {
-    "source": "~/Coding/aces-sources/siemens-schuckert-d4/up/voilure_paint_ultrasharp-4x.png",
-    "tint_spread": 0.0197
+    "source": "~/Coding/aces-sources/siemens-schuckert-d4/unwrapped/voilure_paint_ultrasharp-4x.png",
+    "tint_spread": 0.0196
    },
-   "source": "objects/voilure_paint.png"
+   "source": "../../unwrapped/voilure_paint.png"
   }
  }
 }
