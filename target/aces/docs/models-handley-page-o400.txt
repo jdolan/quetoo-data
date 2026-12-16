@@ -58,6 +58,18 @@ author's to license; and the effects. The ten cabin seats would also need the 18
 some, which ac2obj.py does not apply. The wings are modelled unfolded: the outer panels fold back
 about a vertical hinge in FlightGear. Nothing is decimated.
 
+The fitting under the nose (antenne) wore texels of the right rudder's panel: its UVs lie in the
+panel's right part, so the right rudder (rudder-2) and the fitting sampled the same 3,581 texels. The
+class that took them, strut, is smooth and has no ribs, and a rectangle once added to the recipe's
+REGIONS (for the swatch that the rudder's edges seemed to sample) classed 60% of the rudder's outer
+face as paint besides: the right fin showed a flat, ribless square that the left did not. It was not a
+decal or a face of the model, nor anything acparts.py, acwheels.py or acbreak.py lifted. It is gone
+at its source: the fitting's 435 faces (the airframe's, under the nose) have texels of their own, in
+a free rectangle (1544, 520) to (1661, 735), moved there by `acsurfaces.py split` (the recipe's
+SPLITS), which rewrote only their vt indices and painted the rectangle the olive the fitting wears; the
+rectangle in REGIONS is removed, and acsurfaces.py build remade the maps. The lifts were rerun over
+the result and their proofs hold; the parts' and wings' OBJs are as they were.
+
 Glass, 212 triangles of handley-page-o400.obj: the cabin's windows, outside (vitres, alpha 0.30) and in
 (intvitres, 0.15), and the door's (vitreporte, intvitreporte); and the glass of the altimeter, the
 airspeed indicator and the turn indicator, at 0.15. ac2obj.py writes a transparent material's
@@ -87,9 +99,8 @@ objects that use its texels say: the wings (aileH, aileB and their halves), aile
 tailplanes and elevators (profondeurH, profondeurB), the fins (derive) and the rudders (directionD,
 directionG) are doped linen over ribs; the fuselage and door linen; the engine nacelles, exhausts,
 holes and spinners metal; the struts, axles, tail skid, the fitting under the nose (antenne) and the
-cables paint or wood; the wheels rubber and the propellers varnished wood. The right rudder's edges
-sample the nose fitting's olive swatch, and the elevators' hinge edges the struts' strip: both are
-taken as paint, not linen. The livery paints no ribs, so the rib tapes and their stitching are drawn
+cables paint or wood; the wheels rubber and the propellers varnished wood. The elevators' hinge edges sample the
+struts' strip, and are taken as paint, not linen. The livery paints no ribs, so the rib tapes and their stitching are drawn
 from each texel's place on the model: 0.33 m apart on both wings (the lower wing's offset 0.71 m),
 0.25 m on the tailplanes, elevators, fins and rudders. Generated linen and wood grain add fine
 relief, and the same linen is laid faintly (2%) into the colour of texture.jpg, remade from

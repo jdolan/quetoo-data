@@ -51,11 +51,24 @@ SKINS = {
     'yoke': dict(source=I + 'Yoke/yoke.png', material='aircraft/handley-page-o400/yoke', rules=[(r'.', 'fittings')]),
 }
 
-# The right rudder's edges sample the olive swatch of a fitting under the nose (antenne), and the
-# elevators' hinge edges the struts' strip: both are the fittings' and struts' paint, not linen. The
-# cabin's bars sample its floor and frames, so they are taken as the floor is.
-REGIONS = [dict(skin='texture', rect=(1884, 977, 1984, 1133), cls='strut'),
-           dict(skin='texture', rect=(277, 1810, 294, 2034), cls='strut')]
+# The elevators' hinge edges sample the struts' strip: paint, not linen. The cabin's bars sample its floor and
+# frames, so they are taken as the floor is. (The right rudder's face had a rectangle here, too, for the nose
+# fitting's olive swatch that its edges sampled: it classed the face's own texels as paint, and the rudder showed a
+# flat square. The fitting has texels of its own now, below, and the rectangle is gone.)
+REGIONS = [dict(skin='texture', rect=(277, 1810, 294, 2034), cls='strut')]
+
+
+def under_nose(P, N):
+    """The fitting under the nose (antenne): forward of the wings, where the rudders are not."""
+    return P['x'] > 0.0
+
+
+# The fitting under the nose (antenne) wore texels that the right rudder's face samples: its class, strut, took
+# them, and the rudder showed a flat, ribless patch. It has texels of its own now.
+SPLITS = [
+    dict(name='antenne', skin='texture', objects=r'/antenne$', wearing=[r'/antenne$'], test=under_nose,
+         rect=(1544, 520, 1661, 735), colour=(78, 76, 61), cls='strut'),
+]
 
 UNIFORM = {'asi': 0.6, 'turn': 0.6}
 
