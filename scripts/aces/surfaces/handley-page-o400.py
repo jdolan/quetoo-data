@@ -118,6 +118,7 @@ MARKS = {'texture': [
     dict(op='draw', draw=wing_top, parts=r'/(aileH[DG]?|aileron[DG])$'),
     dict(op='draw', draw=wing_under, parts=r'/aile(B[DG]?|ron[DG])$'),
     dict(op='draw', draw=fuselage_sides, parts=r'/fuselage$'),
+    dict(op='draw', draw=rudder_stripes, parts=r'/direction[DG]$'),
 ]}
 
 UNIFORM = {'asi': 0.6, 'turn': 0.6}

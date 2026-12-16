@@ -80,6 +80,10 @@ scripts/aces/surfaces/handley-page-o400.py's MARKS draws them (the `draw` step o
 the model) into acsurfaces.py's source and remade diffuse, so that `acsurfaces.py build` makes texture.jpg, and the
 normal and specular maps from the marked paint, and rerunning it keeps them. The rest of the paint, and the weave, are as they were.
 
+Rudder stripes. Both rudders (rudder.obj and rudder-2.obj, the box tail's two) are striped as the S.E.5a's is: in thirds of
+their 1.5 m chord, blue at the hinge, white, red at the trailing edge, on every face of each (the outer and inner sides
+and the edges), by the same MARKS. The fins are left as they are, as an RFC machine's were.
+
 Glass, 212 triangles of handley-page-o400.obj: the cabin's windows, outside (vitres, alpha 0.30) and in
 (intvitres, 0.15), and the door's (vitreporte, intvitreporte); and the glass of the altimeter, the
 airspeed indicator and the turn indicator, at 0.15. ac2obj.py writes a transparent material's

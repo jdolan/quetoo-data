@@ -688,7 +688,8 @@ over one of these parts should not take its material from the recipe.
   the 1918 pattern: blue outermost, white, a red heart; on the upper wing's top and the lower wing's underside, and on the fuselage's
   sides. Guessed: their sizes (2.0, 1.7 and 1.0 m across), their places along the span (7.0 and 6.0 m out) and
   along the fuselage (aft of the windows); the proportions of the rings; and that the roundels are not
-  on the other wing surfaces.
+  on the other wing surfaces. Its two rudders are striped blue, white and red in thirds of their chord, blue at the
+  hinge as the S.E.5a's; whether the O/400's stripes were broader (they often were) is guessed.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The
