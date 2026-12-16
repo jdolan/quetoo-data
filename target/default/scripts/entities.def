@@ -984,6 +984,16 @@
  team_master : Makes this light the master of its team. Any value.
 */
 
+/*QUAKED misc_balloon (0 .5 .5) (-12 -12 -6) (12 12 5)
+ Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. A bullet that strikes it damages it, and sets it alight by chance, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. A downed balloon is replaced by its winch, hauled up from the ground, a few minutes later.
+
+ -------- Keys --------
+ side : The side whose balloon it is: 1, the Entente, or 2, the Central Powers (default neither, which any pilot scores for).
+ height : How high, in metres, it hangs above the ground beneath its origin (default 1000).
+ health : How much damage it takes before it burns (default 400; a bullet does 10).
+ angle : The heading its nose points, which is into the wind (default 180).
+*/
+
 /*QUAKED misc_dust (.8 .8 .7)
  Dust volumes emit configurable sprites, like localized weather. These are useful for creating dust, bubbles, foam, mist, etc. These are typically contents atmospheric.
 

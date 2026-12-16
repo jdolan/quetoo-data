@@ -391,6 +391,14 @@
 	]
 ]
 
+@PointClass color(0 128 128) size(-12 -12 -6, 12 12 5) = misc_balloon : "Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. A bullet that strikes it damages it, and sets it alight by chance, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. A downed balloon is replaced by its winch, hauled up from the ground, a few minutes later."
+[
+	side(integer) : "The side whose balloon it is: 1, the Entente, or 2, the Central Powers (default neither, which any pilot scores for)"
+	height(float) : "How high, in metres, it hangs above the ground beneath its origin" : "1000"
+	health(integer) : "How much damage it takes before it burns; a bullet does 10" : "400"
+	angle(float) : "The heading its nose points, which is into the wind" : "180"
+]
+
 @SolidClass color(180 180 150) = misc_dust : "Dust volumes emit configurable sprites, like localized weather. These are useful for creating dust, bubbles, foam, mist, etc. These are typically contents atmospheric."
 [
 	acceleration(string) : "The sprite acceleration" : "0 0 0"
