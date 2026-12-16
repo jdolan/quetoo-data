@@ -19,113 +19,6 @@
  name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
 */
 
-/*QUAKED func_bob (0 .5 .8) ? start_off
- A solid brush that bobs continuously back and forth along a vector. Unlike func_train, no path_corners or triggers are required, making it cheap to place in quantity (e.g. an array of small ambient platforms).
-
- -------- Keys --------
- velocity : The direction and distance to travel from the spawn origin, e.g. "0 0 32".
- speed : The peak speed reached at the midpoint of travel (default 100). Motion eases from 0 up to this and back down to 0 at each end, like a pendulum or a floating object bobbing.
- compression : Shapes the ease curve. Greater than 1 narrows the peak and adds "hang time" at each end; less than 1 flattens/widens the peak. If unset, auto-derived from how long the leg takes to traverse (velocity's distance divided by speed) so legs far from a ~1 second sweet spot in either direction - too short (stutters) or too long (a slow crawl before the entity gets moving) - get a flatter curve instead of always defaulting to a pure sine; set explicitly to override.
- wait : Seconds to pause at each end before reversing (default 0, i.e. continuous bobbing).
- drift : Multiplier (default 0, i.e. no startup delay) on the entity's own natural cycle length, used to pick a random startup delay so multiple func_bobs with identical keys don't move in lockstep - set this on an array of identical func_bobs to desync them. 1 spans one full cycle (complete phase coverage); raise it for extra margin, lower it to allow more visible clustering.
- dmg : The damage inflicted on players who block the entity (default 2).
- sound : The looping sound to play while moving.
- targetname : The target name of this entity if it is to be triggered, to toggle it on or off.
-
- -------- Spawn flags --------
- start_off : If set, the entity starts motionless and waits to be triggered.
-*/
-
-/*QUAKED func_button (0 .5 .8) ?
- When a button is touched by a player, it moves in the direction set by the "angle" key, triggers all its targets, stays pressed by the amount of time set by the "wait" key, then returns to its original position where it can be operated again.
-
- -------- Keys --------
- angle : Determines the direction in which the button will move (up = -1, down = -2).
- target : All entities with a matching target name will be triggered.
- speed : Speed of the button's displacement (default 40).
- wait : Number of seconds the button stays pressed (default 1, -1 = indefinitely).
- lip : Lip remaining at end of move (default 4 units).
- sounds : The sound set for the button (0 default, -1 silent).
- health : If set, the button must be killed instead of touched to use.
- targetname : The target name of this entity if it is to be triggered.
-*/
-
-/*QUAKED func_conveyor (0 .5 .8) ? start_on toggle
- Conveyors are stationary brushes that move what's on them. The brush should be have a surface with at least one current content enabled.
-
- -------- Keys --------
- speed : The speed at which objects on the conveyor are moved (default 100).
- targetname : The target name of this entity if it is to be triggered.
-
- -------- Spawn flags --------
- start_on : The conveyor will be active immediately.
- toggle : The conveyor is toggled each time it is used.
-*/
-
-/*QUAKED func_door (0 .5 .8) ? start_open x x x toggle
- A sliding door. By default, doors open when a player walks close to them.
-
- -------- Keys --------
- message : An optional string printed when the door is first touched.
- angle : Determines the opening direction of the door (up = -1, down = -2).
- health : If set, door must take damage to open.
- speed : The speed with which the door opens (default 100).
- wait : Seconds before the door returns (3 default, -1 = never return). Ignored when toggle is set.
- lip : The lip remaining at end of move (default 8 units).
- sounds : The sound set for the door (0 default, 1 stone, -1 silent).
- dmg : The damage inflicted on players who block the door as it closes (default 2).
- targetname : The target name of this entity if it is to be triggered.
- ai_hint : Set to "trap" to mark this as a trap, such as a floor that slides away over lava, rising lava, or a crusher. It needs a targetname. A bot in a fight presses or shoots a func_button that targets it, directly or through trigger_relays, while its enemy stands on it or in its path. A bot never opens a trap door to get past it.
-
- -------- Spawn flags --------
- start_open : The door to moves to its destination when spawned, and operates in reverse.
- toggle : The door will wait in both the start and end states for a trigger event.
-*/
-
-/*QUAKED func_door_rotating (0 .5 .8) ? start_open toggle reverse x_axis y_axis
- A door which rotates about an origin on its Z axis. By default, doors open when a player walks close to them.
-
- -------- Keys --------
- message : An optional string printed when the door is first touched.
- health : If set, door must take damage to open.
- speed : The speed with which the door opens (default 100).
- rotation : The rotation the door will open, in degrees (default 90).
- wait : Seconds before the door returns (3 default, -1 = never return). Ignored when toggle is set.
- sounds : The sound set for the door (0 default, 1 stone, -1 silent).
- dmg : The damage inflicted on players who block the door as it closes (default 2).
- targetname : The target name of this entity if it is to be triggered.
- ai_hint : Set to "trap" to mark this as a trap, such as a floor that slides away over lava, rising lava, or a crusher. It needs a targetname. A bot in a fight presses or shoots a func_button that targets it, directly or through trigger_relays, while its enemy stands on it or in its path. A bot never opens a trap door to get past it.
-
- -------- Spawn flags --------
- start_open : The door to moves to its destination when spawned, and operates in reverse.
- toggle : The door will wait in both the start and end states for a trigger event.
- reverse : The door will rotate in the opposite (negative) direction along its axis.
- x_axis : The door will rotate along its X axis.
- y_axis : The door will rotate along its Y axis.
-*/
-
-/*QUAKED func_door_secret (0 .5 .8) ? always_shoot 1st_left 1st_down
- A secret door which opens when shot, or when targeted. The door first slides
- back, and then to the side.
-
- -------- Keys --------
- angle : The angle at which the door opens.
- message : An optional string printed when the door is first touched.
- health : If set, door must take damage to open.
- speed : The speed with which the door opens (default 100).
- wait : Seconds before the door returns (3 default, -1 = never return).
- lip : The lip remaining at end of move (default 8 units).
- sounds : The sound set for the door (0 default, 1 stone, -1 silent).
- dmg : The damage inflicted on players who block the door as it closes (default 2).
- targetname : The target name of this entity if it is to be triggered.
- ai_hint : Set to "trap" to mark this as a trap, such as a floor that slides away over lava, rising lava, or a crusher. It needs a targetname. A bot in a fight presses or shoots a func_button that targets it, directly or through trigger_relays, while its enemy stands on it or in its path. A bot never opens a trap door to get past it.
-
- -------- Spawn flags --------
- always_shoot : The door will open when shot, even if it is targeted.
- first_left : The door will first slide to the left.
- first_down : The door will first slide down.
-*/
-
 /*QUAKED func_group (.4 .8 .4) ?
  Groups brushes together in Radiant for convenience. When the map is compiled, these entities are merged back into worldspawn.
 
@@ -136,126 +29,11 @@
  Use g to select all brushes in a group. Use TAB to navigate through the individual brushes of a selected group.
 */
 
-/*QUAKED func_plat (0 .5 .8) ? low_trigger
- Rising platform the player can ride to reach higher places. Platforms must be placed in the raised position, so they will operate and be lit correctly, but they spawn in the lowered position. If the platform is the target of a trigger or button, it will start out disabled and in the extended position.
-
- -------- Keys --------
- speed : The speed with which the platform moves (default 200).
- accel : The platform acceleration (default 500).
- lip : The lip remaining at end of move (default 8 units).
- height : If set, this will determine the extent of the platform's movement, rather than implicitly using the platform's height.
- sounds : The sound set for the platform (0 default, 1 stone, -1 silent).
- targetname : The target name of this entity if it is to be triggered.
- ai_hint : Set to "trap" to mark this as a trap, such as a floor that slides away over lava, rising lava, or a crusher. It needs a targetname. A bot in a fight presses or shoots a func_button that targets it, directly or through trigger_relays, while its enemy stands on it or in its path. A bot never opens a trap door to get past it.
-
- -------- Spawn flags --------
- low_trigger : If set, the touch field for this platform will only exist at the lower position.
-*/
-
-/*QUAKED func_rotating (0 .5 .8) ? start_on reverse x_axis y_axis touch_pain stop
- Solid entity that rotates continuously. Rotates on the Z axis by default and requires an origin brush. It will always start on in the game and is not targetable.
-
- -------- Keys --------
- speed : The speed at which the entity rotates (default 100).
- dmg : The damage to inflict to players who touch or block the entity (default 2).
- targetname : The target name of this entity if it is to be triggered.
-
- -------- Spawn flags --------
- start_on : The entity will spawn rotating.
- reverse : Will cause the entity to rotate in the opposite direction.
- x_axis : Rotate on the X axis.
- y_axis : Rotate on the Y axis.
- touch_pain : If set, any interaction with the entity will inflict damage to the player.
- stop : If set and the entity is blocked, the entity will stop rotating.
-*/
-
-/*QUAKED func_timer (0.3 0.1 0.6) (-8 -8 -8) (8 8 8) start_on
- Time delay trigger that will continuously fire its targets after a preset time delay. The time delay can also be randomized. When triggered, the timer will toggle on/off.
-
- -------- Keys --------
- target : The entities to fire on each tick of the timer.
- wait : Delay in seconds between each triggering of all targets (default 1).
- random : Random time variance in seconds added to "wait" delay (default 0).
- delay :  Additional delay before the first firing when start_on (default 0).
- targetname : The target name of this entity if it is to be triggered.
-
- -------- Spawn flags --------
- start_on : If set, the timer will begin firing once spawned.
-*/
-
-/*QUAKED func_train (0 .5 .8) ? start_on toggle block_stops
- Trains are moving solids that players can ride along a series of path_corners. If the train is
- the target of a button or trigger, it will not begin moving until activated.
-
- Trains are positioned one of two ways. Given a common/origin brush, the origin of each corner
- specifies the train's own origin at that corner, and that origin is also the point the train
- rotates about. Without one, the origin of each corner specifies the lower bounding point of the
- train, and the train cannot rotate.
-
- An origin brush is therefore all it takes to make a train turn: it will face along each leg of
- its route, turning and pitching to follow the rails, without any corner being angled by hand.
- Angle a corner explicitly only where that is not what you want.
-
- A cart is rarely modeled facing world east, though. Give the train its own angle key to declare
- the compass heading its brushwork actually faces at rest, and every auto-computed leg above turns
- relative to that heading instead of world east.
-
- -------- Keys --------
- target : The first path_corner of the train's route. Required.
- speed : The speed with which the train moves (default 100). This is also the speed used for any
- path_corner that does not specify a speed of its own.
- dmg : The damage inflicted on players who block the train (default 2).
- sound : The looping sound to play while the train is in motion.
- angle : The compass heading the train's brushwork faces at rest (angles 0 0 0). Requires an origin
- brush. angles is accepted in its place; only its yaw component is used.
- targetname : The target name of this entity if it is to be triggered.
-
- -------- Spawn flags --------
- start_on : If set, the train will begin moving once spawned.
- toggle : If set, the train will start or stop each time it is activated.
- block_stops : When blocked, stop moving and inflict no damage.
-*/
-
-/*QUAKED func_wall (0 .5 .8) ? triggered toggle start_on
- A solid that may spawn into existence via trigger.
-
- -------- Keys --------
- targetname : The target name of this entity if it is to be triggered.
- ai_hint : Set to "trap" to mark this as a trap, such as a floor that slides away over lava, rising lava, or a crusher. It needs a targetname. A bot in a fight presses or shoots a func_button that targets it, directly or through trigger_relays, while its enemy stands on it or in its path. A bot never opens a trap door to get past it.
-
- -------- Spawn flags --------
- triggered : The wall is inhibited until triggered, at which point it appears and kills everything in its way.
- toggle : The wall may be triggered off and on.
- start_on : The wall will initially be present, but can be toggled off.
-*/
-
-/*QUAKED func_water(0 .5 .8) ? start_open
- A movable water brush, which must be targeted to operate.
-
- -------- Keys --------
- angle : Determines the opening direction (up = -1, down = -2)
- speed : The speed at which the water moves (default 25).
- wait : Delay in seconds before returning to the initial position (default -1).
- lip : Lip remaining at end of move (default 0 units).
- targetname : The target name of this entity if it is to be triggered.
- ai_hint : Set to "trap" to mark this as a trap, such as a floor that slides away over lava, rising lava, or a crusher. It needs a targetname. A bot in a fight presses or shoots a func_button that targets it, directly or through trigger_relays, while its enemy stands on it or in its path. A bot never opens a trap door to get past it.
-
- -------- Spawn flags ---------
- start_open : If set, causes the water to move to its destination when spawned and operate in reverse.
-*/
-
 /*QUAKED info_landmark (.9 .9 .9) (-8 -8 -8) (8 8 8)
  Aces: a landmark, a place on the map that has a name, such as a village, a bridge or a crossroads. The client game marks it in a neutral color among the markers, and names it on the map. The game has no use for it.
 
  -------- Keys --------
  name : The landmark's name, e.g. "Dompierre".
-*/
-
-/*QUAKED info_notnull (0 .5 0) (-4 -4 -4) (4 4 4)
- A positional target for other entities. Unlike info_null, these are available in the game and can be targeted by other entities (e.g. info_player_intermission).
-
- -------- Keys --------
- targetname : The target name of this entity.
 */
 
 /*QUAKED info_null (.2 .3 .2) (-4 -4 -4) (4 4 4)
@@ -386,17 +164,6 @@
   width : The sprite width. Setting this will cause size to be ignored (default 0).
 */
 
-/*QUAKED misc_fireball (1 0.3 0.1) (-6 -6 -6) (6 6 6)
- Spawns an intermittent fireball that damages players. These are typically used above lava traps for ambiance.
-
- -------- Keys --------
- angles : The angles at which the fireball will fly (default randomized).
- dmg : The damage inflicted to entities that touch the fireball (default 4).
- random : Random time variance in seconds added to "wait" delay (default 0.5 * wait).
- speed : The speed at which the fireball will fly (default 600.0).
- wait : The interval in seconds between fireball emissions (default 5.0).
-*/
-
 /*QUAKED misc_flame (1 .7 .1) (-8 -8 -8) (8 8 8)
  Client-side flame emitter, useful for torches and ambience.
 
@@ -458,16 +225,6 @@
  seed : The seed of the tries (default 0).
 */
 
-/*QUAKED misc_portal (0 .5 .8) ?
- A brush entity showing the world as seen from the point it names. Give the face the player looks at a material declaring surface "portal"; the remaining faces are drawn normally.
-
- The portal is not solid. To let players travel through it, place a trigger_teleporter behind the portal face, so that they cross the face before the trigger fires.
-
- -------- Keys --------
- phong : The Phong shading threshold for this model, in degrees (default 60).
- portal : The info_null or misc_teleporter_dest this portal views the world from. Required. A misc_teleporter_dest is viewed from its origin and angles, raised to standing eye height, so a portal beside a teleporter shows where it leads without a second entity. Named portal rather than target so that a portal face may be put on an entity that already owes target to its own class, such as a func_train or a func_button.
-*/
-
 /*QUAKED misc_sound (1 0 1) (-8 -8 -8) (8 8 8)
  Client-side emission of ambient sounds.
 
@@ -527,25 +284,6 @@
  velocity : The steam velocity (if not specified via target) (default 0 0 32).
 */
 
-/*QUAKED misc_teleporter (1 0 0) (-32 -32 -24) (32 32 -16) no_effects
- Warps players who touch this entity to the targeted misc_teleporter_dest entity.
-
- -------- Keys --------
- target : The misc_teleporter_dest to warp players to. Required.
- sound : The sound to play at the teleporter and destination on use (default "misc/teleport").
-
- -------- Spawn flags --------
- no_effects : Suppress the default teleporter particle effects.
-*/
-
-/*QUAKED misc_teleporter_dest (1 0 0) (-32 -32 -24) (32 32 -16)
- Teleport destination for misc_teleporters.
-
- -------- Keys --------
- angle : Direction in which player will look when teleported.
- targetname : The target name of this entity.
-*/
-
 /*QUAKED misc_weather (.6 .7 .8)
  Weather volumes emit rain, snow, or ash particles within their brushes. These are typically contents atmospheric.
 
@@ -564,51 +302,6 @@
  angle : The way the sock points in calm air, as a calm leaves it (default 0).
 */
 
-/*QUAKED path_corner (.7 .3 0) (-8 -8 -8) (8 8 8) teleport no_effects
- Path corner for func_trains.
-
- -------- Keys --------
- pathtarget : An entity to be used by this path corner when targeted.
- target : The next corner in the path. Point the last corner back at the first to loop a route.
- targetname : The target name of this entity.
- wait : Seconds to wait here before moving on (default 0). With the train's toggle flag, -1 parks
- the train here until it is triggered again. Note that the first corner's wait is not honored on
- the first lap, so put a looping route's pause on its last corner.
- speed : The speed the train is doing on arriving here, blended from the speed of the corner it
- departed, so that a cart gains speed downhill and loses it climbing. Defaults to the train's own
- speed. Avoid much above 2400, at which point the client stops smoothing the train's motion.
- angles : The orientation the train holds on arriving here, rotating into it over the length of
- the leg. Requires the train to have an origin brush. "angle" is accepted for yaw alone. Omit both
- and the train faces the leg it travelled to get here, which is usually what you want.
-
- -------- Spawn flags --------
- teleport : The train jumps to this corner rather than travelling to it, taking the corner's angles
- if it has them, or else facing its next corner, and carries straight on to this corner's own target. Combine with a looping route to send a train back to its start:
- flag the first corner teleport and no_effects, and give the last corner a wait and a target back
- to it. Riders are not carried through the jump, and the mapper is responsible for hiding both
- corners from view.
- no_effects : Suppress the default teleport effects.
-*/
-
-/*QUAKED target_light (1 1 1) (-4 -4 -4) (4 4 4) start_on
- Emits a user-defined light when used. Lights can be chained with teams.
-
- -------- Keys --------
- color : The light color (default 1.0 1.0 1.0).
- radius : The radius of the light in units (default 300).
- delay : The delay before activating, in seconds (default 0).
- targetname : The target name of this entity.
- team : The team name for alternating lights.
- wait : If specified, an additional cycle will fire after this interval.
-
- -------- Spawn flags --------
- start_on : The light will start on.
-
- -------- Notes --------
- Use this entity to add switched lights. Use the wait key to synchronize
- color cycles with other entities.
-*/
-
 /*QUAKED target_speaker (1 0 0) (-8 -8 -8) (8 8 8) loop_on loop_off
  Plays a sound each time it is used, or in loop if requested.
 
@@ -623,113 +316,6 @@
  -------- Notes --------
  Use this entity only when a sound must be triggered by another entity. For
  ambient sounds, use the client-side version, misc_sound.
-*/
-
-/*QUAKED target_string (0 0 1) (-8 -8 -8) (8 8 8)
- Displays a center-printed message to the player when used.
- -------- KEYS --------
- message : The message to display.
- targetname : The target name of this entity.
-*/
-
-/*QUAKED trigger_always (.5 .5 .5) (-8 -8 -8) (8 8 8)
- Triggers targets once at level spawn.
-
- -------- Keys --------
- delay : The delay in seconds between activation and firing of targets (default 0.2).
- message : An optional message to display when this trigger fires.
- target : The name of the entity or team to use on activation.
- killtarget : The name of the entity or team to kill on activation.
-*/
-
-/*QUAKED trigger_exec (0 1 0) ?
- Executes a console command or script file when activated.
-
- -------- Keys --------
- command : The console command(s) to execute.
- script : The script file (.cfg) to execute.
- delay : The delay in seconds between activation and execution of the commands.
-*/
-
-/*QUAKED trigger_hurt (.5 .5 .5) ? start_off toggle ? no_protection slow
- Any player that touches this will be hurt by "dmg" points of damage every 100ms (very fast).
-
- -------- Keys --------
- dmg : The damage done every 100ms to any player who touches this entity (default 2).
- targetname : The target name of this entity, if it is to be triggered.
-
- -------- Spawn flags --------
- start_off : If set, this entity must be activated before it will hurt players.
- toggle : If set, this entity is toggled each time it is activated.
- ?
- no_protection : If set, armor will not be used to absorb damage inflicted by this entity.
- slow : Decreases the damage rate to once per second.
-*/
-
-/*QUAKED trigger_multiple (.5 .5 .5) ? triggered shootable
- Triggers multiple targets at fixed intervals.
-
- -------- Keys --------
- delay : Delay in seconds between activation and firing of targets (default 0).
- wait : Interval in seconds between activations (default 0, activating for as long as it is
- touched). Give it a value to debounce, e.g. "wait" "3".
- message : An optional string to display when activated.
- target : The name of the entity or team to use on activation.
- killtarget : The name of the entity or team to kill on activation.
- targetname : The target name of this entity if it is to be triggered.
-
- -------- Spawn flags --------
- triggered : If set, this trigger must be targeted before it will activate.
- shootable : If set, this trigger will fire when projectiles touch it.
-*/
-
-/*QUAKED trigger_once (.5 .5 .5) ? triggered
- Triggers multiple targets once.
-
- -------- Keys --------
- delay : Delay in seconds between activation and firing of targets (default 0).
- message : An optional string to display when activated.
- target : The name of the entity or team to use on activation.
- killtarget : The name of the entity or team to kill on activation.
- targetname : The target name of this entity if it is to be triggered.
-
- -------- Spawn flags --------
- triggered : If set, this trigger must be targeted before it will activate.
-*/
-
-/*QUAKED trigger_push (.5 .5 .5) ? push_once push_effects start_off toggle
- Pushes the player in any direction. These are commonly used to make jump pads to send the player upwards. Using the angles key, you can project the player in any direction using "pitch yaw roll."
-
- -------- Keys --------
- angles : The direction to push the player in "pitch yaw roll" notation (e.g. -80 270 0).
- sound : The sound effect to play when the player is pushed (default "trigger/push").
- speed : The speed with which to push the player (default 100).
- targetname : The target name of this entity, if it is to be triggered.
-
- -------- Spawn flags --------
- push_once : If set, the pusher is freed after it is used once.
- push_effects : If set, emit particle effects to indicate that a pusher is here.
- start_off : If set, this entity must be activated before it will push players.
- toggle : If set, this entity is toggled each time it is activated.
-*/
-
-/*QUAKED trigger_relay (.5 .5 .5) (-8 -8 -8) (8 8 8)
- A trigger that can not be touched, but must be triggered by another entity.
-
- -------- Keys --------
- delay : The delay in seconds between activation and firing of targets (default 0).
- message : An optional string to display when activated.
- target : The name of the entity or team to use on activation.
- killtarget : The name of the entity or team to kill on activation.
- targetname : The target name of this entity.
-*/
-
-/*QUAKED trigger_teleporter (1 0 0) ?
- Touching this will warp players to the targeted misc_teleporter_dest entity. This is the brush form of misc_teleporter.
-
- -------- Keys --------
- phong : The Phong shading threshold for this model, in degrees (default 60).
- target : The target name of a misc_teleporter_dest.
 */
 
 /*QUAKED worldspawn (0 0 0) ?
