@@ -1,6 +1,11 @@
 """The Handley Page O/400: what each of its parts is made of, and how each looks. See acsurfaces.py. An
 AI bomber, so less polished than the fighters."""
+import os, sys
+import numpy as np
 from common import CLASSES, TAPE
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'liveries'))
+import marks
 
 AIRCRAFT = 'handley-page-o400'
 
@@ -69,6 +74,51 @@ SPLITS = [
     dict(name='antenne', skin='texture', objects=r'/antenne$', wearing=[r'/antenne$'], test=under_nose,
          rect=(1544, 520, 1661, 735), colour=(78, 76, 61), cls='strut'),
 ]
+
+# RFC roundels and rudder stripes, which the airliner's paint lacks: drawn into the source and the remade diffuse
+# (see acsurfaces.py's MARKS), so that the maps are made from the marked paint. Blue outermost, then white, then a
+# red heart; the rudders' stripes blue at the hinge, white, red at the trailing edge, as the S.E.5a's. Positions are
+# the OBJ's axes: x toward the nose, y up, z toward the left wing, in metres.
+BLUE, WHITE, RED = (36, 52, 120), (238, 236, 230), (194, 38, 36)
+
+
+def rings(distance, facing, radius):
+    items = [(marks.colours(rgb, distance.shape), np.where(facing, marks.cover(radius * k - distance), 0).astype(np.float32))
+             for k, rgb in ((1.0, BLUE), (0.62, WHITE), (0.30, RED))]
+    return marks.layers(*items)
+
+
+def wing_top(P, N):
+    """The upper wing's top, a roundel on each side, 2.0 m across, mid-chord."""
+    d = np.minimum(np.hypot(P['x'] - 4.37, P['z'] - 7.0), np.hypot(P['x'] - 4.37, P['z'] + 7.0))
+    return rings(d, (N['y'] > 0.7) & (P['y'] > 1.0), 1.0)
+
+
+def wing_under(P, N):
+    """The lower wing's underside, a roundel on each side, 1.7 m across."""
+    d = np.minimum(np.hypot(P['x'] - 4.35, P['z'] - 6.0), np.hypot(P['x'] - 4.35, P['z'] + 6.0))
+    return rings(d, (N['y'] < -0.7) & (P['y'] < 0.0), 0.85)
+
+
+def fuselage_sides(P, N):
+    """The fuselage's sides, a roundel 1.0 m across aft of the windows and the door."""
+    d = np.hypot(P['x'] + 4.2, P['y'] + 0.25)
+    return rings(d, np.abs(N['z']) > 0.7, 0.5)
+
+
+def rudder_stripes(P, N):
+    """Both rudders, every face, in thirds of their 1.5 m chord: blue at the hinge, white, red at the trailing edge."""
+    x = P['x']
+    items = [(marks.colours(rgb, x.shape), marks.cover(np.minimum(x - a, b - x), 0.006).astype(np.float32))
+             for a, b, rgb in ((-8.20, -7.0, BLUE), (-8.70, -8.20, WHITE), (-9.6, -8.70, RED))]
+    return marks.layers(*items)
+
+
+MARKS = {'texture': [
+    dict(op='draw', draw=wing_top, parts=r'/(aileH[DG]?|aileron[DG])$'),
+    dict(op='draw', draw=wing_under, parts=r'/aile(B[DG]?|ron[DG])$'),
+    dict(op='draw', draw=fuselage_sides, parts=r'/fuselage$'),
+]}
 
 UNIFORM = {'asi': 0.6, 'turn': 0.6}
 

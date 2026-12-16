@@ -47,7 +47,10 @@ specularity, and gives a tinted texture (brushed_alloy_ccb24c, which ac2obj.py w
 material) its untinted one's maps. A material with a normal map takes the recipe's ROUGHNESS (1 if it
 has none), or its MATERIALS rule's own `roughness`: the engine multiplies the map's slopes by it, as
 the D.VII's hand-made maps take 8. PAINTS repaints a rectangle of a skin one colour, in its source and
-its remade diffuse, as a split's finish is painted, where the model's paint is wrong for the part.
+its remade diffuse, as a split's finish is painted, where the model's paint is wrong for the part. MARKS
+draws markings into a skin's source and remade diffuse, as aclivery.py's steps do (`draw`, `fill`, ...), for a
+model whose own paint lacks them (a civil airliner's, given its roundels and rudder stripes): the diffuse and
+the specular map are made from the marked paint, and the weave is laid over the markings as over the rest.
 
 Convention: tangent space, red along +u, green down the image (Quetoo's OBJ loader negates v), no
 heightmap in alpha; normal maps are JPEG at quality 98 with no chroma subsampling, specular maps at 90.
@@ -733,6 +736,9 @@ def build_skin(recipe, name, directory, faces, record):
         if split['skin'] == name:
             # The texels a split gave its parts hold its finish, not what the source has there.
             paint(rgb, split, w, h)
+    marks = marker(recipe, name, directory, w, h)
+    if marks:
+        rgb = marks(rgb)
     lum = luminance(rgb)
     pos, _, mpp, count, _, _ = am.rasterize(skin_faces(faces, spec), w, h)
     geom = dict(pos=pos, mpp=mpp, count=count)
@@ -795,10 +801,20 @@ def build_skin(recipe, name, directory, faces, record):
     record.setdefault('skins', {})[name] = dict(source=spec['source'], classes=report)
     if spec.get('diffuse'):
         paints = [p for p in getattr(recipe, 'PAINTS', []) if p['skin'] == name]
-        tint_diffuse(spec['diffuse'], path, tint, record['skins'][name], skin.splits + paints)
+        tint_diffuse(spec['diffuse'], path, tint, record['skins'][name], skin.splits + paints, marks)
 
 
-def tint_diffuse(source, path, tint, record, splits=()):
+def marker(recipe, name, directory, w, h):
+    """The recipe's MARKS for a skin as a function of its paint (an RGB array, 0 to 1), or None."""
+    steps = getattr(recipe, 'MARKS', {}).get(name)
+    if not steps:
+        return None
+    import aclivery
+    painter = aclivery.Painter(recipe.AIRCRAFT, recipe, name, directory, w, h)
+    return lambda rgb: painter.apply(rgb, steps)
+
+
+def tint_diffuse(source, path, tint, record, splits=(), marks=None):
     """Remake the diffuse map from its own source (the upscale it was made from), with its splits'
     finishes painted and the weave and grain laid into it: so that a rerun gives the same map, never
     a twice-tinted one."""
@@ -809,6 +825,8 @@ def tint_diffuse(source, path, tint, record, splits=()):
     rgb = np.asarray(img.resize((w, h), Image.LANCZOS)).astype(np.float32) / 255
     for split in splits:
         paint(rgb, split, w, h)
+    if marks:
+        rgb = marks(rgb)
     rgb = np.clip(rgb * (1 + tint[..., None]), 0, 1)
     am.save_jpeg(Image.fromarray(np.round(rgb * 255).astype(np.uint8), 'RGB'), path)
     record['diffuse'] = dict(source=source, tint_spread=round(float(tint[tint != 0].std()), 4)

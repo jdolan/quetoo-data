@@ -350,6 +350,10 @@ its `.skin` (section 4). See its docstring and `liveries/fokker-dr1.py`.
   Nieuport 17's horses).
 - **Steps skip the instruments.** A step that names no parts or texels reaches the skin's padding too
   (mipmaps sample it), so give it `not_parts` for the dials and the propeller, which no livery changes.
+- **Marking a model's own paint.** A surfaces recipe's `MARKS` ({skin: steps}, the steps of `aclivery.py`) draws markings into
+  that skin's source and remade diffuse when `acsurfaces.py build` runs, so that the default texture carries them
+  and its normal and specular maps are made from the marked paint. It is for an aircraft whose model has none (the
+  Handley Page O/400's, a civil airliner's) and for which a livery would not do: it has no `.skin`.
 - **The shipped diffuse** is repainted for the livery's, so it keeps the upscale's detail and the
   linen tint; the source texture is repainted the same way for its specular map. The normal map is
   the default's.
@@ -680,6 +684,11 @@ over one of these parts should not take its material from the recipe.
 - **The Nieuport 11's `redair`**, a Red Air Fleet Nieuport XI, c. 1919, after Copper State Models' 'Nieuport XI late' box
   art: pale green over red-brown, a red star and XI, 1546 on the rudder. The decal option and the machine were not
   found. Guessed: the unit and date, the stars on the wings, every colour and size.
+- **The Handley Page O/400's default paint** is FlightGear's airliner of after the war, and now carries RFC roundels, from
+  the 1918 pattern: blue outermost, white, a red heart; on the upper wing's top and the lower wing's underside, and on the fuselage's
+  sides. Guessed: their sizes (2.0, 1.7 and 1.0 m across), their places along the span (7.0 and 6.0 m out) and
+  along the fuselage (aft of the windows); the proportions of the rings; and that the roundels are not
+  on the other wing surfaces.
 - **Rib styles and stations.**
   - Which aircraft take smooth ridges rests on the dates they entered service, from Wikipedia's
     articles: the B.II 1914, the G.3 1914, the G.4 November 1915, the E.III December 1915. The
