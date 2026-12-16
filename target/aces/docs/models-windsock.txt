@@ -1,0 +1,43 @@
+Windsock, an aerodrome's, for aces: FlightGear's airport windsock, as Erik Hofman rebuilt it in June
+2016 (fgdata commits 99819bcd and 7f1174ff), from fgdata at 7f1174ff:
+https://gitlab.com/flightgear/fgdata/-/tree/7f1174ff/Models/Airport
+
+It is Models/Airport/windsock.ac, which windsock.xml animates. It left fgdata in 96c40c60 (2017-04-11,
+"remove unused files"); FlightGear now ships it with its TerraSync scenery models.
+
+The mesh is converted whole by scripts/aces/windsock.py, which reads windsock.ac with ac2obj.py: every
+polygon is kept, and nothing is decimated. Its parts are written each as an OBJ of its own, so that the
+client game can turn each, in the windsock's own axes: the origin is the foot of the pole, on the
+ground, Y up, as an OBJ is and every other model here, and the sock streams along +X, straight out.
+
+  pole.obj     base_pole and pivot_pole, the pole and the spar above it, which stand still: 70 triangles.
+               base_pole's top, which windsock.ac leaves open, is capped.
+  frame.obj    the hoop, the cage that holds the sock's mouth open, and the fork that carries them, which
+               turn about the pole: 2560 triangles. windsock.ac draws them as lines, which the engine
+               cannot; each is a tube of iron here, 3 cm thick for the rings and the fork and 2.2 cm for
+               the cage's struts, drawn in toward the sock's axis, by a centimetre or less, to stay inside
+               its flat faces. Two collars about the spar, which windsock.ac does not have, carry the
+               fork's ends.
+  sock0.obj    the sock's mouth, windsock.ac's 2.5kt, which the cage holds, and which turns with it.
+  sock1-5.obj  5kt, 7.5kt, 10kt, 12.5kt and 15kt, which the client game bends down at their hinges,
+               the top of the ring each shares with the one before it, as the wind fails: 64 triangles
+               each, and the tail's 48. The sock is open, so each face is written facing both ways.
+
+The pole stands 6.0 m, from 0.3 m below the ground; the sock's axis is 5.72 m up, and it is 3.6 m long,
+0.9 m across its mouth. The hinges, which the client game holds as CG_WINDSOCK_HINGES in quetoo's
+src/cgame/aces/cg_parts.h, are printed by the script.
+
+The texture, the ICAO red and white stripe of later airfields, is not used: a WW1 aerodrome's sock was
+plain canvas. The windsock is painted anew by the script, from noise, with no outside image, and given
+UVs of its own: the sock's unrolled, so that its canvas keeps one density of texels; the pole's around
+and down it; the tubes' around and along them.
+
+  canvas  2048 x 1024, with a normal map: undyed canvas, sewn in panels at the hinges and along its
+          bottom, bound in leather and laced to the hoop at its mouth, hemmed at its tail, bleached on
+          top, grubby beneath and toward the tail, stained and patched.
+  pole    512 x 2048, with a normal map: creosoted timber, its grain, checks and knots, weathered toward
+          the top, an iron band where the spar enters the pole, and earth splashed up its foot.
+  iron    256 x 256: iron painted black, chipped to rust.
+
+The files are pole.obj, frame.obj, sock0.obj to sock5.obj, and canvas, pole and iron, each a .mat and a
+.png, with canvas_norm.jpg and pole_norm.jpg, beside each other in models/mapobjects/windsock/.
