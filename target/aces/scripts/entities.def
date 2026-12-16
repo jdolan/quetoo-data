@@ -244,6 +244,13 @@
  start_open : If set, causes the water to move to its destination when spawned and operate in reverse.
 */
 
+/*QUAKED info_landmark (.9 .9 .9) (-8 -8 -8) (8 8 8)
+ Aces: a landmark, a place on the map that has a name, such as a village, a bridge or a crossroads. The client game marks it in a neutral color among the markers, and names it on the map. The game has no use for it.
+
+ -------- Keys --------
+ name : The landmark's name, e.g. "Dompierre".
+*/
+
 /*QUAKED info_notnull (0 .5 0) (-4 -4 -4) (4 4 4)
  A positional target for other entities. Unlike info_null, these are available in the game and can be targeted by other entities (e.g. info_player_intermission).
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- a field gun, side on: its barrel, raised, its shield, its wheel and its trail. White, outlined dark,
+       so that the HUD tints it friend or foe -->
+  <path d="M24,34 L58,16 L61,21 L28,40 Z" fill="#ffffff" stroke="#14141a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M30,24 L38,20 L42,38 L34,42 Z" fill="#ffffff" stroke="#14141a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M30,44 L4,56" stroke="#14141a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M30,44 L4,56" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="30" cy="44" r="13" fill="#ffffff" stroke="#14141a" stroke-width="2.5"/>
+  <circle cx="30" cy="44" r="3" fill="#14141a"/>
+  <path d="M30,32 L30,56 M18,44 L42,44 M21.5,35.5 L38.5,52.5 M38.5,35.5 L21.5,52.5" stroke="#14141a" stroke-width="1.5"/>
+</svg>

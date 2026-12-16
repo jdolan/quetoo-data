@@ -224,6 +224,11 @@
 	]
 ]
 
+@PointClass color(230 230 230) size(-8 -8 -8, 8 8 8) = info_landmark : "A landmark, a place on the map that has a name, such as a village, a bridge or a crossroads. The client game marks it in a neutral color among the markers, and names it on the map. The game has no use for it."
+[
+	name(string) : "The landmark's name, e.g. Dompierre."
+]
+
 @PointClass base(Targetname) color(0 180 0) size(-4 -4 -4, 4 4 4) = info_null : "A positional target for other entities, etc. These are inhibited in the game and are only useful to the editor and BSP compiler." []
 @PointClass base(Targetname) color(0 180 180) size(-4 -4 -4, 4 4 4) = info_notnull : "A positional target for other entities. Unlike info_null, these are available in the game and can be targeted by other entities (e.g. info_player_intermission)." []
 

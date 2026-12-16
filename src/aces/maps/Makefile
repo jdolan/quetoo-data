@@ -1,7 +1,7 @@
-# Builds the aces maps and their ground textures from their sources, a heightmap, a terrain map and a
+# Builds the aces maps, and their ground textures and charts, from their sources, a heightmap, a terrain map and a
 # map of hand-placed entities, through quetoo's map tools. Run it in this directory:
 #
-#   make            writes the maps into $(GAME)/maps, and their ground textures into $(GAME)/textures
+#   make            writes the maps and their charts into $(GAME)/maps, and their ground textures into $(GAME)/textures
 #   make bsp        compiles the maps with quemap into the user directory, where the game finds them first
 #   make heightmap  makes cappy-heightmap.png again with terrainfu heights
 #   make terrain    makes cappy-terrain.png again with terrainfu map, from the heightmap
@@ -19,6 +19,9 @@ QUEMAP ?= quemap
 # a ground texture is a material: four layers of its size, uncompressed, about 340 MB at 4096
 GROUND_PIXELS ?= 4096
 
+# the chart is an image of the whole terrain, 16224 m across
+CHART_PIXELS ?= 4096
+
 # terrainfu is a package in the tools directory, which PYTHONPATH puts first so that it finds mapfile there too
 TERRAINFU = PYTHONPATH=$(TOOLS) $(PYTHON) -m terrainfu
 SCENERYFU = $(PYTHON) $(TOOLS)/sceneryfu.py
@@ -30,7 +33,7 @@ SHELL = /bin/bash
 MAPS = cappy
 
 .PHONY: all bsp heightmap terrain
-all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-terrain.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg) \
+all: $(MAPS:%=$(GAME)/maps/%.map) $(MAPS:%=$(GAME)/maps/%-terrain.png) $(MAPS:%=$(GAME)/maps/%-grass.png) $(MAPS:%=$(GAME)/maps/%-chart.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground.jpg) \
 	$(MAPS:%=$(GAME)/textures/aces/%-ground_norm.jpg) $(MAPS:%=$(GAME)/textures/aces/%-ground_spec.jpg)
 
 bsp: all
@@ -124,12 +127,15 @@ CAPPY_CELL = 184
 CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
 	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS) \
 	--water cappy-terrain.png --water-texture aces/water
+# the terrain is centered on the origin, from -8112 to 8112, which is what terrainfu brushes' grid lines come to for a
+# size of 16224; the chart covers exactly that, and chart_bounds tells the client game where it lies: min x, min y, max x, max y
+CAPPY_CHART_BOUNDS = -8112 -8112 8112 8112
 # _tb_def points TrenchBroom at aces' own entity definitions, ../scripts/Aces.fgd beside the maps, rather than at
 # the Quetoo game config's Quetoo.fgd; TrenchBroom resolves a relative path from the map's own directory
 CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key _tb_def "external:../scripts/Aces.fgd" \
 	--key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" \
-	--key trace_epsilon 0.01 --key voxels 0
+	--key trace_epsilon 0.01 --key voxels 0 --key chart_bounds "$(CAPPY_CHART_BOUNDS)"
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)
 CAPPY_BUILDINGS = $(if $(BUILDINGS),| $(SCENERYFU) --include cappy-entities.map --buildings $(BUILDINGS) \
 	--terrain cappy-terrain.png --max-slope 15 --margin 50 --keep-out 3600 -300 80 --keep-out -6821.5 3318.5 600 \
@@ -144,6 +150,15 @@ $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-entities.map
 # the client game scatters the trees from the terrain map, which ships beside the map
 $(GAME)/maps/%-terrain.png: %-terrain.png
 	cp $< $@
+
+# the client game draws the map from this chart: the whole terrain, north up, as a hand-drawn trench map of paper, relief,
+# contours, woods, rivers, roads, buildings and a kilometre grid, which terrainfu chart paints from the heightmap, the
+# terrain map and the buildings the generated map stands. The names, marks and letters are not in it; the game draws them
+# over it, live, by the map's chart_bounds and info_landmarks. It is committed, as the ground texture is
+$(GAME)/maps/cappy-chart.jpg: cappy-heightmap.png cappy-terrain.png $(GAME)/maps/cappy.map $(GAME)/models/mapobjects/buildings/buildings.json \
+		Makefile $(TOOLS)/terrainfu/chart.py
+	$(TERRAINFU) chart $< $@ --size $(CAPPY_SIZE) --z-range $(CAPPY_Z) --terrain cappy-terrain.png --map $(GAME)/maps/cappy.map \
+	--buildings $(GAME)/models/mapobjects/buildings/buildings.json --pixels $(CHART_PIXELS)
 
 # the client game grows the grass where this says, which is the fields: what the terrain map leaves
 # once its roads, villages, woods and rivers are taken, which it has no channel of its own for
