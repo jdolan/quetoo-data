@@ -109,7 +109,7 @@ bsp: all
 # misc_vegetations. Each side's team spawns in the air at its own end, 13 km apart, in two ranks of four
 # at 1400 m, above the highest ground: the Entente's, team 1, in the west, facing east, and the Central
 # Powers', team 2, in the east, facing west. Each also starts eight on the ground, lined up 35 m apart at
-# the far end of its aerodrome, a func_aerodrome over its levelled field, facing down its 737 m: the
+# the far end of its aerodrome, a func_aerodrome_team1 or _team2 over its levelled field, facing down its 737 m: the
 # Entente at Bertangles, the Central Powers at Cappy. Trees and buildings keep 600 m from each field, but
 # for the hangars at its back.
 CAPPY_SIZE = 16224 16224

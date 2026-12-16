@@ -26,6 +26,11 @@ seams where a gore is made of lengths, weathered darker toward the belly, with r
 suspension is sewn on, and a normal map of the weave and the seams. The basket is wicker and rope.
 Every material is matte.
 
+The Entente's balloons wear the British roundel on each flank of the envelope, and the Central Powers' the
+Iron Cross, 5.4 m across, at the envelope's fullest: envelope_team1 and envelope_team2 are the envelope with
+them painted on, and team1.skin and team2.skin, which the client game dresses a balloon in by the side it
+belongs to, replace the one with the other. A balloon of neither wears the plain envelope.
+
 Writes balloon.obj, parachute.obj, and each material's .mat and .png (and the envelope's normal
 map, a JPEG), and prints the triangle counts. SIZE is the envelope's width and height in pixels (2048 by
 default). The OBJ is written v X Z Y, as the engine reads them (see acview.py).
@@ -460,8 +465,77 @@ def save(rgb, path):
     Image.fromarray((np.clip(rgb, 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(path, optimize=True)
 
 
-def envelope_texture(size, out):
-    """The fabric, and the height of its weave and seams, for its normal map."""
+# The marks, as the sides carried them on the flanks of their balloons: where along the envelope, in
+# metres from the middle, and how wide, in metres.
+MARK_X = 2.
+MARK_DIAMETER = 5.4
+
+
+def roundel_alpha(u, v):
+    """The British roundel at (u, v) in -1..1: its blue, white and red rings, as the RFC painted them."""
+    r = np.hypot(u, v)
+    return np.where(r > 1., -1, np.where(r > .66, 0, np.where(r > .33, 1, 2)))
+
+
+def cross_alpha(u, v):
+    """The Iron Cross, a cross pattee, in black with a white border: 0 outside, 1 its border, 2 its black."""
+    def inside(grow, reach):
+        a, b = .22 + grow, .52 + grow
+        x, y = np.abs(u), np.abs(v)
+        arm = np.minimum((x <= reach) & (y <= a + (b - a) * x / reach), (y <= reach) & (x <= a + (b - a) * y / reach))
+        horiz = (x <= reach) & (y <= a + (b - a) * x / reach)
+        vert = (y <= reach) & (x <= a + (b - a) * y / reach)
+        return horiz | vert
+    return np.where(inside(0., .88), 2, np.where(inside(.1, 1.), 1, 0))
+
+
+def paint_mark(rgb, grain, livery, size, ss=3):
+    """Paints the livery's mark on both flanks of the envelope, supersampled for a clean edge."""
+    h = w = size
+    # pixels per metre across the flank, where the envelope is fullest there, and along it
+    circumference = 2 * math.pi * float(profile(np.array(MARK_X)))
+    per_m_u = w / circumference
+    per_m_v = h / LENGTH
+    half_u, half_v = MARK_DIAMETER / 2 * per_m_u, MARK_DIAMETER / 2 * per_m_v
+    v0 = (NOSE - MARK_X) / LENGTH * h
+    colours = {
+        'team1': [None, np.array([.93, .92, .88]), np.array([.62, .08, .08])],
+        'team2': [None, np.array([.90, .89, .84]), np.array([.07, .07, .07])],
+    }
+    rings = {'team1': np.array([.08, .18, .5]), 'team2': None}
+    for cu in (.25, .75):
+        x0, x1 = int(cu * w - half_u) - 2, int(cu * w + half_u) + 2
+        y0, y1 = int(v0 - half_v) - 2, int(v0 + half_v) + 2
+        ys, xs = np.mgrid[y0 * ss:y1 * ss, x0 * ss:x1 * ss].astype(np.float32)
+        u = ((xs + .5) / ss - cu * w) / half_u
+        v = ((ys + .5) / ss - v0) / half_v
+        if livery == 'team1':
+            band = roundel_alpha(u, v)
+            colour = np.zeros(band.shape + (3,), np.float32)
+            colour[band == 0] = rings['team1']
+            colour[band == 1] = colours['team1'][1]
+            colour[band == 2] = colours['team1'][2]
+            cover = (band >= 0).astype(np.float32)
+        else:
+            band = cross_alpha(u, v)
+            colour = np.zeros(band.shape + (3,), np.float32)
+            colour[band == 1] = colours['team2'][1]
+            colour[band == 2] = colours['team2'][2]
+            cover = (band > 0).astype(np.float32)
+        n = y1 - y0
+        m = x1 - x0
+        colour = colour.reshape(n, ss, m, ss, 3).mean(axis=(1, 3))
+        cover = cover.reshape(n, ss, m, ss).mean(axis=(1, 3))
+        region = rgb[y0:y1, x0:x1]
+        paint = colour * (.9 + .1 * grain[y0:y1, x0:x1, None])
+        # a cover of a fraction is an edge: the colour is the mean of what is painted, so un-premultiply
+        paint = paint / np.maximum(cover[..., None], 1e-3)
+        rgb[y0:y1, x0:x1] = region * (1 - cover[..., None]) + np.minimum(paint, 1.) * cover[..., None]
+
+
+def envelope_texture(size, out, livery=None):
+    """The fabric, and the height of its weave and seams, for its normal map. With a livery, `team1` or
+    `team2`, the envelope as that side's balloons wore it, and written beside it, as envelope_<livery>.png."""
     rng = np.random.default_rng(1918)
     h = w = size
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -535,6 +609,10 @@ def envelope_texture(size, out):
 
     # smooth, brighter where light grazes: the pressure that holds the envelope round
     rgb = np.clip(rgb, 0., 1.)
+    if livery:
+        paint_mark(rgb, grain, livery, size)
+        save(np.clip(rgb, 0., 1.), os.path.join(out, 'envelope_%s.png' % livery))
+        return
     save(rgb, os.path.join(out, 'envelope.png'))
 
     # the normal map: the height's slope, in tangent space
@@ -604,8 +682,17 @@ def parachute_texture(out, size=256):
     save(rgb, os.path.join(out, 'parachute.png'))
 
 
+# The sides' liveries, which the game selects by a balloon's class: a skin for each that dresses the
+# envelope in its own texture, which carries the mark on both flanks.
+LIVERIES = {
+    'team1': "The Entente's: the British roundel, blue, white and red, on each flank.",
+    'team2': "The Central Powers': the Iron Cross, a black cross pattee with a white border, on each flank.",
+}
+
 MATERIALS = {
     'envelope': '{\n\tdiffusemap mapobjects/balloon/envelope\n\tnormalmap mapobjects/balloon/envelope_norm\n\troughness 0.6\n\thardness 0\n\tspecularity 0.163265\n}\n',
+    'envelope_team1': '{\n\tdiffusemap mapobjects/balloon/envelope_team1\n\tnormalmap mapobjects/balloon/envelope_norm\n\troughness 0.6\n\thardness 0\n\tspecularity 0.163265\n}\n',
+    'envelope_team2': '{\n\tdiffusemap mapobjects/balloon/envelope_team2\n\tnormalmap mapobjects/balloon/envelope_norm\n\troughness 0.6\n\thardness 0\n\tspecularity 0.163265\n}\n',
     'basket': '{\n\tdiffusemap mapobjects/balloon/basket\n\troughness 0\n\thardness 0\n\tspecularity 0.163265\n}\n',
     'parachute': '{\n\tdiffusemap mapobjects/balloon/parachute\n\troughness 0\n\thardness 0\n\tspecularity 0.163265\n}\n',
 }
@@ -620,6 +707,10 @@ def main():
 
     b, p = balloon(args), parachute(args)
     envelope_texture(args.size, args.out)
+    for livery in LIVERIES:
+        envelope_texture(args.size, args.out, livery)
+        with open(os.path.join(args.out, livery + '.skin'), 'w') as f:
+            f.write('# %s\n%s/envelope,%s/envelope_%s\n' % (LIVERIES[livery], MATERIAL, MATERIAL, livery))
     basket_texture(args.out)
     parachute_texture(args.out)
     for name, text in MATERIALS.items():

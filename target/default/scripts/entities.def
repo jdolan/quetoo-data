@@ -227,7 +227,21 @@
 */
 
 /*QUAKED func_aerodrome (0 .5 0) ?
- Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team.
+ Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. This one belongs to no team: func_aerodrome_team1 is the Entente's and func_aerodrome_team2 the Central Powers', and only their own team's pilots may choose to spawn on them. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team.
+
+ -------- Keys --------
+ name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
+*/
+
+/*QUAKED func_aerodrome_team1 (.8 .2 .2) ?
+ Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. This one belongs to no team: func_aerodrome_team1 is the Entente's and func_aerodrome_team2 the Central Powers', and only their own team's pilots may choose to spawn on them. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team.
+
+ -------- Keys --------
+ name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
+*/
+
+/*QUAKED func_aerodrome_team2 (.2 .3 .9) ?
+ Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. This one belongs to no team: func_aerodrome_team1 is the Entente's and func_aerodrome_team2 the Central Powers', and only their own team's pilots may choose to spawn on them. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team.
 
  -------- Keys --------
  name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
@@ -985,12 +999,29 @@
 */
 
 /*QUAKED misc_balloon (0 .5 .5) (-12 -12 -6) (12 12 5)
- Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. A bullet that strikes it damages it, and sets it alight by chance, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. A downed balloon is replaced by its winch, hauled up from the ground, a few minutes later.
+ Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one belongs to no side, wears no mark, and scores for any pilot who brings it down; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon_team2 the Central Powers', with the Iron Cross. A bullet that strikes it damages it, about twenty-five of them burn it, and about one in 330 sets it alight sooner, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
 
  -------- Keys --------
- side : The side whose balloon it is: 1, the Entente, or 2, the Central Powers (default neither, which any pilot scores for).
  height : How high, in metres, it hangs above the ground beneath its origin (default 1000).
- health : How much damage it takes before it burns (default 400; a bullet does 10).
+ health : How much damage it takes before it burns (default 250; a bullet does 10, give or take a quarter).
+ angle : The heading its nose points, which is into the wind (default 180).
+*/
+
+/*QUAKED misc_balloon_team1 (.8 .2 .2) (-12 -12 -6) (12 12 5)
+ Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one belongs to no side, wears no mark, and scores for any pilot who brings it down; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon_team2 the Central Powers', with the Iron Cross. A bullet that strikes it damages it, about twenty-five of them burn it, and about one in 330 sets it alight sooner, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
+
+ -------- Keys --------
+ height : How high, in metres, it hangs above the ground beneath its origin (default 1000).
+ health : How much damage it takes before it burns (default 250; a bullet does 10, give or take a quarter).
+ angle : The heading its nose points, which is into the wind (default 180).
+*/
+
+/*QUAKED misc_balloon_team2 (.2 .3 .9) (-12 -12 -6) (12 12 5)
+ Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one belongs to no side, wears no mark, and scores for any pilot who brings it down; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon_team2 the Central Powers', with the Iron Cross. A bullet that strikes it damages it, about twenty-five of them burn it, and about one in 330 sets it alight sooner, as a bomb does at once; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
+
+ -------- Keys --------
+ height : How high, in metres, it hangs above the ground beneath its origin (default 1000).
+ health : How much damage it takes before it burns (default 250; a bullet does 10, give or take a quarter).
  angle : The heading its nose points, which is into the wind (default 180).
 */
 
