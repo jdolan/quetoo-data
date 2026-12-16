@@ -1,0 +1,23 @@
+Kite balloon and observer's parachute, made for aces.
+
+Both are made from nothing but arithmetic and noise by scripts/aces/balloon.py, which writes everything
+in models/mapobjects/balloon/: no outside mesh or image is used, and they are the work of this project.
+
+The balloon is a Caquot type, 28 m long and 9 m across at its fullest, 38% of the way back from its
+blunt nose. Its envelope is a smooth surface of revolution, painted in buff and grey fabric with taped
+gore seams, crosswise seams, weathering, and eight rope patches on its belly where the suspension is
+sewn on. Its three tail fins, 120 degrees apart, one under the tail and one to either side of its top,
+are inflated lobes that stand 3.8 m from the envelope. A scoop for the ballonet hangs under the tail.
+The wicker basket hangs 9 m below the middle of the envelope on eight cables, with sandbags on its rim
+and a ring beneath it, 11.4 m below, which the tether is made fast to. It is 4738 triangles.
+
+It faces +X, and its origin is the middle of the envelope; the game hangs it there, at its tether's
+height, and swings it about that point. The envelope's material has a normal map of the weave and the
+seams; the basket's and the parachute's are matte, with none.
+
+The parachute is a canopy of twelve gores, its shrouds and a small figure beneath it, 10 m tall, with
+its origin at the figure's feet. It is 888 triangles.
+
+The files are balloon.obj, parachute.obj, and envelope, basket and parachute, each a .mat and a .png
+beside each other in models/mapobjects/balloon/, and the envelope's normal map, envelope_norm.jpg.
+Normals are smooth across the envelope, fins and canopy, and faceted on the basket.
