@@ -26,3 +26,7 @@ material is mostly matte, with no normal or specular maps.
 
 The files are hangar.obj, walls.mat, walls.png, floor.mat, floor.png, beams.mat and beams.png, beside
 each other in models/mapobjects/buildings/hangar/. The hangar is 83 triangles.
+
+Its walls, roof and beams are two-sided: each face is there twice, wound both ways, the second with
+its normal turned inward, so that they are seen from inside the shed as from outside it, through
+its doors. The floor is seen from above alone, and is one-sided.
