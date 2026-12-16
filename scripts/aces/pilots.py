@@ -48,13 +48,16 @@ SHARED = 'aircraft/pilot/' + MATERIAL
 # Crew, in FlightGear's model frame: x aft, y right, z up, metres. Pilots are from each model's
 # Models/Pilot/all-pilots.xml. Where that lists no observer or gunner (the Caudrons', Breguet's and
 # Albatros's observers, and the Handley Page's gunners) the seat is read off the airframe's cockpit
-# openings, and the figure is placed by eye and checked with acview.py --pilot.
+# openings, and the figure is placed by eye and checked with acview.py --pilot. The Handley Page's nose gunner and
+# the Caudron G.4's observer sit as far forward as they can: the figure's feet already reach the front of the
+# conversion's bounds (the O/400's nose tip, 9.563 m; the G.4's, 3.615 m), and a figure further forward would
+# stand out of the aircraft and move the frame that every other OBJ is in (the run stops at it).
 CREW = {
     'albatros-b2': [(-2.04, 0.0, 0.0), (-0.60, 0.0, 0.0)],
     'breguet-14': [(-1.390, 0.010, 0.140), (-0.22, 0.0, 0.140)],
     'caproni-ca3': [(-3.95982, -0.28849, -0.18502), (-3.95982, 0.28849, -0.18502)],
     'sopwith-camel': [(0.276, 0.02, -0.20)],
-    'caudron-g3': [(-1.010, 0.0, 0.085), (-1.52, 0.0, 0.085)],
+    'caudron-g3': [(-1.010, 0.0, 0.085), (-1.87, 0.0, 0.085)],
     'caudron-g4': [(-1.567, 0.0, 0.080), (-2.95, 0.0, 0.080)],
     'airco-dh2': [(-2.813, 0.016, -0.123)],
     'fokker-dr1': [(1.0, 0.04, -0.57)],
