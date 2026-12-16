@@ -389,7 +389,7 @@ def cmd_labels(recipe, out_dir):
 
 def load_faces(directory):
     return am.load_objs([o for o in sorted(glob.glob(os.path.join(directory, '*.obj')))
-                         if os.path.basename(o) != 'pilot.obj'])
+                         if os.path.basename(o) not in ('pilot.obj', 'crew.obj')])
 
 
 def skin_faces(faces, spec):
@@ -958,7 +958,7 @@ def cmd_split(recipe):
     paints the rectangle with its finish. The OBJs and the shipped diffuse map are rewritten; a
     second run finds nothing left to move."""
     directory = os.path.abspath(aircraft_dir(recipe))
-    objs = [o for o in sorted(glob.glob(os.path.join(directory, '*.obj'))) if os.path.basename(o) != 'pilot.obj']
+    objs = [o for o in sorted(glob.glob(os.path.join(directory, '*.obj'))) if os.path.basename(o) not in ('pilot.obj', 'crew.obj')]
     for split in recipe.SPLITS:
         spec = recipe.SKINS[split['skin']]
         material = spec['material']

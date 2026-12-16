@@ -944,7 +944,7 @@ def run(directory, strength, authored, max_size, regenerate=False):
         recipe = RECIPES.get(aircraft, {}).get(base)
         if faces is None:
             objs = sorted(glob.glob(os.path.join(directory, '*.obj')))
-            faces = load_objs([o for o in objs if os.path.basename(o) != 'pilot.obj'])
+            faces = load_objs([o for o in objs if os.path.basename(o) not in ('pilot.obj', 'crew.obj')])
         mine = Faces.concat([faces[mat] for mat in users.get(name, {'aircraft/%s/%s' % (aircraft, base)})
                              if mat in faces])
         if recipe is None:

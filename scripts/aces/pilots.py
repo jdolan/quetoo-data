@@ -28,7 +28,15 @@ torso and head are ww1_pilot_old's, at the same origin.
 Every pilot.obj uses one material, aircraft/pilot/ww1_pilot_old, whose texture and .mat are in
 target/aces/models/aircraft/pilot/.
 
+An aircraft with more than one seat has its crew split in two: pilot.obj is the figure in the seat
+the cockpit is seen from, nearest model.cfg's eye, which the client game leaves out of the cockpit
+view; crew.obj is everyone else, its observers and gunners, whom the pilot sees from the cockpit.
+Every figure is the same mesh, written seat by seat, so each is a block of the vertices. With
+--split, the crew of the aircraft named, or of all of them, are split as they stand, without a
+conversion.
+
 Usage: python3 scripts/aces/pilots.py WORK [name ...]
+       python3 scripts/aces/pilots.py --split [name ...]
   WORK  a scratch directory; each aircraft is converted into WORK/<name>/. With no names, all 15.
 The conversion commands are each aircraft's own, kept with the sources (SOURCES/glass/<name>/), and
 read the inputs they were written against, so this runs where they do. Needs Pillow, for ac2obj.py.
@@ -159,11 +167,11 @@ def bounds(positions):
 
 
 def shipped_objs(name):
-    """Returns the aircraft's shipped OBJs, every one in its directory but pilot.obj. Its airframe
+    """Returns the aircraft's shipped OBJs, every one in its directory but the crew's. Its airframe
     has had parts lifted out into OBJs of their own (control surfaces, wheels, wings and tail), so
     the conversion is compared with all of them together."""
     where = '%s/%s' % (AIRCRAFT, name)
-    paths = sorted(p for p in glob.glob(where + '/*.obj') if not os.path.basename(p).startswith(('pilot', 'propeller')))
+    paths = sorted(p for p in glob.glob(where + '/*.obj') if not os.path.basename(p).startswith(('pilot', 'crew', 'propeller')))
     if not paths:
         sys.exit('%s: no shipped OBJs' % name)
     return [read_obj(p) for p in paths]
@@ -217,9 +225,77 @@ def extract(name, out, comment, delta):
     return len(faces), mats[0]
 
 
+def eye_origin(name):
+    """The eye of the aircraft's model.cfg, in the game's axes: x forward, y left, z up."""
+    text = open('%s/%s/model.cfg' % (AIRCRAFT, name)).read()
+    for block in re.findall(r'\{([^}]*)\}', text):
+        if re.search(r'"type"\s+"eye"', block):
+            return [float(c) for c in re.search(r'"origin"\s+"([^"]+)"', block).group(1).split()]
+    sys.exit('%s: model.cfg has no eye' % name)
+
+
+def write_figures(path, comment, v, vt, vn, faces):
+    """Writes the faces, of v/vt/vn corners into the lists, as an OBJ of their own."""
+    maps, lists = ({}, {}, {}), ([], [], [])
+    lines = []
+    for f in faces:
+        corner = []
+        for c in f:
+            idx = []
+            for k, src in enumerate((v, vt, vn)):
+                if c[k] not in maps[k]:
+                    maps[k][c[k]] = len(lists[k])
+                    lists[k].append(src[c[k]])
+                idx.append(maps[k][c[k]] + 1)
+            corner.append('%d/%d/%d' % tuple(idx))
+        lines.append('f ' + ' '.join(corner))
+    text = ['# ' + comment] + ['v ' + x for x in lists[0]] + ['vt ' + x for x in lists[1]] + \
+           ['vn ' + x for x in lists[2]] + ['usemtl ' + SHARED] + lines
+    open(path, 'w').write('\n'.join(text) + '\n')
+
+
+def split_crew(name):
+    """Splits the aircraft's pilot.obj into the figure in the seat nearest its eye, as pilot.obj, and
+    the rest, as crew.obj. An aircraft of one seat has no crew.obj."""
+    directory = '%s/%s' % (AIRCRAFT, name)
+    crew = directory + '/crew.obj'
+    seats = len(CREW.get(name, ()))
+    if seats < 2:
+        if os.path.exists(crew):
+            os.remove(crew)
+        return
+    v, vt, vn, groups = read_obj(directory + '/pilot.obj')
+    faces = [f for fs in groups.values() for f in fs]
+    if len(v) % seats:
+        sys.exit('%s: %d vertices are not %d figures' % (name, len(v), seats))
+    block = len(v) // seats
+    figures = [[] for _ in range(seats)]
+    for f in faces:
+        owners = {c[0] // block for c in f}
+        if len(owners) != 1:
+            sys.exit('%s: a face spans two figures' % name)
+        figures[owners.pop()].append(f)
+    # the OBJ is Y up, its z the game's y: the pilot is the figure whose middle is nearest the eye
+    eye = eye_origin(name)
+    def distance(i):
+        xyz = [[float(c) for c in v[j].split()] for j in range(i * block, (i + 1) * block)]
+        mid = [sum(p[k] for p in xyz) / len(xyz) for k in range(3)]
+        return (mid[0] - eye[0]) ** 2 + (mid[2] - eye[1]) ** 2
+    pilot = min(range(seats), key=distance)
+    comment = 'the ww1_pilot_old figure seated in %s, by scripts/aces/pilots.py' % name
+    write_figures(directory + '/pilot.obj', comment, v, vt, vn, figures[pilot])
+    write_figures(crew, 'the ww1_pilot_old figures of the crew of %s, but its pilot, by scripts/aces/pilots.py' % name,
+                  v, vt, vn, [f for i, fs in enumerate(figures) if i != pilot for f in fs])
+    print('%-17s %d seats: the pilot, the figure nearest the eye, in pilot.obj; %d in crew.obj' % (name, seats, seats - 1))
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    if sys.argv[1] == '--split':
+        for name in sys.argv[2:] or sorted(CREW):
+            split_crew(name)
+        return
     work, names = sys.argv[1], sys.argv[2:] or sorted(CREW)
     for name in names:
         out = convert(name, work)
@@ -227,6 +303,7 @@ def main():
         shipped = shipped_objs(name)
         delta = shift(obj, shipped)
         n, mat = extract(name, out, 'the ww1_pilot_old figure seated in %s, by scripts/aces/pilots.py' % name, delta)
+        split_crew(name)
         shipped = set().union(*(triangle_keys(o) for o in shipped))
         rest = triangle_keys(obj, skip=(mat,), delta=delta)
         print('%-11s shifted %s; %d seats, %5d pilot triangles; the rest vs shipped: %d / %d triangles match, %d only here, %d only shipped' % (

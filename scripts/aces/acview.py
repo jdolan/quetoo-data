@@ -227,7 +227,7 @@ def main():
     ap.add_argument('--name', help='the aircraft, if not the directory\'s name')
     ap.add_argument('--flat', action='store_true', help='draw every normal map flat')
     ap.add_argument('--pilot', action='store_true',
-                    help='also draw the crew, pilot.obj, which the cockpit view does not show')
+                    help='also draw the pilot, pilot.obj, which the cockpit view does not show (crew.obj, the rest of the crew, is drawn always)')
     ap.add_argument('--mark-tangentless', action='store_true', help='paint pixels with no tangent magenta')
     ap.add_argument('--mask', help='also write OUT\'s name with -mask: white where this material is drawn')
     args = ap.parse_args()
@@ -256,7 +256,7 @@ def main():
     M = np.array(M)
     key = np.unique(np.concatenate(K), axis=0, return_inverse=True)[1].reshape(-1, 3)
     mats = {m: Material(directory, name, m) for m in set(M) if m != PILOT_MATERIAL}
-    if args.pilot:                                  # the crew's material is the shared one in pilot/
+    if PILOT_MATERIAL in set(M):                    # the crew's material is the shared one in pilot/
         mats[PILOT_MATERIAL] = Material(os.path.join(os.path.dirname(directory), 'pilot'), 'pilot', PILOT_MATERIAL)
     VT, VB, VOK = tangents(P, UV, NN, key)
     tangentless = ~VOK.all(1)
