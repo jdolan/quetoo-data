@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Converts FlightGear's airport windsock to aces' models/mapobjects/windsock/, a part to an OBJ, so that
-the client game can turn each, and paints it anew as a WWI aerodrome's: a sock of plain canvas, weathered
-and a little dirty, on an iron hoop, atop a creosoted wooden pole.
+the client game can turn each, and paints it anew: a sock of canvas dyed in red-orange and white stripes,
+weathered and a little dirty, on an iron hoop, atop a creosoted wooden pole.
 
     windsock.py [--source DIR] [--out DIR] [--size PIXELS]
 
@@ -9,7 +9,7 @@ The source is Erik Hofman's 2016 rebuild of FlightGear's windsock, windsock.ac i
 SOURCE.txt). Its parts are base_pole and pivot_pole, the pole and the spar above it; frame, the hoop and
 the cage that holds the sock's mouth open; and the sock, in six segments named for the wind speeds that
 fill them, 2.5kt at the mouth to 15kt at the tail. Every polygon of them is kept, and nothing is
-decimated. Its texture, the ICAO red and white stripe of later airfields, is not used.
+decimated. Its texture, the ICAO red and white stripe, is not used, but the stripe is painted anew.
 
 Units are metres, and the parts are written in the windsock's own axes, the game's: the origin is the
 foot of the pole, on the ground, +z up, and the sock streams along +x, straight out, as it does in a
@@ -42,9 +42,11 @@ spar's top to the pole's foot, so that the texture is the whole pole, the spar t
 tubes' are u around and v along them, every 50 cm.
 
 Three materials, painted here from noise, with no outside image:
-  canvas  SIZE by SIZE / 2: undyed canvas, its panels sewn at the hinges and along its bottom, bound
-          with leather and laced to the hoop at its mouth and hemmed at its tail, bleached on top,
-          grubby beneath and toward the tail, and patched; with a normal map of its weave, seams,
+  canvas  SIZE by SIZE / 2: canvas dyed in five bands, red-orange at the mouth and the tail and white
+          between, as ICAO's windsocks are, which is far easier to find from the air than a WWI
+          aerodrome's more usual plain canvas. Its panels are sewn at the hinges and along its bottom,
+          bound with leather and laced to the hoop at its mouth and hemmed at its tail, bleached on
+          top, grubby beneath and toward the tail, and patched; with a normal map of its weave, seams,
           stitching and creases.
   pole    512 by 2048: creosoted timber, near black and weathering to grey-brown, its grain, its
           checks and its knots, an iron band where the spar enters the pole, and earth splashed up
@@ -90,6 +92,10 @@ TUBE_REPEAT = .5
 
 LINEN = np.array([.74, .70, .60])
 BLEACHED = np.array([.83, .81, .75])
+WHITE = np.array([.86, .85, .80])
+DYE = np.array([.85, .25, .08])
+FADED = np.array([.92, .48, .32])
+STRIPES = 5
 GRIME = np.array([.42, .38, .31])
 THREAD = np.array([.55, .52, .45])
 LEATHER = np.array([.30, .21, .13])
@@ -469,7 +475,18 @@ def canvas_texture(sock, size, out):
     warp = fft_noise(rng, h, w, 1.5, 60.)                         # threads of the warp, uneven
     weft = fft_noise(rng, h, w, 60., 1.5)
 
-    rgb = np.ones((h, w, 3)) * LINEN
+    # dyed in STRIPES bands, red-orange and white, red-orange at the mouth and the tail, the stripe that
+    # ICAO's windsocks and FlightGear's wear, so that it is seen from the air: the mouth's segment and the
+    # tail's are each a band, and the length between them is divided evenly among the rest, which makes
+    # them all much of a length; each band's edge is a pixel wide
+    first = (sock.hinge_xs[0] - sock.mouth) / (sock.tail - sock.mouth)
+    last = (sock.hinge_xs[-1] - sock.mouth) / (sock.tail - sock.mouth)
+    edges = [first + (last - first) * i / (STRIPES - 2) for i in range(STRIPES - 1)]
+    edge = np.min([np.abs(U - e) for e in edges], axis=0) * w
+    k = np.sum([U >= e for e in edges], axis=0)
+    dyed = np.clip(.5 + np.where(k % 2 == 0, edge, -edge), 0, 1)
+
+    rgb = mix(np.ones((h, w, 3)) * WHITE, np.ones((h, w, 3)) * DYE, dyed)
     rgb *= (.88 + .24 * mottle)[..., None]
     rgb *= (.95 + .08 * grain + .03 * weave)[..., None]
     rgb *= (.97 + .03 * warp + .03 * weft)[..., None]
@@ -487,8 +504,10 @@ def canvas_texture(sock, size, out):
 
     # the sun bleaches its top, and the grime of the field, oil and exhaust gather beneath and toward the
     # tail, which the wind whips through the dust, and rain runs along it in streaks
-    rgb = mix(rgb, BLEACHED * (.95 + .1 * mottle[..., None]), .45 * smooth(.2, .9, top))
-    dirt = .45 * smooth(.1, -.9, top) + .6 * smooth(.25, 1., U) ** 1.3
+    # (the dye fades only so far, and stays red-orange)
+    bleached = mix(np.ones((h, w, 3)) * BLEACHED, np.ones((h, w, 3)) * FADED, dyed)
+    rgb = mix(rgb, bleached * (.95 + .1 * mottle[..., None]), (.45 - .2 * dyed) * smooth(.2, .9, top))
+    dirt = .45 * smooth(.1, -.9, top) + .4 * smooth(.25, 1., U) ** 1.3
     dirt *= .5 + .7 * blotch
     rgb = mix(rgb, GRIME * (.85 + .3 * mottle[..., None]), np.clip(dirt, 0, .8))
     rgb *= (1 - .14 * smooth(.55, .9, streak) * smooth(.4, -.6, top))[..., None]

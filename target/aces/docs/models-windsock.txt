@@ -27,14 +27,16 @@ The pole stands 6.0 m, from 0.3 m below the ground; the sock's axis is 5.72 m up
 0.9 m across its mouth. The hinges, which the client game holds as CG_WINDSOCK_HINGES in quetoo's
 src/cgame/aces/cg_parts.h, are printed by the script.
 
-The texture, the ICAO red and white stripe of later airfields, is not used: a WW1 aerodrome's sock was
-plain canvas. The windsock is painted anew by the script, from noise, with no outside image, and given
-UVs of its own: the sock's unrolled, so that its canvas keeps one density of texels; the pole's around
-and down it; the tubes' around and along them.
+The texture, the ICAO red and white stripe, is not used, but the stripe is painted anew. A WW1
+aerodrome's sock was more often plain canvas; a striped one is far easier to find from the air. The
+windsock is painted by the script, from noise, with no outside image, and given UVs of its own: the
+sock's unrolled, so that its canvas keeps one density of texels; the pole's around and down it; the
+tubes' around and along them.
 
-  canvas  2048 x 1024, with a normal map: undyed canvas, sewn in panels at the hinges and along its
-          bottom, bound in leather and laced to the hoop at its mouth, hemmed at its tail, bleached on
-          top, grubby beneath and toward the tail, stained and patched.
+  canvas  2048 x 1024, with a normal map: canvas dyed in five bands, red-orange at the mouth and the
+          tail and white between, the mouth's and the tail's segments a band each; sewn in panels at
+          the hinges and along its bottom, bound in leather and laced to the hoop at its mouth, hemmed
+          at its tail, bleached on top, grubby beneath and toward the tail, stained and patched.
   pole    512 x 2048, with a normal map: creosoted timber, its grain, checks and knots, weathered toward
           the top, an iron band where the spar enters the pole, and earth splashed up its foot.
   iron    256 x 256: iron painted black, chipped to rust.
