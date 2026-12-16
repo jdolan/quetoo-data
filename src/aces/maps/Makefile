@@ -105,6 +105,12 @@ bsp: all
 # 0.8 m. A fifth would stand at the arc's middle, up the slope behind the field's back. For this the pass
 # merges cappy-entities.map itself, to find the aerodromes, rather than the last pass in the pipeline.
 #
+# A windsock stands at each aerodrome, a misc_windsock, which the client game draws and the wind at it turns
+# and fills. The last pass stands it, after the hangars: sceneryfu finds each field's take-off run from its
+# ground spawn points, and stands the windsock 12 m beyond the field's edge on the left of it, 200 m down the
+# field from them, where a pilot waiting to take off sees it ahead of the left wing, 130 m from the nearest
+# hangar, on the levelled ground at the field's level: Bertangles' on its north edge, Cappy's on its south.
+#
 # cappy-entities.map holds the entities placed by hand: the spawn points, the sun, the Camel box, and the trees'
 # misc_vegetations. Each side's team spawns in the air at its own end, 13 km apart, in two ranks of four
 # at 1400 m, above the highest ground: the Entente's, team 1, in the west, facing east, and the Central
@@ -130,7 +136,7 @@ $(GAME)/maps/cappy.map: cappy-heightmap.png cappy-terrain.png cappy-entities.map
 	set -o pipefail; \
 	$(TERRAINFU) brushes $< $(CAPPY_TERRAIN) $(CAPPY_KEYS) \
 	$(CAPPY_BUILDINGS) \
-	| $(SCENERYFU) $(if $(BUILDINGS),,--include cappy-entities.map) -o $@
+	| $(SCENERYFU) $(if $(BUILDINGS),,--include cappy-entities.map) --aerodrome-windsocks -o $@
 
 # the client game scatters the trees from the terrain map, which ships beside the map
 $(GAME)/maps/%-terrain.png: %-terrain.png

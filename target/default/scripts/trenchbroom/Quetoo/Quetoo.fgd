@@ -600,6 +600,11 @@
 	hz(string) : "Spawn rate in Hz" : "5"
 ]
 
+@PointClass color(204 178 128) size(-4 -4 0, 4 4 7) = misc_windsock : "Aces: a windsock on a wooden pole 6 m tall, which shows the wind at an aerodrome: a sock of canvas on an iron hoop, which turns downwind and fills with the wind at its own place and height, gusts and all. In calm air it hangs limp; it fills a segment at a time as the wind rises, and stands straight out at 15 knots, 7.7 m/s. The client game draws it, from the map's entities, and the game has no use for it. Like a misc_model, it does not collide. Stand it at the field's edge, clear of the hangars and the take-off run, where it is seen from the field."
+[
+	angle(float) : "The way the sock points in calm air, as a calm leaves it" : "0"
+]
+
 @PointClass base(Target, Targetname) color(128 76 0) size(-8 -8 -8, 8 8 8) = path_corner : "Path corner for func_trains. To loop a train back to its start, point the last corner of the route at the first corner, and set both spawnflags on that first corner. Riders are not carried through the jump, and the mapper is responsible for hiding both corners from view."
 [
 	spawnflags(Flags) =
