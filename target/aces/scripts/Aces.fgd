@@ -12,19 +12,22 @@
 	target(target_destination) : "The entity to target"
 ]
 
-@SolidClass color(0 128 0) = func_aerodrome : "An aerodrome: the field a team's aircraft take off from, which its brush bounds; give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team. This one belongs to no team; func_aerodrome_team1 is the Entente's, and func_aerodrome_team2 the Central Powers'. Only a team's own pilots may choose to spawn on its aerodrome."
+@SolidClass base(Targetname) color(0 128 0) = func_aerodrome : "An aerodrome, where pilots spawn: a field that its side's aircraft take off from, which its brush bounds, or, if its brush bounds nothing solid, a place aloft, where they start in the air, their engines running. Its spawn points, info_aircraft_spawn, each target it. A pilot chooses it by its name, on the spawn menu's chart, and flies one of the aircraft it keeps. This one belongs to no side, and every side's pilots may spawn at it; func_aerodrome_team1 is the Entente's, and func_aerodrome_team2 the Central Powers'. Give its brush common/trigger, which draws nothing."
 [
-	name(string) : "The aerodrome's name, for the waypoints that will show the way to it, e.g. Bertangles"
+	name(string) : "Its name, unique in the level, which the chart labels it and the spawn setting chooses it by, e.g. Bertangles"
+	aircraft(string) : "The aircraft it keeps, by their names, separated by spaces, e.g. spad-s7 nieuport-17; each must be one its side flew. With none, it keeps every aircraft of its side's"
 ]
 
-@SolidClass color(200 50 50) = func_aerodrome_team1 : "An aerodrome: the field a team's aircraft take off from, which its brush bounds; give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team. This one is the Entente's; func_aerodrome_team2 is the Central Powers', and func_aerodrome belongs to no team. Only a team's own pilots may choose to spawn on its aerodrome."
+@SolidClass base(Targetname) color(200 50 50) = func_aerodrome_team1 : "An aerodrome, where pilots spawn: a field that its side's aircraft take off from, which its brush bounds, or, if its brush bounds nothing solid, a place aloft, where they start in the air, their engines running. Its spawn points, info_aircraft_spawn, each target it. A pilot chooses it by its name, on the spawn menu's chart, and flies one of the aircraft it keeps. This one is the Entente's, and only its pilots spawn at it; func_aerodrome_team2 is the Central Powers', and func_aerodrome belongs to no side. Give its brush common/trigger, which draws nothing."
 [
-	name(string) : "The aerodrome's name, for the waypoints that will show the way to it, e.g. Bertangles"
+	name(string) : "Its name, unique in the level, which the chart labels it and the spawn setting chooses it by, e.g. Bertangles"
+	aircraft(string) : "The aircraft it keeps, by their names, separated by spaces, e.g. spad-s7 nieuport-17; each must be one its side flew. With none, it keeps every aircraft of its side's"
 ]
 
-@SolidClass color(50 80 230) = func_aerodrome_team2 : "An aerodrome: the field a team's aircraft take off from, which its brush bounds; give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team. This one is the Central Powers'; func_aerodrome_team1 is the Entente's, and func_aerodrome belongs to no team. Only a team's own pilots may choose to spawn on its aerodrome."
+@SolidClass base(Targetname) color(50 80 230) = func_aerodrome_team2 : "An aerodrome, where pilots spawn: a field that its side's aircraft take off from, which its brush bounds, or, if its brush bounds nothing solid, a place aloft, where they start in the air, their engines running. Its spawn points, info_aircraft_spawn, each target it. A pilot chooses it by its name, on the spawn menu's chart, and flies one of the aircraft it keeps. This one is the Central Powers', and only their pilots spawn at it; func_aerodrome_team1 is the Entente's, and func_aerodrome belongs to no side. Give its brush common/trigger, which draws nothing."
 [
-	name(string) : "The aerodrome's name, for the waypoints that will show the way to it, e.g. Bertangles"
+	name(string) : "Its name, unique in the level, which the chart labels it and the spawn setting chooses it by, e.g. Bertangles"
+	aircraft(string) : "The aircraft it keeps, by their names, separated by spaces, e.g. spad-s7 nieuport-17; each must be one its side flew. With none, it keeps every aircraft of its side's"
 ]
 
 @SolidClass base(Phong) color(0 255 180) = func_group : "Groups brushes together in TrenchBroom for convenience. When the map is compiled, these entities are merged back into worldspawn." []
@@ -38,11 +41,8 @@
 @BaseClass size(-16 -16 -24, 16 16 32) = Spawn [
 	angle(integer) : "The angle at which the player will face when spawned"
 ]
+@PointClass base(Spawn, Target) color(0 128 255) = info_aircraft_spawn : "A spawn point, where an aircraft starts: on a field, at rest, facing down it, or aloft, flying the way it faces. It targets the func_aerodrome it belongs to, whose side, aircraft and name it takes; one that targets none is dropped." []
 @PointClass base(Spawn) color(255 255 255) = info_player_start : "Single player spawn point." []
-@PointClass base(Spawn) color(255 0 255) = info_player_deathmatch : "Deathmatch spawn point." []
-@PointClass base(Spawn) color(255 0 0) = info_player_team1 : "Player spawn point for the Entente, the first team, in teams gameplay. On an aerodrome's field, it is a ground spawn; in the air, an air start." []
-@PointClass base(Spawn) color(0 0 255) = info_player_team2 : "Player spawn point for the Central Powers, the second team, in teams gameplay. On an aerodrome's field, it is a ground spawn; in the air, an air start." []
-@PointClass base(Spawn) color(128 128 128) = info_player_team_any : "Player spawn point for any team in teams or CTF gameplay." []
 @PointClass base(Spawn, Target) color(0 255 255) = info_player_intermission : "Camera for intermission screen between matches."
 [
 	angles(string) : "The pitch yaw roll angles for the camera (e.g. 20 270 0)."

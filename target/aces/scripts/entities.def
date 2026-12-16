@@ -1,22 +1,28 @@
 /*QUAKED func_aerodrome (0 .5 0) ?
- An aerodrome: the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team. This one belongs to no team; func_aerodrome_team1 is the Entente's, and func_aerodrome_team2 the Central Powers'. Only a team's own pilots may choose to spawn on its aerodrome.
+ An aerodrome, where pilots spawn: a field that its side's aircraft take off from, which its brush bounds, or, if its brush bounds nothing solid, a place aloft, where they start in the air, their engines running. Its spawn points, info_aircraft_spawn, each target it. A pilot chooses it by its name, on the spawn menu's chart, and flies one of the aircraft it keeps. This one belongs to no side, and every side's pilots may spawn at it; func_aerodrome_team1 is the Entente's, and func_aerodrome_team2 the Central Powers'. Give its brush common/trigger, which draws nothing.
 
  -------- Keys --------
- name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
+ name : Its name, unique in the level, which the chart labels it and the spawn setting chooses it by, e.g. "Bertangles".
+ targetname : The name its spawn points target it by.
+ aircraft : The aircraft it keeps, by their names, separated by spaces, e.g. "spad-s7 nieuport-17"; each must be one its side flew. With none, it keeps every aircraft of its side's.
 */
 
 /*QUAKED func_aerodrome_team1 (.8 .2 .2) ?
- An aerodrome: the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team. This one is the Entente's; func_aerodrome_team2 is the Central Powers', and func_aerodrome belongs to no team. Only a team's own pilots may choose to spawn on its aerodrome.
+ An aerodrome, where pilots spawn: a field that its side's aircraft take off from, which its brush bounds, or, if its brush bounds nothing solid, a place aloft, where they start in the air, their engines running. Its spawn points, info_aircraft_spawn, each target it. A pilot chooses it by its name, on the spawn menu's chart, and flies one of the aircraft it keeps. This one is the Entente's, and only its pilots spawn at it; func_aerodrome_team2 is the Central Powers', and func_aerodrome belongs to no side. Give its brush common/trigger, which draws nothing.
 
  -------- Keys --------
- name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
+ name : Its name, unique in the level, which the chart labels it and the spawn setting chooses it by, e.g. "Bertangles".
+ targetname : The name its spawn points target it by.
+ aircraft : The aircraft it keeps, by their names, separated by spaces, e.g. "spad-s7 nieuport-17"; each must be one its side flew. With none, it keeps every aircraft of its side's.
 */
 
 /*QUAKED func_aerodrome_team2 (.2 .3 .9) ?
- An aerodrome: the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team. This one is the Central Powers'; func_aerodrome_team1 is the Entente's, and func_aerodrome belongs to no team. Only a team's own pilots may choose to spawn on its aerodrome.
+ An aerodrome, where pilots spawn: a field that its side's aircraft take off from, which its brush bounds, or, if its brush bounds nothing solid, a place aloft, where they start in the air, their engines running. Its spawn points, info_aircraft_spawn, each target it. A pilot chooses it by its name, on the spawn menu's chart, and flies one of the aircraft it keeps. This one is the Central Powers', and only their pilots spawn at it; func_aerodrome_team1 is the Entente's, and func_aerodrome belongs to no side. Give its brush common/trigger, which draws nothing.
 
  -------- Keys --------
- name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
+ name : Its name, unique in the level, which the chart labels it and the spawn setting chooses it by, e.g. "Bertangles".
+ targetname : The name its spawn points target it by.
+ aircraft : The aircraft it keeps, by their names, separated by spaces, e.g. "spad-s7 nieuport-17"; each must be one its side flew. With none, it keeps every aircraft of its side's.
 */
 
 /*QUAKED func_group (.4 .8 .4) ?
@@ -27,6 +33,14 @@
 
  -------- Notes --------
  Use g to select all brushes in a group. Use TAB to navigate through the individual brushes of a selected group.
+*/
+
+/*QUAKED info_aircraft_spawn (0 .5 1) (-16 -16 -24) (16 16 32)
+ Aces: a spawn point, where an aircraft starts: on a field, at rest, facing down it, or aloft, flying the way it faces. It targets the func_aerodrome it belongs to, whose side, aircraft and name it takes; one that targets none is dropped.
+
+ -------- Keys --------
+ target : The targetname of its func_aerodrome.
+ angle : The way the aircraft faces.
 */
 
 /*QUAKED info_landmark (.9 .9 .9) (-8 -8 -8) (8 8 8)
@@ -43,13 +57,6 @@
  targetname : The target name of this entity.
 */
 
-/*QUAKED info_player_deathmatch (1 0 1) (-16 -16 -24) (16 16 32)
- Deathmatch spawn point.
-
- -------- Keys --------
- angle : The angle at which the player will face when spawned.
-*/
-
 /*QUAKED info_player_intermission (1 0 1) (-16 -16 -24) (16 16 32)
  Camera for intermission screen between maps.
 
@@ -60,27 +67,6 @@
 
 /*QUAKED info_player_start (1 0 0) (-16 -16 -24) (16 16 32)
  Single player spawn point.
-
- -------- Keys --------
- angle : The angle at which the player will face when spawned.
-*/
-
-/*QUAKED info_player_team1 (0 0 1) (-16 -16 -24) (16 16 32)
- Player spawn point for the Entente, the first team, in teams gameplay. On an aerodrome's field, it is a ground spawn; in the air, an air start.
-
- -------- Keys --------
- angle : The angle at which the player will face when spawned.
-*/
-
-/*QUAKED info_player_team2 (1 0 0) (-16 -16 -24) (16 16 32)
- Player spawn point for the Central Powers, the second team, in teams gameplay. On an aerodrome's field, it is a ground spawn; in the air, an air start.
-
- -------- Keys --------
- angle : The angle at which the player will face when spawned.
-*/
-
-/*QUAKED info_player_team_any (1 0 0) (-16 -16 -24) (16 16 32)
- Player spawn point for any team in teams or CTF gameplay.
 
  -------- Keys --------
  angle : The angle at which the player will face when spawned.
