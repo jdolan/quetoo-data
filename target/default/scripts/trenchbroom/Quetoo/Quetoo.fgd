@@ -1009,7 +1009,7 @@
 	allow_auto_level(integer) : "Whether pilots may engage the auto-level, as g_allowAutoLevel; unset, 1"
 	allow_map(integer) : "Whether pilots may view a map of the level, as g_allowMap; unset, 1"
 	wind_speed(float) : "The speed of the wind at 10 m above the ground, in metres per second, which grows with height, as g_windSpeed; unset, calm"
-	wind_direction(float) : "The direction the wind blows toward, in degrees of yaw (0 is east, 90 is north), as g_windDirection; unset, 0"
+	wind_angle(float) : "The angle the wind blows toward, in degrees of yaw as an entity's angle (0 is east, 90 is north), as g_windAngle; unset, 0"
 	wind_gust(float) : "The peak of the gusts about the wind's speed, in metres per second, as g_windGust; unset, none"
 	wind_turbulence(float) : "The peak of the turbulence near the ground, in metres per second, as g_windTurbulence; unset, none"
 	music(string) : "A comma-delimited list of music tracks; unset, all tracks are shuffled"
