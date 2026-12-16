@@ -117,21 +117,6 @@
 @PointClass base(Item) color(180 180 80) studio("") = item_quake2_adrenaline : "Quake II Adrenaline (health to 120%)" []
 @PointClass base(Item) color(180 180 80) studio("") = item_quake2_invulnerability : "Quake II Invulnerability (30 seconds)" []
 
-@SolidClass color(0 128 0) = func_aerodrome : "Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds; give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team. This one belongs to no team; only a team's own pilots may choose to spawn on its aerodrome"
-[
-	name(string) : "The aerodrome's name, for the waypoints that will show the way to it, e.g. Bertangles"
-]
-
-@SolidClass color(200 50 50) = func_aerodrome_team1 : "Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds; give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team. The Entente's"
-[
-	name(string) : "The aerodrome's name, for the waypoints that will show the way to it, e.g. Bertangles"
-]
-
-@SolidClass color(50 80 230) = func_aerodrome_team2 : "Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds; give the brush common/trigger. Its team's ground spawn points stand on it. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team. The Central Powers'"
-[
-	name(string) : "The aerodrome's name, for the waypoints that will show the way to it, e.g. Bertangles"
-]
-
 @SolidClass base(Phong, Targetname) color(0 255 255) = func_bob : "A solid brush that bobs continuously back and forth along a vector. Unlike func_train, no path_corners or triggers are required, making it cheap to place in quantity (e.g. an array of small ambient platforms)."
 [
 	spawnflags(Flags) =
@@ -401,27 +386,6 @@
 	]
 ]
 
-@PointClass color(0 128 128) size(-12 -12 -6, 12 12 5) = misc_balloon : "Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one belongs to no side, wears no mark, and scores for any pilot who brings it down; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon_team2 the Central Powers', with the Iron Cross. Each bullet that strikes it does 10 damage, and a bomb's blast its own, and it catches fire when its health is gone, after 25 bullets at its default; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises."
-[
-	height(float) : "How high, in metres, it hangs above the ground beneath its origin" : "1000"
-	health(integer) : "How much damage it takes before it burns; a bullet does 10" : "250"
-	angle(float) : "The heading its nose points, which is into the wind" : "180"
-]
-
-@PointClass color(200 50 50) size(-12 -12 -6, 12 12 5) = misc_balloon_team1 : "Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one is the Entente's, and wears the British roundel; misc_balloon_team2 is the Central Powers', with the Iron Cross, and misc_balloon belongs to no side. Each bullet that strikes it does 10 damage, and a bomb's blast its own, and it catches fire when its health is gone, after 25 bullets at its default; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises."
-[
-	height(float) : "How high, in metres, it hangs above the ground beneath its origin" : "1000"
-	health(integer) : "How much damage it takes before it burns; a bullet does 10" : "250"
-	angle(float) : "The heading its nose points, which is into the wind" : "180"
-]
-
-@PointClass color(50 80 230) size(-12 -12 -6, 12 12 5) = misc_balloon_team2 : "Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one is the Central Powers', and wears the Iron Cross; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon belongs to no side. Each bullet that strikes it does 10 damage, and a bomb's blast its own, and it catches fire when its health is gone, after 25 bullets at its default; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises."
-[
-	height(float) : "How high, in metres, it hangs above the ground beneath its origin" : "1000"
-	health(integer) : "How much damage it takes before it burns; a bullet does 10" : "250"
-	angle(float) : "The heading its nose points, which is into the wind" : "180"
-]
-
 @SolidClass color(180 180 150) = misc_dust : "Dust volumes emit configurable sprites, like localized weather. These are useful for creating dust, bubbles, foam, mist, etc. These are typically contents atmospheric."
 [
 	acceleration(string) : "The sprite acceleration" : "0 0 0"
@@ -598,11 +562,6 @@
 	sound(string) : "Ambient sound sample (default per weather type, 'none' to disable)"
 	density(string) : "Density multiplier for particle count" : "1.0"
 	hz(string) : "Spawn rate in Hz" : "5"
-]
-
-@PointClass color(204 178 128) size(-4 -4 0, 4 4 7) = misc_windsock : "Aces: a windsock on a wooden pole 6 m tall, which shows the wind at an aerodrome: a sock of canvas on an iron hoop, which turns downwind and fills with the wind at its own place and height, gusts and all. In calm air it hangs limp; it fills a segment at a time as the wind rises, and stands straight out at 15 knots, 7.7 m/s. The client game draws it, from the map's entities, and the game has no use for it. Like a misc_model, it does not collide. Stand it at the field's edge, clear of the hangars and the take-off run, where it is seen from the field."
-[
-	angle(float) : "The way the sock points in calm air, as a calm leaves it" : "0"
 ]
 
 @PointClass base(Target, Targetname) color(128 76 0) size(-8 -8 -8, 8 8 8) = path_corner : "Path corner for func_trains. To loop a train back to its start, point the last corner of the route at the first corner, and set both spawnflags on that first corner. Riders are not carried through the jump, and the mapper is responsible for hiding both corners from view."
@@ -1039,15 +998,6 @@
 	frag_limit(integer) : "The frag limit; unset, 30"
 	capture_limit(integer) : "The capture limit, in CTF; unset, 8"
 	time_limit(float) : "The time limit in minutes; unset, 20"
-	allow_icons(integer) : "Whether pilots may have markers of the places on their screens, as g_allowIcons; unset, 1"
-	allow_auto_mixture(integer) : "Whether pilots may hold a mixture lever at its ideal, as g_allowAutoMixture; unset, 1"
-	allow_auto_radiator(integer) : "Whether pilots may hold a radiator at its automatic setting, as g_allowAutoRadiator; unset, 1"
-	allow_auto_level(integer) : "Whether pilots may engage the auto-level, as g_allowAutoLevel; unset, 1"
-	allow_map(integer) : "Whether pilots may view a map of the level, as g_allowMap; unset, 1"
-	wind_speed(float) : "The speed of the wind at 10 m above the ground, in metres per second, which grows with height, as g_windSpeed; unset, calm"
-	wind_angle(float) : "The angle the wind blows toward, in degrees of yaw as an entity's angle (0 is east, 90 is north), as g_windAngle; unset, 0"
-	wind_gust(float) : "The peak of the gusts about the wind's speed, in metres per second, as g_windGust; unset, none"
-	wind_turbulence(float) : "The peak of the turbulence near the ground, in metres per second, as g_windTurbulence; unset, none"
 	music(string) : "A comma-delimited list of music tracks; unset, all tracks are shuffled"
 	author(string) : "The creator of the map, and any other credits (metadata only)"
 	version(string) : "The version of the map, as major.minor.build (metadata only)"

@@ -124,7 +124,10 @@ CAPPY_CELL = 184
 CAPPY_TERRAIN = --size $(CAPPY_SIZE) --cell $(CAPPY_CELL) --z-range $(CAPPY_Z) --base -64 --sky-box 6000 \
 	--texture aces/cappy-ground --texture-span $(GROUND_PIXELS) $(GROUND_PIXELS) \
 	--water cappy-terrain.png --water-texture aces/water
-CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key message "Cappy" \
+# _tb_def points TrenchBroom at aces' own entity definitions, ../scripts/Aces.fgd beside the maps, rather than at
+# the Quetoo game config's Quetoo.fgd; TrenchBroom resolves a relative path from the map's own directory
+CAPPY_KEYS = --key _tb_textures "textures/aces;textures/common;textures/quake2" --key _tb_def "external:../scripts/Aces.fgd" \
+	--key message "Cappy" \
 	--key games aces --key sky miramar --key ambient 0.05 --key fog_edge 900 --key fog_horizon "4096 8192" \
 	--key trace_epsilon 0.01 --key voxels 0
 BUILDINGS = $(wildcard $(GAME)/models/mapobjects/buildings/buildings.json)

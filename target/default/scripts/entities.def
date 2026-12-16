@@ -226,27 +226,6 @@
  model="models/ammo/slugs/tris.md3"
 */
 
-/*QUAKED func_aerodrome (0 .5 0) ?
- Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. This one belongs to no team: func_aerodrome_team1 is the Entente's and func_aerodrome_team2 the Central Powers', and only their own team's pilots may choose to spawn on them. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team.
-
- -------- Keys --------
- name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
-*/
-
-/*QUAKED func_aerodrome_team1 (.8 .2 .2) ?
- Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. This one belongs to no team: func_aerodrome_team1 is the Entente's and func_aerodrome_team2 the Central Powers', and only their own team's pilots may choose to spawn on them. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team.
-
- -------- Keys --------
- name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
-*/
-
-/*QUAKED func_aerodrome_team2 (.2 .3 .9) ?
- Aces: an aerodrome, the field a team's aircraft take off from, which its brush bounds. Give the brush common/trigger. Its team's ground spawn points stand on it. This one belongs to no team: func_aerodrome_team1 is the Entente's and func_aerodrome_team2 the Central Powers', and only their own team's pilots may choose to spawn on them. For now it only marks and names the field: bombers will damage it, and a damaged aerodrome will not spawn its team.
-
- -------- Keys --------
- name : The aerodrome's name, for the waypoints that will show the way to it, e.g. "Bertangles".
-*/
-
 /*QUAKED func_bob (0 .5 .8) ? start_off
  A solid brush that bobs continuously back and forth along a vector. Unlike func_train, no path_corners or triggers are required, making it cheap to place in quantity (e.g. an array of small ambient platforms).
 
@@ -998,33 +977,6 @@
  team_master : Makes this light the master of its team. Any value.
 */
 
-/*QUAKED misc_balloon (0 .5 .5) (-12 -12 -6) (12 12 5)
- Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one belongs to no side, wears no mark, and scores for any pilot who brings it down; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon_team2 the Central Powers', with the Iron Cross. Each bullet that strikes it does 10 damage, and a bomb's blast its own, and it catches fire when its health is gone, after 25 bullets at its default; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
-
- -------- Keys --------
- height : How high, in metres, it hangs above the ground beneath its origin (default 1000).
- health : How much damage it takes before it burns (default 250; a bullet does 10).
- angle : The heading its nose points, which is into the wind (default 180).
-*/
-
-/*QUAKED misc_balloon_team1 (.8 .2 .2) (-12 -12 -6) (12 12 5)
- Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one is the Entente's, and wears the British roundel; misc_balloon_team2 is the Central Powers', with the Iron Cross, and misc_balloon belongs to no side. Each bullet that strikes it does 10 damage, and a bomb's blast its own, and it catches fire when its health is gone, after 25 bullets at its default; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
-
- -------- Keys --------
- height : How high, in metres, it hangs above the ground beneath its origin (default 1000).
- health : How much damage it takes before it burns (default 250; a bullet does 10).
- angle : The heading its nose points, which is into the wind (default 180).
-*/
-
-/*QUAKED misc_balloon_team2 (.2 .3 .9) (-12 -12 -6) (12 12 5)
- Aces: a kite balloon, a Caquot type 28 m long, that hangs over the lines at the end of its tether, to be shot down in flames. Place it anywhere over the ground it is to hang above, with its origin higher than the highest terrain beneath it: the game finds the ground beneath it, and hangs the balloon above that. This one is the Central Powers', and wears the Iron Cross; misc_balloon_team1 is the Entente's, with the British roundel, and misc_balloon belongs to no side. Each bullet that strikes it does 10 damage, and a bomb's blast its own, and it catches fire when its health is gone, after 25 bullets at its default; it burns from the top, its observer jumps by parachute, and it falls, burning, and crashes in a great fire. Downing it scores for the pilot who did it the most harm, three points, and an assist's for any other enemy pilot who harmed it, and costs a pilot who burns their own side's what a team kill does. Two minutes after it crashes, its winch hauls up another, which takes about three and a half minutes to reach its height, and may be shot while it rises.
-
- -------- Keys --------
- height : How high, in metres, it hangs above the ground beneath its origin (default 1000).
- health : How much damage it takes before it burns (default 250; a bullet does 10).
- angle : The heading its nose points, which is into the wind (default 180).
-*/
-
 /*QUAKED misc_dust (.8 .8 .7)
  Dust volumes emit configurable sprites, like localized weather. These are useful for creating dust, bubbles, foam, mist, etc. These are typically contents atmospheric.
 
@@ -1222,14 +1174,6 @@
  hz : Spawn rate in Hz (default 5).
  sound : Ambient sound sample (default per weather type, 'none' to disable).
  weather : Weather type: rain, snow, or ash (default "rain").
-*/
-
-/*QUAKED misc_windsock (.8 .7 .5) (-4 -4 0) (4 4 7)
- Aces: a windsock on a wooden pole 6 m tall, which shows the wind at an aerodrome: a sock of canvas on an iron hoop, which turns downwind and fills with the wind at its own place and height, gusts and all. In calm air it hangs limp; it fills a segment at a time as the wind rises, and stands straight out at 15 knots, 7.7 m/s. The client game draws it, from the map's entities, and the game has no use for it. Like a misc_model, it does not collide. Stand it at the field's edge, clear of the hangars and the take-off run, where it is seen from the field.
-
- -------- Keys --------
- origin : The foot of its pole, on the ground.
- angle : The way the sock points in calm air, as a calm leaves it (default 0).
 */
 
 /*QUAKED path_corner (.7 .3 0) (-8 -8 -8) (8 8 8) teleport no_effects
@@ -2807,15 +2751,6 @@
  frag_limit : The frag limit; unset, 30.
  capture_limit : The capture limit, in CTF; unset, 8.
  time_limit : The time limit in minutes; unset, 20.
- allow_icons : Whether pilots may have markers of the places on their screens, as g_allowIcons; unset, 1.
- allow_auto_mixture : Whether pilots may hold a mixture lever at its ideal, as g_allowAutoMixture; unset, 1.
- allow_auto_radiator : Whether pilots may hold a radiator at its automatic setting, as g_allowAutoRadiator; unset, 1.
- allow_auto_level : Whether pilots may engage the auto-level, as g_allowAutoLevel; unset, 1.
- allow_map : Whether pilots may view a map of the level, as g_allowMap; unset, 1.
- wind_speed : The speed of the wind at 10 m above the ground, in metres per second, which grows with height, as g_windSpeed; unset, calm.
- wind_angle : The angle the wind blows toward, in degrees of yaw as an entity's angle (0 is east, 90 is north), as g_windAngle; unset, 0.
- wind_gust : The peak of the gusts about the wind's speed, in metres per second, as g_windGust; unset, none.
- wind_turbulence : The peak of the turbulence near the ground, in metres per second, as g_windTurbulence; unset, none.
  music : A comma-delimited list of music tracks; unset, all tracks are shuffled.
  author : The creator of the map, and any other credits. Metadata only: the game does not read it.
  version : The version of the map, as major.minor.build. Metadata only: the game does not read it.
