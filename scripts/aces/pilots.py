@@ -39,14 +39,35 @@ Usage: python3 scripts/aces/pilots.py WORK [name ...]
        python3 scripts/aces/pilots.py --split [name ...]
   WORK  a scratch directory; each aircraft is converted into WORK/<name>/. With no names, all 15.
 The conversion commands are each aircraft's own, kept with the sources (SOURCES/glass/<name>/), and
-read the inputs they were written against, so this runs where they do. Needs Pillow, for ac2obj.py.
+read the inputs they were written against. They were written in a session's scratch folder, which
+is gone, and name it, and its Python, in every path: this rewrites those to SOURCES (the aces-sources
+folder, ~/Coding/aces-sources, or $ACES_SOURCES) and to PYTHON, the tools' virtual environment beside
+quetoo (quetoo/src/tools/.venv, made by `make install-tools`), or $ACES_PYTHON, or else the Python that
+runs this. Needs Pillow, for ac2obj.py. A conversion whose inputs are not in SOURCES stops, and says
+which; the inputs the restored conversions read, SOURCES/restore, were never copied out of the scratch
+folder, so those aircraft cannot be converted again, and --split alone works anywhere.
+
+An aircraft's crew can also be nudged by eye, in aircraftfu (src/tools of quetoo): its N key selects
+a figure, and Ctrl+S rewrites pilot.obj and crew.obj and the matching seat of CREW below.
 """
 import glob, os, re, shlex, shutil, subprocess, sys
 
-SOURCES = '/Users/jdolan/Coding/aces-sources'
-SCRATCH = '/private/tmp/claude-1082/-Users-jdolan-Coding-quetoo/9e2fd0f5-788a-4d63-971b-e03e97c40e6a/scratchpad'
-PYTHON = SCRATCH + '/venv/bin/python3.12'
 DATA = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SOURCES = os.path.expanduser(os.environ.get('ACES_SOURCES', '~/Coding/aces-sources'))
+
+
+def tools_python():
+    """The Python of quetoo's tools' virtual environment, which has Pillow, beside this checkout."""
+    if os.environ.get('ACES_PYTHON'):
+        return os.environ['ACES_PYTHON']
+    for quetoo in (DATA + '/../quetoo', DATA + '/../../quetoo'):
+        python = os.path.abspath(quetoo + '/src/tools/.venv/bin/python3')
+        if os.path.exists(python):
+            return python
+    return sys.executable
+
+
+PYTHON = tools_python()
 AIRCRAFT = DATA + '/target/aces/models/aircraft'
 FIGURE = SOURCES + '/aircraft/fg/Aircraft/SPAD-VII/Models/Pilot/ww1_pilot_old.ac'
 DROP = r'^ww1_pilot_old(#[0-9]+)?/(manche|lunettesTr)$'
@@ -80,10 +101,37 @@ CREW = {
 
 # Where each aircraft's conversion lives. 'wrapper' names the script that runs it with its
 # arguments; 'script' the script that holds the ac2obj.py command, when that is another.
-GLASS = SCRATCH + '/glass'
-DR1 = SCRATCH + '/restore/dr1/work/convert.sh'
+GLASS = SOURCES + '/glass'
+DR1 = SOURCES + '/restore/dr1/work/convert.sh'
+
+# What the conversions name, which this replaces: the old session's scratch folder, the Python in it,
+# and the checkout of quetoo-data that ac2obj.py was run from.
+SCRATCH_PYTHON = re.compile(r'/private/tmp/claude-\d+/[^/\s"\']+/[^/\s"\']+/scratchpad/venv/bin/python3(?:\.\d+)?')
+SCRATCH_FOLDER = re.compile(r'/private/tmp/claude-\d+/[^/\s"\']+/[^/\s"\']+/scratchpad')
+OLD_DATA = '/Users/jdolan/Coding/quetoo-data'
+
+
+def localise(text, name):
+    """Returns a conversion script that reads SOURCES and runs PYTHON and this checkout's ac2obj.py, and stops,
+    naming it, if the script reads an input that SOURCES does not hold."""
+    text = SCRATCH_PYTHON.sub(PYTHON, text)
+    text = SCRATCH_FOLDER.sub(SOURCES, text)
+    text = text.replace('"$S/venv/bin/python3.12"', shlex.quote(PYTHON)).replace('$S/venv/bin/python3.12', shlex.quote(PYTHON))
+    text = text.replace(OLD_DATA, DATA)
+    missing = []
+    for top, sub in re.findall(r'(?:\$S|' + re.escape(SOURCES) + r')/([A-Za-z0-9_.-]+)(?:/([A-Za-z0-9_.-]+))?', text):
+        path = SOURCES + '/' + top + ('/' + sub if top == 'restore' and sub else '')
+        if top not in ('venv', 'glass') and not os.path.exists(path) and path not in missing:
+            missing.append(path)
+    if missing:
+        sys.exit('%s: its conversion reads %s, which is not there. %s' % (
+            name, ', '.join(missing), 'The restored conversions\' inputs, SOURCES/restore, lived only in a session\'s scratch folder.'
+            if any('/restore' in m for m in missing) else 'Set ACES_SOURCES to the aces-sources folder.'))
+    return text
 # The conversions' folders and output names, where they differ from the aircraft's.
-STEM = {'albatros-b2': 'albatros', 'breguet-14': 'breguet14', 'handley-page-o400': 'hp-o400'}
+STEM = {'albatros-b2': 'albatros', 'breguet-14': 'breguet14', 'handley-page-o400': 'hp-o400',
+        'ansaldo-sva5': 'sva5', 'airco-dh2': 'dh2', 'caproni-ca3': 'ca3', 'nieuport-11': 'nieuport11',
+        'raf-se5a': 'se5a', 'sopwith-camel': 'camel', 'spad-s7': 'spad7'}
 
 
 def stem(name):
@@ -115,14 +163,19 @@ def convert(name, work):
     crew = CREW[name]
     if name == 'fokker-dr1':
         script = where + '/convert.sh'
-        open(script, 'w').write(add_figure(open(DR1).read(), crew))
+        if not os.path.exists(DR1):
+            sys.exit('%s: its conversion, %s, is not there: SOURCES/restore lived only in a session\'s scratch folder' % (name, DR1))
+        open(script, 'w').write(localise(add_figure(open(DR1).read(), crew), name))
         cmd = ['bash', script, out]
     else:
-        wrapper = open('%s/%s/convert.sh' % (GLASS, stem(name))).read()
+        wrapper_path = '%s/%s/convert.sh' % (GLASS, stem(name))
+        if not os.path.exists(wrapper_path):
+            sys.exit('%s: %s is not there; set ACES_SOURCES to the aces-sources folder' % (name, wrapper_path))
+        wrapper = localise(open(wrapper_path).read(), name)
         orig = '%s/%s/convert-orig.sh' % (GLASS, stem(name))
         if os.path.exists(orig):
             script = where + '/convert-orig.sh'
-            open(script, 'w').write(add_figure(open(orig).read(), crew))
+            open(script, 'w').write(localise(add_figure(open(orig).read(), crew), name))
             call = [l for l in wrapper.split('\n') if 'convert-orig.sh' in l]
             if len(call) != 1:
                 sys.exit('%s: no single call of convert-orig.sh' % name)
