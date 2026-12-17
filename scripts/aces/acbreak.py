@@ -436,7 +436,16 @@ def install(report):
         if f.endswith('.obj'):
             shutil.copy('%s/%s' % (report['where'], f), '%s/%s' % (dest, f))
     acparts.install_json(dest, report['where'])
-    # a wheels OBJ whose faces all went to pieces is not written, and its old file is gone
+    # a wheels OBJ whose faces all went to pieces is not written, and its old file goes too: no part
+    # names it, and acwheels.py reassembles the wheels from their pieces
+    flat = acjson.read_flat(acjson.aircraft_json(dest))
+    names = {b['name'] for b in flat}
+    for b in flat:
+        m = PIECE.match(b['name'])
+        if b.get('driver') == 'wheels' and m and m.group(1) not in names:
+            stale = '%s/%s.obj' % (dest, m.group(1))
+            if os.path.exists(stale):
+                os.remove(stale)
     document(report)
 
 
