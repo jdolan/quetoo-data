@@ -125,17 +125,17 @@ the paint is grimy; the airspeed and turn indicators take one value each, and ha
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of handley-page-o400 are lifted out of handley-page-o400.obj, by scripts/aces/acparts.py, into OBJs
-of their own: elevator (440 triangles); elevator-2 (440 triangles); rudder (104 triangles); rudder-2
-(104 triangles); aileron-left (642 triangles); aileron-right (642 triangles). parts.cfg says what
-turns each, from the rotate animations of hpO400.xml that move the surface: the hinge and the travel
-are FlightGear's, and the sign of the turn is taken from the geometry, so that the elevator's
-trailing edge goes up, the right aileron's goes up and the left's down, and the rudder's goes to the
-right, for a stick aft, a stick right and a right rudder. Each part's faces are the airframe's own,
-unchanged, in its coordinates and materials, and the airframe is the same less them: the script
-proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
-linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
-with Q its path:
+The control surfaces of handley-page-o400 are lifted out of handley-page-o400.obj, by
+scripts/aces/acparts.py, into OBJs of their own: elevator (440 triangles); elevator-2 (440
+triangles); rudder (104 triangles); rudder-2 (104 triangles); aileron-left (642 triangles); aileron-
+right (642 triangles). The parts of its aircraft.json say what turns each, from the rotate
+animations of hpO400.xml that move the surface: the hinge and the travel are FlightGear's, and the
+sign of the turn is taken from the geometry, so that the elevator's trailing edge goes up, the right
+aileron's goes up and the left's down, and the rudder's goes to the right, for a stick aft, a stick
+right and a right rudder. Each part's faces are the airframe's own, unchanged, in its coordinates
+and materials, and the airframe is the same less them: the script proves it, face for face, before
+it writes either. Surfaces FlightGear scales, and the cables and linkages that it moves by
+animations of their own, stay in the airframe. Run in the data's checkout, with Q its path:
     python3 $Q/scripts/aces/acparts.py WORK handley-page-o400
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
@@ -165,11 +165,11 @@ scripts/aces/acwheels.py, into OBJs of their own: wheels (2816 triangles, radius
 are the tyres, which are found as the meshes that are flat round discs with their axle along y, down
 at the airframe's lowest point, and what lies within each tyre's own cylinder: the spokes, the
 covers and the hub. The axle between the wheels, its fairing, the legs and the struts stay in the
-airframe. parts.cfg says where each axle is (its pivot and axis, in the airframe's coordinates) and
-the radius of its tyres, which the client game divides the distance that the aircraft rolls by to
-turn them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials,
-and the airframe is the same less them: the script proves it, face for face, before it writes
-either. Run in the data's checkout, with Q its path, after acparts.py:
+airframe. The parts of its aircraft.json say where each axle is (its pivot and axis, in the
+airframe's coordinates) and the radius of its tyres, which the client game divides the distance that
+the aircraft rolls by to turn them. Each part's faces are the airframe's own, unchanged, in its
+coordinates and materials, and the airframe is the same less them: the script proves it, face for
+face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK handley-page-o400
 
 The wings and tail of handley-page-o400 are lifted out of handley-page-o400.obj, by
@@ -177,10 +177,10 @@ scripts/aces/acbreak.py, into OBJs of their own: wing-left (8878 triangles); win
 triangles); tail (2496 triangles). They are found by where they lie: the tail is every face aft of x
 = -6.95 m, the wings every other face more than 0.73 m to a side of the centre line, so that the
 fuselage, its centre section and cabane, the engine and the undercarriage stay in the airframe. A
-wing carries its interplane struts, wires, guns and engine nacelles. parts.cfg gives each a pivot,
-at its centre of mass, which it tumbles about when it separates, and the control surfaces and wheels
-that lie within it have it as their parent, so that they go with it. Each part's faces are the
-airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
-the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
-path, after acparts.py and acwheels.py:
+wing carries its interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json
+give each a pivot, at its centre of mass, which it tumbles about when it separates, and the control
+surfaces and wheels that lie within it are nested in it, so that they go with it. Each part's faces
+are the airframe's own, unchanged, in its coordinates and materials, and the airframe is the same
+less them: the script proves it, face for face, before it writes either. Run in the data's checkout,
+with Q its path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK handley-page-o400

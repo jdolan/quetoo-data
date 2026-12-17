@@ -64,21 +64,21 @@ written by hand.
 
 The control surfaces are lifted out of spad-s13.obj by the same script, into OBJs of their own: the
 elevator (564 triangles), the rudder (560), the left aileron (436) and the right (436), and the
-rudder's two control horns (48 each), which turn on the rudder. parts.cfg says what turns each, from
-the rotate animations of objects/STAB.obj, fuso.obj and ali.obj: the hinge and the axis are X-Plane's,
-and the sign of the turn is taken from the geometry, so that the elevator's trailing edge goes up,
-the right aileron's goes up and the left's down, and the rudder's goes to the right, for a stick
-aft, a stick right and a right rudder. Each part's faces are the airframe's own, unchanged, in its
-coordinates and materials, and the airframe is the same less them: the script proves it, face for
-face, from the OBJs it has written and read back, before it finishes. Each table takes its
-animation's own travel: the rudder's is 25 degrees at the yoke's full heading (FC_hdng, -1 to 1); the
-elevator's turns degree for degree with its dataref, which the animation spans from -30 to 30, and
-is taken at 25; the ailerons' turn by a dataref of degrees of deflection at 2/3 of a degree each
-(1 to -1 degrees over 0 to 3) and are taken at 15 of them, which is 10 degrees. The animations
-are taken about the modelled pose, whatever they give at a dataref of zero (the ailerons' give 1
-degree), so a part at rest is as modelled. The 25 and the 15 are not the aircraft's: its flight
-model, Spad.acf, which gives its travel, is a binary that is not read. The ailerons' cables and
-struts, which X-Plane turns by animations of their own, and everything else that it animates,
+rudder's two control horns (48 each), which turn on the rudder. The parts of its aircraft.json say
+what turns each, from the rotate animations of objects/STAB.obj, fuso.obj and ali.obj: the hinge and
+the axis are X-Plane's, and the sign of the turn is taken from the geometry, so that the elevator's
+trailing edge goes up, the right aileron's goes up and the left's down, and the rudder's goes to the
+right, for a stick aft, a stick right and a right rudder. Each part's faces are the airframe's own,
+unchanged, in its coordinates and materials, and the airframe is the same less them: the script
+proves it, face for face, from the OBJs it has written and read back, before it finishes. Each table
+takes its animation's own travel: the rudder's is 25 degrees at the yoke's full heading (FC_hdng, -1
+to 1); the elevator's turns degree for degree with its dataref, which the animation spans from -30
+to 30, and is taken at 25; the ailerons' turn by a dataref of degrees of deflection at 2/3 of a
+degree each (1 to -1 degrees over 0 to 3) and are taken at 15 of them, which is 10 degrees. The
+animations are taken about the modelled pose, whatever they give at a dataref of zero (the ailerons'
+give 1 degree), so a part at rest is as modelled. The 25 and the 15 are not the aircraft's: its
+flight model, Spad.acf, which gives its travel, is a binary that is not read. The ailerons' cables
+and struts, which X-Plane turns by animations of their own, and everything else that it animates,
 stay in the airframe as modelled.
 
 FUSO.png, ALI.png, STAB.png, elica.png, DENTRO.png, cockpit_inn.png and panel.png are the archive's,
@@ -140,12 +140,12 @@ The wheels of spad-s13 are lifted out of spad-s13.obj, by scripts/aces/acwheels.
 their own: wheels (6580 triangles, radius 0.32678 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
-wheels, its fairing, the legs and the struts stay in the airframe. parts.cfg says where each axle is
-(its pivot and axis, in the airframe's coordinates) and the radius of its tyres, which the client
-game divides the distance that the aircraft rolls by to turn them. Each part's faces are the
-airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
-the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
-path, after acparts.py:
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK spad-s13
 
 The wings and tail of spad-s13 are lifted out of spad-s13.obj, by scripts/aces/acbreak.py, into OBJs
@@ -153,9 +153,9 @@ of their own: wing-left (12940 triangles); wing-right (12952 triangles); tail (1
 are found by where they lie: the tail is every face aft of x = -1.59 m, the wings every other face
 more than 0.49 m to a side of the centre line, so that the fuselage, its centre section and cabane,
 the engine and the undercarriage stay in the airframe. A wing carries its interplane struts, wires,
-guns and engine nacelles. parts.cfg gives each a pivot, at its centre of mass, which it tumbles
-about when it separates, and the control surfaces and wheels that lie within it have it as their
-parent, so that they go with it. Each part's faces are the airframe's own, unchanged, in its
+guns and engine nacelles. The parts of its aircraft.json give each a pivot, at its centre of mass,
+which it tumbles about when it separates, and the control surfaces and wheels that lie within it are
+nested in it, so that they go with it. Each part's faces are the airframe's own, unchanged, in its
 coordinates and materials, and the airframe is the same less them: the script proves it, face for
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:

@@ -115,25 +115,26 @@ written by hand. The SPAD S.XIII's, the Pfalz D.III's and the Albatros D.Va's co
 xp2obj.py of the Albatros's commit and the script as extended for this aircraft, on the same inputs, write
 identical files.
 
-The control surfaces are lifted out of siemens-schuckert-d4.obj by the same script, into OBJs of their own, from the
-meshes' rotate animations, with the control datarefs of the .acf's surfaces, over the four objects together:
-the elevator (2,676 triangles, hstab1_elv1def, hinged along y at x -2.298, z 0.109), the rudder (3,258,
-vstab1_rud1def, hinged on the vertical at x -2.216), and an aileron on each wing, left and right, of the
-lower wing (aileron-left, 2,158 triangles, hinged at x 0.997, z -0.288; aileron-right 2,190, at 0.940) and
-of the upper (aileron-left-wing2 and aileron-left-wing2-2, 2,158 each, two pieces of the one hinge at x
-1.257, z 1.062; aileron-right-wing2 and aileron-right-wing2-2, 2,142 each): the dataref, wing1l_ail1def or
-wing1r_ail1def, turns the lower and upper ailerons of a side together, as the author's rod between them
-does. Each turns about the hinge that X-Plane gives and an axis, and the sign of its turn is taken from the
-geometry, as the SPAD's, the Pfalz's and the Albatros's are, so that the elevator's trailing edge goes up,
-the right ailerons' up and the left's down, and the rudder's to the right, for a stick aft, a stick right
-and a right rudder (the script proves the first three of those; a script reading parts.cfg as Cg_PartPose
-poses it confirmed all of them at full deflection, each of the eight parts' trailing edge: the elevator's
-moves +0.181 m in z at +1 and -0.181 at -1, the rudder's -0.209 m in y at +1, the right ailerons' +0.10 in
-z and the left's -0.12). The travels are the .acf's own, which are read: 20 degrees for the elevator
-(_elev1_up and _dn), the rudder (_rudd1_rt) and the ailerons (_ailn1_up and _dn); the author's animations
-turn degree for degree from -20 to 20, as the .acf's travel does. The four aileron pieces of one wing
-share the dataref and are separate parts of one driver (--multi-surface), the second piece of the upper
-wing a follower of the first.
+The control surfaces are lifted out of siemens-schuckert-d4.obj by the same script, into OBJs of
+their own, from the meshes' rotate animations, with the control datarefs of the .acf's surfaces,
+over the four objects together: the elevator (2,676 triangles, hstab1_elv1def, hinged along y at x
+-2.298, z 0.109), the rudder (3,258, vstab1_rud1def, hinged on the vertical at x -2.216), and an
+aileron on each wing, left and right, of the lower wing (aileron-left, 2,158 triangles, hinged at x
+0.997, z -0.288; aileron-right 2,190, at 0.940) and of the upper (aileron-left-wing2 and aileron-
+left-wing2-2, 2,158 each, two pieces of the one hinge at x 1.257, z 1.062; aileron-right-wing2 and
+aileron-right-wing2-2, 2,142 each): the dataref, wing1l_ail1def or wing1r_ail1def, turns the lower
+and upper ailerons of a side together, as the author's rod between them does. Each turns about the
+hinge that X-Plane gives and an axis, and the sign of its turn is taken from the geometry, as the
+SPAD's, the Pfalz's and the Albatros's are, so that the elevator's trailing edge goes up, the right
+ailerons' up and the left's down, and the rudder's to the right, for a stick aft, a stick right and
+a right rudder (the script proves the first three of those; a script reading the parts of
+aircraft.json as Cg_PartPose poses it confirmed all of them at full deflection, each of the eight
+parts' trailing edge: the elevator's moves +0.181 m in z at +1 and -0.181 at -1, the rudder's -0.209
+m in y at +1, the right ailerons' +0.10 in z and the left's -0.12). The travels are the .acf's own,
+which are read: 20 degrees for the elevator (_elev1_up and _dn), the rudder (_rudd1_rt) and the
+ailerons (_ailn1_up and _dn); the author's animations turn degree for degree from -20 to 20, as the
+.acf's travel does. The four aileron pieces of one wing share the dataref and are separate parts of
+one driver (--multi-surface), the second piece of the upper wing a follower of the first.
 
 Textures. fuselage_paint.png, voilure_paint.png and moteur_paint.png (RGBA) and spandau_paint.jpg
 (1024 px each), the archive's objects/ ones, are upscaled by Upscayl 2.15's upscayl-bin (Real-ESRGAN on
@@ -229,11 +230,11 @@ scripts/aces/acwheels.py, into OBJs of their own: wheels (7040 triangles, radius
 are the tyres, which are found as the meshes that are flat round discs with their axle along y, down
 at the airframe's lowest point, and what lies within each tyre's own cylinder: the spokes, the
 covers and the hub. The axle between the wheels, its fairing, the legs and the struts stay in the
-airframe. parts.cfg says where each axle is (its pivot and axis, in the airframe's coordinates) and
-the radius of its tyres, which the client game divides the distance that the aircraft rolls by to
-turn them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials,
-and the airframe is the same less them: the script proves it, face for face, before it writes
-either. Run in the data's checkout, with Q its path, after acparts.py:
+airframe. The parts of its aircraft.json say where each axle is (its pivot and axis, in the
+airframe's coordinates) and the radius of its tyres, which the client game divides the distance that
+the aircraft rolls by to turn them. Each part's faces are the airframe's own, unchanged, in its
+coordinates and materials, and the airframe is the same less them: the script proves it, face for
+face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK siemens-schuckert-d4
 
 The wings and tail of siemens-schuckert-d4 are lifted out of siemens-schuckert-d4.obj, by
@@ -241,10 +242,10 @@ scripts/aces/acbreak.py, into OBJs of their own: wing-left (37514 triangles); wi
 triangles); tail (6082 triangles). They are found by where they lie: the tail is every face aft of x
 = -1.2 m, the wings every other face more than 0.57 m to a side of the centre line, so that the
 fuselage, its centre section and cabane, the engine and the undercarriage stay in the airframe. A
-wing carries its interplane struts, wires, guns and engine nacelles. parts.cfg gives each a pivot,
-at its centre of mass, which it tumbles about when it separates, and the control surfaces and wheels
-that lie within it have it as their parent, so that they go with it. Each part's faces are the
-airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
-the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
-path, after acparts.py and acwheels.py:
+wing carries its interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json
+give each a pivot, at its centre of mass, which it tumbles about when it separates, and the control
+surfaces and wheels that lie within it are nested in it, so that they go with it. Each part's faces
+are the airframe's own, unchanged, in its coordinates and materials, and the airframe is the same
+less them: the script proves it, face for face, before it writes either. Run in the data's checkout,
+with Q its path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK siemens-schuckert-d4

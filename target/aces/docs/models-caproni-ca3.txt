@@ -107,17 +107,18 @@ value, and have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of caproni-ca3 are lifted out of caproni-ca3.obj, by scripts/aces/acparts.py, into OBJs of
-their own: elevator (1256 triangles); rudder (714 triangles); rudder-2 (554 triangles); rudder-3
-(714 triangles); aileron-left (772 triangles); aileron-right (784 triangles); aileron-left-2 (784
-triangles); aileron-right-2 (784 triangles). parts.cfg says what turns each, from the rotate
-animations of ca3.xml that move the surface: the hinge and the travel are FlightGear's, and the sign
-of the turn is taken from the geometry, so that the elevator's trailing edge goes up, the right
-aileron's goes up and the left's down, and the rudder's goes to the right, for a stick aft, a stick
-right and a right rudder. Each part's faces are the airframe's own, unchanged, in its coordinates
-and materials, and the airframe is the same less them: the script proves it, face for face, before
-it writes either. Surfaces FlightGear scales, and the cables and linkages that it moves by
-animations of their own, stay in the airframe. Run in the data's checkout, with Q its path:
+The control surfaces of caproni-ca3 are lifted out of caproni-ca3.obj, by scripts/aces/acparts.py,
+into OBJs of their own: elevator (1256 triangles); rudder (714 triangles); rudder-2 (554 triangles);
+rudder-3 (714 triangles); aileron-left (772 triangles); aileron-right (784 triangles); aileron-
+left-2 (784 triangles); aileron-right-2 (784 triangles). The parts of its aircraft.json say what
+turns each, from the rotate animations of ca3.xml that move the surface: the hinge and the travel
+are FlightGear's, and the sign of the turn is taken from the geometry, so that the elevator's
+trailing edge goes up, the right aileron's goes up and the left's down, and the rudder's goes to the
+right, for a stick aft, a stick right and a right rudder. Each part's faces are the airframe's own,
+unchanged, in its coordinates and materials, and the airframe is the same less them: the script
+proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
+linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
+with Q its path:
     python3 $Q/scripts/aces/acparts.py WORK caproni-ca3
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
@@ -147,11 +148,11 @@ of their own: wheels (5120 triangles, radius 0.37385 m); wheels-2 (1472 triangle
 They are the tyres, which are found as the meshes that are flat round discs with their axle along y,
 down at the airframe's lowest point, and what lies within each tyre's own cylinder: the spokes, the
 covers and the hub. The axle between the wheels, its fairing, the legs and the struts stay in the
-airframe. parts.cfg says where each axle is (its pivot and axis, in the airframe's coordinates) and
-the radius of its tyres, which the client game divides the distance that the aircraft rolls by to
-turn them. Each part's faces are the airframe's own, unchanged, in its coordinates and materials,
-and the airframe is the same less them: the script proves it, face for face, before it writes
-either. Run in the data's checkout, with Q its path, after acparts.py:
+airframe. The parts of its aircraft.json say where each axle is (its pivot and axis, in the
+airframe's coordinates) and the radius of its tyres, which the client game divides the distance that
+the aircraft rolls by to turn them. Each part's faces are the airframe's own, unchanged, in its
+coordinates and materials, and the airframe is the same less them: the script proves it, face for
+face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK caproni-ca3
 
 The wings and tail of caproni-ca3 are lifted out of caproni-ca3.obj, by scripts/aces/acbreak.py,
@@ -159,10 +160,10 @@ into OBJs of their own: wing-left (40329 triangles); wing-right (40252 triangles
 triangles). They are found by where they lie: the tail is every face aft of x = -3.57 m, the wings
 every other face more than 0.72 m to a side of the centre line, so that the fuselage, its centre
 section and cabane, the engine and the undercarriage stay in the airframe. A wing carries its
-interplane struts, wires, guns and engine nacelles. parts.cfg gives each a pivot, at its centre of
-mass, which it tumbles about when it separates, and the control surfaces and wheels that lie within
-it have it as their parent, so that they go with it. Each part's faces are the airframe's own,
-unchanged, in its coordinates and materials, and the airframe is the same less them: the script
-proves it, face for face, before it writes either. Run in the data's checkout, with Q its path,
-after acparts.py and acwheels.py:
+interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json give each a
+pivot, at its centre of mass, which it tumbles about when it separates, and the control surfaces and
+wheels that lie within it are nested in it, so that they go with it. Each part's faces are the
+airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
+the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
+path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK caproni-ca3

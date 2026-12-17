@@ -50,15 +50,15 @@ the command above with one more --add (and the Camel's drops), the Camel's .ac g
     --drop '^vickersMG-ver6[^/]*/(cooling-jacket-low|construction)$'
 
 which puts its muzzle, the front of its muzzle booster on the bore's axis, at 2.849 0.120 0.550 in
-raf-se5a.obj's coordinates (the flight model's point, to a millimetre: the offset is the muzzle's place less
-the gun's own 0.6435 m forward of its origin). The
-gun's faces were then appended to the airframe, not the conversion rerun, because a fresh conversion sits
-0.00753 m higher than this airframe (the aircraft's own frame, which the flight model and parts.cfg are
+raf-se5a.obj's coordinates (the flight model's point, to a millimetre: the offset is the muzzle's
+place less the gun's own 0.6435 m forward of its origin). The gun's faces were then appended to the
+airframe, not the conversion rerun, because a fresh conversion sits 0.00753 m higher than this
+airframe (the aircraft's own frame, which the flight model and the parts of its aircraft.json are
 measured in): the added faces' vertices were lowered by that, the faces' indices renumbered, and its
-materials left as the converter names them. The gun is in the airframe, and not in a wing: it is 0.05 to 0.18 m
-left of the centre line, inside acbreak.py's cut of 0.28 m. acparts.py, acwheels.py and acbreak.py were run
-again afterwards, in that order, and their proofs held: the control surfaces, wheels, wings and tail are
-as they were, and the airframe is the same plus the gun.
+materials left as the converter names them. The gun is in the airframe, and not in a wing: it is
+0.05 to 0.18 m left of the centre line, inside acbreak.py's cut of 0.28 m. acparts.py, acwheels.py
+and acbreak.py were run again afterwards, in that order, and their proofs held: the control
+surfaces, wheels, wings and tail are as they were, and the airframe is the same plus the gun.
 
 The Vickers' materials are bolt-m8 and bolt-m8_888888, brushed_alloy, brushed_brass2, rivet_888888 and wood1,
 which are the Camel's own textures with their normal and specular maps (copied from sopwith-camel/, with their
@@ -104,17 +104,17 @@ instruments take one value each, and have no normal map.
 
 These derivatives stay under the GPL, version 2, as their sources are.
 
-The control surfaces of raf-se5a are lifted out of raf-se5a.obj, by scripts/aces/acparts.py, into OBJs of
-their own: elevator (624 triangles); rudder (262 triangles); aileron-left (384 triangles); aileron-
-right (382 triangles); aileron-left-2 (384 triangles); aileron-right-2 (384 triangles). parts.cfg
-says what turns each, from the rotate animations of se5.xml that move the surface: the hinge and the
-travel are FlightGear's, and the sign of the turn is taken from the geometry, so that the elevator's
-trailing edge goes up, the right aileron's goes up and the left's down, and the rudder's goes to the
-right, for a stick aft, a stick right and a right rudder. Each part's faces are the airframe's own,
-unchanged, in its coordinates and materials, and the airframe is the same less them: the script
-proves it, face for face, before it writes either. Surfaces FlightGear scales, and the cables and
-linkages that it moves by animations of their own, stay in the airframe. Run in the data's checkout,
-with Q its path:
+The control surfaces of raf-se5a are lifted out of raf-se5a.obj, by scripts/aces/acparts.py, into
+OBJs of their own: elevator (624 triangles); rudder (262 triangles); aileron-left (384 triangles);
+aileron- right (382 triangles); aileron-left-2 (384 triangles); aileron-right-2 (384 triangles). The
+parts of its aircraft.json say what turns each, from the rotate animations of se5.xml that move the
+surface: the hinge and the travel are FlightGear's, and the sign of the turn is taken from the
+geometry, so that the elevator's trailing edge goes up, the right aileron's goes up and the left's
+down, and the rudder's goes to the right, for a stick aft, a stick right and a right rudder. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Surfaces
+FlightGear scales, and the cables and linkages that it moves by animations of their own, stay in the
+airframe. Run in the data's checkout, with Q its path:
     python3 $Q/scripts/aces/acparts.py WORK raf-se5a
 
 Materials, by scripts/aces/acmaterials.py. Run it on this directory after the conversion command,
@@ -143,12 +143,12 @@ The wheels of raf-se5a are lifted out of raf-se5a.obj, by scripts/aces/acwheels.
 their own: wheels (1920 triangles, radius 0.34503 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
-wheels, its fairing, the legs and the struts stay in the airframe. parts.cfg says where each axle is
-(its pivot and axis, in the airframe's coordinates) and the radius of its tyres, which the client
-game divides the distance that the aircraft rolls by to turn them. Each part's faces are the
-airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
-the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
-path, after acparts.py:
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK raf-se5a
 
 The wings and tail of raf-se5a are lifted out of raf-se5a.obj, by scripts/aces/acbreak.py, into OBJs
@@ -156,9 +156,9 @@ of their own: wing-left (2821 triangles); wing-right (2821 triangles); tail (737
 are found by where they lie: the tail is every face aft of x = -2.14 m, the wings every other face
 more than 0.28 m to a side of the centre line, so that the fuselage, its centre section and cabane,
 the engine and the undercarriage stay in the airframe. A wing carries its interplane struts, wires,
-guns and engine nacelles. parts.cfg gives each a pivot, at its centre of mass, which it tumbles
-about when it separates, and the control surfaces and wheels that lie within it have it as their
-parent, so that they go with it. Each part's faces are the airframe's own, unchanged, in its
+guns and engine nacelles. The parts of its aircraft.json give each a pivot, at its centre of mass,
+which it tumbles about when it separates, and the control surfaces and wheels that lie within it are
+nested in it, so that they go with it. Each part's faces are the airframe's own, unchanged, in its
 coordinates and materials, and the airframe is the same less them: the script proves it, face for
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:

@@ -175,12 +175,12 @@ The wheels of pfalz-d3 are lifted out of pfalz-d3.obj, by scripts/aces/acwheels.
 their own: wheels (2952 triangles, radius 0.38149 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
-wheels, its fairing, the legs and the struts stay in the airframe. parts.cfg says where each axle is
-(its pivot and axis, in the airframe's coordinates) and the radius of its tyres, which the client
-game divides the distance that the aircraft rolls by to turn them. Each part's faces are the
-airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
-the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
-path, after acparts.py:
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK pfalz-d3
 
 The wings and tail of pfalz-d3 are lifted out of pfalz-d3.obj, by scripts/aces/acbreak.py, into OBJs
@@ -188,9 +188,9 @@ of their own: wing-left (9854 triangles); wing-right (11675 triangles); tail (30
 are found by where they lie: the tail is every face aft of x = -2.17 m, the wings every other face
 more than 0.47 m to a side of the centre line, so that the fuselage, its centre section and cabane,
 the engine and the undercarriage stay in the airframe. A wing carries its interplane struts, wires,
-guns and engine nacelles. parts.cfg gives each a pivot, at its centre of mass, which it tumbles
-about when it separates, and the control surfaces and wheels that lie within it have it as their
-parent, so that they go with it. Each part's faces are the airframe's own, unchanged, in its
+guns and engine nacelles. The parts of its aircraft.json give each a pivot, at its centre of mass,
+which it tumbles about when it separates, and the control surfaces and wheels that lie within it are
+nested in it, so that they go with it. Each part's faces are the airframe's own, unchanged, in its
 coordinates and materials, and the airframe is the same less them: the script proves it, face for
 face, before it writes either. Run in the data's checkout, with Q its path, after acparts.py and
 acwheels.py:

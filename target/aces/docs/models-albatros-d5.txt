@@ -177,28 +177,30 @@ and the internal faces) is written by hand. The SPAD S.XIII's and the Pfalz D.II
 the xp2obj.py of the Pfalz's commit and the script as extended for this aircraft, on the same inputs, write
 identical files.
 
-The control surfaces are lifted out of albatros-d5.obj by the same script, into OBJs of their own, from the
-meshes' rotate animations, as the Pfalz's are, with the datarefs of its surfaces, and, new here, in one pass
-over the fuselage, the engine's object and the two wings together: the elevator (210 triangles, the two
-halves, hinged along y at x -3.252, z 0.265), the rudder (142, hinged on the vertical at x -2.627), the left
-aileron (2,786) and the right (1,388), on the upper wing, hinged about its span at x 1.26 and 1.25 (1,393
-and 1,383 triangles of the author's, as written facing each way where they are two-sided). Each
-turns about the hinge that X-Plane gives and an axis, and the sign of its turn is taken from the geometry,
-so that, as the SPAD's and the Pfalz's, the elevator's trailing edge goes up, the right aileron's up and
-the left's down, and the rudder's to the right, for a stick aft, a stick right and a right rudder (the
-script proves the first three; a script reading parts.cfg as Cg_PartPose poses it confirmed all five at
-full deflection: the elevator's trailing edge moves +0.219 m in z at +1 and -0.219 at -1, the rudder's -0.301
-m in y at +1, the right aileron's +0.173 in z and the left's -0.165). The travels are the .acf's own,
-which are read this time: an elevator of 30 degrees (acf _elev1_up and _dn), a rudder of 30 (_rudd1_rt) and
-the ailerons' 20 (_ailn1_up and _dn), which the aircraft's own animation limits to 18.7 degrees (its table
-of the dataref runs -18.7 to 18.7): 18.7 is what turns. elevator-2 (130 triangles, parts of the engine's
-object, in the "parts" material) is the horns at the elevator's hinge, hinged 0.08 m from it by the author,
-which turn with it as a part of their own on the same driver, with the same table. The author's animations
-of the horns and ribs are the same as the elevator's (the script says so: its "followers turned against
-their own animation" is the elevator's own flip, which the follower shares). Each part's faces are the
-airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them. The two
-dynamic translations that the engine's object has on the elevator's dataref (two 514-triangle pieces that
-move 1.6 mm) and the cockpit's stick, pedals and throttle stay as modelled.
+The control surfaces are lifted out of albatros-d5.obj by the same script, into OBJs of their own,
+from the meshes' rotate animations, as the Pfalz's are, with the datarefs of its surfaces, and, new
+here, in one pass over the fuselage, the engine's object and the two wings together: the elevator
+(210 triangles, the two halves, hinged along y at x -3.252, z 0.265), the rudder (142, hinged on the
+vertical at x -2.627), the left aileron (2,786) and the right (1,388), on the upper wing, hinged
+about its span at x 1.26 and 1.25 (1,393 and 1,383 triangles of the author's, as written facing each
+way where they are two-sided). Each turns about the hinge that X-Plane gives and an axis, and the
+sign of its turn is taken from the geometry, so that, as the SPAD's and the Pfalz's, the elevator's
+trailing edge goes up, the right aileron's up and the left's down, and the rudder's to the right,
+for a stick aft, a stick right and a right rudder (the script proves the first three; a script
+reading the parts of aircraft.json as Cg_PartPose poses it confirmed all five at full deflection:
+the elevator's trailing edge moves +0.219 m in z at +1 and -0.219 at -1, the rudder's -0.301 m in y
+at +1, the right aileron's +0.173 in z and the left's -0.165). The travels are the .acf's own, which
+are read this time: an elevator of 30 degrees (acf _elev1_up and _dn), a rudder of 30 (_rudd1_rt)
+and the ailerons' 20 (_ailn1_up and _dn), which the aircraft's own animation limits to 18.7 degrees
+(its table of the dataref runs -18.7 to 18.7): 18.7 is what turns. elevator-2 (130 triangles, parts
+of the engine's object, in the "parts" material) is the horns at the elevator's hinge, hinged 0.08 m
+from it by the author, which turn with it as a part of their own on the same driver, with the same
+table. The author's animations of the horns and ribs are the same as the elevator's (the script says
+so: its "followers turned against their own animation" is the elevator's own flip, which the
+follower shares). Each part's faces are the airframe's own, unchanged, in its coordinates and
+materials, and the airframe is the same less them. The two dynamic translations that the engine's
+object has on the elevator's dataref (two 514-triangle pieces that move 1.6 mm) and the cockpit's
+stick, pedals and throttle stay as modelled.
 
 Textures. Albatros_DVa_fuselage.png, Albatros_DVa_left_wings.png, Albatros_DVa_right_wings.png and Parts.png
 (1024 px), wheels.png (512), ias.png (2048) and the eleven gauge and switch textures (512) are the
@@ -293,12 +295,12 @@ The wheels of albatros-d5 are lifted out of albatros-d5.obj, by scripts/aces/acw
 of their own: wheels (932 triangles, radius 0.39782 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
-wheels, its fairing, the legs and the struts stay in the airframe. parts.cfg says where each axle is
-(its pivot and axis, in the airframe's coordinates) and the radius of its tyres, which the client
-game divides the distance that the aircraft rolls by to turn them. Each part's faces are the
-airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
-the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
-path, after acparts.py:
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK albatros-d5
 
 The wings and tail of albatros-d5 are lifted out of albatros-d5.obj, by scripts/aces/acbreak.py,
@@ -306,10 +308,10 @@ into OBJs of their own: wing-left (9923 triangles); wing-right (26084 triangles)
 triangles). They are found by where they lie: the tail is every face aft of x = -1.61 m, the wings
 every other face more than 0.5 m to a side of the centre line, so that the fuselage, its centre
 section and cabane, the engine and the undercarriage stay in the airframe. A wing carries its
-interplane struts, wires, guns and engine nacelles. parts.cfg gives each a pivot, at its centre of
-mass, which it tumbles about when it separates, and the control surfaces and wheels that lie within
-it have it as their parent, so that they go with it. Each part's faces are the airframe's own,
-unchanged, in its coordinates and materials, and the airframe is the same less them: the script
-proves it, face for face, before it writes either. Run in the data's checkout, with Q its path,
-after acparts.py and acwheels.py:
+interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json give each a
+pivot, at its centre of mass, which it tumbles about when it separates, and the control surfaces and
+wheels that lie within it are nested in it, so that they go with it. Each part's faces are the
+airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
+the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
+path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK albatros-d5

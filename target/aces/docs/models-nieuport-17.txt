@@ -251,12 +251,12 @@ The wheels of nieuport-17 are lifted out of nieuport-17.obj, by scripts/aces/acw
 of their own: wheels (6612 triangles, radius 0.32679 m). They are the tyres, which are found as the
 meshes that are flat round discs with their axle along y, down at the airframe's lowest point, and
 what lies within each tyre's own cylinder: the spokes, the covers and the hub. The axle between the
-wheels, its fairing, the legs and the struts stay in the airframe. parts.cfg says where each axle is
-(its pivot and axis, in the airframe's coordinates) and the radius of its tyres, which the client
-game divides the distance that the aircraft rolls by to turn them. Each part's faces are the
-airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
-the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
-path, after acparts.py:
+wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json
+say where each axle is (its pivot and axis, in the airframe's coordinates) and the radius of its
+tyres, which the client game divides the distance that the aircraft rolls by to turn them. Each
+part's faces are the airframe's own, unchanged, in its coordinates and materials, and the airframe
+is the same less them: the script proves it, face for face, before it writes either. Run in the
+data's checkout, with Q its path, after acparts.py:
     python3 $Q/scripts/aces/acwheels.py WORK nieuport-17
 
 The wings and tail of nieuport-17 are lifted out of nieuport-17.obj, by scripts/aces/acbreak.py,
@@ -264,10 +264,10 @@ into OBJs of their own: wing-left (3070 triangles); wing-right (3541 triangles);
 triangles). They are found by where they lie: the tail is every face aft of x = -1.66 m, the wings
 every other face more than 0.56 m to a side of the centre line, so that the fuselage, its centre
 section and cabane, the engine and the undercarriage stay in the airframe. A wing carries its
-interplane struts, wires, guns and engine nacelles. parts.cfg gives each a pivot, at its centre of
-mass, which it tumbles about when it separates, and the control surfaces and wheels that lie within
-it have it as their parent, so that they go with it. Each part's faces are the airframe's own,
-unchanged, in its coordinates and materials, and the airframe is the same less them: the script
-proves it, face for face, before it writes either. Run in the data's checkout, with Q its path,
-after acparts.py and acwheels.py:
+interplane struts, wires, guns and engine nacelles. The parts of its aircraft.json give each a
+pivot, at its centre of mass, which it tumbles about when it separates, and the control surfaces and
+wheels that lie within it are nested in it, so that they go with it. Each part's faces are the
+airframe's own, unchanged, in its coordinates and materials, and the airframe is the same less them:
+the script proves it, face for face, before it writes either. Run in the data's checkout, with Q its
+path, after acparts.py and acwheels.py:
     python3 $Q/scripts/aces/acbreak.py WORK nieuport-17
