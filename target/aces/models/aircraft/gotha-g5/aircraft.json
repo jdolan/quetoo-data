@@ -1,0 +1,91 @@
+{
+  // Gotha G.V, two Mercedes D.IVa, 194 kW (260 hp) each, pushing; a bomber, its propellers
+  // turning opposite ways, as its model has them, and no gun for its pilot
+  "title": "Gotha G.V",
+  "faction": "central",
+  // Empty 2722 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 2740 kg published empty).
+  // Bombs: 14 bombs of 25 kg, 350 kg, spread over its 20 (Wikipedia).
+  "mass": 3975,
+  "emptyMass": 2722,
+  "crew": 3,
+  "bullets": 500,
+  "bombMass": 17.5,
+  "maxBombs": 20,
+  "wingArea": 89.5,
+  "bounds": { "mins": [-6.3, -6.3, -2.21], "maxs": [6.3, 6.3, 2.21] },
+  "engine": "mercedes-d4a",
+  "power": 388,
+  "fuel": 900,
+  "stallSpeed": 22.8,
+  "maxSpeed": 38.9,
+  "climbRate": 2,
+  "climbSpeed": 28,
+  "vne": 55,
+  "rollRate": 30,
+  "pitchRate": 35,
+  "yawRate": 20,
+  "gLimit": 3.5,
+  "crashSpeed": 3,
+  "wheels": [3.12, 0, -2.23],
+  "skid": [-4.54, 0, -0.58],
+  "track": 5.4,
+  "propellers": [
+    { "model": "propeller-left", "hub": [1.621, 2.155, 0.249], "spin": 1, "radius": 1.565 },
+    { "model": "propeller-right", "hub": [1.621, -2.155, 0.249], "spin": -1, "radius": 1.565 }
+  ],
+  "mounts": [
+    // the nose gunner
+    { "gun": "parabellum", "muzzle": [5.42, 0, 0.85], "bearing": [0, 90], "elevation": [-45, 78],
+      "hitBoxes": [ { "mins": [5.12, -0.3, 0], "maxs": [5.72, 0.3, 1.15] } ] },
+    // the rear gunner
+    { "gun": "parabellum", "muzzle": [1.65, 0, 0.85], "bearing": [122, 152], "elevation": [-45, 78],
+      "hitBoxes": [ { "mins": [1.35, -0.3, 0], "maxs": [1.95, 0.3, 1.15] } ] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [3.513, -0.045, -0.379], "maxs": [4.455, 0.466, 0.827] },
+    { "zone": "engine", "mins": [1.841, 1.888, 0.062], "maxs": [4.077, 2.665, 1.058] },
+    { "zone": "engine", "mins": [1.841, -2.432, 0.062], "maxs": [4.077, -1.655, 1.058] },
+    { "zone": "elevator", "mins": [-5.662, -2.097, 0.234], "maxs": [-3.473, 2.097, 0.447] },
+    { "zone": "rudder", "mins": [-6.306, -0.049, 0.097], "maxs": [-5.026, 0.049, 2.196] },
+    { "zone": "ailerons", "mins": [0.824, 7.904, -0.656], "maxs": [2.48, 11.826, 2.183] },
+    { "zone": "ailerons", "mins": [0.824, -11.826, -0.656], "maxs": [2.48, -7.904, 2.183] },
+    { "zone": "airframe", "mins": [-5.691, -0.588, -0.739], "maxs": [6.085, 0.649, 1.376] },
+    { "zone": "airframe", "mins": [0.824, -11.826, -0.817], "maxs": [3.971, 11.826, 2.208] },
+    { "zone": "airframe", "mins": [4.888, -0.234, -0.48], "maxs": [5.63, 0.279, 1.077] },
+    { "zone": "airframe", "mins": [1.225, -0.279, -0.48], "maxs": [1.967, 0.234, 1.077] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [2.73325, 4.9197, 0.5691],
+      "rest": 2.40449, "radius": 6.60204,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.6676, 11.251, 2.1111], "axis": [-0.0598, 0.9975, 0.0368],
+          "travel": [[-1, 15], [1, -15]] },
+        { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+          "pivot": [1.699, 11.1195, -0.4474], "axis": [-0.0552, 0.9976, 0.0424],
+          "travel": [[-1, 15], [1, -15]] },
+        { "name": "wheels-left", "model": "wheels-left.obj", "driver": "wheels",
+          "pivot": [3.11939, 0, -1.76417], "axis": [0, 1, 0], "radius": 0.46162 }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [2.73541, -4.90222, 0.57447], "rest": 2.40986, "radius": 6.61786,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.8661, -7.938, 1.989], "axis": [0.0598, 0.9975, -0.0368],
+          "travel": [[-1, -15], [1, 15]] },
+        { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+          "pivot": [1.8753, -7.9324, -0.583], "axis": [0.0552, 0.9976, -0.0424],
+          "travel": [[-1, -15], [1, 15]] },
+        { "name": "wheels-right", "model": "wheels-right.obj", "driver": "wheels",
+          "pivot": [3.11939, 0, -1.76417], "axis": [0, 1, 0], "radius": 0.46162 }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-4.42182, -0.0002, 0.37107],
+      "rest": 0.95286, "radius": 2.68268,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-5.0387, 0, 0.3419],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-5.4917, 0, 0.8699],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] }
+      ] }
+  ]
+}

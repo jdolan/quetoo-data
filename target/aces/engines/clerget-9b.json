@@ -1,0 +1,22 @@
+{
+  "title": "Clerget 9B",
+  "type": "rotary",
+  "rpm": 1250,
+  "rpmMax": 1350,
+  "temperatureMin": 130,
+  "temperatureMax": 210,
+  "heat": 7.7,
+  "cooling": 0.0267,
+  "airflow": 1.3,
+  "spinAirflow": 0.33,
+  "speedAirflow": 0.25,
+  "fuelBurn": 0.55,
+  "sound": {
+    // The Clerget 9B, from the Shuttleworth Collection's Sopwith Camel.
+    "layers": [
+      { "sample": "aircraft/sopwith-camel/slowrunning", "rpm": 770 },
+      { "sample": "aircraft/sopwith-camel/running", "rpm": 903 },
+      { "sample": "aircraft/sopwith-camel/fastrunning", "rpm": 1117 }
+    ]
+  }
+}

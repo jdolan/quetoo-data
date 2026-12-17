@@ -1,0 +1,70 @@
+{
+  // Nieuport 11 Bebe, Le Rhone 9C rotary, 60 kW (80 hp); its Lewis on the upper wing, firing
+  // over the propeller
+  "title": "Nieuport 11",
+  "faction": "entente",
+  // Empty 331 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  "mass": 480,
+  "emptyMass": 331,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 13.3,
+  "bounds": { "mins": [-2.9, -2.9, -1.28], "maxs": [2.9, 2.9, 1.28] },
+  "engine": "le-rhone-9c",
+  "power": 60,
+  "fuel": 70,
+  "stallSpeed": 21,
+  "maxSpeed": 43.3,
+  "climbRate": 4,
+  "climbSpeed": 28,
+  "vne": 65,
+  "rollRate": 130,
+  "pitchRate": 100,
+  "yawRate": 50,
+  "gLimit": 5.5,
+  "crashSpeed": 4,
+  "wheels": [2.15, 0, -1.3],
+  "skid": [-2.18, 0, -0.15],
+  "track": 1.58,
+  "propellers": [
+    { "model": "propeller", "hub": [2.842, 0, 0.077], "spin": 1, "radius": 1.029 }
+  ],
+  "guns": [
+    { "gun": "lewis", "muzzle": [2.015, 0, 1.23] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.889, -0.248, -0.158], "maxs": [1.976, 0.248, 0.798] },
+    { "zone": "engine", "mins": [2.306, -0.481, -0.384], "maxs": [2.89, 0.481, 0.584] },
+    { "zone": "elevator", "mins": [-2.612, -1.429, 0.291], "maxs": [-1.657, 1.429, 0.534] },
+    { "zone": "rudder", "mins": [-2.901, -0.06, 0.142], "maxs": [-2.065, 0.06, 0.915] },
+    { "zone": "ailerons", "mins": [0.84, 2.132, 0.834], "maxs": [1.349, 3.77, 0.965] },
+    { "zone": "ailerons", "mins": [0.84, -3.77, 0.834], "maxs": [1.349, -2.132, 0.965] },
+    { "zone": "airframe", "mins": [-2.196, -0.419, -0.414], "maxs": [2.306, 0.419, 0.701] },
+    { "zone": "airframe", "mins": [0.84, -3.77, -0.357], "maxs": [2.346, 3.77, 1.025] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.62917, 1.83331, 0.51511],
+      "rest": 1.54198, "radius": 2.44693,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.3218, 3.47, 0.9318], "axis": [-0.0022, 0.9999, 0.0127], "travel": [[-1, 20], [1, -20]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.62917, -1.83331, 0.51511], "rest": 1.54198, "radius": 2.44693,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.2348, -2.132, 0.9148], "axis": [-0.0649, 0.9978, -0.0127],
+          "travel": [[-1, -20], [1, 20]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-1.91759, 0.00026, 0.36743],
+      "rest": 0.51656, "radius": 1.1816,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.2162, 0, 0.2798],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.1572, 0, 0.4128],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.14703, 0, -0.98507],
+      "axis": [0, 1, 0], "radius": 0.3121 }
+  ]
+}

@@ -1,8 +1,8 @@
 """
 Converts the Fokker D.VII, a CGTrader FBX with PBR textures, to the files aces expects of an
 aircraft: the airframe as fokker-d7.obj, the propeller as propeller.obj and its spinner as
-propeller-hub.obj, the control surfaces as parts of their own with a parts.cfg, the shared pilot as
-pilot.obj, a .mat with its textures for each material, and a model.cfg. It keeps ac2obj.py's OBJ
+propeller-hub.obj, the control surfaces as parts of their own with their parts in aircraft.json, the
+shared pilot as pilot.obj, a .mat with its textures for each material, and a model.cfg. It keeps ac2obj.py's OBJ
 conventions (see there), which it shares with the FlightGear aircraft.
 
 Assimp's `assimp dump` (with -tri) writes the FBX as XML: each node's matrix and, in the node's own
@@ -22,6 +22,11 @@ right aileron's and lowers the left's, and the right pedal swings the rudder's t
 right. Every file is read back and proved to hold, with the others, each triangle converted, corner
 for corner and material for material.
 
+The parts are written afresh, as acparts.py writes them, into the "parts" of OUT/aircraft.json, and
+nothing else in it is touched (acjson.py): the wheels and the wings and tail, which acwheels.py and
+acbreak.py lift, are in the airframe again, so run those after it. A part made again keeps the hit
+boxes of the part of its name.
+
 A material's PBR maps become Quetoo's: the BaseColor, with the ambient occlusion baked in and
 darkened where the surface is metal, is the diffusemap; the OpenGL normal map is the normalmap;
 and the specularmap is the roughness, inverted, as the intensity of the sheen, tinted by the
@@ -37,15 +42,19 @@ Usage: python3 scripts/aces/fbx2obj.py FBX TEXTURES OUT [options]
   OUT        target/aces/models/aircraft/fokker-d7
   --work DIR      a scratch directory for assimp's XML and the figure
   --size N        the largest texture, in pixels (default 2048)
-  --no-parts      keep the control surfaces in the airframe, and write no parts.cfg
+  --no-parts      keep the control surfaces in the airframe, and take the parts out of aircraft.json
 Needs assimp, numpy and Pillow.
 """
-import argparse, collections, os, re, shutil, subprocess, sys
+import argparse, collections, importlib.util, os, re, shutil, subprocess, sys
 import numpy as np
 import xml.etree.ElementTree as ET
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+spec = importlib.util.spec_from_file_location('acjson', HERE + '/acjson.py')
+acjson = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(acjson)
 NAME = 'fokker-d7'
 CENTIMETRES = 0.01
 SOURCES = '/Users/jdolan/Coding/aces-sources'
@@ -240,13 +249,12 @@ def fmt(x):
     return '0' if s in ('-0', '') else s
 
 
-def parts_cfg(cfg):
-    blocks = []
-    for name, driver, pivot, axis, table in cfg:
-        blocks.append('{\n"part" "%s"\n"model" "%s.obj"\n"driver" "%s"\n"pivot" "%s"\n"axis" "%s"\n"table" "%s"\n}\n' % (
-            name, name, driver, ' '.join(fmt(x) for x in pivot), ' '.join(fmt(x) for x in axis),
-            ' '.join('%s %s' % (fmt(d), fmt(a)) for d, a in table)))
-    return ''.join(blocks)
+def part_list(cfg):
+    """The parts, flattened, as acjson.py has them."""
+    num = lambda x: acjson.Number(fmt(x))
+    return [{'name': name, 'model': name + '.obj', 'driver': driver, 'pivot': [num(x) for x in pivot],
+             'axis': [num(x) for x in axis], 'travel': [[num(d), num(a)] for d, a in table], 'parent': None}
+            for name, driver, pivot, axis, table in cfg]
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -498,10 +506,7 @@ def main():
     prove(tris, files)
     print('propeller hub in %s.obj (game x y z): %.3f %.3f %.3f' % (NAME, *hub))
 
-    if cfg:
-        open(out + '/parts.cfg', 'w').write(parts_cfg(cfg))
-    elif os.path.exists(out + '/parts.cfg'):
-        os.remove(out + '/parts.cfg')
+    acjson.write_flat(acjson.aircraft_json(out), part_list(cfg))
     open(out + '/model.cfg', 'w').write('{\n"type" "eye"\n"origin" "%s"\n}\n' % ' '.join(fmt(x) for x in EYE))
 
     textures(args.textures, out, {t.material for t in tris}, args.size)

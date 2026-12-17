@@ -1,0 +1,20 @@
+{
+  "title": "Siemens-Halske Sh.III",
+  "type": "counter-rotary",
+  "rpm": 1800,
+  "rpmMax": 1930,
+  "temperatureMin": 130,
+  "temperatureMax": 210,
+  "heat": 7.7,
+  "cooling": 0.0267,
+  "airflow": 1.3,
+  "spinAirflow": 0.33,
+  "speedAirflow": 0.25,
+  "fuelBurn": 0.55,
+  "sound": {
+    // the running factor is 1 / 1800
+    "running": {
+      "sample": "aircraft/fokker-dr1/engine", "offset": 0, "factor": 0.00055555557, "min": 0.3, "max": 1.4
+    }
+  }
+}

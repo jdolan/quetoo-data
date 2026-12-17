@@ -1,0 +1,80 @@
+{
+  // SPAD S.XIII, Hispano-Suiza 8Be, 164 kW (220 hp); its two Vickers sit on its cowl
+  "title": "SPAD S.XIII",
+  "faction": "entente",
+  // Empty 610 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  // Bombs: 20 lb (9.1 kg) bombs, as the Camel carried (estimate for this type).
+  "mass": 845,
+  "emptyMass": 610,
+  "crew": 1,
+  "bullets": 500,
+  "bombMass": 9.1,
+  "maxBombs": 4,
+  "wingArea": 20,
+  "bounds": { "mins": [-3, -3, -1.37], "maxs": [3, 3, 1.37] },
+  "engine": "hispano-suiza-8be",
+  "power": 164,
+  "fuel": 120,
+  "stallSpeed": 22.5,
+  "maxSpeed": 62.2,
+  "climbRate": 6,
+  "climbSpeed": 33,
+  "vne": 105,
+  "rollRate": 100,
+  "pitchRate": 80,
+  "yawRate": 32,
+  "gLimit": 6,
+  "crashSpeed": 4,
+  "wheels": [2.264, 0, -1.37],
+  "skid": [-2.115, 0, -0.173],
+  "track": 1.46,
+  "propellers": [
+    { "model": "propeller", "hub": [2.971, 0, 0.16], "spin": 1, "radius": 1.22 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [2.641, 0.155, 0.633] },
+    { "gun": "vickers", "muzzle": [2.641, -0.155, 0.633] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.85, -0.35, -0.3], "maxs": [1.72, 0.35, 0.9] },
+    { "zone": "engine", "mins": [1.72, -0.5, -0.4], "maxs": [2.86, 0.5, 0.65] },
+    { "zone": "elevator", "mins": [-2.83, -1.41, 0.3], "maxs": [-2.02, 1.41, 0.6] },
+    { "zone": "rudder", "mins": [-3.05, -0.12, 0.14], "maxs": [-2.44, 0.12, 1.23] },
+    { "zone": "ailerons", "mins": [0.7, 2.02, 0.8], "maxs": [1.19, 3.9, 1.1] },
+    { "zone": "ailerons", "mins": [0.7, -3.9, 0.8], "maxs": [1.19, -2.02, 1.1] },
+    { "zone": "airframe", "mins": [-3.05, -0.5, -0.45], "maxs": [1.72, 0.5, 0.65] },
+    { "zone": "airframe", "mins": [0.7, -3.9, -0.3], "maxs": [2.3, 3.9, 1.05] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.58392, 2.01905, 0.35673],
+      "rest": 1.45034, "radius": 2.2241,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.1743, 2.9655, 0.9671], "axis": [-0.0008, 1, 0.0001], "travel": [[-1, 10], [1, -10]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.58397, -2.01903, 0.35675], "rest": 1.45036, "radius": 2.22287,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.184, -2.749, 0.9654], "axis": [0.0003, 1, -0.0009], "travel": [[-1, -10], [1, 10]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.0459, 0, 0.4554], "rest": 0.62802,
+      "radius": 1.36481,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.4472, -0.0003, 0.6649],
+          "axis": [0.0025, 0, 1], "travel": [[-1, -25], [1, 25]],
+          "parts": [
+            { "name": "rudder-link-right", "model": "rudder-link-right.obj", "driver": "rudder",
+              "pivot": [-2.4837, -0.0847, 0.4162], "axis": [0.0872, 0, 0.9962],
+              "travel": [[-1, 23], [0, 0], [1, -25]] },
+            { "name": "rudder-link-left", "model": "rudder-link-left.obj", "driver": "rudder",
+              "pivot": [-2.4837, 0.0825, 0.4162], "axis": [0.0872, 0, 0.9962],
+              "travel": [[-1, 25], [0, 0], [1, -22]] }
+          ] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator",
+          "pivot": [-2.3366, -0.0019, 0.4566], "axis": [0, 1, 0], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.26403, 0, -1.04318],
+      "axis": [0, 1, 0], "radius": 0.32678 }
+  ]
+}

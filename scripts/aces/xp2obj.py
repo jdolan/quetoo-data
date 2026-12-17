@@ -3,8 +3,8 @@ Converts an X-Plane aircraft's OBJ8 meshes to triangulated OBJs in Quetoo's conv
 does for FlightGear's AC3D: the airframe as <name>.obj, the propeller's blades as propeller.obj and
 its spinner as propeller-hub.obj, every face a triangle with v/vt/vn, and each texture as a PNG with a
 .mat beside it. And, as acparts.py does for the FlightGear models, it lifts the control surfaces out
-of the airframe into OBJs of their own, with the parts.cfg that tells the client game how each turns.
-It needs numpy and Pillow.
+of the airframe into OBJs of their own, with the parts of OUT/aircraft.json that tell the client game
+how each turns. It needs numpy and Pillow.
 
 X-Plane's frame has x to the right, y up and z aft, in metres. Quetoo's game axes are x toward the
 nose, y toward the left wing and z up, and its OBJ loader reads `v a b c` as (a, c, b), so a game
@@ -40,6 +40,11 @@ right. A table's flip reverses the driver, so that a nested part's animation, tu
 dataref, keeps its relation to the surface's. The airframe and its parts are proved, before the script
 finishes, to hold exactly the faces of the whole conversion, face for face, as the OBJs it wrote read
 back.
+
+The parts are written afresh, as acparts.py writes them, into the "parts" of OUT/aircraft.json, and
+nothing else in it is touched (acjson.py); with no --lift, the parts are taken out of it. The wheels
+and the wings and tail, which acwheels.py and acbreak.py lift, are in the airframe again, so run those
+after it. A part made again keeps the hit boxes of the part of its name.
 
 The airframe's origin is the centre of the whole aircraft's bounding box, propeller included. The
 propeller's two files have the hub at their origin, and the hub's position in the airframe's
@@ -135,6 +140,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('ac2obj', HERE + '/ac2obj.py')
 ac2obj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ac2obj)
+spec = importlib.util.spec_from_file_location('acjson', HERE + '/acjson.py')
+acjson = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(acjson)
 
 # The datarefs that drive each surface, as the deflection of -1 to 1 times the full scale: by default
 # the SPAD's, whose aileron animations turn by a dataref in degrees of deflection, whose elevator's
@@ -747,21 +755,19 @@ def fmt(x):
     return '0' if s in ('', '-0') else s
 
 
-def cfg_text(parts, centre):
-    blocks = []
+def part_list(parts, centre):
+    """The parts, flattened, as acjson.py has them: each with its parent's name, parents first."""
+    num = lambda x: acjson.Number(fmt(round(x, 4)))
+    out = []
     for p in parts:
-        lines = ['"part" "%s"' % p['name']]
+        part = {'name': p['name']}
         if p['tris']:
-            lines.append('"model" "%s.obj"' % p['name'])
+            part['model'] = p['name'] + '.obj'
         pivot = [a - c for a, c in zip(p['pivot'], centre)]
-        lines += ['"driver" "%s"' % p['driver'],
-                  '"pivot" "%s"' % ' '.join(fmt(round(x, 4)) for x in pivot),
-                  '"axis" "%s"' % ' '.join(fmt(round(x, 4)) for x in p['axis']),
-                  '"table" "%s"' % ' '.join('%s %s' % (fmt(round(x, 4)), fmt(round(y, 4))) for x, y in p['table'])]
-        if p['parent']:
-            lines.append('"parent" "%s"' % p['parent'])
-        blocks.append('{\n' + '\n'.join(lines) + '\n}\n')
-    return ''.join(blocks)
+        part.update(driver=p['driver'], pivot=[num(x) for x in pivot], axis=[num(x) for x in p['axis']],
+                    travel=[[num(x), num(y)] for x, y in p['table']], parent=p['parent'])
+        out.append(part)
+    return out
 
 
 def corner_text(t, k, centre, name):
@@ -1110,7 +1116,7 @@ def main():
                       '%s of %s, lifted out of its airframe by scripts/aces/xp2obj.py' % (p['name'], args.name), centre, name_of)
         written.update(n)
         report.append(('%s.obj' % p['name'], len(n)))
-    open(args.out + '/parts.cfg', 'w').write(cfg_text(parts, centre))
+    acjson.write_flat(acjson.aircraft_json(args.out), part_list(parts, centre))
     if written != whole:
         fail('the airframe and its parts are not the whole conversion, face for face: %d faces written, %d converted' % (sum(written.values()), sum(whole.values())))
     # read back from the files, so that the proof is of what was written

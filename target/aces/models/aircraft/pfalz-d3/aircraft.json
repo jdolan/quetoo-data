@@ -1,0 +1,78 @@
+{
+  // Pfalz D.III, Mercedes D.IIIa, 130 kW (180 hp), its ailerons on the upper wing alone. Its mass,
+  // wing area and maximum speed are the published ones, for 933 kg gross, 22.17 m^2 and 165 km/h.
+  // No published rate of climb was found: its is an estimate, and low, for a sturdy aircraft
+  // known as a good diver and not a climber.
+  "title": "Pfalz D.III",
+  "faction": "central",
+  // Empty 748 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  "mass": 933,
+  "emptyMass": 748,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 22.17,
+  "bounds": { "mins": [-3.5, -3.5, -1.51], "maxs": [3.5, 3.5, 1.51] },
+  "engine": "mercedes-d3a",
+  "power": 130,
+  "fuel": 100,
+  "stallSpeed": 22.5,
+  "maxSpeed": 45.8,
+  "climbRate": 3.5,
+  "climbSpeed": 27,
+  "vne": 75,
+  "rollRate": 75,
+  "pitchRate": 60,
+  "yawRate": 35,
+  "gLimit": 6,
+  "crashSpeed": 4,
+  "wheels": [2.207, 0, -1.513],
+  "skid": [-3.062, 0, -0.235],
+  "track": 1.58,
+  "propellers": [
+    { "model": "propeller", "hub": [3.349, 0.003, 0.174], "spin": 1, "radius": 1.342 }
+  ],
+  "guns": [
+    { "gun": "spandau", "muzzle": [3.18, 0.16, 0.68] },
+    { "gun": "spandau", "muzzle": [3.18, -0.16, 0.68] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.5, -0.3, 0], "maxs": [1.6, 0.3, 0.96] },
+    { "zone": "engine", "mins": [1.9, -0.45, -0.35], "maxs": [3.4, 0.45, 0.78] },
+    { "zone": "elevator", "mins": [-3.2, -1.33, 0.05], "maxs": [-2.75, 1.33, 0.32] },
+    { "zone": "rudder", "mins": [-3.54, -0.11, 0.3], "maxs": [-2.47, 0.11, 1.28] },
+    { "zone": "ailerons", "mins": [0.8, 2.41, 1.02], "maxs": [1.55, 4.7, 1.2] },
+    { "zone": "ailerons", "mins": [0.8, -4.7, 1.02], "maxs": [1.55, -2.41, 1.2] },
+    { "zone": "airframe", "mins": [-3.09, -0.4, -0.4], "maxs": [1.9, 0.4, 0.8] },
+    { "zone": "airframe", "mins": [0.8, -4.46, -0.4], "maxs": [2.5, 4.46, 1.3] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.63002, 2.14318, 0.54797],
+      "rest": 1.84945, "radius": 2.43714,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.2169, 3.52, 1.1212], "axis": [0, 1, 0], "travel": [[-1, 15], [1, -15]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.63973, -2.10609, 0.56055], "rest": 1.86203, "radius": 2.43572,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.2169, -3.5199, 1.1212], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.45318, 0.00002, 0.23753],
+      "rest": 0.47238, "radius": 1.25199,
+      "parts": [
+        { "name": "elevator-2", "model": "elevator-2.obj", "driver": "elevator",
+          "pivot": [-2.7744, 0, 0.1884], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.7744, 0, 0.1884],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "elevator-3", "model": "elevator-3.obj", "driver": "elevator",
+          "pivot": [-2.7744, 0, 0.1884], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.7669, 0, 0.647],
+          "axis": [0, 0, 1], "travel": [[-1, -25], [1, 25]] },
+        { "name": "rudder-2", "model": "rudder-2.obj", "driver": "rudder", "pivot": [-2.7669, 0, 0.6474],
+          "axis": [0, 0, 1], "travel": [[-1, -25], [1, 25]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.20653, 0, -1.13155],
+      "axis": [0, 1, 0], "radius": 0.38149 }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  // Fokker E.III, Oberursel U.I rotary, 75 kW (100 hp); it rolls by warping its wings, whose
+  // outer panels are its ailerons' zones
+  "title": "Fokker E.III",
+  "faction": "central",
+  // Empty 454 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  "mass": 610,
+  "emptyMass": 454,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 16,
+  "bounds": { "mins": [-3.6, -3.6, -1.34], "maxs": [3.6, 3.6, 1.34] },
+  "engine": "oberursel-u1",
+  "power": 75,
+  "fuel": 80,
+  "stallSpeed": 22,
+  "maxSpeed": 38.9,
+  "climbRate": 3,
+  "climbSpeed": 28,
+  "vne": 60,
+  "rollRate": 70,
+  "pitchRate": 90,
+  "yawRate": 45,
+  "gLimit": 5,
+  "crashSpeed": 4,
+  "wheels": [2.53, 0, -1.34],
+  "skid": [-3.17, 0, -0.34],
+  "track": 2.03,
+  "propellers": [
+    { "model": "propeller", "hub": [3.504, 0, 0.141], "spin": 1, "radius": 1.197 }
+  ],
+  "guns": [
+    { "gun": "spandau", "muzzle": [3.16, -0.05, 0.73] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [1.43, -0.31, -0.21], "maxs": [2, 0.31, 0.86] },
+    { "zone": "engine", "mins": [3.04, -0.48, -0.32], "maxs": [3.59, 0.48, 0.63] },
+    { "zone": "elevator", "mins": [-3.47, -1.44, 0.12], "maxs": [-2.68, 1.44, 0.23] },
+    { "zone": "rudder", "mins": [-3.59, -0.06, -0.13], "maxs": [-2.74, 0.06, 0.85] },
+    { "zone": "ailerons", "mins": [0.91, 1.47, 0.09], "maxs": [2.46, 4.72, 0.33] },
+    { "zone": "ailerons", "mins": [0.91, -4.72, 0.09], "maxs": [2.46, -1.47, 0.33] },
+    { "zone": "airframe", "mins": [-2.93, -0.52, -0.28], "maxs": [3.04, 0.52, 0.69] },
+    { "zone": "airframe", "mins": [0.91, -4.72, 0.09], "maxs": [2.69, 4.72, 0.33] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.97923, 1.79086, 0.22182],
+      "rest": 1.26365, "radius": 2.93023,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [2.4626, 4.2907, 0.2346], "axis": [0.4815, 0.8753, 0.0451], "travel": [[-1, 1], [1, -1]],
+          "fixed": true,
+          "parts": [
+            { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+              "pivot": [1.9339, 4.4887, 0.2156], "axis": [0.5066, 0.8599, 0.0626],
+              "travel": [[-1, 2], [1, -2]], "fixed": true,
+              "parts": [
+                { "name": "aileron-left-3", "model": "aileron-left-3.obj", "driver": "aileron",
+                  "pivot": [1.3732, 4.6629, 0.1873], "axis": [0.5172, 0.8488, 0.1101],
+                  "travel": [[-1, 3], [1, -3]], "fixed": true }
+              ] }
+          ] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.97896, -1.78887, 0.22205], "rest": 1.26388, "radius": 2.54815,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [0.9125, -1.4728, 0.0893], "axis": [-0.4815, 0.8753, -0.0451],
+          "travel": [[-1, -1], [1, 1]], "fixed": true,
+          "parts": [
+            { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+              "pivot": [0.9125, -2.7549, 0.0893], "axis": [-0.5066, 0.8599, -0.0626],
+              "travel": [[-1, -2], [1, 2]], "fixed": true,
+              "parts": [
+                { "name": "aileron-right-3", "model": "aileron-right-3.obj", "driver": "aileron",
+                  "pivot": [0.9125, -3.9068, 0.0893], "axis": [-0.5172, 0.8488, -0.1101],
+                  "travel": [[-1, -3], [1, 3]], "fixed": true }
+              ] }
+          ] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.33144, 0, 0.14351], "rest": 0.47864,
+      "radius": 0.97523,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.0165, 0, 0.0858],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.9605, 0, 0.1768],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.5285, 1.0293, -1.0189],
+      "axis": [0, 0.99863, -0.0523], "radius": 0.3193 },
+    { "name": "wheels-2", "model": "wheels-2.obj", "driver": "wheels", "pivot": [2.5285, -1.0293, -1.0189],
+      "axis": [0, 0.99863, 0.0523], "radius": 0.3193 }
+  ]
+}

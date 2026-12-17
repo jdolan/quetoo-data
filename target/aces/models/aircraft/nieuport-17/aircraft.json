@@ -1,0 +1,81 @@
+{
+  // Nieuport 17, Le Rhone 9J rotary, 82 kW (110 hp), its single Vickers on the cowl. Its mass of
+  // 560 kg (loaded), wing area of 14.75 m^2 and maximum speed of 170 km/h are the published ones; its
+  // climb is that of 2000 m in 5 minutes 30 seconds (6.1 m/s on average) and 3000 m in 9 minutes. Its
+  // stall speed, rates, vne, g limit and fuel are estimates.
+  "title": "Nieuport 17",
+  "faction": "entente",
+  // Empty 411 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  "mass": 560,
+  "emptyMass": 411,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 14.75,
+  "bounds": { "mins": [-3, -3, -1.33], "maxs": [3, 3, 1.33] },
+  "engine": "le-rhone-9j",
+  "power": 82,
+  "fuel": 70,
+  "stallSpeed": 20,
+  "maxSpeed": 47.2,
+  "climbRate": 6,
+  "climbSpeed": 28,
+  "vne": 68,
+  "rollRate": 130,
+  "pitchRate": 100,
+  "yawRate": 50,
+  "gLimit": 5.5,
+  "crashSpeed": 4,
+  "wheels": [2.236, 0, -1.33],
+  "skid": [-2.239, 0, -0.154],
+  "track": 1.47,
+  "propellers": [
+    { "model": "propeller", "hub": [2.951, 0, 0.119], "spin": 1, "radius": 1.22 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [2.762, 0, 0.668] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [1.01, -0.27, -0.15], "maxs": [1.95, 0.27, 0.85] },
+    { "zone": "engine", "mins": [2.46, -0.47, -0.33], "maxs": [3.05, 0.47, 0.59] },
+    { "zone": "elevator", "mins": [-2.58, -1.23, 0.12], "maxs": [-1.67, 1.23, 0.52] },
+    { "zone": "rudder", "mins": [-3.05, -0.1, 0.2], "maxs": [-1.98, 0.1, 1.25] },
+    { "zone": "ailerons", "mins": [0.86, 2.54, 0.85], "maxs": [1.41, 4.08, 1.15] },
+    { "zone": "ailerons", "mins": [0.86, -4.08, 0.85], "maxs": [1.41, -2.54, 1.15] },
+    { "zone": "airframe", "mins": [-2.24, -0.52, -0.45], "maxs": [2.46, 0.52, 0.78] },
+    { "zone": "airframe", "mins": [0.72, -4.08, -0.35], "maxs": [2.5, 4.08, 1.13] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.59844, 2.14198, 0.51542],
+      "rest": 1.84199, "radius": 2.66119,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.3748, 3.2431, 1.0219], "axis": [-0.0517, 0.9986, -0.0075],
+          "travel": [[-1, 20], [1, -20]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.59975, -2.15413, 0.51254], "rest": 1.83911, "radius": 2.65067,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.3764, -3.1941, 1.0207], "axis": [0.0498, 0.9988, 0.0033],
+          "travel": [[-1, -20], [1, 20]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-1.87304, 0.0003, 0.37036],
+      "rest": 0.52461, "radius": 1.13741,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.1372, 0.0001, 0.6643],
+          "axis": [0.0025, 0, 1], "travel": [[-1, -25], [1, 25]],
+          "parts": [
+            { "name": "rudder-link-right", "model": "rudder-link-right.obj", "driver": "rudder",
+              "pivot": [-2.1681, -0.0843, 0.2681], "axis": [0.0872, 0, 0.9962],
+              "travel": [[-1, 23], [0, 0], [1, -25]] },
+            { "name": "rudder-link-left", "model": "rudder-link-left.obj", "driver": "rudder",
+              "pivot": [-2.1681, 0.0829, 0.2681], "axis": [0.0872, 0, 0.9962],
+              "travel": [[-1, 25], [0, 0], [1, -22]] }
+          ] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator",
+          "pivot": [-2.0275, -0.0039, 0.4784], "axis": [0, 1, 0], "travel": [[-1, -22.5], [1, 22.5]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.23587, 0, -1.00279],
+      "axis": [0, 1, 0], "radius": 0.32679 }
+  ]
+}

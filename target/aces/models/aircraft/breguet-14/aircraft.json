@@ -1,0 +1,76 @@
+{
+  // Breguet 14 B.2, Renault 12Fcx, 224 kW (300 hp); its model carries no guns
+  "title": "Breguet 14",
+  "faction": "entente",
+  // Empty 1037 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 1017 kg published empty).
+  // Bombs: up to 355 kg over its 12 (Wikipedia, 14 B.2).
+  "mass": 1769,
+  "emptyMass": 1037,
+  "crew": 2,
+  "bullets": 500,
+  "bombMass": 30,
+  "maxBombs": 12,
+  "wingArea": 49,
+  "bounds": { "mins": [-4.4, -4.4, -1.65], "maxs": [4.4, 4.4, 1.65] },
+  "engine": "renault-12fcx",
+  "power": 224,
+  "fuel": 280,
+  "stallSpeed": 20.5,
+  "maxSpeed": 51,
+  "climbRate": 3.5,
+  "climbSpeed": 33,
+  "vne": 70,
+  "rollRate": 70,
+  "pitchRate": 70,
+  "yawRate": 35,
+  "gLimit": 4.5,
+  "crashSpeed": 3.5,
+  "wheels": [2.86, 0, -1.65],
+  "skid": [-3.83, 0, -0.28],
+  "track": 2.1,
+  "propellers": [
+    { "model": "propeller", "hub": [4.274, 0, 0.134], "spin": 1, "radius": 1.359 }
+  ],
+  "mounts": [
+    // the observer, behind the pilot
+    { "gun": "lewis", "muzzle": [0.22, 0, 0.8], "bearing": [122, 170], "elevation": [10, 78],
+      "hitBoxes": [ { "mins": [-0.08, -0.3, -0.05], "maxs": [0.52, 0.3, 1.1] } ] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.888, -0.35, -0.093], "maxs": [1.918, 0.35, 1.058] },
+    { "zone": "engine", "mins": [2.488, -0.452, -0.429], "maxs": [4.202, 0.452, 0.787] },
+    { "zone": "elevator", "mins": [-3.965, -2.177, 0.517], "maxs": [-2.32, 2.177, 0.735] },
+    { "zone": "rudder", "mins": [-4.377, -0.109, -0.005], "maxs": [-2.012, 0.109, 1.49] },
+    { "zone": "ailerons", "mins": [0.52, 3.465, 1.214], "maxs": [1.394, 7.154, 1.646] },
+    { "zone": "ailerons", "mins": [0.52, -7.154, 1.214], "maxs": [1.394, -3.465, 1.646] },
+    { "zone": "airframe", "mins": [-3.488, -0.452, -0.408], "maxs": [2.488, 0.452, 0.981] },
+    { "zone": "airframe", "mins": [0.52, -7.154, -0.464], "maxs": [2.967, 7.154, 1.646] },
+    { "zone": "airframe", "mins": [-0.232, -0.36, 0.158], "maxs": [0.528, 0.36, 1.158] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.84455, 3.53722, 0.44504],
+      "rest": 1.77149, "radius": 3.77257,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.2686, 7.1137, 1.4972], "axis": [-0.0232, 0.9992, 0.0311],
+          "travel": [[-1, 15], [1, -15]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.84449, -3.53722, 0.44508], "rest": 1.77153, "radius": 3.77255,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.3534, -3.4667, 1.3837], "axis": [0.0232, 0.9992, -0.0311],
+          "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.94221, -0.00001, 0.61376],
+      "rest": 0.89452, "radius": 1.92405,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.5287, 0, 0.7509],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.3356, 0, 0.6241],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.86464, 0, -1.24217],
+      "axis": [0, 1, 0], "radius": 0.40663 }
+  ]
+}

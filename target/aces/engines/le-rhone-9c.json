@@ -1,0 +1,22 @@
+{
+  "title": "Le Rhone 9C",
+  "type": "rotary",
+  "rpm": 1200,
+  "rpmMax": 1350,
+  "temperatureMin": 130,
+  "temperatureMax": 210,
+  "heat": 7.7,
+  "cooling": 0.0267,
+  "airflow": 1.3,
+  "spinAirflow": 0.33,
+  "speedAirflow": 0.25,
+  "fuelBurn": 0.55,
+  "sound": {
+    // The 80 hp Le Rhone 9C, from the Shuttleworth Collection's Sopwith Pup.
+    "layers": [
+      { "sample": "aircraft/nieuport-11/slowrunning", "rpm": 623 },
+      { "sample": "aircraft/nieuport-11/running", "rpm": 853 },
+      { "sample": "aircraft/nieuport-11/fastrunning", "rpm": 1029 }
+    ]
+  }
+}

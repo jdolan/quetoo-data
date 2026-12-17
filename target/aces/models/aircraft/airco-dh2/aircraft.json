@@ -1,0 +1,80 @@
+{
+  // Airco DH.2, Gnome Monosoupape rotary, 75 kW (100 hp), pushing; its Lewis in the nose of its
+  // nacelle, its tail on booms
+  "title": "Airco DH.2",
+  "faction": "entente",
+  // Empty 483 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  "mass": 654,
+  "emptyMass": 483,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 21.2,
+  "bounds": { "mins": [-4.3, -4.3, -1.48], "maxs": [4.3, 4.3, 1.48] },
+  "engine": "gnome-monosoupape",
+  "power": 75,
+  "fuel": 100,
+  "stallSpeed": 20.3,
+  "maxSpeed": 41.7,
+  "climbRate": 3.5,
+  "climbSpeed": 28,
+  "vne": 60,
+  "rollRate": 90,
+  "pitchRate": 90,
+  "yawRate": 50,
+  "gLimit": 5,
+  "crashSpeed": 4,
+  "wheels": [1.87, 0, -1.48],
+  "skid": [-3.28, 0, -0.48],
+  "track": 1.81,
+  "propellers": [
+    { "model": "propeller", "hub": [0.701, 0, 0.204], "spin": -1, "radius": 1.273 }
+  ],
+  "guns": [
+    { "gun": "lewis", "muzzle": [3.903, 0, 0.415] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [2.326, -0.25, -0.31], "maxs": [3.415, 0.309, 0.764] },
+    { "zone": "engine", "mins": [0.774, -0.478, -0.257], "maxs": [1.115, 0.478, 0.693] },
+    { "zone": "elevator", "mins": [-3.446, -1.451, 0.503], "maxs": [-1.995, 1.451, 1.096] },
+    { "zone": "rudder", "mins": [-3.904, -0.213, -0.17], "maxs": [-2.923, 0.213, 1.199] },
+    { "zone": "ailerons", "mins": [0.618, 2.463, -0.239], "maxs": [0.939, 4.293, 1.426] },
+    { "zone": "ailerons", "mins": [0.618, -4.293, -0.239], "maxs": [0.939, -2.463, 1.426] },
+    { "zone": "airframe", "mins": [0.97, -0.328, -0.39], "maxs": [3.775, 0.328, 0.512] },
+    { "zone": "airframe", "mins": [-1.965, 0.19, -0.2], "maxs": [0.618, 0.962, 0.908] },
+    { "zone": "airframe", "mins": [-1.965, -0.962, -0.2], "maxs": [0.618, -0.19, 0.908] },
+    { "zone": "airframe", "mins": [-2.936, -0.034, -0.133], "maxs": [-1.866, 0.034, 0.729] },
+    { "zone": "airframe", "mins": [0.618, -4.293, -0.4], "maxs": [1.979, 4.293, 1.426] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.2252, 2.03428, 0.42076],
+      "rest": 1.61441, "radius": 4.62835,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [0.9288, 4.157, 1.3495], "axis": [0.0024, 0.9952, 0.0975],
+          "travel": [[-1, 20], [1, -20]] },
+        { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+          "pivot": [0.9288, 4.157, -0.0405], "axis": [0.0024, 0.9952, 0.0975],
+          "travel": [[-1, 20], [1, -20]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right", "pivot": [1.2252, -2.03428, 0.42076],
+      "rest": 1.61441, "radius": 4.62835,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [0.9248, -2.463, 1.1835], "axis": [-0.0024, 0.9952, -0.0975],
+          "travel": [[-1, -20], [1, 20]] },
+        { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+          "pivot": [0.9248, -2.463, -0.2065], "axis": [-0.0024, 0.9952, -0.0975],
+          "travel": [[-1, -20], [1, 20]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.5245, 0, 0.68687], "rest": 1.17035,
+      "radius": 1.44733,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.8762, 0, 0.7145],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.9442, 0, 0.5085],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [1.87332, 0, -1.14539],
+      "axis": [0, 1, 0], "radius": 0.33697 }
+  ]
+}

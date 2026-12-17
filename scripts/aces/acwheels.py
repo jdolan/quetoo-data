@@ -1,7 +1,7 @@
 """
 Lifts each aircraft's main wheels out of its airframe OBJ into an OBJ of their own, wheels.obj, with a
-block in parts.cfg that tells the client game how they roll, so that the client game draws them as an
-entity of their own, turned about the axle by the distance the aircraft rolls over the ground.
+part in its aircraft.json that tells the client game how they roll, so that the client game draws them
+as an entity of their own, turned about the axle by the distance the aircraft rolls over the ground.
 
 The wheels are found by their shape, not by name, so that one rule serves FlightGear's models and
 X-Plane's, which have no names. A tyre is a mesh of its own that is a flat disc: round, thinner than it
@@ -19,14 +19,19 @@ The faces found are lifted whole: v, vt and vn text verbatim, and their usemtl, 
 the .mat files and the shading are the airframe's own. No face is created, dropped or moved. Each
 aircraft's conversion is proved before anything is written: the new airframe and its wheels, read back,
 hold exactly the faces the old airframe held, corner for corner and material for material, and every
-face of the wheels lies within its axle's cylinder. Nothing but *.obj, parts.cfg and the aircraft's
-models-<name>.txt is written; no texture or .mat is touched. Run again, it reassembles the original from
-the airframe and its wheels first, so it can be run over a converted aircraft. Run it after acparts.py,
-xp2obj.py or fbx2obj.py, which write parts.cfg afresh, and which give the wheels back to the airframe
-they read.
+face of the wheels lies within its axle's cylinder. Nothing but *.obj, the "parts" of aircraft.json
+and the aircraft's models-<name>.txt is written, and nothing else in aircraft.json is touched
+(acjson.py); no texture or .mat is touched. Run again, it reassembles the original from the airframe and
+its wheels first, so it can be run over a converted aircraft. Run it after acparts.py, xp2obj.py or
+fbx2obj.py, which write the parts afresh, and which give the wheels back to the airframe they read, and
+before acbreak.py, which divides a bomber's wheels between its wings: run that again after it, as the
+wheels it writes nest in no part.
 
-The block it writes is parts.cfg's, as acparts.py's are, with the driver wheels, which has no table:
-  part     wheels, and wheels-2 for another axle: the model's name, as models/aircraft/<name>/<part>.obj
+The parts it writes are aircraft.json's, as acparts.py's are, with the driver wheels, which has no
+travel, at the top level, after the parts that are not the wheels; a part made again keeps the hit
+boxes of the part of its name:
+  name     wheels, and wheels-2 for another axle: the model's name, as models/aircraft/<name>/<name>.obj
+  model    <name>.obj
   driver   wheels
   pivot    a point on the axle's centre line, in the airframe's own coordinates (x toward the nose, y
            toward the left wing, z up)
@@ -35,8 +40,11 @@ The block it writes is parts.cfg's, as acparts.py's are, with the driver wheels,
   radius   the tyre's radius, in metres, which the distance rolled is divided by to turn them
 
 Usage: python3 scripts/aces/acwheels.py WORK [name ...]
-  WORK  a scratch directory; each aircraft is staged in WORK/<name>/ and, once proved, its *.obj and
-        parts.cfg are copied into the data. With no names, every aircraft.
+  WORK  a scratch directory; each aircraft is staged in WORK/<name>/ (its OBJs, and a copy of its
+        aircraft.json with the new parts) and, once proved, its *.obj are copied into the data and
+        its parts written into the data's aircraft.json. With no names, every model: every
+        directory with its airframe, <name>/<name>.obj. An aircraft that shares another's model
+        (fokker-d7f) is that model.
   --stage-only   stage and prove, and write nothing to the data.
 Needs numpy.
 """
@@ -52,6 +60,7 @@ spec = importlib.util.spec_from_file_location('acparts', HERE + '/acparts.py')
 acparts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acparts)
 read_obj, write_obj, face_key, fmt, fail = acparts.read_obj, acparts.write_obj, acparts.face_key, acparts.fmt, acparts.fail
+acjson, num = acparts.acjson, acparts.num
 
 # A tyre's shape: its thickness, at most, as a fraction of its diameter; how far from round it may be, as
 # a fraction of its diameter; the radii that a wheel may have, in metres; and how far above the airframe's
@@ -242,23 +251,39 @@ def wheel_faces(name, obj, axle, meshes):
 
 
 # ---------------------------------------------------------------------------------------------------
-# parts.cfg
+# Parts
 
-def cfg_block(part, axle):
-    lines = ['"part" "%s"' % part, '"model" "%s.obj"' % part, '"driver" "wheels"',
-             '"pivot" "%s"' % ' '.join(fmt(x) for x in axle.pivot), '"axis" "%s"' % ' '.join(fmt(x) for x in axle.axis),
-             '"radius" "%s"' % fmt(axle.radius)]
-    return '{\n' + '\n'.join(lines) + '\n}\n'
-
-
-def wheel_models(cfg):
-    """Returns the model of each block of parts.cfg's text that is of the wheels driver."""
-    return [re.search(r'"model" "([^"]+)"', b).group(1) for b in re.findall(r'\{[^}]*\}\n?', cfg)
-            if '"driver" "wheels"' in b and '"model"' in b]
+def wheel_part(part, axle):
+    """The axle's wheels, a part of aircraft.json, flattened, at the top level."""
+    return {'name': part, 'model': part + '.obj', 'driver': 'wheels', 'pivot': [num(x) for x in axle.pivot],
+            'axis': [num(x) for x in axle.axis], 'radius': num(axle.radius), 'parent': None}
 
 
-def without_wheels(cfg):
-    return ''.join(b for b in re.findall(r'\{[^}]*\}\n?', cfg) if '"driver" "wheels"' not in b)
+def wheel_models(flat):
+    """Returns the model of each of the parts, flattened, that is of the wheels driver: each axle's own
+    wheels before the pieces that acbreak.py divides them into (wheels-left, nested in its wing), as
+    acbreak.py gives them, so that the wheels are reassembled in the order they were lifted."""
+    wheels = [p for p in flat if p.get('driver') == 'wheels' and p.get('model')]
+    axle = lambda p: re.sub(r'-(left|right|tail)$', '', p['name'])
+    axles = []
+    for p in wheels:
+        if axle(p) not in axles:
+            axles.append(axle(p))
+    return [p['model'] for a in axles for p in sorted((p for p in wheels if axle(p) == a), key=lambda p: p['name'] != a)]
+
+
+def without_wheels(flat):
+    """The parts, flattened, less the wheels: a part nested in one goes to the wheels' parent."""
+    up = {p['name']: p['parent'] for p in flat if p.get('driver') == 'wheels'}
+    out = []
+    for p in flat:
+        if p['name'] in up:
+            continue
+        parent = p['parent']
+        while parent in up:
+            parent = up[parent]
+        out.append(dict(p, parent=parent))
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -277,8 +302,8 @@ def stage(name, work):
 
     # the original airframe: the airframe, with the faces of any wheels it was last split into
     original = read_obj('%s/%s.obj' % (dest, name))
-    cfg = open(dest + '/parts.cfg').read() if os.path.exists(dest + '/parts.cfg') else ''
-    for model in wheel_models(cfg):
+    flat = acjson.read_flat(acjson.aircraft_json(dest))
+    for model in wheel_models(flat):
         lifted = read_obj('%s/%s' % (dest, model))
         tables = [{t: i for i, t in enumerate(lines)} for lines in (original.v, original.vt, original.vn)]
 
@@ -322,7 +347,7 @@ def stage(name, work):
     write_obj('%s/%s.obj' % (where, name), original, [f for k, f in enumerate(original.faces) if k not in owner], header[0][2:])
     text = open('%s/%s.obj' % (where, name)).read().split('\n', 1)[1]
     open('%s/%s.obj' % (where, name), 'w').write('\n'.join(header) + '\n' + text)
-    open(where + '/parts.cfg', 'w').write(without_wheels(cfg) + ''.join(cfg_block(p, a) for p, a in zip(names, axles)))
+    acparts.stage_json(dest, where, without_wheels(flat) + [wheel_part(p, a) for p, a in zip(names, axles)])
 
     # proof: the airframe and its wheels, read back, hold the original's faces, corner for corner
     before = collections.Counter(face_key(original, f) for f in original.faces)
@@ -353,24 +378,25 @@ def document(name, axles, names):
     prose = (marker + name + ' are lifted out of ' + name + '.obj, by scripts/aces/acwheels.py, into OBJs of their own: ' +
              '; '.join(lines) + '. They are the tyres, which are found as the meshes that are flat round discs with their axle along y, '
              'down at the airframe\'s lowest point, and what lies within each tyre\'s own cylinder: the spokes, the covers and the hub. '
-             'The axle between the wheels, its fairing, the legs and the struts stay in the airframe. parts.cfg says where each axle '
-             'is (its pivot and axis, in the airframe\'s coordinates) and the radius of its tyres, which the client game divides the '
-             'distance that the aircraft rolls by to turn them. Each part\'s faces are the airframe\'s own, unchanged, in its '
-             'coordinates and materials, and the airframe is the same less them: the script proves it, face for face, before it writes '
-             'either. Run in the data\'s checkout, with Q its path, after acparts.py:')
+             'The axle between the wheels, its fairing, the legs and the struts stay in the airframe. The parts of its aircraft.json say '
+             'where each axle is (its pivot and axis, in the airframe\'s coordinates) and the radius of its tyres, which the client '
+             'game divides the distance that the aircraft rolls by to turn them. Each part\'s faces are the airframe\'s own, '
+             'unchanged, in its coordinates and materials, and the airframe is the same less them: the script proves it, face for '
+             'face, before it writes either. Run in the data\'s checkout, with Q its path, after acparts.py:')
     text += '\n' + textwrap.fill(prose, 100) + '\n    python3 $Q/scripts/aces/acwheels.py WORK ' + name + '\n'
     open(path, 'w').write(text)
 
 
 def install(name, where, names):
-    """Copies the staged OBJs and parts.cfg into the data: nothing else."""
+    """Copies the staged OBJs into the data, and writes the staged parts into its aircraft.json:
+    nothing else."""
     dest = '%s/%s' % (AIRCRAFT, name)
-    cfg = open(dest + '/parts.cfg').read() if os.path.exists(dest + '/parts.cfg') else ''
-    for old in wheel_models(cfg):
+    for old in wheel_models(acjson.read_flat(acjson.aircraft_json(dest))):
         os.remove('%s/%s' % (dest, old))
     for f in os.listdir(where):
-        if f.endswith('.obj') or f == 'parts.cfg':
+        if f.endswith('.obj'):
             shutil.copy('%s/%s' % (where, f), '%s/%s' % (dest, f))
+    acparts.install_json(dest, where)
 
 
 def main():
@@ -378,7 +404,7 @@ def main():
     if not args:
         sys.exit(__doc__)
     work = args[0]
-    names = args[1:] or sorted(a for a in os.listdir(AIRCRAFT) if a != 'pilot' and os.path.isdir('%s/%s' % (AIRCRAFT, a)))
+    names = acjson.model_names(args[1:], AIRCRAFT)
     print('%-20s %-8s %7s %8s  %-22s %s' % ('aircraft', 'part', 'faces', 'radius', 'pivot', 'axis'))
     for name in names:
         result = stage(name, work)

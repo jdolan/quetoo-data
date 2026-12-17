@@ -1,0 +1,89 @@
+{
+  // Caudron G.4, two Le Rhone 9C rotaries, 60 kW (80 hp) each; unarmed, its pilot behind its
+  // observer
+  "title": "Caudron G.4",
+  "faction": "entente",
+  // Empty 754 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 733 kg published empty).
+  // Bombs: 113 kg (250 lb) over its 8 (Wikipedia).
+  "mass": 1180,
+  "emptyMass": 754,
+  "crew": 2,
+  "bullets": 500,
+  "bombMass": 14,
+  "maxBombs": 8,
+  "wingArea": 46,
+  "bounds": { "mins": [-3.6, -3.6, -1.59], "maxs": [3.6, 3.6, 1.59] },
+  "engine": "le-rhone-9c",
+  "power": 120,
+  "fuel": 200,
+  "stallSpeed": 17.3,
+  "maxSpeed": 34.4,
+  "climbRate": 2.5,
+  "climbSpeed": 26,
+  "vne": 50,
+  "rollRate": 45,
+  "pitchRate": 50,
+  "yawRate": 25,
+  "gLimit": 4,
+  "crashSpeed": 3.5,
+  "wheels": [2.73, 0, -1.59],
+  "skid": [-2.75, 0, -0.66],
+  "track": 3.8,
+  "propellers": [
+    { "model": "propeller-left", "hub": [3.552, 1.562, 0.269], "spin": 1, "radius": 1.316 },
+    { "model": "propeller-right", "hub": [3.552, -1.562, 0.269], "spin": 1, "radius": 1.317 }
+  ],
+  "mounts": [
+    // the observer, in the nose of its nacelle, who fires over the propellers
+    { "gun": "lewis", "muzzle": [2.65, 0, 0.7], "bearing": [0, 90], "elevation": [40, 78],
+      "hitBoxes": [ { "mins": [2.35, -0.3, -0.15], "maxs": [2.95, 0.3, 1] } ] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [1.06, -0.3, -0.04], "maxs": [1.7, 0.3, 1.05] },
+    { "zone": "engine", "mins": [2.99, 1.03, -0.165], "maxs": [3.51, 2.09, 0.78] },
+    { "zone": "engine", "mins": [2.99, -2.09, -0.165], "maxs": [3.51, -1.03, 0.78] },
+    { "zone": "elevator", "mins": [-3.61, -2.24, -0.32], "maxs": [-2.24, 2.24, 0.27] },
+    { "zone": "rudder", "mins": [-3.54, -1.86, 0.01], "maxs": [-2.66, 1.86, 1.36] },
+    { "zone": "ailerons", "mins": [1.21, 5.83, 0.81], "maxs": [1.86, 8.5, 1.42] },
+    { "zone": "ailerons", "mins": [1.21, -8.5, 0.81], "maxs": [1.86, -5.83, 1.42] },
+    { "zone": "airframe", "mins": [0.58, -0.36, -0.4], "maxs": [3.43, 0.36, 0.77] },
+    { "zone": "airframe", "mins": [-2.75, 1.5, -0.85], "maxs": [1.19, 1.66, 0.5] },
+    { "zone": "airframe", "mins": [-2.75, -1.66, -0.85], "maxs": [1.19, -1.5, 0.5] },
+    { "zone": "airframe", "mins": [1.21, -8.5, -0.64], "maxs": [2.85, 8.5, 1.42] },
+    { "zone": "airframe", "mins": [1.97, -0.3, -0.04], "maxs": [2.6, 0.3, 1.05] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [2.10459, 3.28388, 0.42107],
+      "rest": 1.7055, "radius": 5.35096,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.8538, 7.1905, 1.1421], "axis": [-0.0001, 1, 0], "travel": [[-1, 15], [1, -15]] },
+        { "name": "wheels-left", "model": "wheels-left.obj", "driver": "wheels",
+          "pivot": [2.73034, 0, -1.22089], "axis": [0, 1, 0], "radius": 0.3699 }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [2.10457, -3.28426, 0.42111], "rest": 1.70554, "radius": 5.35111,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.8539, -5.8252, 1.1421], "axis": [0.0001, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "wheels-right", "model": "wheels-right.obj", "driver": "wheels",
+          "pivot": [2.73034, 0, -1.22089], "axis": [0, 1, 0], "radius": 0.3699 }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.49358, 0, 0.05721], "rest": 0.72219,
+      "radius": 2.00704,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.6646, 1.578, 0.6267],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] },
+        { "name": "rudder-2", "model": "rudder-2.obj", "driver": "rudder", "pivot": [-2.6646, 0.528, 0.6267],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] },
+        { "name": "rudder-3", "model": "rudder-3.obj", "driver": "rudder", "pivot": [-2.6646, -0.528, 0.6267],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] },
+        { "name": "rudder-4", "model": "rudder-4.obj", "driver": "rudder", "pivot": [-2.6646, -1.578, 0.6267],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.6716, 0, -0.0193],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.73034, 0, -1.22089],
+      "axis": [0, 1, 0], "radius": 0.3699 }
+  ]
+}

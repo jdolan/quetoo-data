@@ -1,0 +1,73 @@
+{
+  // Fokker D.VII, Mercedes D.IIIa, 134 kW (180 hp), its ailerons on the upper wing alone. Its
+  // mass, wing area and maximum speed are the published ones, for the 170 hp engine's 906 kg,
+  // 20.5 m^2 and 189 km/h; its climb is the 3.92 m/s it took to 1000 m in 4 minutes 15 seconds,
+  // a little over at sea level.
+  "title": "Fokker D.VII",
+  "faction": "central",
+  // Empty 722 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  "mass": 906,
+  "emptyMass": 722,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 20.5,
+  "bounds": { "mins": [-3.35, -3.35, -1.45], "maxs": [3.35, 3.35, 1.45] },
+  "engine": "mercedes-d3a",
+  "power": 134,
+  "fuel": 100,
+  "stallSpeed": 21,
+  "maxSpeed": 52.5,
+  "climbRate": 4,
+  "climbSpeed": 28,
+  "vne": 70,
+  "rollRate": 90,
+  "pitchRate": 70,
+  "yawRate": 40,
+  "gLimit": 5.5,
+  "crashSpeed": 4,
+  "wheels": [2.086, 0, -1.446],
+  "skid": [-2.928, 0, -0.274],
+  "track": 1.87,
+  "propellers": [
+    { "model": "propeller", "hub": [3.248, 0, 0.11], "spin": 1, "radius": 1.337 }
+  ],
+  "guns": [
+    { "gun": "spandau", "muzzle": [1.893, 0.123, 0.717] },
+    { "gun": "spandau", "muzzle": [1.893, -0.123, 0.717] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.2, -0.33, 0.17], "maxs": [1, 0.33, 1.3] },
+    { "zone": "engine", "mins": [1.62, -0.4, -0.34], "maxs": [3.18, 0.4, 0.72] },
+    { "zone": "elevator", "mins": [-3.256, -1.387, 0.45], "maxs": [-2.5, 1.387, 0.64] },
+    { "zone": "rudder", "mins": [-3.353, -0.15, -0.03], "maxs": [-2.6, 0.15, 1.246] },
+    { "zone": "ailerons", "mins": [0.88, 2.27, 1.05], "maxs": [1.42, 4.483, 1.19] },
+    { "zone": "ailerons", "mins": [0.88, -4.483, 1.05], "maxs": [1.42, -2.27, 1.19] },
+    { "zone": "airframe", "mins": [-2.83, -0.35, -0.34], "maxs": [1.62, 0.35, 0.72] },
+    { "zone": "airframe", "mins": [0.635, -4.483, -0.308], "maxs": [2.489, 4.483, 1.282] },
+    { "zone": "airframe", "mins": [-2.76, -1.01, 0.45], "maxs": [-1.53, 1.01, 0.6] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.60813, 1.98129, 0.49592],
+      "rest": 1.66324, "radius": 2.56512,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.1287, 3.1109, 1.1227], "axis": [0.0408, 0.9992, 0], "travel": [[-1, 15], [1, -15]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.60875, -1.97984, 0.49599], "rest": 1.66331, "radius": 2.56207,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.1287, -3.1109, 1.1227], "axis": [-0.0408, 0.9992, 0], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.25503, 0.0001, 0.39849],
+      "rest": 0.67296, "radius": 1.13551,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.5335, 0, 0.5232],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.834, 0, 0.5181],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.08551, 0, -1.07873],
+      "axis": [0, 1, 0], "radius": 0.36743 }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  // Sopwith Camel F.1, its ailerons on both wings. It is fitted to fight the Dr.I on its own
+  // terms, not to its spec sheet, on which it turned no better than the SPAD: as tight a turn,
+  // at a little more speed, 3-5 mph faster level, climbing a little slower, with less rudder. Its
+  // 88 kW (118 hp) lies between its two engines', the Le Rhone 9J's and the Clerget 9B's
+  "title": "Sopwith Camel",
+  "faction": "entente",
+  // Empty 409 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 421 kg
+  // empty).
+  // Bombs: four 20 lb (9.1 kg) Cooper bombs, as it carried.
+  "mass": 659,
+  "emptyMass": 409,
+  "crew": 1,
+  "bullets": 500,
+  "bombMass": 9.1,
+  "maxBombs": 4,
+  "wingArea": 21.5,
+  "bounds": { "mins": [-2.9, -2.9, -1.47], "maxs": [2.9, 2.9, 1.47] },
+  "engine": "clerget-9b",
+  "power": 88,
+  "fuel": 140,
+  "stallSpeed": 20,
+  "maxSpeed": 53.2,
+  "climbRate": 5.5,
+  "climbSpeed": 28,
+  "vne": 80,
+  "rollRate": 140,
+  "pitchRate": 110,
+  "yawRate": 42,
+  "gLimit": 6,
+  "crashSpeed": 4,
+  "wheels": [1.97, 0, -1.48],
+  "skid": [-2.45, 0, -0.31],
+  "track": 1.32,
+  "propellers": [
+    { "model": "propeller", "hub": [2.781, -0.002, 0.055], "spin": 1, "radius": 1.428 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [2.629, 0.141, 0.618] },
+    { "gun": "vickers", "muzzle": [2.629, -0.145, 0.618] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [1.027, -0.31, -0.349], "maxs": [2.095, 0.31, 0.859] },
+    { "zone": "engine", "mins": [2.28, -0.541, -0.477], "maxs": [2.71, 0.537, 0.71] },
+    { "zone": "elevator", "mins": [-2.734, -1.218, 0.147], "maxs": [-1.711, 1.214, 0.389] },
+    { "zone": "rudder", "mins": [-2.899, -0.13, -0.112], "maxs": [-1.692, 0.126, 0.846] },
+    { "zone": "ailerons", "mins": [0.546, 2.479, -0.255], "maxs": [1.468, 4.237, 1.311] },
+    { "zone": "ailerons", "mins": [0.546, -4.241, -0.255], "maxs": [1.468, -2.483, 1.311] },
+    { "zone": "airframe", "mins": [-2.308, -0.532, -0.416], "maxs": [2.28, 0.528, 0.795] },
+    { "zone": "airframe", "mins": [0.54, -4.241, -0.41], "maxs": [2.354, 4.237, 1.311] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.53804, 2.16639, 0.50363],
+      "rest": 1.68612, "radius": 2.38523,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.5132, 4.2173, 1.2053], "axis": [0, 1, -0.0011], "travel": [[-1, 20], [1, -20]] },
+        { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+          "pivot": [1.0256, 4.2105, -0.0628], "axis": [0, 0.997, 0.0771], "travel": [[-1, 20], [1, -20]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right", "pivot": [1.5396, -2.17052, 0.50472],
+      "rest": 1.68776, "radius": 2.38892,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.5132, -4.2209, 1.2053], "axis": [0, 1, 0.0011], "travel": [[-1, -20], [1, 20]] },
+        { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+          "pivot": [1.0256, -4.2141, -0.0628], "axis": [0, 0.997, -0.0771], "travel": [[-1, -20], [1, 20]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.01445, -0.00176, 0.27924],
+      "rest": 0.43389, "radius": 1.22275,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.3166, -0.0018, 0.7051],
+          "axis": [0, 0, 1], "travel": [[-1, -20], [1, 20]] },
+        { "name": "rudder-2", "model": "rudder-2.obj", "driver": "rudder", "pivot": [-2.25, -0.0018, -0.0594],
+          "axis": [0, 0, 1], "travel": [[-1, -20], [1, 20]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator",
+          "pivot": [-2.278, 1.1863, 0.2668], "axis": [0, 1, 0], "travel": [[-1, -16.5], [0, 0], [1, 13.5]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [1.97113, 0, -1.12495],
+      "axis": [0, 1, 0], "radius": 0.35439 }
+  ]
+}

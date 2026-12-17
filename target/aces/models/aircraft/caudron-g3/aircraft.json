@@ -1,0 +1,78 @@
+{
+  // Caudron G.3, Le Rhone 9C rotary, 60 kW (80 hp); unarmed, its pilot behind its observer
+  "title": "Caudron G.3",
+  "faction": "entente",
+  // Empty 448 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  // Bombs: no figure found; estimated at hand-dropped bombs of 10 kg.
+  "mass": 710,
+  "emptyMass": 448,
+  "crew": 2,
+  "bullets": 500,
+  "bombMass": 10,
+  "maxBombs": 2,
+  "wingArea": 27,
+  "bounds": { "mins": [-3.4, -3.4, -1.59], "maxs": [3.4, 3.4, 1.59] },
+  "engine": "le-rhone-9c",
+  "power": 60,
+  "fuel": 100,
+  "stallSpeed": 17.5,
+  "maxSpeed": 29.4,
+  "climbRate": 2,
+  "climbSpeed": 23,
+  "vne": 45,
+  "rollRate": 50,
+  "pitchRate": 60,
+  "yawRate": 30,
+  "gLimit": 4,
+  "crashSpeed": 3.5,
+  "wheels": [2.53, 0, -1.59],
+  "skid": [-2.61, 0, -0.83],
+  "track": 3.8,
+  "propellers": [
+    { "model": "propeller", "hub": [3.318, 0, 0.269], "spin": 1, "radius": 1.316 }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.6, -0.3, -0.05], "maxs": [1.35, 0.3, 1.05] },
+    { "zone": "engine", "mins": [2.809, -0.44, -0.161], "maxs": [3.263, 0.445, 0.715] },
+    { "zone": "elevator", "mins": [-3.369, -2.284, -0.441], "maxs": [-2.205, 2.284, 0.142] },
+    { "zone": "rudder", "mins": [-3.261, 0.611, -0.172], "maxs": [-2.208, 0.898, 1.199] },
+    { "zone": "rudder", "mins": [-3.261, -0.898, -0.172], "maxs": [-2.208, -0.611, 1.199] },
+    { "zone": "ailerons", "mins": [0.994, 3.79, 0.722], "maxs": [1.616, 6.539, 1.338] },
+    { "zone": "ailerons", "mins": [0.994, -6.539, 0.722], "maxs": [1.616, -3.79, 1.338] },
+    { "zone": "airframe", "mins": [0.136, -0.47, -0.396], "maxs": [3.212, 0.47, 0.85] },
+    { "zone": "airframe", "mins": [-2.62, 1.55, -1.33], "maxs": [2.74, 1.62, 1.2] },
+    { "zone": "airframe", "mins": [-2.62, -1.62, -1.33], "maxs": [2.74, -1.55, 1.2] },
+    { "zone": "airframe", "mins": [0.994, -6.539, -0.636], "maxs": [2.519, 6.539, 1.194] },
+    { "zone": "airframe", "mins": [1.4, -0.3, -0.05], "maxs": [2.05, 0.3, 1.05] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.74797, 2.73621, 0.42277],
+      "rest": 1.80383, "radius": 4.74395,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.6109, 5.5311, 1.0552], "axis": [0, 1, 0.0002], "travel": [[-1, 12], [1, -12]] },
+        { "name": "wheels-left", "model": "wheels-left.obj", "driver": "wheels",
+          "pivot": [2.52574, 0, -1.2207], "axis": [0, 1, 0], "radius": 0.3699 }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.75213, -2.73625, 0.42262], "rest": 1.80368, "radius": 4.74781,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.6109, -3.7901, 1.0547], "axis": [0, 1, -0.0002], "travel": [[-1, -12], [1, 12]] },
+        { "name": "wheels-right", "model": "wheels-right.obj", "driver": "wheels",
+          "pivot": [2.52574, 0, -1.2207], "axis": [0, 1, 0], "radius": 0.3699 }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.44035, 0, -0.08015], "rest": 0.75068,
+      "radius": 2.29261,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.6301, 0.619, 0.3419],
+          "axis": [0, 0, 1], "travel": [[-1, -17], [1, 17]] },
+        { "name": "rudder-2", "model": "rudder-2.obj", "driver": "rudder", "pivot": [-2.6301, -0.619, 0.3419],
+          "axis": [0, 0, 1], "travel": [[-1, -17], [1, 17]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.6251, 0, -0.1501],
+          "axis": [0, 1, 0], "travel": [[-1, -20], [1, 20]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.52574, 0, -1.2207],
+      "axis": [0, 1, 0], "radius": 0.3699 }
+  ]
+}

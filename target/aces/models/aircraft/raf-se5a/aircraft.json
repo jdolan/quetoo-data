@@ -1,0 +1,79 @@
+{
+  // RAF S.E.5a, Hispano-Suiza 8A, 112 kW (150 hp); its Lewis on the upper wing, and its Vickers,
+  // which its model lacks, where it would be
+  "title": "RAF S.E.5a",
+  "faction": "entente",
+  // Empty 638 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  // Bombs: 20 lb (9.1 kg) bombs, as the Camel carried (estimate for this type).
+  "mass": 902,
+  "emptyMass": 638,
+  "crew": 1,
+  "bullets": 500,
+  "bombMass": 9.1,
+  "maxBombs": 4,
+  "wingArea": 22.7,
+  "bounds": { "mins": [-3.2, -3.2, -1.48], "maxs": [3.2, 3.2, 1.48] },
+  "engine": "hispano-suiza-8a",
+  "power": 112,
+  "fuel": 160,
+  "stallSpeed": 22.5,
+  "maxSpeed": 53,
+  "climbRate": 4.8,
+  "climbSpeed": 32,
+  "vne": 90,
+  "rollRate": 100,
+  "pitchRate": 80,
+  "yawRate": 40,
+  "gLimit": 6.5,
+  "crashSpeed": 4,
+  "wheels": [1.84, 0, -1.49],
+  "skid": [-2.9, 0, -0.49],
+  "track": 1.29,
+  "propellers": [
+    { "model": "propeller", "hub": [3.101, 0, 0.035], "spin": -1, "radius": 1.273 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [2.85, 0.12, 0.55] },
+    { "gun": "lewis", "muzzle": [1.68, 0, 1.341] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [-0.144, -0.246, -0.193], "maxs": [0.943, 0.248, 0.764] },
+    { "zone": "engine", "mins": [1.712, -0.347, -0.307], "maxs": [2.998, 0.347, 0.581] },
+    { "zone": "elevator", "mins": [-3.141, -1.533, -0.008], "maxs": [-2.143, 1.533, 0.111] },
+    { "zone": "rudder", "mins": [-3.175, -0.1, -0.492], "maxs": [-1.639, 0.1, 1.032] },
+    { "zone": "ailerons", "mins": [0.162, 2.636, -0.201], "maxs": [1.134, 4.031, 1.365] },
+    { "zone": "ailerons", "mins": [0.162, -4.031, -0.201], "maxs": [1.134, -2.636, 1.365] },
+    { "zone": "airframe", "mins": [-2.71, -0.26, -0.4], "maxs": [1.712, 0.26, 0.681] },
+    { "zone": "airframe", "mins": [0.162, -4.031, -0.411], "maxs": [2.113, 4.031, 1.369] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.22242, 1.81824, 0.41315],
+      "rest": 1.66801, "radius": 2.36828,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.108, 3.841, 1.3258], "axis": [0.0058, 0.9948, 0.1015], "travel": [[-1, 15], [1, -15]] },
+        { "name": "aileron-left-2", "model": "aileron-left-2.obj", "driver": "aileron",
+          "pivot": [0.658, 3.841, -0.0442], "axis": [0.0058, 0.9948, 0.1015], "travel": [[-1, 15], [1, -15]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.22242, -1.81824, 0.41315], "rest": 1.66801, "radius": 2.36828,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.101, -2.636, 1.2028], "axis": [-0.0058, 0.9948, -0.1015],
+          "travel": [[-1, -15], [1, 15]] },
+        { "name": "aileron-right-2", "model": "aileron-right-2.obj", "driver": "aileron",
+          "pivot": [0.651, -2.636, -0.1672], "axis": [-0.0058, 0.9948, -0.1015],
+          "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.41426, 0.00017, 0.15077],
+      "rest": 0.64328, "radius": 1.43786,
+      "parts": [
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-2.632, 0, 0.0508],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.74, 0, 0.5778],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [1.8386, 0, -1.14904],
+      "axis": [0, 1, 0], "radius": 0.34503 }
+  ]
+}

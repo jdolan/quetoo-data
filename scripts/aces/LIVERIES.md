@@ -34,8 +34,10 @@ Each aircraft is a directory, `target/aces/models/aircraft/<aircraft>/`:
   surfaces are lifted out of it by `scripts/aces/acparts.py`, and `wheels.obj` (the main wheels,
   both of them, tyres, spokes and hubs) by `scripts/aces/acwheels.py`. `propeller.obj` and
   `propeller-hub.obj` hold the propeller. `pilot.obj` is the shared pilot figure.
-- `parts.cfg` and `model.cfg` say how the control surfaces turn, how the wheels roll, and where the
-  eye is.
+- `aircraft.json` is the aircraft's spec sheet. Its `parts` say how the control surfaces turn, how
+  the wheels roll and where the wings and tail break away (`acbreak.py`). The scripts that lift parts
+  rewrite only that key, through `scripts/aces/acjson.py`, and keep the rest of the file, comments
+  and all. `model.cfg` says where the eye is.
 - Each OBJ face group names a material: `usemtl aircraft/<aircraft>/<name>`. That is
   `<name>.mat` beside it, whose `diffusemap` is `<name>.jpg` (or `.png`).
 - `<name>_norm.jpg` and `<name>_spec.jpg` are its normal and specular maps. The engine finds them by

@@ -22,21 +22,19 @@ No shadows, point lights, fog or bloom. --flat draws every normal map flat, to s
               [--mask MATERIAL]
 
 Game axes: x nose, y left, z up (the OBJ is written v X Z Y). The pilot is left out unless --pilot.
-The propeller and its hub are placed by the aircraft table in the quetoo checkout's bg_flight.c, read by its
-src/tools/aircraftfu.py: the checkout beside quetoo-data's, or $QUETOO. --name gives the aircraft's
+The propeller and its hub are placed by the propellers of the aircraft.json in AIRCRAFT_DIR, or, for a
+copy without one, of the data's models/aircraft/<name>/aircraft.json. --name gives the aircraft's
 name for a copy of its directory under another name, to compare two versions. --sun-azimuth keeps the
 sun's elevation and turns it about the aircraft: 0 ahead, 90 to the left, 180 behind.
 """
-import argparse, glob, os, re, sys
+import argparse, glob, importlib.util, os, re, sys
 import numpy as np
 from PIL import Image
 
-QUETOO = os.environ.get('QUETOO') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
-                                                   '..', 'quetoo')
-if not os.path.exists(os.path.join(QUETOO, 'src', 'tools', 'aircraftfu.py')):
-    sys.exit('acview: no quetoo checkout at %s; set QUETOO' % os.path.abspath(QUETOO))
-sys.path.insert(0, os.path.join(QUETOO, 'src', 'tools'))
-import aircraftfu
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('acjson', HERE + '/acjson.py')
+acjson = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(acjson)
 
 PILOT_MATERIAL = 'ww1_pilot_old'
 BLOCK = re.compile(r'\{(.*?)\}', re.S)
@@ -236,9 +234,11 @@ def main():
     W0, H0 = (int(x) for x in args.size.split('x'))
     W, H = W0 * args.ss, H0 * args.ss
 
-    table = aircraftfu.parse_aircraft_table(open(os.path.join(QUETOO, 'src', 'game', 'aces', 'bg_flight.c')).read())
-    craft = next(a for a in table if a.name == name)
-    hubs = {m: hub for m, hub, spin in craft.propellers}
+    spec_path = acjson.aircraft_json(directory)
+    if not os.path.exists(spec_path):
+        spec_path = acjson.aircraft_json(os.path.join(acjson.AIRCRAFT, name))
+    craft, _ = acjson.load(spec_path)
+    hubs = {p['model']: tuple(float(x) for x in p['hub']) for p in craft['propellers']}
     P, UV, NN, M, K = [], [], [], [], []
     for f, path in enumerate(sorted(glob.glob(os.path.join(directory, '*.obj')))):
         base = os.path.basename(path)[:-4]

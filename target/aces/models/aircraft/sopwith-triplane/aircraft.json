@@ -1,0 +1,82 @@
+{
+  // Sopwith Triplane, Clerget 9B rotary, 97 kW (130 hp), its ailerons on all three wings and its
+  // one Vickers on the centre line. Its mass, wing area, maximum speed and climb are the
+  // published ones, for 699 kg gross, 21.46 m^2 (231 square feet), 117 mph and 1,000 feet a
+  // minute; its stalling speed, rates, limits and fuel (158 pounds) are estimates. It was known
+  // for its climb and its roll, and for wings that did not take a long dive well.
+  "title": "Sopwith Triplane",
+  "faction": "entente",
+  // Empty 528 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  "mass": 699,
+  "emptyMass": 528,
+  "crew": 1,
+  "bullets": 500,
+  "wingArea": 21.46,
+  "bounds": { "mins": [-3, -3, -1.68], "maxs": [3, 3, 1.68] },
+  "engine": "clerget-9b",
+  "power": 97,
+  "fuel": 100,
+  "stallSpeed": 19,
+  "maxSpeed": 52.3,
+  "climbRate": 5.1,
+  "climbSpeed": 27,
+  "vne": 75,
+  "rollRate": 150,
+  "pitchRate": 100,
+  "yawRate": 45,
+  "gLimit": 5.5,
+  "crashSpeed": 4,
+  "wheels": [2, 0, -1.667],
+  "skid": [-2.559, 0, -0.289],
+  "track": 1.71,
+  "propellers": [
+    { "model": "propeller", "hub": [2.862, -0.038, -0.163], "spin": 1, "radius": 1.22 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [2.275, -0.029, 0.454] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.833, -0.285, -0.424], "maxs": [1.921, 0.228, 0.532] },
+    { "zone": "engine", "mins": [2.25, -0.5, -0.67], "maxs": [2.95, 0.5, 0.4] },
+    { "zone": "elevator", "mins": [-2.86, -1.2, 0.2], "maxs": [-1.6, 1.2, 0.5] },
+    { "zone": "rudder", "mins": [-2.95, -0.1, -0.2], "maxs": [-2.1, 0.1, 1.05] },
+    { "zone": "ailerons", "mins": [0.6, 2.5, -0.3], "maxs": [1.86, 4.02, 1.68] },
+    { "zone": "ailerons", "mins": [0.6, -4.02, -0.3], "maxs": [1.86, -2.5, 1.68] },
+    { "zone": "airframe", "mins": [-2.66, -0.5, -0.67], "maxs": [2.25, 0.5, 0.45] },
+    { "zone": "airframe", "mins": [0.6, -4.06, -0.4], "maxs": [2.45, 4.06, 1.68] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.61219, 2.17138, 0.62019],
+      "rest": 1.11154, "radius": 3.5492,
+      "parts": [
+        { "name": "aileron-left-lower", "model": "aileron-left-lower.obj", "driver": "aileron",
+          "pivot": [1.0249, 3.9491, -0.2132], "axis": [0, 1, 0], "travel": [[-1, 15], [1, -15]] },
+        { "name": "aileron-left-middle", "model": "aileron-left-middle.obj", "driver": "aileron",
+          "pivot": [1.428, 3.9491, 0.6753], "axis": [0, 1, 0], "travel": [[-1, 15], [1, -15]] },
+        { "name": "aileron-left-upper", "model": "aileron-left-upper.obj", "driver": "aileron",
+          "pivot": [1.8953, 4.0101, 1.5587], "axis": [0, 1, 0], "travel": [[-1, 15], [1, -15]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.59939, -2.18233, 0.60385], "rest": 1.9174, "radius": 3.54145,
+      "parts": [
+        { "name": "aileron-right-lower", "model": "aileron-right-lower.obj", "driver": "aileron",
+          "pivot": [1.0159, -4.0042, -0.2134], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "aileron-right-middle", "model": "aileron-right-middle.obj", "driver": "aileron",
+          "pivot": [1.4346, -4.0105, 0.6756], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "aileron-right-upper", "model": "aileron-right-upper.obj", "driver": "aileron",
+          "pivot": [1.8529, -3.9065, 1.609], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.04469, -0.05899, 0.34549],
+      "rest": 0.63474, "radius": 1.16758,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-2.4336, -0.0611, 1.0867],
+          "axis": [0, 0, 1], "travel": [[-1, -25], [1, 25]] },
+        { "name": "elevator-2", "model": "elevator-2.obj", "driver": "elevator",
+          "pivot": [-2.4697, 0.4275, 0.3501], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator",
+          "pivot": [-2.4085, 1.5607, 0.3591], "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [1.99973, 0, -1.28403],
+      "axis": [0, 1, 0], "radius": 0.39391 }
+  ]
+}

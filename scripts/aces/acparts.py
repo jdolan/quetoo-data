@@ -1,7 +1,7 @@
 """
 Lifts each aircraft's control surfaces (elevator, ailerons, rudder) out of its airframe OBJ into OBJs of
-their own, with a parts.cfg that tells the client game how each turns, so that the client game draws
-every surface as its own entity, deflected by what its pilot flies.
+their own, with the parts of the aircraft's aircraft.json that tell the client game how each turns, so
+that the client game draws every surface as its own entity, deflected by what its pilot flies.
 
 FlightGear animates its surfaces by name: an <animation> rotates the objects it names, and everything
 beneath them in the AC3D tree, about a centre and an axis, by a factor or a table of the surface's
@@ -16,10 +16,13 @@ The faces found are lifted whole: v, vt and vn text verbatim, and their usemtl, 
 the .mat files and the shading are the airframe's own. No face is created, dropped or moved. Each
 aircraft's conversion is proved before anything is written: the new airframe and its parts, read back,
 hold exactly the faces the old airframe held, corner for corner and material for material, and each
-part holds exactly the triangles its AC3D objects triangulate to. Nothing but *.obj and parts.cfg is
-written; no texture or .mat is touched. Run again, it reassembles the original from the airframe and
-its parts first, so it can be run over a converted aircraft. That includes the wheels that acwheels.py
-lifts, which it gives back to the airframe, with the parts.cfg it writes afresh: run acwheels.py after it.
+part holds exactly the triangles its AC3D objects triangulate to. Nothing but *.obj and the "parts" of
+aircraft.json is written, and nothing else in aircraft.json is touched (acjson.py); no texture or .mat
+is touched. Run again, it reassembles the original from the airframe and its parts first, so it can be
+run over a converted aircraft. That includes the wheels that acwheels.py lifts and the wings and tail
+that acbreak.py lifts, which it gives back to the airframe, with the parts it writes afresh: run
+acwheels.py and then acbreak.py after it. A part made afresh keeps the hit boxes of the part of its
+name; those of a part that is not made again are lost, and it says so.
 
 FlightGear's signs are those of its own flight model, which says nothing of ours, so the sign of each
 surface comes from its geometry: each turns so that, at full positive deflection, the elevator's
@@ -28,23 +31,27 @@ rudder's to the right. One animation's flip carries to the animations nested in 
 travel of its animation in degrees at full deflection. Control cables, linkages and the like that
 FlightGear moves by animations of their own stay in the airframe, as do surfaces it scales.
 
-parts.cfg is a list of blocks, as model.cfg is, one per part:
-  part     the part's name, and its model's: models/aircraft/<aircraft>/<part>.obj
-  model    omitted for a part that only turns the parts nested in it
+The parts are the top-level "parts" of models/aircraft/<aircraft>/aircraft.json, an object to a part,
+each nesting the parts it turns in its own "parts" (aces-sources' plans/aircraft-json.md):
+  name     the part's name, and its model's: models/aircraft/<aircraft>/<name>.obj
+  model    <name>.obj; omitted for a part that only turns the parts nested in it
   driver   elevator, aileron or rudder: the deflection, from -1 to 1, that turns it; or wheels, which
-           acwheels.py writes, which has a radius, in metres, and no table, and which the ground turns,
+           acwheels.py writes, which has a radius, in metres, and no travel, and which the ground turns,
            as the aircraft rolls on it
   pivot    a point on its hinge line, in the airframe's own coordinates (x toward the nose, y toward the
            left wing, z up)
   axis     the hinge line's direction, there
-  table    pairs of the deflection and the degrees it turns by, piecewise linear, held beyond its ends
-  parent   the part it is nested in, which turns it about its own pivot as well
-  fixed    1 for a part that stays on when its control is shot away, and goes slack: a warping wing's,
-           which is the wing itself (FIXED)
+  travel   pairs of the deflection and the degrees it turns by, [[-1, -15], [1, 15]], piecewise linear,
+           held beyond its ends
+  parts    the parts nested in it, which it turns about its own pivot as well
+  fixed    true for a part that stays on when its control is shot away, and goes slack: a warping
+           wing's, which is the wing itself (FIXED)
 
 Usage: python3 scripts/aces/acparts.py WORK [name ...]
-  WORK  a scratch directory; each aircraft is staged in WORK/<name>/ and, once proved, its *.obj and
-        parts.cfg are copied into the data. With no names, all 15.
+  WORK  a scratch directory; each aircraft is staged in WORK/<name>/ (its OBJs, and a copy of its
+        aircraft.json with the new parts) and, once proved, its *.obj are copied into the data and
+        its parts written into the data's aircraft.json. With no names, all 15.
+  --stage-only   stage and prove, and write nothing to the data.
 Needs numpy and Pillow (for ac2obj.py, whose AC3D reader this uses).
 """
 import collections, importlib.util, math, os, re, shutil, sys, textwrap
@@ -60,6 +67,10 @@ SOURCES = '/Users/jdolan/Coding/aces-sources'
 spec = importlib.util.spec_from_file_location('ac2obj', HERE + '/ac2obj.py')
 ac2obj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ac2obj)
+
+spec = importlib.util.spec_from_file_location('acjson', HERE + '/acjson.py')
+acjson = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(acjson)
 
 # Each aircraft's FlightGear AC3D model and the XML that animates it, under SOURCES.
 MODELS = {
@@ -537,22 +548,38 @@ def name_parts(nodes, centre):
 FIXED = {'fokker-e3': {'aileron'}}
 
 
-def cfg_text(parts, fixed=()):
-    blocks = []
+def num(x):
+    """A number as aircraft.json is written with it: fmt's text."""
+    return acjson.Number(fmt(x))
+
+
+def part_list(parts, fixed=()):
+    """The parts, flattened, as acjson.py has them: each with its parent's name, parents first."""
+    out = []
     for p in parts:
-        lines = ['"part" "%s"' % p['name']]
+        part = {'name': p['name']}
         if p['faces']:
-            lines.append('"model" "%s.obj"' % p['name'])
-        lines += ['"driver" "%s"' % p['driver'],
-                  '"pivot" "%s"' % ' '.join(fmt(x) for x in p['pivot']),
-                  '"axis" "%s"' % ' '.join(fmt(x) for x in p['axis']),
-                  '"table" "%s"' % ' '.join('%s %s' % (fmt(x), fmt(y)) for x, y in p['table'])]
-        if p['parent']:
-            lines.append('"parent" "%s"' % p['parent'])
+            part['model'] = p['name'] + '.obj'
+        part.update(driver=p['driver'], pivot=[num(x) for x in p['pivot']], axis=[num(x) for x in p['axis']],
+                    travel=[[num(x), num(y)] for x, y in p['table']])
         if p['driver'] in fixed:
-            lines.append('"fixed" "1"')
-        blocks.append('{\n' + '\n'.join(lines) + '\n}\n')
-    return ''.join(blocks)
+            part['fixed'] = True
+        part['parent'] = p['parent']
+        out.append(part)
+    return out
+
+
+def stage_json(dest, where, flat):
+    """Writes WORK/<name>/aircraft.json, the data's with the parts, flattened, in place of its own (and
+    says which of the data's parts held hit boxes that no part of the same name takes)."""
+    if os.path.exists(acjson.aircraft_json(dest)):
+        shutil.copy(acjson.aircraft_json(dest), acjson.aircraft_json(where))
+    acjson.write_flat(acjson.aircraft_json(where), flat)
+
+
+def install_json(dest, where):
+    """Writes the staged parts into the data's aircraft.json, which keeps everything else it holds."""
+    acjson.write_parts(acjson.aircraft_json(dest), acjson.read_parts(acjson.aircraft_json(where)))
 
 
 def stage(name, work):
@@ -565,22 +592,21 @@ def stage(name, work):
 
     # the original airframe: the airframe, with the faces of any parts it was last split into
     original = read_obj('%s/%s.obj' % (dest, name))
-    if os.path.exists(dest + '/parts.cfg'):
-        for model in re.findall(r'"model" "([^"]+)"', open(dest + '/parts.cfg').read()):
-            lifted = read_obj('%s/%s' % (dest, model))
-            tables = [{t: i for i, t in enumerate(lines)} for lines in (original.v, original.vt, original.vn)]
+    for model in acjson.models(acjson.read_flat(acjson.aircraft_json(dest))):
+        lifted = read_obj('%s/%s' % (dest, model))
+        tables = [{t: i for i, t in enumerate(lines)} for lines in (original.v, original.vt, original.vn)]
 
-            def index(k, text):
-                lines = (original.v, original.vt, original.vn)[k]
-                if text not in tables[k]:
-                    tables[k][text] = len(lines)
-                    lines.append(text)
-                return tables[k][text]
+        def index(k, text):
+            lines = (original.v, original.vt, original.vn)[k]
+            if text not in tables[k]:
+                tables[k][text] = len(lines)
+                lines.append(text)
+            return tables[k][text]
 
-            for mat, corners in lifted.faces:
-                original.faces.append((mat, tuple((index(0, lifted.v[a]), index(1, lifted.vt[b]), index(2, lifted.vn[c])) for a, b, c in corners)))
-                if mat not in original.materials:
-                    original.materials.append(mat)
+        for mat, corners in lifted.faces:
+            original.faces.append((mat, tuple((index(0, lifted.v[a]), index(1, lifted.vt[b]), index(2, lifted.vn[c])) for a, b, c in corners)))
+            if mat not in original.materials:
+                original.materials.append(mat)
 
     nodes, offsets = find_nodes(name)
     if not nodes:
@@ -607,7 +633,7 @@ def stage(name, work):
             write_obj('%s/%s.obj' % (where, p['name']), original, [original.faces[k] for k in p['faces']], comment % (p['name'], name))
     write_obj('%s/%s.obj' % (where, name), original, [f for k, f in enumerate(original.faces) if k not in owner],
               '%s from %s, less its control surfaces, by scripts/aces/acparts.py' % (name, os.path.basename(MODELS[name][0])))
-    open(where + '/parts.cfg', 'w').write(cfg_text(parts, FIXED.get(name, ())))
+    stage_json(dest, where, part_list(parts, FIXED.get(name, ())))
 
     # proof: the airframe and its parts, read back, hold the original's faces, corner for corner
     before = collections.Counter(face_key(original, f) for f in original.faces)
@@ -634,7 +660,7 @@ def document(name, parts):
         text = text[:text.index(marker)].rstrip('\n') + '\n'
     lines = ['%s (%d triangles)' % (p['name'], len(p['faces'])) for p in parts if p['faces']]
     prose = (marker + name + ' are lifted out of ' + name + '.obj, by scripts/aces/acparts.py, into OBJs of their own: ' +
-             '; '.join(lines) + '. parts.cfg says what turns each, from the rotate animations of ' + os.path.basename(MODELS[name][1]) +
+             '; '.join(lines) + '. The parts of its aircraft.json say what turns each, from the rotate animations of ' + os.path.basename(MODELS[name][1]) +
              ' that move the surface: the hinge and the travel are FlightGear\'s, and the sign of the turn is taken from the geometry, '
              'so that the elevator\'s trailing edge goes up, the right aileron\'s goes up and the left\'s down, and the rudder\'s goes to '
              'the right, for a stick aft, a stick right and a right rudder. Each part\'s faces are the airframe\'s own, unchanged, in its '
@@ -646,13 +672,15 @@ def document(name, parts):
 
 
 def install(name, where, parts, original):
-    """Copies the staged OBJs and parts.cfg into the data: nothing else."""
+    """Copies the staged OBJs into the data, and writes the staged parts into its aircraft.json:
+    nothing else."""
     dest = '%s/%s' % (AIRCRAFT, name)
-    for old in re.findall(r'"model" "([^"]+)"', open(dest + '/parts.cfg').read()) if os.path.exists(dest + '/parts.cfg') else []:
+    for old in acjson.models(acjson.read_flat(acjson.aircraft_json(dest))):
         os.remove('%s/%s' % (dest, old))
     for f in os.listdir(where):
-        if f.endswith('.obj') or f == 'parts.cfg':
+        if f.endswith('.obj'):
             shutil.copy('%s/%s' % (where, f), '%s/%s' % (dest, f))
+    install_json(dest, where)
 
 
 def main():

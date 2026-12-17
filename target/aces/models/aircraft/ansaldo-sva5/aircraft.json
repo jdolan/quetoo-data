@@ -1,0 +1,73 @@
+{
+  // Ansaldo SVA.5, SPA 6A, 153 kW (205 hp); its two Vickers, which its model lacks, where they
+  // would be
+  "title": "Ansaldo SVA.5",
+  "faction": "entente",
+  // Empty 721 kg: its loaded mass less its crew, fuel, bullets and bombs.
+  // Bombs: 20 lb (9.1 kg) bombs, as the Camel carried (estimate for this type).
+  "mass": 1050,
+  "emptyMass": 721,
+  "crew": 1,
+  "bullets": 500,
+  "bombMass": 9.1,
+  "maxBombs": 4,
+  "wingArea": 26.9,
+  "bounds": { "mins": [-4.55, -4.55, -1.69], "maxs": [4.55, 4.55, 1.69] },
+  "engine": "spa-6a",
+  "power": 153,
+  "fuel": 250,
+  "stallSpeed": 22.8,
+  "maxSpeed": 63.9,
+  "climbRate": 4.5,
+  "climbSpeed": 35,
+  "vne": 85,
+  "rollRate": 60,
+  "pitchRate": 60,
+  "yawRate": 35,
+  "gLimit": 5,
+  "crashSpeed": 4,
+  "wheels": [2.74, 0, -1.69],
+  "skid": [-2.97, 0, -0.58],
+  "track": 1.66,
+  "propellers": [
+    { "model": "propeller", "hub": [3.955, 0, 0.136], "spin": 1, "radius": 1.551 }
+  ],
+  "guns": [
+    { "gun": "vickers", "muzzle": [2.7, 0.12, 0.77] },
+    { "gun": "vickers", "muzzle": [2.7, -0.12, 0.77] }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [0.497, -0.264, -0.157], "maxs": [1.587, 0.295, 0.916] },
+    { "zone": "engine", "mins": [2.887, -0.372, -0.503], "maxs": [3.863, 0.372, 0.773] },
+    { "zone": "elevator", "mins": [-4.002, -1.579, -0.003], "maxs": [-2.722, 1.579, 0.186] },
+    { "zone": "rudder", "mins": [-4.042, -0.158, -0.211], "maxs": [-2.133, 0.158, 1.236] },
+    { "zone": "ailerons", "mins": [0.896, 2.146, 0.986], "maxs": [1.63, 4.547, 1.21] },
+    { "zone": "ailerons", "mins": [0.896, -4.547, 0.986], "maxs": [1.63, -2.146, 1.21] },
+    { "zone": "airframe", "mins": [-3.364, -0.393, -0.576], "maxs": [2.887, 0.393, 0.774] },
+    { "zone": "airframe", "mins": [0.896, -4.547, -0.549], "maxs": [2.865, 4.547, 1.21] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [2.11591, 2.18402, 0.38584],
+      "rest": 1.88188, "radius": 2.55001,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.6308, 4.4747, 1.0961], "axis": [0, 0.9999, 0.0139], "travel": [[-1, 15], [1, -15]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right", "pivot": [2.1159, -2.18557, 0.38528],
+      "rest": 1.88132, "radius": 2.55117,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.6308, -2.1462, 1.0638], "axis": [0, 0.9999, -0.0139], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.9411, 0, 0.12237], "rest": 0.70244,
+      "radius": 1.51021,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.3847, 0, 0.427],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.3763, 0, 0.0966],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.74411, 0, -1.3594],
+      "axis": [0, 1, 0], "radius": 0.33253 }
+  ]
+}

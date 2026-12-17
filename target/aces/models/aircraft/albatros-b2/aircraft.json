@@ -1,0 +1,71 @@
+{
+  // Albatros B.II, Mercedes D.II, 89 kW (120 hp); no gun, its pilot in front, as its model has
+  // him, and its observer behind with a few light bombs, which he dropped over the side
+  "title": "Albatros B.II",
+  "faction": "central",
+  // Empty 735 kg: its loaded mass less its crew, fuel, bullets and bombs (published: 723 kg empty).
+  // Bombs: eight 10 kg Carbonit bombs (an estimate for the type), within its published loaded mass.
+  "mass": 1071,
+  "emptyMass": 735,
+  "crew": 2,
+  "bullets": 500,
+  "bombMass": 10,
+  "maxBombs": 8,
+  "wingArea": 41.9,
+  "bounds": { "mins": [-3.8, -3.8, -1.54], "maxs": [3.8, 3.8, 1.54] },
+  "engine": "mercedes-d2",
+  "power": 89,
+  "fuel": 120,
+  "stallSpeed": 17.5,
+  "maxSpeed": 33.3,
+  "climbRate": 2,
+  "climbSpeed": 25,
+  "vne": 50,
+  "rollRate": 60,
+  "pitchRate": 60,
+  "yawRate": 30,
+  "gLimit": 4.5,
+  "crashSpeed": 3.5,
+  "wheels": [2.37, 0, -1.55],
+  "skid": [-2.95, 0, -0.54],
+  "track": 2.21,
+  "propellers": [
+    { "model": "propeller", "hub": [3.745, 0, 0.213], "spin": 1, "radius": 1.328 }
+  ],
+  "hitBoxes": [
+    { "zone": "pilot", "mins": [1.586, -0.32, -0.146], "maxs": [2.286, 0.32, 0.958] },
+    { "zone": "engine", "mins": [2.55, -0.463, -0.377], "maxs": [3.714, 0.463, 0.899] },
+    { "zone": "elevator", "mins": [-3.81, -1.678, 0.014], "maxs": [-3.085, 1.678, 0.394] },
+    { "zone": "rudder", "mins": [-3.824, -0.19, -0.014], "maxs": [-3.24, 0.19, 1.285] },
+    { "zone": "ailerons", "mins": [0.789, 3.656, 1.349], "maxs": [1.472, 6.382, 1.437] },
+    { "zone": "ailerons", "mins": [0.789, -6.382, 1.349], "maxs": [1.472, -3.656, 1.437] },
+    { "zone": "airframe", "mins": [-3.24, -0.48, -0.446], "maxs": [2.55, 0.48, 0.714] },
+    { "zone": "airframe", "mins": [0.789, -6.382, -0.48], "maxs": [2.597, 6.382, 1.535] },
+    { "zone": "airframe", "mins": [-3.085, -1.569, 0.179], "maxs": [-0.321, 1.569, 0.229] }
+  ],
+  "parts": [
+    { "name": "wing-left", "model": "wing-left.obj", "break": "left", "pivot": [1.79034, 3.0502, 0.50619],
+      "rest": 1.74833, "radius": 5.11313,
+      "parts": [
+        { "name": "aileron-left", "model": "aileron-left.obj", "driver": "aileron",
+          "pivot": [1.4468, 5.0035, 1.4123], "axis": [0, 1, 0], "travel": [[-0.75, 15], [0, 0], [0.75, -15]] }
+      ] },
+    { "name": "wing-right", "model": "wing-right.obj", "break": "right",
+      "pivot": [1.79022, -3.05048, 0.50634], "rest": 1.74848, "radius": 5.11312,
+      "parts": [
+        { "name": "aileron-right", "model": "aileron-right.obj", "driver": "aileron",
+          "pivot": [1.4468, -5.0035, 1.4123], "axis": [0, 1, 0],
+          "travel": [[-0.75, -15], [0, 0], [0.75, 15]] }
+      ] },
+    { "name": "tail", "model": "tail.obj", "break": "tail", "pivot": [-2.31079, 0.00037, 0.24062],
+      "rest": 0.77907, "radius": 2.38787,
+      "parts": [
+        { "name": "rudder", "model": "rudder.obj", "driver": "rudder", "pivot": [-3.266, 0, 0.5546],
+          "axis": [0, 0, 1], "travel": [[-1, -15], [1, 15]] },
+        { "name": "elevator", "model": "elevator.obj", "driver": "elevator", "pivot": [-3.1048, 0, 0.2041],
+          "axis": [0, 1, 0], "travel": [[-1, -15], [1, 15]] }
+      ] },
+    { "name": "wheels", "model": "wheels.obj", "driver": "wheels", "pivot": [2.36867, 0, -1.19193],
+      "axis": [0, 1, 0], "radius": 0.36032 }
+  ]
+}
