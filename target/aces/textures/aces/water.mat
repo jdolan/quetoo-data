@@ -5,11 +5,24 @@
 	{
 		texture aces/water_fx
 		blend src_alpha one
-		color 1.25 1.25 1.25 .5
-		
+		color .33 .66 .66 .5
+		scroll.s 0.05
+		scroll.t 0.05
+		scale.s 0.550
+		scale.t 0.550
+		warp 0.125 0.30
+		lighting 1
+	}
+	{
+		texture aces/water_fx
+		blend src_alpha one
+		color .33 .66 .66 .5
+		scroll.s -0.05
+		scroll.t -0.05
 		scale.s 0.660
 		scale.t 0.660
-		warp 0.30 0.30
-		lighting 0.33 flat
+		warp 0.30 0.125
+		lighting 1
 	}
+	
 }
