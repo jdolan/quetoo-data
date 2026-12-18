@@ -523,8 +523,40 @@ def comb(p, lo, step, m, lo_sp, hi_sp, rs, label):
 AXES = {'x': 0, 'y': 1, 'z': 2}
 
 
+def steady_span(pos, mask, axis, tol=0.02, min_island=20000):
+    """`pos` with each island's span coordinate made one smooth surface over the island. A texel's
+    position is that of the largest face that covers it, and where faces overlap in the texture (a
+    stabiliser and its elevator, mapped over one another a few centimetres apart; a fitting's fan of
+    slivers across a wing) the winner changes from texel to texel, so that a rib's phase jumps there and
+    its slopes make streaks of the jump. Each island of `mask` has a cubic fitted to its span coordinate
+    over its texels, refitted without those more than `tol` metres off it; the texels that stay off it are
+    given the fit's value, and the rest are left as they are."""
+    k = AXES[axis]
+    out = pos.copy()
+    lab, n = ndimage.label(mask, structure=np.ones((3, 3)))
+    for i in range(1, n + 1):
+        island = lab == i
+        if island.sum() < min_island:
+            continue
+        ys, xs = np.nonzero(island)
+        u = (xs - xs.mean()) / max(np.ptp(xs), 1) * 2.0
+        v = (ys - ys.mean()) / max(np.ptp(ys), 1) * 2.0
+        A = np.stack([u ** a * v ** b for a in range(4) for b in range(4 - a)], axis=1)
+        z = pos[ys, xs, k].astype(np.float64)
+        keep = np.ones(len(z), bool)
+        for _ in range(8):
+            c = np.linalg.lstsq(A[keep], z[keep], rcond=None)[0]
+            res = np.abs(A @ c - z)
+            keep = res < tol
+        bad = ~keep
+        out[ys[bad], xs[bad], k] = (A @ c)[bad]
+    return out
+
+
 def rib_height(pos, mpp, mask, rs):
     """The rib set's height, in metres, at the texels in `mask` (acmaterials.profile)."""
+    if rs.get('steady'):
+        pos = steady_span(pos, mask, rs['span'])
     P = {a: pos[..., k][mask] for a, k in AXES.items()}
     soft = np.maximum(rs.get('tape_soft', 0.003), 1.5 * mpp[mask])
     hgt = np.zeros(mask.shape, np.float32)
