@@ -1,7 +1,8 @@
 #!/bin/sh
 # Draws cappy's front, no man's land, and paints it into the map again: the front's mask, the terrain map
 # without the woods the front has shelled, the grass mask without the grass, and the ground texture with its
-# normal and specular maps.
+# normal and specular maps, summer's as cappy-ground and each other season's as cappy-ground_<season>, with _norm
+# and _spec after the season: the engine looks for the season's first, and falls back to summer's.
 #
 #   cappy_front.sh
 #
@@ -33,3 +34,8 @@ $terrainfu mask "$shipped/cappy-terrain.png" "$shipped/cappy-grass.png" --front 
 $terrainfu ground "$maps/cappy-heightmap.png" "$textures/cappy-ground.jpg" --size $size $size --z-range 0 800 \
   --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --pixels 4096 --cell 184 \
   --normalmap "$textures/cappy-ground_norm.jpg" --specularmap "$textures/cappy-ground_spec.jpg"
+for season in autumn winter spring; do
+  $terrainfu ground "$maps/cappy-heightmap.png" "$textures/cappy-ground_$season.jpg" --size $size $size --z-range 0 800 \
+    --terrain "$maps/cappy-terrain.png" --front "$maps/cappy-front.png" --pixels 4096 --cell 184 --season $season \
+    --normalmap "$textures/cappy-ground_${season}_norm.jpg" --specularmap "$textures/cappy-ground_${season}_spec.jpg"
+done
