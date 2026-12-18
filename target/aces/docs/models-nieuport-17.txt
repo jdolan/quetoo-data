@@ -34,7 +34,7 @@ written here, and the clock (the .acf's _obja entries, all placed at the origin 
   objects/dentro.obj      6,107            the inside of the cockpit
   objects/MG.obj         13,030            the Vickers gun (one), which uses DENTRO.png
   Nieuport17_cockpit.obj 24,789            the panel, instruments, levers, stick and seat
-  objects/mirror.obj      1,024            the rear-view mirror above the cowl
+  objects/mirror.obj      1,024            the rear-view mirror above the cowl, left out (below)
   objects/instruments/clock.obj  860       the clock on the panel (the .acf's instruments/clock.obj)
   objects/glass.obj         612            the windscreen
   objects/LeRhone.obj    59,114            the rotary engine, which turns with its propeller
@@ -91,7 +91,7 @@ aircraft/pilot/ww1_pilot_old. The eye, in model.cfg, is the seat's with the offs
 its own, on the centre line: 1.024 0 0.796 (the same -0.41 and +0.865 from the seat as the Pfalz's,
 Albatros's and Triplane's). The cockpit's materials, cockpit (13,243 faces: the instruments, levers,
 valve, pump, stick, pedals and seat), panel (653, the ATTR_cockpit faces) and clock (976), are internal faces
-in model.cfg, drawn only for the pilot. dentro (the cockpit's walls, which the gun shares), mirror and the
+in model.cfg, drawn only for the pilot. dentro (the cockpit's walls, which the gun shares) and the
 windscreen are drawn from outside as well. The instruments are the author's meshes in the pose he modelled them; the needles that
 X-Plane draws by animation stay where they are.
 
@@ -104,7 +104,7 @@ textures:
         --object objects/fuso.obj=fuso --object objects/carrello.obj=fuso \
         --object objects/ali.obj=ali --object objects/wires.obj=ali \
         --object objects/dentro.obj=dentro --object objects/MG.obj=dentro \
-        --object Nieuport17_cockpit.obj=cockpit --object objects/mirror.obj=mirror \
+        --object Nieuport17_cockpit.obj=cockpit \
         --object objects/instruments/clock.obj=clock \
         --object objects/LeRhone.obj=rhone --hub-from objects/LeRhone.obj \
         --propeller objects/elica.obj --panel "$X/cockpit/-PANELS-/panel.png" \
@@ -113,10 +113,14 @@ textures:
         --glass-object objects/glass.obj=screen \
         --pilot objects/pilotaww1.obj --pilot-at 0,0,-0.06096 \
         --figure $Q/target/aces/models/aircraft/spad-s7/pilot.obj --figure-origin 1.360,0,-0.115 \
-        --texture ali=$U/ALI_ultrasharp-4x.png --texture rhone=$U/motore_remacri-4x.png \
-        --texture mirror=$U/mirror_ultrasharp-4x.png
+        --texture ali=$U/ALI_ultrasharp-4x.png --texture rhone=$U/motore_remacri-4x.png
 
 model.cfg (the eye and the internal faces) is written by hand; screen_glass.png is then shrunk to 8 by 8 px.
+
+The rear-view mirror, objects/mirror.obj, is left out. Its glass is a texture, which reflects nothing, and
+read as a grey card above the cowl; a reflection would need a view of its own, which a model's surface
+does not get. It was first converted, as mirror, and its 858 faces and their material were then taken
+out of nieuport-17.obj, with the positions, texture coordinates and normals that only they used.
 
 The package mixes the SPAD's drivers and the Pfalz's: its elevator turns by sim/flightmodel/controls/
 hstab1_elv1def and its rudder by the yoke's heading (FC_hdng), as the SPAD's do, but its ailerons by
