@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Paint aces' trees and grass in the seasons but summer, beside their summer textures.
+"""Paint aces' trees, grass and roofs in the seasons but summer, beside their summer textures.
 
 The renderer loads a level's textures in its season, which the client game names: a texture <name>
 loads as <name>_<season>, and its normal and specular maps as <name>_<season>_norm and
 <name>_<season>_spec, where those exist, and as themselves where they do not. Summer's are the
-textures themselves. This script writes the other seasons' for the trees fgtrees.py makes and for
-the grass, and leaves summer's as they are:
+textures themselves. This script writes the other seasons' for the trees fgtrees.py makes, for the
+grass, and for the buildings' roofs, and leaves summer's as they are:
 
     python3 -I scripts/aces/seasons.py <cache dir> [target/aces]
 
@@ -48,6 +48,13 @@ ground's colour beneath each clump, and so with the season's ground:
     winter   None: the client game grows no grass under winter's snow.
     spring   Greener, so that the spring ground's yellow-green tints the new blades fresh, not olive.
 
+Buildings, models/mapobjects/buildings/<name>/, in winter: snow on their roofs. A roof is a face
+that faces up, and holds more snow the flatter it is. Each texture is read with every face of every
+building that is drawn from it, and snow is laid on the texels that roofs alone are drawn from: a
+texel that a wall is drawn from too, or any texel of a texture that a wall tiles over, takes none,
+and a texture drawn on roofs alone, and their undersides, is snow all over. The hangar's roof and
+walls are drawn from one texture, tiled, and so its roof takes none.
+
 Each texture is written from the summer one (or, for a bare tree, from FlightGear's sheet), so that
 running this again writes the same files. Requires Pillow and numpy.
 """
@@ -57,7 +64,7 @@ import sys
 import zlib
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 # fgtrees.py, beside this script, crops and places FlightGear's tree cells; -I does not put this
 # script's directory on the path, so it is put there by name
@@ -118,6 +125,17 @@ STRAW_LIGHT = 1.12
 
 # Spring grass: what the grey tufts are multiplied by, which the ground's colour then tints.
 SPRING_GRASS = (0.84, 1.04, 0.76)
+
+# Winter's roofs: a face is a roof whose normal points up by at least ROOF_UP, and holds snow from
+# none there to all it may at ROOF_FLAT; the snow's colour, and how much of the roof it hides; how far
+# a face's texture coordinates may stray from 0 to 1 before they tile; and how grey the roof that
+# shows through the snow is.
+ROOF_UP = 0.3
+ROOF_FLAT = 0.6
+ROOF_SNOW = (0.86, 0.88, 0.92)
+ROOF_SNOW_COVER = 0.85
+ROOF_UV_SLACK = 0.01
+ROOF_THROUGH_GREY = 0.6
 
 
 def seed(name, season):
@@ -331,6 +349,112 @@ def spring_grass(rgba):
     return out
 
 
+def read_obj(path):
+    """The OBJ's positions, texture coordinates, and faces, each its material and its corners'
+    position and texture coordinate indices, from 0."""
+    v, vt, faces, mtl = [], [], [], None
+    with open(path) as fp:
+        for line in fp:
+            p = line.split()
+            if not p:
+                continue
+            if p[0] == 'v':
+                v.append([float(x) for x in p[1:4]])
+            elif p[0] == 'vt':
+                vt.append([float(x) for x in p[1:3]])
+            elif p[0] == 'usemtl':
+                mtl = p[1]
+            elif p[0] == 'f':
+                corners = []
+                for q in p[1:]:
+                    i = q.split('/')
+                    corners.append((int(i[0]) - 1, int(i[1]) - 1 if len(i) > 1 and i[1] else -1))
+                faces.append((mtl, corners))
+    return np.asarray(v, np.float64), np.asarray(vt, np.float64), faces
+
+
+def diffusemap(d, mtl):
+    """The path of the material's diffuse texture, as its .mat names it, or as it is named."""
+    name = mtl.split('/')[-1]
+    mat = os.path.join(d, name + '.mat')
+    if os.path.exists(mat):
+        with open(mat) as fp:
+            for line in fp:
+                p = line.split()
+                if len(p) == 2 and p[0] == 'diffusemap':
+                    name = p[1].split('/')[-1]
+    for ext in ('png', 'jpg', 'tga'):
+        path = os.path.join(d, '%s.%s' % (name, ext))
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def roof_cover(faces, size):
+    """How much snow each texel of a texture holds, from 0 to 1, given every face drawn from it, of
+    every building, each as its corners' positions and texture coordinates: as much as the flattest
+    roof drawn from the texel holds, and none where a wall is drawn from it too, or a face whose
+    texture coordinates tile, which this cannot follow. A texture drawn on roofs alone, and their
+    undersides, is snow all over, as much as its roofs hold, wherever they are. None, if no roof is
+    drawn from it."""
+    w, h = size
+    roof = Image.new('L', size, 0)
+    other = Image.new('L', size, 0)
+    rd, od = ImageDraw.Draw(roof), ImageDraw.Draw(other)
+
+    holds, walls = [], 0
+    for p, uv in faces:
+        n = np.cross(p[1] - p[0], p[2] - p[0])
+        if not np.linalg.norm(n):
+            continue
+        up = n[1] / np.linalg.norm(n)
+
+        tiled = uv.min() < -ROOF_UV_SLACK or uv.max() > 1 + ROOF_UV_SLACK
+        poly = [(u * w, (1 - t) * h) for u, t in np.clip(uv, 0, 1)]
+
+        if up >= ROOF_UP:
+            hold = np.clip((up - ROOF_UP) / (ROOF_FLAT - ROOF_UP), 0, 1)
+            holds.append(hold)
+            if not tiled:
+                rd.polygon(poly, fill=int(255 * hold))
+        elif up > -ROOF_UP:
+            walls += 1
+            if tiled:
+                return None
+            od.polygon(poly, fill=255)
+
+    if not holds:
+        return None
+    if not walls:
+        return np.full((h, w), max(holds), np.float32)
+
+    cover = np.asarray(roof).astype(np.float32) / 255
+    cover[np.asarray(other) > 0] = 0
+    return cover if cover.any() else None
+
+
+def winter_roof(name, rgba, cover):
+    """Snow over the roof's texels, patchy, and thinner toward their edges, with the texture's own
+    light and shade showing through it."""
+    rng = np.random.default_rng(seed(name, 'winter'))
+    rgb = rgba[..., :3]
+    luma = rgb @ np.array((0.299, 0.587, 0.114), np.float32)
+    mean = max(float(luma[cover > 0].mean()) if (cover > 0).any() else float(luma.mean()), 1e-3)
+
+    sigma = max(1.0, min(rgba.shape[:2]) / 64)
+    snow = cover * ROOF_SNOW_COVER * (0.7 + 0.3 * noise(cover.shape, sigma, rng))
+    colour = np.asarray(ROOF_SNOW, np.float32) * np.clip(1 + 0.25 * (luma / mean - 1), 0.8, 1.1)[..., None]
+
+    # what shows through the snow shows its light and shade more than its colour: red tiles under
+    # snow are not pink
+    through = rgb * (1 - ROOF_THROUGH_GREY) + luma[..., None] * ROOF_THROUGH_GREY
+
+    out = rgba.copy()
+    out[..., :3] = np.clip(through * (1 - snow[..., None]) + colour * snow[..., None], 0, 1)
+    out[..., :3] = np.where(cover[..., None] > 0, out[..., :3], rgb)
+    return out
+
+
 def main():
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
@@ -341,6 +465,7 @@ def main():
 
     trees = os.path.join(target, 'models', 'mapobjects', 'trees')
     grass = os.path.join(target, 'models', 'mapobjects', 'grass')
+    buildings = os.path.join(target, 'models', 'mapobjects', 'buildings')
 
     sheets = {}
     for name in BROADLEAVES:
@@ -373,6 +498,27 @@ def main():
             print(name)
             save(autumn_grass(load(path)), os.path.join(grass, name, name + '_autumn.png'))
             save(spring_grass(load(path)), os.path.join(grass, name, name + '_spring.png'))
+
+    # each material's faces, of every building that draws from it: woodhouse2 draws woodhouse1's skin
+    drawn = {}
+    for name in sorted(os.listdir(buildings)):
+        d = os.path.join(buildings, name)
+        for obj in sorted(f for f in os.listdir(d) if f.endswith('.obj')) if os.path.isdir(d) else []:
+            v, vt, faces = read_obj(os.path.join(d, obj))
+            for mtl, corners in faces:
+                if mtl and len(corners) >= 3 and min(t for _, t in corners) >= 0:
+                    drawn.setdefault(mtl, []).append((v[[i for i, _ in corners]], vt[[t for _, t in corners]]))
+
+    for mtl in sorted(drawn):
+        path = diffusemap(os.path.join(target, 'models', os.path.dirname(mtl)), mtl)
+        if not path:
+            continue
+        rgba = load(path)
+        cover = roof_cover(drawn[mtl], (rgba.shape[1], rgba.shape[0]))
+        if cover is None:
+            continue
+        print(mtl)
+        save(winter_roof(mtl, rgba, cover), os.path.splitext(path)[0] + '_winter.png')
 
 
 if __name__ == '__main__':
