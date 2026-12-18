@@ -300,6 +300,8 @@
 	season(string) : "The season, which sets the sun's path: spring, summer, autumn or winter, the middle of their months, as g_season; unset, summer"
 	time_rate(float) : "The rate at which the day passes, as a multiple of the real day's, and 0 to hold it; past dusk, the next day dawns, as g_timeRate; unset, 1"
 	latitude(float) : "The latitude, in degrees north, at which the sun is placed; unset, 50, the Somme's"
+	rain(float) : "How hard it rains over the whole level, from 0, not at all, to 1, a downpour, which hides the distance beyond 1.2 km, as g_rain; unset, 0"
+	snow(float) : "How hard it snows over the whole level, from 0, not at all, to 1, a blizzard, which hides the distance beyond 400 m, as g_snow; unset, 0"
 	music(string) : "A comma-delimited list of music tracks; unset, all tracks are shuffled"
 	author(string) : "The creator of the map, and any other credits. Metadata only: the game does not read it"
 	version(string) : "The version of the map, as major.minor.build. Metadata only: the game does not read it"
