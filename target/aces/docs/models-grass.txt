@@ -18,3 +18,10 @@ opaque edge pixels is spread under the transparent ones, so that mipmaps leave n
 
 grassfu pack makes all of it (src/tools/grassfu.py in the quetoo repository). It needs
 Pillow, numpy and scipy. The game's misc_grass scatters the tufts.
+
+Each tuft has an autumn and a spring texture, <name>_autumn and <name>_spring, which the renderer
+loads in a level's season. The tufts are tinted by the season's ground as by summer's. Autumn's are
+the blades' tips dried to straw, warmer and lighter toward them. Spring's are greener, so that the
+spring ground's yellow-green tints the new blades fresh, not olive. In winter the client game grows
+none, under the snow. scripts/aces/seasons.py makes them from the summer ones. It needs Pillow and
+numpy.

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Paint aces' trees in the seasons but summer, beside their summer textures.
+"""Paint aces' trees and grass in the seasons but summer, beside their summer textures.
 
 The renderer loads a level's textures in its season, which the client game names: a texture <name>
 loads as <name>_<season>, and its normal and specular maps as <name>_<season>_norm and
 <name>_<season>_spec, where those exist, and as themselves where they do not. Summer's are the
-textures themselves. This script writes the other seasons' for the trees fgtrees.py makes, and
-leaves summer's as they are:
+textures themselves. This script writes the other seasons' for the trees fgtrees.py makes and for
+the grass, and leaves summer's as they are:
 
     python3 -I scripts/aces/seasons.py <cache dir> [target/aces]
 
@@ -40,6 +40,13 @@ Trees, models/mapobjects/trees/<name>/<name>.png, of two kinds:
 
 The broadleaves' normal maps serve autumn's and spring's leaves, whose cut-outs are summer's, and
 the conifers' serve winter's: only the bare trees have their own.
+
+Grass, models/mapobjects/grass/<name>/<name>.png, grey tufts that the client game tints with the
+ground's colour beneath each clump, and so with the season's ground:
+
+    autumn   The tips of the blades dried to straw, warmer and lighter toward them.
+    winter   None: the client game grows no grass under winter's snow.
+    spring   Greener, so that the spring ground's yellow-green tints the new blades fresh, not olive.
 
 Each texture is written from the summer one (or, for a bare tree, from FlightGear's sheet), so that
 running this again writes the same files. Requires Pillow and numpy.
@@ -104,6 +111,13 @@ CROWN_DENSE = 0.12
 BARK = (0.30, 0.26, 0.23)
 BARK_LIGHT = 1.6
 BARK_MIX = 0.3
+
+# Autumn grass: the straw the blades' tips dry to, and how much lighter they are.
+STRAW = (1.0, 0.86, 0.58)
+STRAW_LIGHT = 1.12
+
+# Spring grass: what the grey tufts are multiplied by, which the ground's colour then tints.
+SPRING_GRASS = (0.84, 1.04, 0.76)
 
 
 def seed(name, season):
@@ -295,6 +309,28 @@ def winter_conifer(name, rgba):
     return out
 
 
+def autumn_grass(rgba):
+    """The blades' tips dried to straw: warmer and lighter toward the top of the tuft."""
+    opaque = rgba[..., 3] > 0.05
+    ys = np.nonzero(opaque.any(1))[0]
+    top, foot = (ys.min(), ys.max()) if len(ys) else (0, rgba.shape[0] - 1)
+    rows = np.arange(rgba.shape[0], dtype=np.float32)[:, None]
+    up = np.clip((foot - rows) / max(foot - top, 1), 0, 1)
+    dry = np.clip((up - 0.25) / 0.6, 0, 1)[..., None]
+
+    straw = np.asarray(STRAW, np.float32) * STRAW_LIGHT
+    out = rgba.copy()
+    out[..., :3] = np.clip(rgba[..., :3] * (1 - dry + dry * straw), 0, 1)
+    return out
+
+
+def spring_grass(rgba):
+    """New blades: greener, so that the spring ground's yellow-green tints them fresh, and not olive."""
+    out = rgba.copy()
+    out[..., :3] = np.clip(rgba[..., :3] * np.asarray(SPRING_GRASS, np.float32), 0, 1)
+    return out
+
+
 def main():
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
@@ -304,6 +340,7 @@ def main():
         os.path.dirname(os.path.abspath(__file__)), '..', '..', 'target', 'aces')
 
     trees = os.path.join(target, 'models', 'mapobjects', 'trees')
+    grass = os.path.join(target, 'models', 'mapobjects', 'grass')
 
     sheets = {}
     for name in BROADLEAVES:
@@ -329,6 +366,13 @@ def main():
         print(name)
         d = os.path.join(trees, name)
         save(winter_conifer(name, load(os.path.join(d, name + '.png'))), os.path.join(d, name + '_winter.png'))
+
+    for name in sorted(os.listdir(grass)):
+        path = os.path.join(grass, name, name + '.png')
+        if os.path.exists(path):
+            print(name)
+            save(autumn_grass(load(path)), os.path.join(grass, name, name + '_autumn.png'))
+            save(spring_grass(load(path)), os.path.join(grass, name, name + '_spring.png'))
 
 
 if __name__ == '__main__':
