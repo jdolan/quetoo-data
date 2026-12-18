@@ -7,6 +7,18 @@
 //
 // The wind blows from the west-southwest, as it mostly blew from the west over the Western Front.
 //
+// Each team's field keeps its fighters and its bombers, and its air start its fighters alone, so
+// that a bomber takes off, and climbs with its load.
+//
+// - The Entente: the RAF S.E.5a, the Sopwith Camel and the SPAD S.XIII, the fighters of 1918; the
+//   Breguet 14, a day bomber from 1917; the Handley Page O/400, a night bomber from the spring of
+//   1918; and the Caproni Ca.3, whose Italian squadriglie bombed from France that year. The Ansaldo
+//   SVA.5 flew on the Italian front, not this one, and is not kept.
+// - The Central Powers: the Fokker D.VII, at the front from May 1918, and the D.VIIF, from the
+//   summer; the Siemens-Schuckert D.IV, from August; the Albatros D.Va and the Pfalz D.III, which
+//   flew to the end, though they were outclassed; the Fokker Dr.I, which a few Jastas still flew;
+//   and the Gotha G.V, which bombed the front by night once the raids on England ended in May.
+//
 // The overlay's format is described in the aces game's README, under Missions.
 
 {
@@ -18,4 +30,28 @@
 	"wind_angle" "20"
 	"wind_gust" "3"
 	"wind_turbulence" "1.5"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "raf-se5a sopwith-camel spad-s13 breguet-14 handley-page-o400 caproni-ca3"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "raf-se5a sopwith-camel spad-s13"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "fokker-d7 fokker-d7f siemens-schuckert-d4 albatros-d5 pfalz-d3 fokker-dr1 gotha-g5"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "fokker-d7 fokker-d7f siemens-schuckert-d4 albatros-d5 pfalz-d3 fokker-dr1"
 }

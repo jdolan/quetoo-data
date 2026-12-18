@@ -7,6 +7,17 @@
 //
 // The wind blows from the west, as it mostly did over the Western Front.
 //
+// Each team's field keeps its fighters and its two-seater, and its air start its fighters alone,
+// so that a two-seater takes off, and climbs to its work.
+//
+// - The Entente: the Airco DH.2, in France from February 1916; the Nieuport 11, from January; the
+//   Nieuport 17, from the spring; and the Caudron G.4, a day bomber from late 1915 until that
+//   autumn. The Caudron G.3 had left the front for the schools by mid-1916, and the first SPAD
+//   S.VIIs reached it only at the end of August, a handful at a time: neither is kept.
+// - The Central Powers: the Fokker E.III, at the front from December 1915; and the Albatros B.II,
+//   which stands in for the two-seaters that flew over the Somme, as the armed C-types that had
+//   replaced it are not yet flown in aces.
+//
 // The overlay's format is described in the aces game's README, under Missions.
 
 {
@@ -18,4 +29,28 @@
 	"wind_angle" "0"
 	"wind_gust" "1"
 	"wind_turbulence" "0.5"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "bertangles"
+	"aircraft" "airco-dh2 nieuport-11 nieuport-17 caudron-g4"
+}
+
+{
+	"classname" "func_aerodrome_team1"
+	"targetname" "air_chuignes"
+	"aircraft" "airco-dh2 nieuport-11 nieuport-17"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "cappy"
+	"aircraft" "fokker-e3 albatros-b2"
+}
+
+{
+	"classname" "func_aerodrome_team2"
+	"targetname" "air_dompierre"
+	"aircraft" "fokker-e3"
 }
