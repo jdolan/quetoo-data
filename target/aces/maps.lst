@@ -1,0 +1,22 @@
+// The aces map rotation, in the map list format: one entity of keys for each level, played in this
+// order. Copy it to your own aces directory to change it, or set sv_mapList to your own.
+//
+// name       The map.
+// mission    The mission to play on it, by its name: missions/<mission>.ent, whose entities overlay
+//            the map's own, as the aces README describes under Missions. Unset, the map is played
+//            as it was built.
+//
+// Any other key is a level setting, which a server setting other than "default" overrides: the
+// common game's, as time_limit and min_clients, and aces's realism and wind keys.
+
+{
+	name cappy
+}
+{
+	name cappy
+	mission cappy-summer-1916
+}
+{
+	name cappy
+	mission cappy-autumn-1918
+}
