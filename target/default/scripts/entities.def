@@ -1166,16 +1166,6 @@
  targetname : The target name of this entity.
 */
 
-/*QUAKED misc_weather (.6 .7 .8)
- Weather volumes emit rain, snow, or ash particles within their brushes. These are typically contents atmospheric.
-
- -------- Keys --------
- density : Density multiplier for particle count (default 1.0).
- hz : Spawn rate in Hz (default 5).
- sound : Ambient sound sample (default per weather type, 'none' to disable).
- weather : Weather type: rain, snow, or ash (default "rain").
-*/
-
 /*QUAKED path_corner (.7 .3 0) (-8 -8 -8) (8 8 8) teleport no_effects
  Path corner for func_trains.
 
@@ -2751,6 +2741,14 @@
  frag_limit : The frag limit; unset, 30.
  capture_limit : The capture limit, in CTF; unset, 8.
  time_limit : The time limit in minutes; unset, 20.
+ rain : How hard it rains, from 0, not at all, to 1, a downpour, as g_rain; unset, 0. It falls wherever the sky is open above, and hides the distance, some 1.2 km in a downpour, and overcasts the sky.
+ snow : How hard it snows, from 0, not at all, to 1, a blizzard, as g_snow; unset, 0. It falls wherever the sky is open above, and hides the distance, some 400 m in a blizzard, and overcasts the sky.
+ ash : How thickly ash falls, from 0, not at all, to 1, as from a burning city, as g_ash; unset, 0. It falls wherever the sky is open above, and hides the distance, some 600 m at its thickest, and overcasts the sky.
+ fog_color : The color of the fog, which the rain, the snow and the ash gray, and with which their overcast veils the sky, as three scalars from 0 to 1 (default 1 1 1).
+ time : The time of day, the local solar time as HH:MM in 24 hours, as g_time. Unset, the light_sun stands where the map aims it, and the sky is as it is painted. Set, the sun is where the map aims it at that time, and drawn in the sky, and the day turns it along its path from there, reddening and dimming toward dusk.
+ season : The season, which sets the sun's path, one of spring, summer, autumn or winter, as g_season; unset, summer.
+ time_rate : The rate at which the day passes, as a multiple of the real day's, and 0 to hold it, as g_timeRate; unset, 1.
+ latitude : The latitude, in degrees north, at which the sun is placed; unset, that at which the day's path passes through where the map aims its sun.
  music : A comma-delimited list of music tracks; unset, all tracks are shuffled.
  author : The creator of the map, and any other credits. Metadata only: the game does not read it.
  version : The version of the map, as major.minor.build. Metadata only: the game does not read it.

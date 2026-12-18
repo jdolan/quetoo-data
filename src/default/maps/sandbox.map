@@ -1,6 +1,7 @@
 // entity 0
 {
 "classname" "worldspawn"
+"rain" "0.25"
 "_tb_textures" "textures/common;textures/decals;textures/effects;textures/prototype;textures/quake;textures/trak5"
 "message" "The Sandbox"
 "sky" "phobos"
@@ -7358,25 +7359,6 @@
 "_tb_id" "3"
 "_tb_layer_sort_index" "2"
 "_tb_layer_hidden" "1"
-}
-// entity 159
-{
-"classname" "misc_weather"
-"density" "0.5"
-"_tb_layer" "3"
-// brush 0
-{
-( -96 416 288 ) ( -96 417 288 ) ( -96 416 289 ) common/weather 0 0 0 0.25 0.25
-( -64 416 256 ) ( -96 448 224 ) ( -96 448 256 ) common/weather 0 0 0 0.25 0.25
-( -96 576 256 ) ( -64 608 240 ) ( -64 608 256 ) common/weather 0 0 0 0.25 0.25
-( -96 416 288 ) ( -96 416 289 ) ( -95 416 288 ) common/weather 0 0 0 0.25 0.25
-( 128 640 -8 ) ( 129 640 -8 ) ( 128 641 -8 ) common/weather 0 0 0 0.25 0.25
-( 96 576 320 ) ( 96 577 320 ) ( 97 576 320 ) common/weather 0 0 0 0.25 0.25
-( 96 608 320 ) ( 97 608 320 ) ( 96 608 321 ) common/weather 0 0 0 0.25 0.25
-( 96 448 256 ) ( 64 416 224 ) ( 64 416 256 ) common/weather 0 0 0 0.25 0.25
-( 64 608 256 ) ( 96 576 240 ) ( 96 576 256 ) common/weather 0 0 0 0.25 0.25
-( 96 576 320 ) ( 96 576 321 ) ( 96 577 320 ) common/weather 0 0 0 0.25 0.25
-}
 }
 // entity 160
 {
