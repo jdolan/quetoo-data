@@ -352,6 +352,12 @@
 	angles(string) : "The pitch yaw roll angles for the camera (e.g. 20 270 0)."
 ]
 
+@PointClass base(Target) color(255 240 160) size(-16 -16 -16, 16 16 16) = light_sun : "A sun: a directional light that shines from here toward its target, typically an info_null, so that it is aimed in the editor. A map may have more than one; the first 2 shine."
+[
+	color(string) : "Light color as 3 decimal values from 0.0 - 1.0" : "1 1 1"
+	intensity(float) : "Light intensity as a positive scalar value" : "1"
+]
+
 @PointClass base(Target) color(255 212 63) size(-8 -8 -8, 8 8 8) = light : "Point light source."
 [
 	radius(integer) : "Light radius" : 300
@@ -432,11 +438,52 @@
 	sound(string) : "The looping sound to play, or 'none' to disable" : "world/fire"
 ]
 
+@PointClass color(100 200 50) size(-16 -16 -16, 16 16 16) = misc_grass : "Client-side clumps of grass standing on the ground around the camera, to judge height by in the last metres of a landing. Built as the camera moves, in 64 metre tiles anchored at the world's origin, each placed by a sequence seeded from its coordinates. Nothing is built while the camera is higher above the ground than the radius. Grass receives shadows, casts none, shows in no reflection, does not collide, and keeps clear of misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. The tufts are grey, and each clump is tinted by the colour of the ground it stands on, from the colormap, or by color without one. Put it at the center of the extent its mask and colormap cover, above the ground and beneath the sky: the ground is sought straight down from its height."
+[
+	model(string) : "The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ"
+	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a clump stands at each point (default anywhere)"
+	channel(choices) : "The mask's channel" : "g" =
+	[
+		"r" : "Red"
+		"g" : "Green"
+		"b" : "Blue"
+	]
+	colormap(string) : "An image over the same extent as the mask, top row to the north, whose colour at each clump tints it, e.g. a map's ground texture, textures/aces/cappy-ground. Read once, shared by every misc_grass that names it, and scaled down to 1024 pixels along its longer side"
+	color(string) : "The RGB, each from 0 to 1, that tints every clump when there is no colormap" : "0.44 0.58 0.33"
+	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the mask and colormap cover. Required with either; no grass grows beyond a mask's extent"
+	seed(integer) : "The seed of the tiles" : 0
+	density(float) : "The share of the tries that make a clump where the mask is full, from 0 to 1, before cg_grassDensity" : "1"
+	spacing(float) : "The distance, in metres, between the tries; also the spacing of the clumps at full density" : "2"
+	height(string) : "The least and greatest heights the clumps stand, in metres" : "0.25 0.6"
+	radius(float) : "The distance, in metres, the grass is drawn to" : "150"
+	max_slope(float) : "The steepest ground, in degrees, a clump stands on" : "45"
+	scale(float) : "The world units in a metre (default the game module's: 1 in aces, whose units are metres)"
+]
+
 @PointClass color(80 180 80) size(-16 -16 -16, 16 16 16) = misc_model : "Client-side emission of static models (non-interactive map objects). These are useful for placing trees, torches, and other non-brush scenery."
 [
 	angles(string) : "The angles of orientation for the model"
 	scale(float) : "The scale for a static model"
 	model(string) : "The static model name, e.g. trees/mytree"
+	skin(string) : "The name of a skin for the model: a skin file in the model's directory, whose lines are material,replacement. A material it does not name is as the model has it. For an aircraft it is a livery, e.g. red for models/aircraft/fokker-dr1/red.skin, so that a parked aircraft wears it"
+]
+
+@PointClass color(50 150 80) size(-16 -16 -16, 16 16 16) = misc_vegetation : "Client-side scattering of a species of tree, or another plant, over the ground, as the level loads, in place of thousands of misc_models. Each player may thin or thicken it with cg_vegetationDensity, and every player sees the same models. Each stands on the ground beneath its try, traced down from this entity's height, so place it above the highest ground it covers. Models keep clear of misc_models, such as buildings, and do not collide."
+[
+	model(string) : "The static model name, e.g. models/mapobjects/pine/pine.obj"
+	count(integer) : "How many to place at cg_vegetationDensity 1"
+	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the scatter and its mask cover"
+	height(string) : "The least and greatest heights the models stand (default the model's own height)"
+	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a model stands at each point"
+	channel(choices) : "The mask's channel" : "g" =
+	[
+		"r" : "Red"
+		"g" : "Green"
+		"b" : "Blue"
+	]
+	max_slope(float) : "The steepest ground, in degrees, a model stands on" : "90"
+	keep_out(string) : "Circles, as X Y RADIUS one after another, up to 16, in which none stands"
+	seed(integer) : "The seed of the tries" : 0
 ]
 
 @SolidClass base(Phong) color(0 128 204) = misc_portal : "A brush entity showing the world as seen from the point it names. Give the face the player looks at a material declaring surface portal; the remaining faces are drawn normally. The portal is not solid: to let players travel through it, place a trigger_teleporter behind the portal face, so that they cross the face before the trigger fires."
@@ -914,6 +961,12 @@
 	games(string) : "Space-delimited games this map is made for, shown as badges in the Create Server map browser: dm tdm duel ctf instagib race" : "dm"
 	sky(string) : "The sky environment map" : "template"
 	ambient(string) : "The ambient light level, as one scalar or as three to tint it (e.g. 0.14 0.11 0.12)"
+	fog_color(string) : "The fog's color, as three components from 0 to 1 (e.g. 0.72 0.76 0.82); unset, white"
+	fog_near(float) : "The distance at which the fog begins; unset, 0"
+	fog_far(float) : "The distance at which the fog hides everything; unset, no fog"
+	fog_haze(float) : "The elevation, in degrees, to which the fog hazes the sky above the horizon, so that the fogged distance meets the sky in its color" : "8"
+	fog_edge(float) : "The distance over which the land fades into the sky behind it as it nears the horizontal bounds of the world, so that the world's edge melts into the sky; unset or 0, there is no fading"
+	fog_horizon(string) : "Two distances from the viewer: where the land begins to fade into the sky behind it, and where it is lost in it (e.g. 4096 8192), so that the world melts into the sky toward the horizon from anywhere in it. Where it meets fog_edge, the stronger shows; unset, there is no horizon"
 	gravity(integer) : "Gravity for the level; unset, the movement's applies, 800 for most"
 	gameplay(choices) : "The gameplay mode" : "deathmatch" =
 	[
