@@ -25,3 +25,23 @@ in a power-of-two canvas. The colour of the opaque edge pixels is spread into th
 so that mipmaps do not leave dark halos. The _norm maps are the matching cells of the normal sheets.
 
 scripts/aces/fgtrees.py makes all of it, and downloads the sheets. It needs Pillow and numpy.
+
+Each tree has a texture for each season but summer, beside its own, which the renderer loads in a
+level's season: <name>_autumn, <name>_winter and <name>_spring, as each exists.
+
+  broadleaves  _autumn, their leaves turned to ochre, rust, copper and brown, in patches over the
+               crown: the oaks russet and brown, the beeches copper, the elms yellow and the poplar
+               gold. _spring, their leaves lighter, yellower and fresher, with elm2 and beech3 in
+               blossom. _winter, bare: the winter cell of the sheet, the second row from the top
+               (season 1, no snow), placed as the summer cell is, with its own _winter_norm from the
+               normal sheet, since its cut-out is not summer's. Its wood is lightened toward bark's
+               grey-brown, and the gaps in its crown take an alpha of 0.48, under the material's
+               alpha test of 0.5, so that the crown holds the test in the mipmaps a distant tree is
+               drawn from, rather than leaving its trunk alone.
+  conifers     _winter, darker, and dusted with snow along the upper edges of their boughs. They
+               keep summer's needles in autumn and spring.
+
+The other maps are summer's: autumn's and spring's leaves have summer's cut-out, and its normal maps.
+
+scripts/aces/seasons.py makes the seasons' textures from the summer ones and the sheets, which it
+downloads as fgtrees.py does. It needs Pillow and numpy.
