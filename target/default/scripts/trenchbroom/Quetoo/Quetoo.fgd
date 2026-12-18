@@ -492,11 +492,19 @@
 	portal(target_destination) : "The info_null or misc_teleporter_dest this portal views the world from. A misc_teleporter_dest is viewed from its origin and angles, raised to standing eye height, so a portal beside a teleporter shows where it leads. Named portal rather than target so that a portal face may be put on an entity that already owes target to its own class, such as a func_train or a func_button"
 ]
 
-@PointClass color(40 120 40) size(-8 -8 -8, 8 8 8) = misc_sound : "Client-side emission of ambient sounds."
+@PointClass color(40 120 40) size(-8 -8 -8, 8 8 8) = misc_sound : "Client-side emission of ambient sounds. A continuous one, with no hz, may be a bed: with no attenuation it is heard everywhere, in full on the ground and fading out by its ceiling above it, within a sun window and by the season and the weather. A bed's origin does not matter."
 [
+	attenuation(string) : "'none' makes the sound global, heard about the listener wherever they are, as a bed is; otherwise it is placed at its origin and the game's distance attenuation applies"
+	ceiling(float) : "The height above the ground, in metres, at which a continuous sound has faded out to nothing: it is heard in full on the ground, and less as the listener climbs. 0 for no limit" : "0"
 	drift(float) : "The factor of randomized drift applied to the emission rate"
+	fade(float) : "The degrees of the sun's elevation across which a sound fades in and out at the edges of its sun window" : "4"
 	hz(float) : "The emission rate, in events-per-second" : "0"
+	radius(float) : "The distance, in metres, at which a placed continuous sound is silent: it is heard in full within a quarter of it. 0 for the game's own attenuation alone" : "0"
+	rain(float) : "The share of its volume that a continuous sound keeps in full rain, from 0 to 1" : "1"
+	snow(float) : "The share of its volume that a continuous sound keeps in full snow, from 0 to 1" : "1"
 	sound(string) : "The sound name, e.g. edge/wind"
+	sun(string) : "The window of the sun's elevation, in degrees, in which a continuous sound plays: the lowest and the highest, '-90 0' for the night and '-4 90' for the day. Where there is no time of day, the sun is at 45. Unset, it plays at any hour"
+	volume(float) : "The volume of the sound, from 0 to 1" : "1"
 ]
 
 @PointClass base(Target) color(220 200 20) size(-4 -4 -4, 4 4 4) = misc_sparks : "Client-side emission of spark effects."

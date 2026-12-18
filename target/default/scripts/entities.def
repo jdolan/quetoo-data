@@ -1091,12 +1091,20 @@
 */
 
 /*QUAKED misc_sound (1 0 1) (-8 -8 -8) (8 8 8)
- Client-side emission of ambient sounds.
+ Client-side emission of ambient sounds. A continuous one, with no hz, may be a bed: with no attenuation it is heard everywhere, in full on the ground and fading out by its ceiling above it, within a sun window and by the season and the weather. A bed's origin does not matter.
 
  -------- Keys --------
+ attenuation : "none" makes the sound global, heard about the listener wherever they are, as a bed is; otherwise it is placed at its origin and the game's distance attenuation applies.
+ ceiling : The height above the ground, in metres, at which a continuous sound has faded out to nothing: it is heard in full on the ground, and less as the listener climbs. 0 for no limit (default 0).
  drift : The factor of randomized drift applied to the emission rate.
+ fade : The degrees of the sun's elevation across which a sound fades in and out at the edges of its sun window (default 4).
  hz : The emission rate, in events-per-second (default 0).
+ radius : The distance, in metres, at which a placed continuous sound is silent: it is heard in full within a quarter of it. 0 for the game's own attenuation alone (default 0).
+ rain : The share of its volume that a continuous sound keeps in full rain, from 0 to 1 (default 1).
+ snow : The share of its volume that a continuous sound keeps in full snow, from 0 to 1 (default 1).
  sound : The sound name, e.g. edge/wind.
+ sun : The window of the sun's elevation, in degrees, in which a continuous sound plays: the lowest and the highest, "-90 0" for the night and "-4 90" for the day. Where there is no time of day, the sun is at 45. Unset, it plays at any hour.
+ volume : The volume of the sound, from 0 to 1 (default 1).
 */
 
 /*QUAKED misc_sparks (1 .6 .2) (-8 -8 -8) (8 8 8)
