@@ -41,6 +41,13 @@ def SLAB(pc):
     return ((pc['hi'][:, 1] - pc['lo'][:, 1]) < 0.25) & (pc['faces'] > 40)
 
 
+# The tail's ribs are closer than the wings' (0.19 m and 0.223 m, to the wings' 0.26 to 0.41), so that at
+# the wings' strength of 8 (RIDGE) their ridges stand closer, and the small surfaces look corrugated. The
+# strength follows the spacing, as a ridge's flank slope does: the tailplane's is 0.6 of the wings', and
+# the rudder's, whose ribs are a little further apart and which showed a touch too much, 0.75.
+TAIL_STRENGTH = 4.8
+RUDDER_STRENGTH = 6.0
+
 SKINS = {
     'ali': dict(
         source='objects/ALI.png', material='aircraft/nieuport-17/ali', diffuse=UP + 'ALI_ultrasharp-4x.png',
@@ -57,7 +64,7 @@ SKINS = {
             dict(RIDGE, name='upper wing', objects=r'^upper wing$', span='z', stations=N17_UPPER, steady=True),
             dict(RIDGE, name='lower wing', objects=r'^lower wing$', span='z', stations=N17_LOWER, steady=True),
             dict(RIDGE, name='tailplane', objects=r'^tailplane$', span='z', mirror=True, spacing=0.19,
-                 offset=0.17, steady=True),
+                 offset=0.17, steady=True, strength=TAIL_STRENGTH),
         ],
     ),
     'fuso': dict(
@@ -72,7 +79,8 @@ SKINS = {
         ],
         # The rudder's ribs as ridges, at the lines FUSO.png and FUSO_NML.png draw for them; the authored
         # map's seams and panels for the rest.
-        ribs=[dict(RIDGE, name='rudder', objects=r'^rudder$', span='y', spacing=0.223, offset=0.43)],
+        ribs=[dict(RIDGE, name='rudder', objects=r'^rudder$', span='y', spacing=0.223, offset=0.43,
+                    strength=RUDDER_STRENGTH)],
         authored=dict(path='objects/FUSO_NML.png', strength=6.0, smooth=1.0,
                       classes=['fabric', 'tyre', 'strut', 'metal']),
     ),
