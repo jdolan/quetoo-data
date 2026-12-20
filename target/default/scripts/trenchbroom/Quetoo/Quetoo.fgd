@@ -438,53 +438,12 @@
 	sound(string) : "The looping sound to play, or 'none' to disable" : "world/fire"
 ]
 
-@PointClass color(100 200 50) size(-16 -16 -16, 16 16 16) = misc_grass : "Client-side clumps of grass standing on the ground around the camera, to judge height and speed by near the ground. Built as the camera moves, in 64 metre tiles anchored at the world's origin, each placed by a sequence seeded from its coordinates. Nothing is built while the camera is higher above the ground than the radius. Grass receives shadows, casts none, shows in no reflection, does not collide, and keeps clear of misc_models, such as buildings. Each player may thin or thicken it with cg_grassDensity. The tufts are grey, and each clump is tinted by the colour of the ground it stands on, from the colormap, or by color without one. Put it at the center of the extent its mask and colormap cover, above the ground and beneath the sky: the ground is sought straight down from its height."
-[
-	model(string) : "The static model every clump is, e.g. models/mapobjects/grass/grass1/grass1.obj. For several kinds of grass, place an entity for each, with seeds that differ"
-	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a clump stands at each point (default anywhere)"
-	channel(choices) : "The mask's channel" : "g" =
-	[
-		"r" : "Red"
-		"g" : "Green"
-		"b" : "Blue"
-	]
-	colormap(string) : "An image over the same extent as the mask, top row to the north, whose colour at each clump tints it, e.g. a map's ground texture. Read once, shared by every misc_grass that names it, and scaled down to 1024 pixels along its longer side"
-	color(string) : "The RGB, each from 0 to 1, that tints every clump when there is no colormap" : "0.44 0.58 0.33"
-	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the mask and colormap cover. Required with either; no grass grows beyond a mask's extent"
-	seed(integer) : "The seed of the tiles" : 0
-	density(float) : "The share of the tries that make a clump where the mask is full, from 0 to 1, before cg_grassDensity" : "1"
-	spacing(float) : "The distance, in metres, between the tries; also the spacing of the clumps at full density" : "2"
-	height(string) : "The least and greatest heights the clumps stand, in metres" : "0.25 0.6"
-	radius(float) : "The distance, in metres, the grass is drawn to" : "150"
-	max_slope(float) : "The steepest ground, in degrees, a clump stands on" : "45"
-	scale(float) : "The world units in a metre (default 39.37, the units in a metre)"
-]
-
 @PointClass color(80 180 80) size(-16 -16 -16, 16 16 16) = misc_model : "Client-side emission of static models (non-interactive map objects). These are useful for placing trees, torches, and other non-brush scenery."
 [
 	angles(string) : "The angles of orientation for the model"
 	scale(float) : "The scale for a static model"
 	model(string) : "The static model name, e.g. trees/mytree"
 	skin(string) : "The name of a skin for the model: a skin file in the model's directory, whose lines are material,replacement. A material it does not name is as the model has it."
-]
-
-@PointClass color(50 150 80) size(-16 -16 -16, 16 16 16) = misc_vegetation : "Client-side scattering of a species of tree, or another plant, over the ground, as the level loads, in place of thousands of misc_models. Each player may thin or thicken it with cg_vegetationDensity, and every player sees the same models. Each stands on the ground beneath its try, traced down from this entity's height, so place it above the highest ground it covers. Models keep clear of misc_models, such as buildings, and do not collide."
-[
-	model(string) : "The static model name, e.g. models/mapobjects/pine/pine.obj"
-	count(integer) : "How many to place at cg_vegetationDensity 1"
-	size(string) : "The extent of the ground, X and Y, about this entity's origin, that the scatter and its mask cover"
-	height(string) : "The least and greatest heights the models stand (default the model's own height)"
-	mask(string) : "An image over the extent, top row to the north, whose channel gives the chance that a model stands at each point"
-	channel(choices) : "The mask's channel" : "g" =
-	[
-		"r" : "Red"
-		"g" : "Green"
-		"b" : "Blue"
-	]
-	max_slope(float) : "The steepest ground, in degrees, a model stands on" : "90"
-	keep_out(string) : "Circles, as X Y RADIUS one after another, up to 16, in which none stands"
-	cell(float) : "The edge, in units, of the grid cells the models are instanced and drawn together in, in place of the map's BSP blocks (default 0, the blocks)." : "0"
-	seed(integer) : "The seed of the tries" : 0
 ]
 
 @SolidClass base(Phong) color(0 128 204) = misc_portal : "A brush entity showing the world as seen from the point it names. Give the face the player looks at a material declaring surface portal; the remaining faces are drawn normally. The portal is not solid: to let players travel through it, place a trigger_teleporter behind the portal face, so that they cross the face before the trigger fires."
