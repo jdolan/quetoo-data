@@ -482,7 +482,7 @@
 */
 
 /*QUAKED info_null (.2 .3 .2) (-4 -4 -4) (4 4 4)
- A positional target for spotlights, etc. These are inhibited in the game and are only useful to the editor and BSP compiler.
+ A positional target for spotlights, suns, etc. These are inhibited in the game and are only useful to the editor, the BSP compiler and the client game.
 
  -------- Keys --------
  targetname : The target name of this entity.
@@ -955,6 +955,15 @@
   model="models/powerups/invisibility/tris.obj"
   */
 
+/*QUAKED light_sun (1 .95 .6) (-16 -16 -16) (16 16 16)
+ A sun: a directional light that shines from here toward its target, typically an info_null, so that it is aimed in the editor. Only the direction from this entity to its target matters, not the distance. A map may have more than one; the first 2 shine. Without a target, it shines straight down. Its color and intensity are noon's. When the level names a time of day, with the worldspawn's time or the server's g_time, the sun stands where the map aims it at that time, is drawn in the sky, and is turned from there along its path by the day, reddening and dimming toward dusk, so that its target only anchors the path. Without a time, it stays where the map aims it. A level without a light_sun has no sun to place, and the time of day leaves its light and its sky as its map has them.
+
+ -------- Keys --------
+ color : Light color as 3 decimal values from 0.0 - 1.0 (default 1 1 1).
+ intensity : Light intensity as a positive scalar value (default 1).
+ target : The entity it shines toward, typically an info_null.
+*/
+
 /*QUAKED light (0 1 0) (-8 -8 -8) (8 8 8)
  Point light source.
 
@@ -964,6 +973,7 @@
  intensity : Light intensity as a positive scalar value (default 1).
  radius : Light radius in units (default 300).
  style : The light style, a string of characters a-z that modulate the light intensity over time (default 'zzz').
+ target : The entity it shines toward, typically an info_null, which makes it a spotlight.
  team : The team this light takes unset keys from: radius, color, intensity, style and drift come from the light on the same team that has team_master.
  team_master : Makes this light the master of its team. Any value.
 */
@@ -1026,6 +1036,7 @@
  angles : The angles of orientation for the model.
  model : The static model name, e.g. trees/mytree.
  scale : The scale for a static model.
+ skin : The name of a skin for the model: a `<skin>.skin` file in the model's directory, whose lines are `material,replacement`, each a material of the model and the material that stands in for it. A material it does not name is as the model has it. Models of one skin are still drawn together.
 */
 
 /*QUAKED misc_portal (0 .5 .8) ?
@@ -1039,12 +1050,20 @@
 */
 
 /*QUAKED misc_sound (1 0 1) (-8 -8 -8) (8 8 8)
- Client-side emission of ambient sounds.
+ Client-side emission of ambient sounds. A continuous one, with no hz, may be a bed: with no attenuation it is heard everywhere, in full on the ground and fading out by its ceiling above it, within a sun window and by the season and the weather. A bed's origin does not matter.
 
  -------- Keys --------
+ attenuation : "none" makes the sound global, heard about the listener wherever they are, as a bed is; otherwise it is placed at its origin and the game's distance attenuation applies.
+ ceiling : The height above the ground, in metres, at which a continuous sound has faded out to nothing: it is heard in full on the ground, and less as the listener climbs. 0 for no limit (default 0).
  drift : The factor of randomized drift applied to the emission rate.
+ fade : The degrees of the sun's elevation across which a sound fades in and out at the edges of its sun window (default 4).
  hz : The emission rate, in events-per-second (default 0).
+ radius : The distance, in metres, at which a placed continuous sound is silent: it is heard in full within a quarter of it. 0 for the game's own attenuation alone (default 0).
+ rain : The share of its volume that a continuous sound keeps in full rain, from 0 to 1 (default 1).
+ snow : The share of its volume that a continuous sound keeps in full snow, from 0 to 1 (default 1).
  sound : The sound name, e.g. edge/wind.
+ sun : The window of the sun's elevation, in degrees, in which a continuous sound plays: the lowest and the highest, "-90 0" for the night and "-4 90" for the day. Where there is no time of day, the sun is at 45. Unset, it plays at any hour.
+ volume : The volume of the sound, from 0 to 1 (default 1).
 */
 
 /*QUAKED misc_sparks (1 .6 .2) (-8 -8 -8) (8 8 8)
@@ -1114,16 +1133,6 @@
  -------- Keys --------
  angle : Direction in which player will look when teleported.
  targetname : The target name of this entity.
-*/
-
-/*QUAKED misc_weather (.6 .7 .8)
- Weather volumes emit rain, snow, or ash particles within their brushes. These are typically contents atmospheric.
-
- -------- Keys --------
- density : Density multiplier for particle count (default 1.0).
- hz : Spawn rate in Hz (default 5).
- sound : Ambient sound sample (default per weather type, 'none' to disable).
- weather : Weather type: rain, snow, or ash (default "rain").
 */
 
 /*QUAKED path_corner (.7 .3 0) (-8 -8 -8) (8 8 8) teleport no_effects
@@ -2685,6 +2694,15 @@
  games : Space-delimited games this map is made for, one or more of dm, tdm, duel, ctf, instagib, race (default dm). Shown and filtered in the Create Server map browser.
  sky : The sky environment map (default template).
  ambient : The ambient light level, as one scalar or as three to tint it (e.g. 0.14 0.11 0.12).
+ fog_color : The fog's color, as three components from 0 to 1 (e.g. 0.72 0.76 0.82); unset, white. The rain, the snow and the ash gray it, and the overcast they fall from veils the sky with it.
+ fog_near : The distance at which the fog begins; unset, 0.
+ fog_far : The distance at which the fog hides everything; unset, no fog.
+ fog_haze : The elevation, in degrees, to which the fog hazes the sky above the horizon, so that the fogged distance meets the sky in its color; unset, 8.
+ fog_edge : The distance over which the land fades into the sky behind it as it nears the horizontal bounds of the world, so that the world's edge melts into the sky. Works with or without fog_far; unset or 0, there is no fading.
+ fog_horizon : Two distances from the viewer: where the land begins to fade into the sky behind it, and where it is lost in it (e.g. 4096 8192), so that the world melts into the sky toward the horizon from anywhere in it, however large. Where it meets fog_edge, the stronger shows; unset, there is no horizon.
+ trace_epsilon : The distance, in units, that a moving box stops short of the world it meets (default 0.125, about 3 mm at a unit to the inch). It must be greater than 0.
+ voxels : Set to 0 to skip the voxel grid when lighting: a map lit by the sun alone, such as a large outdoor map, has no use for it. The renderer substitutes one voxel. Unset, voxels are built.
+ block_size : The size, in units, above which the BSP tree is split in half on its longest axis; unset, 512.
  gravity : Gravity for the level; unset, the movement's applies, 800 for most.
  gameplay : The gameplay mode, one of deathmatch, team_deathmatch, instagib, team_instagib, arena, team_arena (default deathmatch).
  movement : The player movement, one of quetoo, race, quake, quake2, quake3 (default quetoo, or race in the race module).
@@ -2695,6 +2713,13 @@
  frag_limit : The frag limit; unset, 30.
  capture_limit : The capture limit, in CTF; unset, 8.
  time_limit : The time limit in minutes; unset, 20.
+ rain : How hard it rains, from 0, not at all, to 1, a downpour, as g_rain; unset, 0. It falls wherever the sky is open above, and hides the distance, some 1.2 km in a downpour, and overcasts the sky.
+ snow : How hard it snows, from 0, not at all, to 1, a blizzard, as g_snow; unset, 0. It falls wherever the sky is open above, and hides the distance, some 400 m in a blizzard, and overcasts the sky.
+ ash : How thickly ash falls, from 0, not at all, to 1, as from a burning city, as g_ash; unset, 0. It falls wherever the sky is open above, and hides the distance, some 600 m at its thickest, and overcasts the sky.
+ time : The time of day, the local solar time as HH:MM in 24 hours, as g_time. Unset, the light_sun stands where the map aims it, and the sky is as it is painted. Set, the sun is where the map aims it at that time, and drawn in the sky, and the day turns it along its path from there, reddening and dimming toward dusk.
+ season : The season, which sets the sun's path, one of spring, summer, autumn or winter, as g_season; unset, summer.
+ time_rate : The rate at which the day passes, as a multiple of the real day's, and 0 to hold it, as g_timeRate; unset, 1.
+ latitude : The latitude, in degrees north, at which the sun is placed; unset, that at which the day's path passes through where the map aims its sun.
  music : A comma-delimited list of music tracks; unset, all tracks are shuffled.
  author : The creator of the map, and any other credits. Metadata only: the game does not read it.
  version : The version of the map, as major.minor.build. Metadata only: the game does not read it.

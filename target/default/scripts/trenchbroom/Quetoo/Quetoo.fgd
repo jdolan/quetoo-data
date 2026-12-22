@@ -352,6 +352,12 @@
 	angles(string) : "The pitch yaw roll angles for the camera (e.g. 20 270 0)."
 ]
 
+@PointClass base(Target) color(255 240 160) size(-16 -16 -16, 16 16 16) = light_sun : "A sun: a directional light that shines from here toward its target, typically an info_null, so that it is aimed in the editor. Only the direction from this entity to its target matters, not the distance. A map may have more than one; the first 2 shine. Without a target, it shines straight down. Its color and intensity are noon's. When the level names a time of day, with the worldspawn's time or the server's g_time, the sun stands where the map aims it at that time, is drawn in the sky, and is turned from there along its path by the day, reddening and dimming toward dusk, so that its target only anchors the path. Without a time, it stays where the map aims it. A level without a light_sun has no sun to place, and the time of day leaves its light and its sky as its map has them."
+[
+	color(string) : "Light color as 3 decimal values from 0.0 - 1.0" : "1 1 1"
+	intensity(float) : "Light intensity as a positive scalar value" : "1"
+]
+
 @PointClass base(Target) color(255 212 63) size(-8 -8 -8, 8 8 8) = light : "Point light source."
 [
 	radius(integer) : "Light radius" : 300
@@ -437,6 +443,7 @@
 	angles(string) : "The angles of orientation for the model"
 	scale(float) : "The scale for a static model"
 	model(string) : "The static model name, e.g. trees/mytree"
+	skin(string) : "The name of a skin for the model: a skin file in the model's directory, whose lines are material,replacement. A material it does not name is as the model has it."
 ]
 
 @SolidClass base(Phong) color(0 128 204) = misc_portal : "A brush entity showing the world as seen from the point it names. Give the face the player looks at a material declaring surface portal; the remaining faces are drawn normally. The portal is not solid: to let players travel through it, place a trigger_teleporter behind the portal face, so that they cross the face before the trigger fires."
@@ -444,11 +451,19 @@
 	portal(target_destination) : "The info_null or misc_teleporter_dest this portal views the world from. A misc_teleporter_dest is viewed from its origin and angles, raised to standing eye height, so a portal beside a teleporter shows where it leads. Named portal rather than target so that a portal face may be put on an entity that already owes target to its own class, such as a func_train or a func_button"
 ]
 
-@PointClass color(40 120 40) size(-8 -8 -8, 8 8 8) = misc_sound : "Client-side emission of ambient sounds."
+@PointClass color(40 120 40) size(-8 -8 -8, 8 8 8) = misc_sound : "Client-side emission of ambient sounds. A continuous one, with no hz, may be a bed: with no attenuation it is heard everywhere, in full on the ground and fading out by its ceiling above it, within a sun window and by the season and the weather. A bed's origin does not matter."
 [
+	attenuation(string) : "'none' makes the sound global, heard about the listener wherever they are, as a bed is; otherwise it is placed at its origin and the game's distance attenuation applies"
+	ceiling(float) : "The height above the ground, in metres, at which a continuous sound has faded out to nothing: it is heard in full on the ground, and less as the listener climbs. 0 for no limit" : "0"
 	drift(float) : "The factor of randomized drift applied to the emission rate"
+	fade(float) : "The degrees of the sun's elevation across which a sound fades in and out at the edges of its sun window" : "4"
 	hz(float) : "The emission rate, in events-per-second" : "0"
+	radius(float) : "The distance, in metres, at which a placed continuous sound is silent: it is heard in full within a quarter of it. 0 for the game's own attenuation alone" : "0"
+	rain(float) : "The share of its volume that a continuous sound keeps in full rain, from 0 to 1" : "1"
+	snow(float) : "The share of its volume that a continuous sound keeps in full snow, from 0 to 1" : "1"
 	sound(string) : "The sound name, e.g. edge/wind"
+	sun(string) : "The window of the sun's elevation, in degrees, in which a continuous sound plays: the lowest and the highest, '-90 0' for the night and '-4 90' for the day. Where there is no time of day, the sun is at 45. Unset, it plays at any hour"
+	volume(float) : "The volume of the sound, from 0 to 1" : "1"
 ]
 
 @PointClass base(Target) color(220 200 20) size(-4 -4 -4, 4 4 4) = misc_sparks : "Client-side emission of spark effects."
@@ -507,14 +522,6 @@
 @PointClass base(Targetname) color(63 255 127) size(-32 -32 -24, 32 32 -16) = misc_teleporter_dest : "Teleport destination for misc_teleporters."
 [
 	angle(integer) : "Direction in which player will look when teleported"
-]
-
-@SolidClass color(150 180 200) = misc_weather : "Weather volumes emit rain, snow, or ash particles within their brushes. These are typically contents atmospheric."
-[
-	weather(string) : "Weather type: rain, snow, or ash" : "rain"
-	sound(string) : "Ambient sound sample (default per weather type, 'none' to disable)"
-	density(string) : "Density multiplier for particle count" : "1.0"
-	hz(string) : "Spawn rate in Hz" : "5"
 ]
 
 @PointClass base(Target, Targetname) color(128 76 0) size(-8 -8 -8, 8 8 8) = path_corner : "Path corner for func_trains. To loop a train back to its start, point the last corner of the route at the first corner, and set both spawnflags on that first corner. Riders are not carried through the jump, and the mapper is responsible for hiding both corners from view."
@@ -914,6 +921,15 @@
 	games(string) : "Space-delimited games this map is made for, shown as badges in the Create Server map browser: dm tdm duel ctf instagib race" : "dm"
 	sky(string) : "The sky environment map" : "template"
 	ambient(string) : "The ambient light level, as one scalar or as three to tint it (e.g. 0.14 0.11 0.12)"
+	fog_color(color1) : "The fog's color, as three components from 0 to 1 (e.g. 0.72 0.76 0.82); unset, white. The rain, the snow and the ash gray it, and the overcast they fall from veils the sky with it." : "1 1 1"
+	fog_near(float) : "The distance at which the fog begins; unset, 0"
+	fog_far(float) : "The distance at which the fog hides everything; unset, no fog"
+	fog_haze(float) : "The elevation, in degrees, to which the fog hazes the sky above the horizon, so that the fogged distance meets the sky in its color" : "8"
+	fog_edge(float) : "The distance over which the land fades into the sky behind it as it nears the horizontal bounds of the world, so that the world's edge melts into the sky; unset or 0, there is no fading"
+	fog_horizon(string) : "Two distances from the viewer: where the land begins to fade into the sky behind it, and where it is lost in it (e.g. 4096 8192), so that the world melts into the sky toward the horizon from anywhere in it. Where it meets fog_edge, the stronger shows; unset, there is no horizon"
+	trace_epsilon(float) : "The distance, in units, that a moving box stops short of the world it meets (default 0.125, about 3 mm at a unit to the inch). It must be greater than 0." : "0.125"
+	voxels(integer) : "Set to 0 to skip the voxel grid when lighting: a map lit by the sun alone, such as a large outdoor map, has no use for it. The renderer substitutes one voxel. Unset, voxels are built."
+	block_size(float) : "The size, in units, above which the BSP tree is split in half on its longest axis; unset, 512."
 	gravity(integer) : "Gravity for the level; unset, the movement's applies, 800 for most"
 	gameplay(choices) : "The gameplay mode" : "deathmatch" =
 	[
@@ -945,6 +961,19 @@
 	frag_limit(integer) : "The frag limit; unset, 30"
 	capture_limit(integer) : "The capture limit, in CTF; unset, 8"
 	time_limit(float) : "The time limit in minutes; unset, 20"
+	rain(float) : "How hard it rains, from 0, not at all, to 1, a downpour, as g_rain; unset, 0. It falls wherever the sky is open above, hides the distance and overcasts the sky"
+	snow(float) : "How hard it snows, from 0, not at all, to 1, a blizzard, as g_snow; unset, 0. It falls wherever the sky is open above, hides the distance and overcasts the sky"
+	ash(float) : "How thickly ash falls, from 0, not at all, to 1, as from a burning city, as g_ash; unset, 0. It falls wherever the sky is open above, hides the distance and overcasts the sky"
+	time(string) : "The time of day, HH:MM in 24 hours, as g_time. Unset, the light_sun stands where the map aims it, and the sky is as it is painted. Set, the sun is where the map aims it at that time, and drawn in the sky, and the day turns it along its path from there"
+	season(choices) : "The season, which sets the sun's path, as g_season" : "summer" =
+	[
+		"spring" : "Spring"
+		"summer" : "Summer"
+		"autumn" : "Autumn"
+		"winter" : "Winter"
+	]
+	time_rate(float) : "The rate at which the day passes, as a multiple of the real day's, and 0 to hold it, as g_timeRate; unset, 1"
+	latitude(float) : "The latitude, in degrees north, at which the sun is placed; unset, that at which the day's path passes through where the map aims its sun"
 	music(string) : "A comma-delimited list of music tracks; unset, all tracks are shuffled"
 	author(string) : "The creator of the map, and any other credits (metadata only)"
 	version(string) : "The version of the map, as major.minor.build (metadata only)"
