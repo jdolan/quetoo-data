@@ -1,10 +1,11 @@
 {
 	diffusemap quake/button+0
-	roughness 2.00
+	roughness 1.00
 	parallax 2.75
 	{
 		texture quake/button+0_luma
 		blend src_alpha one
 		pulse 0.28
 	}
+	specularity 2.80
 }
