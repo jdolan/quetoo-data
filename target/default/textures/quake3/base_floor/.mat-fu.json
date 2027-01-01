@@ -1,0 +1,58 @@
+{
+ "normal_convention": "DirectX",
+ "height_convention": "Heightmap",
+ "generate_height": true,
+ "tiling": true,
+ "gloss": true,
+ "params": {
+  "n_source": "keep",
+  "n_structure": 1.0,
+  "normal_strength": 1.5,
+  "roughness": 1.0,
+  "d_low": 0.0,
+  "d_high": 0.35,
+  "d_cutoff": 0.1,
+  "s_gloss_vary": 3.0,
+  "s_gloss_detail": 0.08,
+  "h_freq_cutoff": 0.1,
+  "h_freq_low_gain": 0.35,
+  "d_gain": 3,
+  "d_glow_above": 0.5,
+  "s_tint": 0.8
+ },
+ "textures": {
+  "pjgrate1": {
+   "material": "rust"
+  },
+  "pjgrate2": {
+   "material": "rust"
+  }
+ },
+ "materials": {
+  "metal": {
+   "s_metal": 0.2,
+   "s_metal_tint": 0.8,
+   "specularity_mean": 3.5
+  },
+  "steel": {
+   "s_metal": 0.4,
+   "s_metal_tint": 0.4,
+   "specularity_mean": 3.5
+  },
+  "rust": {
+   "specularity_mean": 2.5
+  },
+  "stone": {
+   "specularity_mean": 3.0
+  },
+  "concrete": {
+   "specularity_mean": 2.0
+  },
+  "paint": {
+   "specularity_mean": 3.0
+  },
+  "earth": {
+   "specularity_mean": 1.5
+  }
+ }
+}

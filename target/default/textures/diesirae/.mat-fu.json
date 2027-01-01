@@ -6,15 +6,85 @@
  "gloss": true,
  "params": {
   "n_source": "keep",
-  "d_low": 1.0,
-  "d_high": 0.0,
+  "n_structure": 1.0,
+  "normal_strength": 1.5,
+  "roughness": 1.0,
+  "d_low": 0.0,
+  "d_high": 0.35,
   "d_cutoff": 0.1,
   "s_gloss_vary": 3.0,
-  "s_gloss_detail": 0.08
+  "s_gloss_detail": 0.08,
+  "h_freq_cutoff": 0.1,
+  "h_freq_low_gain": 0.35,
+  "d_gain": 4,
+  "d_glow_above": 0.5,
+  "s_tint": 0.8
  },
  "textures": {
+  "ex_rplates_01": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "ex_trim_baseboard": {
+   "material": "metal"
+  },
+  "ex_trim_baseboard_02": {
+   "material": "metal"
+  },
+  "ex_wall_01": {
+   "material": "metal"
+  },
+  "exmetalbase01": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "exmetalbase03": {
+   "material": "metal"
+  },
+  "exmetalbase04": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
   "exmetalbase05rust": {
    "material": "rust"
+  },
+  "exmetalbase06rust": {
+   "material": "rust"
+  },
+  "exmetalrib01": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  }
+ },
+ "materials": {
+  "metal": {
+   "s_metal": 0.2,
+   "s_metal_tint": 0.8,
+   "specularity_mean": 3.5
+  },
+  "steel": {
+   "s_metal": 0.4,
+   "s_metal_tint": 0.4,
+   "specularity_mean": 3.5
+  },
+  "rust": {
+   "specularity_mean": 2.5
+  },
+  "stone": {
+   "specularity_mean": 3.0
+  },
+  "concrete": {
+   "specularity_mean": 2.0
+  },
+  "paint": {
+   "specularity_mean": 3.0
+  },
+  "earth": {
+   "specularity_mean": 1.5
   }
  }
 }

@@ -2,6 +2,7 @@
 	diffusemap padbase/padbase
 	roughness 2.50
 	parallax 4.00
-	surface alpha_test
+	surface "alpha_test metal"
 	alpha_test 0.5
+	specularity 7.51
 }
