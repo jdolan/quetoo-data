@@ -25,10 +25,14 @@
    "material": "metal"
   },
   "baselt_c": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "baseltwhite_c": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "bed3_3": {
    "material": "rust"
@@ -61,25 +65,35 @@
    "material": "concrete"
   },
   "brickfloor": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "btactmach0": {
    "material": "metal"
   },
   "ceil1_2": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "ceil1_28": {
    "material": "metal"
   },
   "ceil1_4": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "ceil1_aqua": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "ceil1_lime": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "ceil2_base": {
    "material": "metal"
@@ -88,7 +102,9 @@
    "material": "metal"
   },
   "clangfloor_1b": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "clangfloor_wrn": {
    "material": "paint"
@@ -103,10 +119,14 @@
    "material": "paint"
   },
   "concret1": {
-   "material": "concrete"
+   "material": "concrete",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.4
   },
   "conveyor": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "crate128": {
    "material": "rust"
@@ -127,22 +147,32 @@
    "material": "paint"
   },
   "crate_top": {
-   "material": "rust"
+   "material": "rust",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.75
   },
   "crate_yellow": {
    "material": "paint"
   },
   "cratetop_blue": {
-   "material": "paint"
+   "material": "paint",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "cratetop_green": {
-   "material": "paint"
+   "material": "paint",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "cratetop_red": {
-   "material": "paint"
+   "material": "paint",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "cratetop_yellow": {
-   "material": "paint"
+   "material": "paint",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "dr02_2": {
    "material": "paint"
@@ -157,37 +187,59 @@
    "material": "earth"
   },
   "duckw-open": {
-   "material": "earth"
+   "material": "earth",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.05
   },
   "e8bgrate256": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "eq2_grate_01": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "floor1_3": {
-   "material": "paint"
+   "material": "paint",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "floor1_6": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "floor2_7": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "floor2_8g": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "floor3_1": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "florr2_7": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "flr1_1": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "flr1_1b": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "fmet1_2": {
    "material": "metal"
@@ -199,16 +251,24 @@
    "material": "metal"
   },
   "fmetal1": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "fmetal2": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "fmetal3": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "fmetal4": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "fmetalvent": {
    "material": "steel"
@@ -247,7 +307,9 @@
    "material": "metal"
   },
   "grate2_7down": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "grate2_7heat": {
    "material": "metal"
@@ -259,10 +321,14 @@
    "material": "paint"
   },
   "greeble": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "green0_2": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "green3_2": {
    "material": "rust"
@@ -271,13 +337,17 @@
    "material": "rust"
   },
   "green3_4": {
-   "material": "rust"
+   "material": "rust",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.75
   },
   "grnx2_1": {
    "material": "metal"
   },
   "grnx2_2": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "grnx2_3": {
    "material": "metal"
@@ -286,13 +356,17 @@
    "material": "metal"
   },
   "highlamp": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "hvy_orna": {
    "material": "metal"
   },
   "latticeroof": {
-   "material": "rust"
+   "material": "rust",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.75
   },
   "lead1_0": {
    "material": "metal"
@@ -301,16 +375,22 @@
    "material": "metal"
   },
   "lead1_2": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "lead1_2subslime": {
    "material": "metal"
   },
   "lead1_2subslimebotm": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "lead1_3": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "lead1_trim": {
    "material": "metal"
@@ -322,10 +402,14 @@
    "material": "metal"
   },
   "light1": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "light1_7": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "lightstrip": {
    "material": "steel"
@@ -334,19 +418,27 @@
    "material": "steel"
   },
   "ltrim": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "ltrim_blue": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "ltrim_orange": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metal13_1": {
    "material": "metal"
   },
   "metal14_1": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metal14_1edge": {
    "material": "metal"
@@ -400,16 +492,24 @@
    "material": "metal"
   },
   "metal1_7": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metal1_7b": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metal1_sml": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metal1grey_sml": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metal20_1": {
    "material": "metal"
@@ -433,7 +533,9 @@
    "material": "metal"
   },
   "metal23_3": {
-   "material": "rust"
+   "material": "rust",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.75
   },
   "metal2_1": {
    "material": "metal"
@@ -472,7 +574,9 @@
    "material": "metal"
   },
   "metal4_2light": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metal5_1": {
    "material": "metal"
@@ -487,13 +591,19 @@
    "material": "rust"
   },
   "metalbase03": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metalbase1": {
-   "material": "rust"
+   "material": "rust",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.75
   },
   "metalbase2": {
-   "material": "rust"
+   "material": "rust",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.75
   },
   "metallight": {
    "material": "metal"
@@ -505,7 +615,9 @@
    "material": "steel"
   },
   "metals_1b": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metals_1sml": {
    "material": "metal"
@@ -520,10 +632,14 @@
    "material": "metal"
   },
   "metl_floor": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metl_floor_b": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "metllamp_strip": {
    "material": "metal"
@@ -556,7 +672,9 @@
    "material": "metal"
   },
   "mine10_1heat-down": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "mine10_1heat-low": {
    "material": "metal"
@@ -568,7 +686,9 @@
    "material": "paint"
   },
   "mossyrockies": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "ometal2_1": {
    "material": "rust"
@@ -643,7 +763,9 @@
    "material": "rust"
   },
   "plite1_3": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "pow15_2": {
    "material": "steel"
@@ -661,7 +783,9 @@
    "material": "steel"
   },
   "rmetal6_1": {
-   "material": "rust"
+   "material": "rust",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.75
   },
   "rockies": {
    "material": "stone"
@@ -688,7 +812,9 @@
    "material": "metal"
   },
   "stair": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "stairtrim": {
    "material": "steel"
@@ -700,13 +826,19 @@
    "material": "rust"
   },
   "stflr1_3": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "stflr1_4": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "stn_floor": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "subdr_bann": {
    "material": "steel"
@@ -715,19 +847,27 @@
    "material": "metal"
   },
   "sublavabotm": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "subslimebotm": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "treadplate": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "trim6e": {
    "material": "metal"
   },
   "trim_botm": {
-   "material": "steel"
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "trim_plat": {
    "material": "steel"
@@ -736,10 +876,14 @@
    "material": "metal"
   },
   "troof4_2": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "troof4_5": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "venttrim": {
    "material": "steel"
@@ -748,7 +892,9 @@
    "material": "metal"
   },
   "wbasic1_4": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "wgroove": {
    "material": "metal"
@@ -772,13 +918,19 @@
    "material": "metal"
   },
   "wmetl6_1": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "worngrass": {
-   "material": "earth"
+   "material": "earth",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.05
   },
   "worngrass-noblend": {
-   "material": "stone"
+   "material": "stone",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.1
   },
   "yellow1_4": {
    "material": "paint"
