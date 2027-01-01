@@ -1,7 +1,7 @@
 {
 	diffusemap quake2/baselt_c
 	roughness 4.00
-	specularity 3.00
+	specularity 6.45
 	parallax 2.00
 	{
 		texture quake2/baselt_cfx
@@ -14,4 +14,5 @@
 		scale.t 1.500
 		flare flare_2
 	}
+	surface "metal"
 }

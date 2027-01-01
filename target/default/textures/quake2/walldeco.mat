@@ -1,10 +1,11 @@
 {
 	diffusemap quake2/walldeco
 	roughness 3.50
-	specularity 1.50
+	specularity 10.36
 	parallax 3.00
 	{
 		texture quake2/walldeco_fx
 		blend src_alpha one
 	}
+	surface "metal"
 }

@@ -4,7 +4,7 @@
 {
 "classname" "worldspawn"
 "_tb_textures" "textures/common;textures/decals;textures/effects;textures/quake2"
-"ambient" "0.6"
+"ambient" "0.39"
 "items" "quake2"
 "message" "The Edge"
 "min_clients" "8"
@@ -19947,7 +19947,7 @@
 {
 "classname" "light"
 "color" "1 0.65 0.1"
-"intensity" "2"
+"intensity" "1.3"
 "origin" "920 328 512"
 "radius" "375"
 "team" "lt_BigYellow"
@@ -20066,7 +20066,7 @@
 // entity 109
 {
 "classname" "light"
-"intensity" "2"
+"intensity" "1.3"
 "origin" "-28 -464 -12"
 "radius" "120"
 "team" "trimz"
@@ -20123,6 +20123,7 @@
 "radius" "300"
 "team" "bigslutz"
 "team_master" "1"
+"intensity" "0.65"
 }
 // entity 118
 {
@@ -20152,7 +20153,7 @@
 {
 "classname" "light"
 "color" "1.0 0.4 0.0"
-"intensity" "2"
+"intensity" "1.3"
 "origin" "-948 -700 892"
 "radius" "2048"
 "team" "lt_Sun"
@@ -22193,7 +22194,7 @@
 "classname" "light"
 "_tb_layer" "4"
 "color" "1 0.6 0.1"
-"intensity" "2.5"
+"intensity" "1.625"
 "origin" "1080 -72 -256"
 "radius" "200"
 "team" "lt_SmallOrange"
@@ -22211,7 +22212,7 @@
 "classname" "light"
 "_tb_layer" "4"
 "color" "1 0.75 0.085"
-"intensity" "1.5"
+"intensity" "0.975"
 "origin" "824 -376 392"
 "radius" "400"
 "style" "zx"
@@ -22244,7 +22245,7 @@
 "classname" "light"
 "_tb_layer" "4"
 "color" "1 0.1 0.05"
-"intensity" "2.5"
+"intensity" "1.625"
 "origin" "168 -208 -360"
 "radius" "250"
 "team" "lt_SmallRed"
@@ -22402,7 +22403,7 @@
 "classname" "light"
 "_tb_layer" "4"
 "color" "1 0.8 0.2"
-"intensity" "2"
+"intensity" "1.3"
 "origin" "584 228 -160"
 "radius" "400"
 "team" "lt_Decor"
@@ -22469,7 +22470,7 @@
 "classname" "light"
 "_tb_layer" "4"
 "color" "1 .9 .4"
-"intensity" "1.5"
+"intensity" "0.975"
 "origin" "516 516 124"
 "team" "lt_LongYellow"
 "team_master" "1"
@@ -22552,7 +22553,7 @@
 "classname" "light"
 "_tb_layer" "4"
 "color" "1 0.8 0.6"
-"intensity" "2.5"
+"intensity" "1.625"
 "origin" "84 408 408"
 "radius" "240"
 "team" "lt_SmallWhite"

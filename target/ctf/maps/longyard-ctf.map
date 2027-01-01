@@ -5,7 +5,7 @@
 {
 "classname" "worldspawn"
 "_tb_textures" "textures/aerowalk;textures/catfight;textures/common;textures/common/prototype;textures/ctf;textures/decals;textures/effects;textures/evil;textures/gehenna;textures/quake3/sfx;textures/spacectf;textures/trak5"
-"ambient" "0.20 0.06 0.28"
+"ambient" "0.152 0.046 0.213"
 "author" "Skies912"
 "games" "tdm ctf"
 "message" "Capturing the Longest Yard"
@@ -1793,7 +1793,7 @@
 {
 "classname" "light"
 "color" "0.9 0.85 1"
-"intensity" "2"
+"intensity" "1.52"
 "origin" "56 -56 1352"
 "radius" "250"
 "team" "small"
@@ -1803,7 +1803,7 @@
 {
 "classname" "light"
 "color" "0.9 0.85 1"
-"intensity" "2"
+"intensity" "1.52"
 "origin" "24 -56 1352"
 "radius" "385"
 "team" "wide"
@@ -1813,7 +1813,7 @@
 {
 "classname" "light"
 "color" "0.9 0.85 1"
-"intensity" "1.125"
+"intensity" "0.855"
 "origin" "8 -56 1352"
 "radius" "2000"
 "team" "area"
@@ -1823,7 +1823,7 @@
 {
 "classname" "light"
 "color" "0.9 0.85 1"
-"intensity" "2"
+"intensity" "1.52"
 "origin" "40 -56 1352"
 "radius" "350"
 "team" "medium"
@@ -1833,7 +1833,7 @@
 {
 "classname" "light"
 "color" "0.35 0.45 0.75"
-"intensity" "3.25"
+"intensity" "2.469"
 "origin" "56 -8 1352"
 "radius" "64"
 "team" "jpad"
@@ -1843,7 +1843,7 @@
 {
 "classname" "light"
 "color" "0.35 0.45 0.75"
-"intensity" "1.5"
+"intensity" "1.14"
 "light" "40"
 "origin" "40 -8 1352"
 "radius" "200"
@@ -1855,7 +1855,7 @@
 {
 "classname" "light"
 "color" "0.12 0.68 0.75"
-"intensity" "3"
+"intensity" "2.279"
 "origin" "-56 -8 1352"
 "radius" "64"
 "team" "logo"
@@ -2832,7 +2832,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "3.25"
+"intensity" "2.469"
 "origin" "56 8 1352"
 "radius" "64"
 "team" "jpad-red"
@@ -2842,7 +2842,7 @@
 {
 "classname" "light"
 "color" "1 0.15 0"
-"intensity" "1.25"
+"intensity" "0.95"
 "origin" "-56 8 1352"
 "radius" "64"
 "team" "logo-red"
@@ -41223,7 +41223,7 @@
 "origin" "0 -3488 198"
 "team" "flag_red"
 "color" "1 0 0"
-"intensity" "2"
+"intensity" "1.52"
 "radius" "64"
 "style" "qqzqzz"
 "_tb_group" "2"
@@ -41282,7 +41282,7 @@
 "origin" "0 3488 198"
 "team" "flag_blue"
 "color" "0 0 1"
-"intensity" "2"
+"intensity" "1.52"
 "radius" "64"
 "style" "qqzqzz"
 "_tb_group" "1"

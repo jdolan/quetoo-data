@@ -1,7 +1,7 @@
 {
 	diffusemap quake2/btactmach0
 	roughness 2.00
-	specularity 1.50
+	specularity 10.50
 	parallax 0.00
 	{
 		texture quake2/btactmach0fx1
@@ -9,4 +9,5 @@
 		anim 2 0.00
 		color 3 3 3 1
 	}
+	surface "metal"
 }

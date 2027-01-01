@@ -1,10 +1,11 @@
 {
 	diffusemap quake2/mine10_1heat
 	roughness 1.21
-	specularity 2.00
+	specularity 8.71
 	parallax 3.04
 	{
 		texture quake2/glowedge256
 		blend src_alpha one
 	}
+	surface "metal"
 }

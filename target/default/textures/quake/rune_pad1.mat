@@ -1,7 +1,7 @@
 {
 	diffusemap quake/rune_pad1
 	roughness 1.25
-	specularity 2.50
+	specularity 6.82
 	parallax 3.00
 	contents "decoration"
 	{
@@ -17,4 +17,5 @@
 		light.radius 40.00
 		light.intensity 4.00
 	}
+	surface "metal"
 }

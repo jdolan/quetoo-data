@@ -3,11 +3,12 @@
 	normalmap quake2/ltrim_lt_norm
 	specularmap quake2/ltrim_lt_spec
 	roughness 2.00
-	specularity 1.50
+	specularity 2.45
 	parallax 3.00
 	footsteps metal
 	{
 		texture quake2/ltrim_orange_fx
 		blend src_alpha one
 	}
+	surface "metal"
 }

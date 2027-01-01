@@ -1,9 +1,10 @@
 {
 	diffusemap quake2/pilr03_3-heat
-	specularity 2
+	specularity 8.41
 	parallax 0.00
 	{
 		texture quake2/pilr03_3-glowedge
 		blend src_alpha one
 	}
+	surface "metal"
 }

@@ -13,7 +13,7 @@
 "sky" "midnight_silence"
 "version" "1.0.13"
 "games" "instagib"
-"ambient" "0.07450981 0.22352941 0.16470589"
+"ambient" "0.04 0.119 0.088"
 // brush 0
 {
 ( 320 640 160 ) ( 320 896 128 ) ( 320 896 160 ) q4power/panel64_2a [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
@@ -16947,7 +16947,7 @@
 "classname" "light"
 "origin" "544 0 404"
 "team" "square"
-"intensity" "1"
+"intensity" "0.534"
 "_tb_layer" "30484"
 }
 // entity 151
@@ -17004,7 +17004,7 @@
 "classname" "light"
 "origin" "0 544 404"
 "team" "square"
-"intensity" "1"
+"intensity" "0.534"
 "_tb_layer" "30484"
 }
 // entity 159
@@ -17068,7 +17068,7 @@
 "classname" "light"
 "origin" "-544 0 404"
 "team" "square"
-"intensity" "1"
+"intensity" "0.534"
 "_tb_layer" "30484"
 }
 // entity 168
@@ -17132,7 +17132,7 @@
 "classname" "light"
 "origin" "0 -544 404"
 "team" "square"
-"intensity" "1"
+"intensity" "0.534"
 "_tb_layer" "30484"
 }
 // entity 177
@@ -17196,7 +17196,7 @@
 {
 "classname" "light"
 "color" "0.05 0.5 0.4"
-"intensity" "0.33"
+"intensity" "0.176"
 "origin" "40 24 1096"
 "radius" "2048"
 "team" "sky"
@@ -17208,7 +17208,7 @@
 // entity 186
 {
 "classname" "light"
-"intensity" "2"
+"intensity" "1.069"
 "origin" "40 8 1096"
 "radius" "480"
 "team" "square"
@@ -17218,7 +17218,7 @@
 // entity 187
 {
 "classname" "light"
-"intensity" "0.5"
+"intensity" "0.267"
 "origin" "40 -8 1096"
 "radius" "400"
 "team" "round"
@@ -17229,7 +17229,7 @@
 {
 "classname" "light"
 "color" "0.16 0.7 1"
-"intensity" "2"
+"intensity" "1.069"
 "origin" "40 -24 1096"
 "radius" "400"
 "team" "cyan"

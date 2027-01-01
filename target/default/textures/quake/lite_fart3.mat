@@ -2,7 +2,7 @@
 	diffusemap quake/lite_fart3
 	normalmap quake/lite_fart_norm
 	roughness 1.25
-	specularity 1.50
+	specularity 10.86
 	parallax 2.75
 	contents "detail"
 	{
@@ -16,4 +16,5 @@
 		scale.t 1.250
 		flare flare_1
 	}
+	surface "metal"
 }

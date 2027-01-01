@@ -1,7 +1,7 @@
 {
 	diffusemap aerowalk/light4_2
 	roughness 1.86
-	specularity 2.25
+	specularity 6.01
 	parallax 3.00
 	{
 		texture padbase/padfx-cyan
@@ -12,4 +12,5 @@
 		color 0.30 0.30 0.30 1.00
 		flare flare_1
 	}
+	surface "metal"
 }

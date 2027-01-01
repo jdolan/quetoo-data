@@ -1,8 +1,9 @@
 {
 	diffusemap quake/wizmet1_2
 	normalmap quake/mmetal1_2_norm
-	specularmap quake/wizmet1_2_own
+	specularmap quake/mmetal1_2_spec
 	roughness 1.28
-	specularity 1.79
 	parallax 2.96
+	specularity 6.96
+	surface "metal"
 }

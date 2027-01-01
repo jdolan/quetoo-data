@@ -1,7 +1,7 @@
 {
 	diffusemap lun3dm3/metpan_lite1
 	roughness 4.02
-	specularity 1.50
+	specularity 8.85
 	parallax 2.62
 	{
 		texture lun3dm3/metpan_lite1fx
@@ -10,4 +10,5 @@
 	{
 		flare flare_1
 	}
+	surface "metal"
 }

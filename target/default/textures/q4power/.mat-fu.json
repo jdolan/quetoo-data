@@ -1,0 +1,155 @@
+{
+ "normal_convention": "DirectX",
+ "height_convention": "Heightmap",
+ "generate_height": true,
+ "tiling": true,
+ "gloss": true,
+ "params": {
+  "n_source": "keep",
+  "n_structure": 1.0,
+  "normal_strength": 1.5,
+  "roughness": 1.0,
+  "d_low": 0.0,
+  "d_high": 0.35,
+  "d_cutoff": 0.1,
+  "s_gloss_vary": 3.0,
+  "s_gloss_detail": 0.08,
+  "h_freq_cutoff": 0.1,
+  "h_freq_low_gain": 0.35,
+  "d_gain": 12.0,
+  "d_glow_above": 0.5,
+  "s_tint": 0.8
+ },
+ "textures": {
+  "bigmet1": {
+   "material": "metal"
+  },
+  "bigmet2": {
+   "material": "metal"
+  },
+  "glue1": {
+   "material": "metal"
+  },
+  "glue2": {
+   "material": "rust"
+  },
+  "hexflr2": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "light_r1": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "mech1": {
+   "material": "metal"
+  },
+  "panel128_1": {
+   "material": "metal"
+  },
+  "panel128_2": {
+   "material": "metal"
+  },
+  "panel128_3b": {
+   "material": "metal"
+  },
+  "panel128_4": {
+   "material": "metal"
+  },
+  "panel128_5": {
+   "material": "metal"
+  },
+  "panel128_6a": {
+   "material": "metal"
+  },
+  "panel64_0": {
+   "material": "metal"
+  },
+  "panel64_1": {
+   "material": "metal"
+  },
+  "panel64_2a": {
+   "material": "metal"
+  },
+  "panel64_2b": {
+   "material": "metal"
+  },
+  "panel64_3": {
+   "material": "metal"
+  },
+  "panel64_3b": {
+   "material": "metal"
+  },
+  "panel64_4": {
+   "material": "metal"
+  },
+  "panel64_5": {
+   "material": "metal"
+  },
+  "panel64_5a": {
+   "material": "metal"
+  },
+  "panel64_6": {
+   "material": "metal"
+  },
+  "panel64_7b": {
+   "material": "metal"
+  },
+  "panel64_7c": {
+   "material": "metal"
+  },
+  "panel64_7d": {
+   "material": "metal"
+  },
+  "pwpip1": {
+   "material": "metal"
+  },
+  "qcomp1": {
+   "material": "metal"
+  },
+  "qcomp3": {
+   "material": "metal"
+  },
+  "qcomp5": {
+   "material": "metal"
+  },
+  "rock1": {
+   "material": "stone"
+  },
+  "support1": {
+   "material": "metal"
+  },
+  "wires1": {
+   "material": "metal"
+  }
+ },
+ "materials": {
+  "metal": {
+   "s_metal": 0.2,
+   "s_metal_tint": 0.8,
+   "specularity_mean": 3.5
+  },
+  "steel": {
+   "s_metal": 0.4,
+   "s_metal_tint": 0.4,
+   "specularity_mean": 3.5
+  },
+  "rust": {
+   "specularity_mean": 2.5
+  },
+  "stone": {
+   "specularity_mean": 3.0
+  },
+  "concrete": {
+   "specularity_mean": 2.0
+  },
+  "paint": {
+   "specularity_mean": 3.0
+  },
+  "earth": {
+   "specularity_mean": 1.5
+  }
+ }
+}

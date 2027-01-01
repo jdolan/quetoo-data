@@ -1,0 +1,218 @@
+{
+ "normal_convention": "DirectX",
+ "height_convention": "Heightmap",
+ "generate_height": true,
+ "tiling": true,
+ "gloss": true,
+ "params": {
+  "n_source": "keep",
+  "n_structure": 1.0,
+  "normal_strength": 1.5,
+  "roughness": 1.0,
+  "d_low": 0.0,
+  "d_high": 0.35,
+  "d_cutoff": 0.1,
+  "s_gloss_vary": 3.0,
+  "s_gloss_detail": 0.08,
+  "h_freq_cutoff": 0.1,
+  "h_freq_low_gain": 0.35,
+  "d_gain": 4.0,
+  "d_glow_above": 0.5,
+  "s_tint": 0.8
+ },
+ "textures": {
+  "e6bmetal": {
+   "material": "steel"
+  },
+  "e6brnmetal": {
+   "material": "metal"
+  },
+  "e6cyb0rpipes": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "e6grate2_flr_b": {
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "e6grate_flr": {
+   "material": "steel"
+  },
+  "e6grtfloorceil": {
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "e6n_support": {
+   "material": "steel"
+  },
+  "e6tekmtlrflr": {
+   "material": "metal"
+  },
+  "e6trim_ltb": {
+   "material": "steel"
+  },
+  "e6v_light": {
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "e7brnmetal": {
+   "material": "metal"
+  },
+  "e8_mtlwall1": {
+   "material": "steel"
+  },
+  "e8_rlight": {
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "e8bgrate01": {
+   "material": "steel",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "e8trimlight2": {
+   "material": "steel"
+  },
+  "e8trimlight2_blue": {
+   "material": "steel"
+  },
+  "e8trimlight2_red": {
+   "material": "steel"
+  },
+  "e8xgirder": {
+   "material": "steel"
+  },
+  "ex_cretebase_01_d": {
+   "material": "concrete"
+  },
+  "ex_cretebase_02_d": {
+   "material": "concrete"
+  },
+  "ex_cretebase_03_dark_d": {
+   "material": "concrete"
+  },
+  "ex_cretefloor_01_d": {
+   "material": "concrete"
+  },
+  "ex_cretefloor_01b_d": {
+   "material": "concrete",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.4
+  },
+  "ex_cretewall_01_d": {
+   "material": "concrete"
+  },
+  "ex_cretewall_02_d": {
+   "material": "concrete"
+  },
+  "ex_cretewall_03_d": {
+   "material": "concrete"
+  },
+  "ex_floor_grate_03_d": {
+   "material": "metal"
+  },
+  "ex_floor_mtl_wrn_01_d": {
+   "material": "paint"
+  },
+  "ex_metalplate_01_d": {
+   "material": "metal"
+  },
+  "ex_metalsupp01_d": {
+   "material": "metal"
+  },
+  "ex_metalwall02_d": {
+   "material": "metal"
+  },
+  "ex_mtl_panel_04_d": {
+   "material": "metal"
+  },
+  "ex_rndfloor_02_d": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "ex_steptop_01_d": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "ex_trim_baseboard_02_d": {
+   "material": "metal"
+  },
+  "ex_trim_baseboard_d": {
+   "material": "metal"
+  },
+  "ex_trim_psimple_04_d": {
+   "material": "metal"
+  },
+  "ex_trim_psimple_05_d": {
+   "material": "metal"
+  },
+  "ex_trim_simple03_d": {
+   "material": "metal"
+  },
+  "ex_trim_support_03_d": {
+   "material": "metal"
+  },
+  "ex_trim_vert_01_d": {
+   "material": "metal"
+  },
+  "ex_wall_bigrib_02_d": {
+   "material": "metal"
+  },
+  "ex_wall_bplate_06_d": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "exmetal_plate01c_d": {
+   "material": "metal"
+  },
+  "exmetalbase01_d": {
+   "material": "metal"
+  },
+  "exmetalbase03_d": {
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
+  },
+  "exmetalbase04_d": {
+   "material": "metal"
+  },
+  "exmetalrib01_d": {
+   "material": "metal"
+  }
+ },
+ "materials": {
+  "metal": {
+   "s_metal": 0.2,
+   "s_metal_tint": 0.8,
+   "specularity_mean": 3.5
+  },
+  "steel": {
+   "s_metal": 0.4,
+   "s_metal_tint": 0.4,
+   "specularity_mean": 3.5
+  },
+  "rust": {
+   "specularity_mean": 2.5
+  },
+  "stone": {
+   "specularity_mean": 3.0
+  },
+  "concrete": {
+   "specularity_mean": 2.0
+  },
+  "paint": {
+   "specularity_mean": 3.0
+  },
+  "earth": {
+   "specularity_mean": 1.5
+  }
+ }
+}

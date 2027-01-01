@@ -1,7 +1,7 @@
 {
 	diffusemap trak5/thingy1_no-center
 	parallax 2.5
-	surface material
+	surface "material metal"
 	{
 		texture trak5/thingy1
 		lighting 1
@@ -17,4 +17,5 @@
 		texture trak5/thingy1_no-center
 		lighting 1
 	}
+	specularity 3.74
 }

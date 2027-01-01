@@ -1,7 +1,7 @@
 {
 	diffusemap aerowalk/lightline32
 	roughness 2.00
-	specularity 2.00
+	specularity 10.09
 	parallax 0.00
 	{
 		texture aerowalk/lightline32_glow
@@ -10,4 +10,5 @@
 		pulse 1.00
 		emissive 1.00
 	}
+	surface "metal"
 }

@@ -1,8 +1,9 @@
 {
 	diffusemap quake/cop2_5
 	normalmap quake/cop1_1_norm
-	specularmap quake/cop2_5_own
+	specularmap quake/cop1_1_spec
 	roughness 1.50
 	parallax 3.02
-	surface "phong"
+	surface "phong metal"
+	specularity 7.45
 }

@@ -1,11 +1,12 @@
 {
 	diffusemap quake/light_rail01
 	roughness 2.00
-	specularity 2.54
+	specularity 8.30
 	parallax 2.50
 	{
 		texture quake/light_rail01_luma
 		blend src_alpha one
 		pulse 0.44
 	}
+	surface "metal"
 }

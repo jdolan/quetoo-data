@@ -1,10 +1,11 @@
 {
 	diffusemap quake/wir_la4
-	specularity 1.96
+	specularity 9.01
 	parallax 2.04
 	{
 		texture quake/wir_la4_luma
 		blend src_alpha one
 		pulse 0.37
 	}
+	surface "metal"
 }

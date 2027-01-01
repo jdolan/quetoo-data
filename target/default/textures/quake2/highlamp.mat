@@ -1,7 +1,7 @@
 {
 	diffusemap quake2/highlamp
 	roughness 1.50
-	specularity 1.60
+	specularity 7.00
 	parallax 0.00
 	{
 		texture quake2/highlampfx
@@ -12,4 +12,5 @@
 		scale.t 1.750
 		flare flare_2
 	}
+	surface "metal"
 }

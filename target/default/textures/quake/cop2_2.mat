@@ -1,10 +1,10 @@
 {
 	diffusemap quake/cop2_2
 	normalmap quake/cop1_1_norm
-	specularmap quake/cop2_2_own
+	specularmap quake/cop1_1_spec
 	roughness 0.33
-	specularity 1.88
+	specularity 7.45
 	parallax 2.04
-	surface "phong"
+	surface "phong metal"
 	footsteps metal
 }

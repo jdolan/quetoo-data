@@ -2,10 +2,11 @@
 	diffusemap quake2/metal2_1_subslime
 	normalmap quake2/metal2_1_norm
 	roughness 1.14
-	specularity 2.00
+	specularity 8.06
 	parallax 3.67
 	{
 		texture quake2/metal2_1_glowedge
 		blend src_alpha one
 	}
+	surface "metal"
 }

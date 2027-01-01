@@ -4,7 +4,7 @@
 {
 "classname" "worldspawn"
 "_tb_textures" "textures\atlantis;textures\base1;textures\common;textures/decals;textures/effects;textures/fractures;textures/prototype;textures/q4power;textures/quake;textures/quake2;textures/skies912;textures/trak5"
-"ambient" "0.25"
+"ambient" "0.184"
 "min_clients" "8"
 "sky" "miramar"
 "message" "Miner Difficulty"
@@ -15491,7 +15491,7 @@
 "team" "sm_orange"
 "color" "1 0.35 0"
 "radius" "115"
-"intensity" "3"
+"intensity" "2.212"
 "team_master" "a"
 }
 // entity 107
@@ -15500,7 +15500,7 @@
 "origin" "1320 552 1032"
 "team" "sky"
 "radius" "2500"
-"intensity" "1.25"
+"intensity" "0.922"
 "team_master" "a"
 "color" "1 1 1"
 }
@@ -15512,6 +15512,7 @@
 "color" "1 0.9 0.8"
 "radius" "350"
 "team_master" "a"
+"intensity" "0.737"
 }
 // entity 109
 {
@@ -15520,7 +15521,7 @@
 "team" "med_white"
 "color" "1 0.9 0.8"
 "radius" "375"
-"intensity" "2.5"
+"intensity" "1.843"
 "team_master" "a"
 }
 // entity 110
@@ -15536,7 +15537,7 @@
 "team" "mine_post"
 "color" "1 0.75 0.5"
 "radius" "475"
-"intensity" "1.5"
+"intensity" "1.106"
 "team_master" "a"
 }
 // entity 112
@@ -24574,7 +24575,7 @@
 "classname" "light"
 "origin" "-248 1016 520"
 "team" "mine_post"
-"intensity" "0.25"
+"intensity" "0.184"
 }
 // entity 163
 {
@@ -24584,7 +24585,7 @@
 "team_master" "a"
 "radius" "325"
 "color" "1 0.25 0"
-"intensity" "3"
+"intensity" "2.212"
 }
 // entity 164
 {
@@ -25669,7 +25670,7 @@
 "classname" "light"
 "origin" "-600 -664 216"
 "team" "mine_post"
-"intensity" "0.125"
+"intensity" "0.092"
 }
 // entity 191
 {
@@ -26905,7 +26906,7 @@
 "team" "weap"
 "team_master" "a"
 "radius" "64"
-"intensity" "3"
+"intensity" "2.212"
 "style" "hijklmnopqrrqponmlkjih"
 }
 // entity 230

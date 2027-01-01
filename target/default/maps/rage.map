@@ -4,7 +4,7 @@
 {
 "classname" "worldspawn"
 "_tb_textures" "textures/common;textures/ctf;textures/decals;textures/effects;textures/quake2"
-"ambient" "0.333"
+"ambient" "0.194"
 "message" "^1The Rage^7 by ^2ztn^7"
 "min_clients" "4"
 "model" "*0"
@@ -8068,12 +8068,13 @@
 "radius" "1024"
 "team" "sun"
 "team_master" "1"
+"intensity" "0.581"
 }
 // entity 69
 {
 "classname" "light"
 "color" "1 0.9 0.7"
-"intensity" "1.666"
+"intensity" "0.968"
 "origin" "-440 576 -280"
 "team" "med"
 "team_master" "1"
@@ -8112,7 +8113,7 @@
 {
 "classname" "light"
 "color" "1 0.7 0.2"
-"intensity" "2"
+"intensity" "1.162"
 "origin" "-640 864 -168"
 "radius" "450"
 "team" "bigyeller"
@@ -8128,7 +8129,7 @@
 {
 "classname" "light"
 "color" "0.3 0.7 1"
-"intensity" "1.666"
+"intensity" "0.968"
 "origin" "-704 904 40"
 "team" "blue"
 "team_master" "1"
@@ -8281,7 +8282,7 @@
 {
 "classname" "light"
 "color" "1 .9 .8"
-"intensity" "1.666"
+"intensity" "0.968"
 "origin" "-984 856 96"
 "radius" "400"
 "team" "bigwhite"
@@ -8410,6 +8411,7 @@
 "origin" "376 248 88"
 "team" "smoll"
 "team_master" "1"
+"intensity" "0.581"
 }
 // entity 123
 {
@@ -8434,7 +8436,7 @@
 {
 "classname" "light"
 "color" "1 0.6 0.4"
-"intensity" "3"
+"intensity" "1.744"
 "origin" "-160 200 88"
 "radius" "300"
 "team" "spot"

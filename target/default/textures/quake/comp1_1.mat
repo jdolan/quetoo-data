@@ -1,11 +1,12 @@
 {
 	diffusemap quake/comp1_1
 	roughness 1.96
-	specularity 1.50
+	specularity 11.07
 	parallax 2.50
 	{
 		texture quake/comp1_1_luma
 		blend src_alpha one
 		pulse 0.38
 	}
+	surface "metal"
 }

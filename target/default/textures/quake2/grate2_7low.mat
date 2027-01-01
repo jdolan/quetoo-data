@@ -1,10 +1,11 @@
 {
 	diffusemap quake2/grate2_7low
 	roughness 1.50
-	specularity 1.60
+	specularity 7.06
 	parallax 0.00
 	{
 		texture quake2/glowlavalow
 		blend src_alpha one
 	}
+	surface "metal"
 }

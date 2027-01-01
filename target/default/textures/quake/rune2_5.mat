@@ -1,12 +1,13 @@
 {
 	diffusemap quake/rune2_5
 	normalmap quake/rune1_5_norm
-	specularmap quake/rune2_5_own
+	specularmap quake/rune1_5_spec
 	roughness 1.50
-	specularity 1.50
+	specularity 10.03
 	parallax 3.00
 	{
 		texture quake/rune2_5_luma
 		pulse 0.40
 	}
+	surface "metal"
 }

@@ -1,0 +1,818 @@
+{
+ "normal_convention": "DirectX",
+ "height_convention": "Heightmap",
+ "generate_height": true,
+ "tiling": true,
+ "gloss": true,
+ "params": {
+  "n_source": "keep",
+  "n_structure": 1.0,
+  "normal_strength": 1.5,
+  "roughness": 1.0,
+  "d_low": 0.0,
+  "d_high": 0.35,
+  "d_cutoff": 0.1,
+  "s_gloss_vary": 3.0,
+  "s_gloss_detail": 0.08,
+  "h_freq_cutoff": 0.1,
+  "h_freq_low_gain": 0.35,
+  "d_gain": 12.0,
+  "d_glow_above": 0.3,
+  "s_tint": 0.8
+ },
+ "textures": {
+  "cop1_1": {
+   "material": "copper",
+   "parallax": 2.5,
+   "specularity_mean": 3.0
+  },
+  "city4_1": {
+   "material": "stone"
+  },
+  "city4_8": {
+   "material": "stone"
+  },
+  "metal1_2": {
+   "material": "metal",
+   "n_source": "estimate",
+   "own_maps": true
+  },
+  "metal1_4": {
+   "material": "metal"
+  },
+  "metal4_7": {
+   "material": "metal"
+  },
+  "m5_8": {
+   "material": "metal",
+   "n_source": "estimate"
+  },
+  "tech04_9": {
+   "material": "metal"
+  },
+  "wizmet1_2": {
+   "material": "metal",
+   "parallax": 2.96,
+   "specularity_mean": 1.79
+  },
+  "wizwood1_2": {
+   "material": "wood"
+  },
+  "wbrick1_3": {
+   "material": "stone"
+  },
+  "afloor1_4": {
+   "material": "stone",
+   "s_gloss": 0.55,
+   "s_gloss_detail": 0.4,
+   "parallax": 4.5,
+   "specularity_mean": 3.9
+  },
+  "rock3_8": {
+   "material": "stone"
+  },
+  "dung01_1": {
+   "material": "stone",
+   "s_gloss": 0.6,
+   "specularity": 2.2
+  },
+  "adoor03_6": {
+   "material": "stone",
+   "parallax": 1.5,
+   "specularity_mean": 2.7
+  },
+  "afloor1_3": {
+   "material": "stone",
+   "s_gloss": 0.55,
+   "s_gloss_detail": 0.4,
+   "parallax": 4.5,
+   "specularity_mean": 4.0
+  },
+  "city1_4": {
+   "material": "stone",
+   "parallax": 4.3,
+   "specularity_mean": 1.0
+  },
+  "city2_3": {
+   "material": "stone",
+   "parallax": 3.0,
+   "specularity_mean": 4.0
+  },
+  "city2_5": {
+   "material": "stone"
+  },
+  "city2_6": {
+   "material": "stone",
+   "parallax": 4.0,
+   "specularity_mean": 1.0
+  },
+  "city3_4": {
+   "material": "stone",
+   "parallax": 3.0,
+   "specularity_mean": 3.5
+  },
+  "city8_2": {
+   "material": "stone"
+  },
+  "tek_la32": {
+   "material": "stone"
+  },
+  "tlight01": {
+   "material": "stone"
+  },
+  "wswamp2_3": {
+   "material": "stone",
+   "parallax": 2.96,
+   "specularity_mean": 3.0
+  },
+  "button+0": {
+   "material": "copper"
+  },
+  "cop1_1trim-bare": {
+   "material": "copper"
+  },
+  "cop1_2": {
+   "material": "copper"
+  },
+  "cop1_6": {
+   "material": "copper"
+  },
+  "cop1_7": {
+   "material": "copper",
+   "parallax": 3.0,
+   "specularity_mean": 3.0
+  },
+  "cop1_trim1a": {
+   "material": "copper"
+  },
+  "cop2_2": {
+   "material": "copper"
+  },
+  "cop2_5": {
+   "material": "copper"
+  },
+  "rune_pad": {
+   "material": "copper",
+   "n_source": "estimate"
+  },
+  "rune_pad1": {
+   "material": "copper"
+  },
+  "c_met14_1": {
+   "material": "rust"
+  },
+  "door04_1": {
+   "material": "rust"
+  },
+  "city1_7": {
+   "material": "wood"
+  },
+  "door02_3": {
+   "material": "wood"
+  },
+  "door05_3": {
+   "material": "wood"
+  },
+  "wizwood1_6": {
+   "material": "wood"
+  },
+  "m5_8a": {
+   "material": "metal"
+  },
+  "metal1_7": {
+   "material": "metal",
+   "parallax": 1.97,
+   "specularity_mean": 4.8
+  },
+  "metal2_2": {
+   "material": "metal",
+   "n_source": "estimate",
+   "own_maps": true
+  },
+  "metal2_3": {
+   "material": "metal",
+   "parallax": 3.5,
+   "specularity_mean": 3.5
+  },
+  "metal2_4": {
+   "material": "metal",
+   "parallax": 3.8,
+   "specularity_mean": 3.8
+  },
+  "metal4_4f": {
+   "material": "metal"
+  },
+  "wgrnd1_5": {
+   "material": "earth"
+  },
+  "city2_1": {
+   "material": "stone"
+  },
+  "city3_2": {
+   "material": "stone"
+  },
+  "city4_6": {
+   "material": "stone"
+  },
+  "city6_7": {
+   "material": "stone"
+  },
+  "cop1_3": {
+   "material": "copper"
+  },
+  "mmetal1_2": {
+   "material": "metal"
+  },
+  "wizwood1_3": {
+   "material": "wood"
+  },
+  "wswamp2_2": {
+   "material": "stone"
+  },
+  "altar1_1": {
+   "material": "stone"
+  },
+  "altar1_6": {
+   "material": "stone"
+  },
+  "altar1_7": {
+   "material": "stone"
+  },
+  "basebtn+0": {
+   "material": "metal"
+  },
+  "basebutn3": {
+   "material": "metal"
+  },
+  "bodiesa2_4": {
+   "material": "stone"
+  },
+  "bodiesa3_1": {
+   "material": "stone"
+  },
+  "bodiesa3_2": {
+   "material": "stone"
+  },
+  "bodiesa3_3": {
+   "material": "stone"
+  },
+  "bricka2_2": {
+   "material": "stone"
+  },
+  "butn+0": {
+   "material": "stone"
+  },
+  "bw_techpanel3": {
+   "material": "metal"
+  },
+  "ceiling5": {
+   "material": "stone"
+  },
+  "city2_7": {
+   "material": "stone"
+  },
+  "city2_8": {
+   "material": "stone"
+  },
+  "city4_2": {
+   "material": "stone"
+  },
+  "city4_7": {
+   "material": "stone"
+  },
+  "city5_6": {
+   "material": "stone"
+  },
+  "city6_8": {
+   "material": "stone"
+  },
+  "column1_4": {
+   "material": "stone"
+  },
+  "comp1_1": {
+   "material": "metal"
+  },
+  "comp1_2": {
+   "material": "metal"
+  },
+  "comp1_3": {
+   "material": "metal"
+  },
+  "comp1_4": {
+   "material": "metal"
+  },
+  "comp1_5": {
+   "material": "metal"
+  },
+  "comp1_6": {
+   "material": "metal"
+  },
+  "comp1_6a": {
+   "material": "metal"
+  },
+  "cop1_1r": {
+   "material": "copper"
+  },
+  "cop1_1trim": {
+   "material": "copper"
+  },
+  "cop1_4": {
+   "material": "copper"
+  },
+  "cop1_5": {
+   "material": "copper"
+  },
+  "cop1_8": {
+   "material": "copper"
+  },
+  "cop2_3": {
+   "material": "copper"
+  },
+  "cop3_2": {
+   "material": "copper"
+  },
+  "cop3_4": {
+   "material": "copper"
+  },
+  "dem4_1": {
+   "material": "stone"
+  },
+  "dem4_4": {
+   "material": "stone"
+  },
+  "dem5_3": {
+   "material": "stone"
+  },
+  "dr05_2": {
+   "material": "copper"
+  },
+  "dr07_1": {
+   "material": "stone"
+  },
+  "du3jed": {
+   "material": "metal"
+  },
+  "dung01_2": {
+   "material": "wood"
+  },
+  "dung01_3": {
+   "material": "wood"
+  },
+  "dung01_4": {
+   "material": "wood"
+  },
+  "dung01_5": {
+   "material": "wood"
+  },
+  "dung02_5": {
+   "material": "wood"
+  },
+  "edoor01_1": {
+   "material": "stone"
+  },
+  "exit02_3": {
+   "material": "paint"
+  },
+  "floorsw": {
+   "material": "metal"
+  },
+  "grate01_1": {
+   "material": "metal"
+  },
+  "ground1_5": {
+   "material": "earth"
+  },
+  "ground1_6": {
+   "material": "earth"
+  },
+  "key03_3": {
+   "material": "metal"
+  },
+  "lgmetal": {
+   "material": "metal"
+  },
+  "light01+0": {
+   "material": "metal"
+  },
+  "light1_1": {
+   "material": "metal"
+  },
+  "light1_3": {
+   "material": "metal"
+  },
+  "light1_7": {
+   "material": "metal"
+  },
+  "light3_3": {
+   "material": "metal"
+  },
+  "light3_7": {
+   "material": "metal"
+  },
+  "light3_8": {
+   "material": "metal"
+  },
+  "light_rail01": {
+   "material": "metal"
+  },
+  "lightv": {
+   "material": "metal"
+  },
+  "lite_fart3": {
+   "material": "metal"
+  },
+  "lite_fart3_softwhite": {
+   "material": "metal"
+  },
+  "lunflr1": {
+   "material": "steel"
+  },
+  "m5_2": {
+   "material": "stone"
+  },
+  "met5_1": {
+   "material": "metal"
+  },
+  "met5_2": {
+   "material": "metal"
+  },
+  "met5_3": {
+   "material": "metal"
+  },
+  "metal1_1": {
+   "material": "metal",
+   "n_source": "estimate"
+  },
+  "metal1_3": {
+   "material": "metal",
+   "n_source": "estimate"
+  },
+  "metal1_6": {
+   "material": "metal",
+   "n_source": "estimate",
+   "own_maps": true
+  },
+  "metal1_8": {
+   "material": "metal"
+  },
+  "metal2_8": {
+   "material": "metal",
+   "n_source": "estimate",
+   "own_maps": true
+  },
+  "metal4_2": {
+   "material": "metal"
+  },
+  "metal4_3": {
+   "material": "metal"
+  },
+  "metal4_4": {
+   "material": "metal",
+   "parallax": 3.0,
+   "specularity_mean": 1.2
+  },
+  "metal4_4d": {
+   "material": "metal"
+  },
+  "metal4_5": {
+   "material": "metal",
+   "n_source": "estimate"
+  },
+  "metal4_6": {
+   "material": "metal"
+  },
+  "metal4_8": {
+   "material": "metal",
+   "n_source": "estimate",
+   "own_maps": true
+  },
+  "metal5_2qrp": {
+   "material": "copper"
+  },
+  "metal5_3": {
+   "material": "copper"
+  },
+  "metal6_1": {
+   "material": "metal"
+  },
+  "metal6_2": {
+   "material": "metal"
+  },
+  "metal6_3": {
+   "material": "metal"
+  },
+  "metal6_4": {
+   "material": "metal"
+  },
+  "metal9_2": {
+   "material": "metal"
+  },
+  "metalt2_1": {
+   "material": "metal",
+   "n_source": "estimate"
+  },
+  "mmetal1_3": {
+   "material": "metal"
+  },
+  "mmetal1_7": {
+   "material": "metal"
+  },
+  "muh_bad": {
+   "material": "stone"
+  },
+  "pbtek1_03": {
+   "material": "metal"
+  },
+  "pbtek1_04": {
+   "material": "metal"
+  },
+  "plat_stem": {
+   "material": "metal"
+  },
+  "plat_top2": {
+   "material": "metal"
+  },
+  "pwall1": {
+   "material": "metal"
+  },
+  "ro_crateblank": {
+   "material": "metal"
+  },
+  "rock1_2": {
+   "material": "stone"
+  },
+  "rock4_1": {
+   "material": "stone"
+  },
+  "rock5_2": {
+   "material": "stone"
+  },
+  "rune1_1": {
+   "material": "metal"
+  },
+  "rune1_4": {
+   "material": "metal"
+  },
+  "rune1_5": {
+   "material": "metal"
+  },
+  "rune1_6": {
+   "material": "metal"
+  },
+  "rune1_7": {
+   "material": "metal"
+  },
+  "rune2_1": {
+   "material": "metal"
+  },
+  "rune2_2": {
+   "material": "metal"
+  },
+  "rune2_3": {
+   "material": "metal"
+  },
+  "rune2_4": {
+   "material": "metal"
+  },
+  "rune2_5": {
+   "material": "metal"
+  },
+  "rune_pad2": {
+   "material": "copper"
+  },
+  "sfloor4_1": {
+   "material": "metal"
+  },
+  "sfloor4_2": {
+   "material": "metal"
+  },
+  "sfloor4_5": {
+   "material": "metal"
+  },
+  "sfloor4_6": {
+   "material": "metal"
+  },
+  "sfloor4_8": {
+   "material": "metal"
+  },
+  "slipbot": {
+   "material": "metal"
+  },
+  "slipbotsd": {
+   "material": "metal"
+  },
+  "sliplite": {
+   "material": "metal"
+  },
+  "switch_1": {
+   "material": "metal"
+  },
+  "sym06_4": {
+   "material": "metal"
+  },
+  "sym06_8": {
+   "material": "metal"
+  },
+  "tech01_1": {
+   "material": "metal"
+  },
+  "tech01_5": {
+   "material": "metal"
+  },
+  "tech02_6": {
+   "material": "copper"
+  },
+  "tech02_7": {
+   "material": "copper"
+  },
+  "tech03_1": {
+   "material": "metal"
+  },
+  "tech04_3": {
+   "material": "metal"
+  },
+  "tech04_4": {
+   "material": "metal"
+  },
+  "tech04_5": {
+   "material": "metal"
+  },
+  "tech04_6": {
+   "material": "metal"
+  },
+  "tech04_7": {
+   "material": "metal"
+  },
+  "tech04_8": {
+   "material": "metal"
+  },
+  "tech05_1": {
+   "material": "copper"
+  },
+  "tech05_2": {
+   "material": "metal"
+  },
+  "tech06_1": {
+   "material": "copper"
+  },
+  "tech07_2": {
+   "material": "metal"
+  },
+  "tech08_1": {
+   "material": "metal"
+  },
+  "tech08_1a": {
+   "material": "metal"
+  },
+  "tech08_2": {
+   "material": "metal"
+  },
+  "tech08_3": {
+   "material": "metal"
+  },
+  "tech08_5a": {
+   "material": "metal"
+  },
+  "tech08_6": {
+   "material": "metal"
+  },
+  "tech08_7": {
+   "material": "metal"
+  },
+  "tech08_7a": {
+   "material": "metal"
+  },
+  "tech08_9": {
+   "material": "metal"
+  },
+  "tech08_9a": {
+   "material": "metal"
+  },
+  "tech09_4": {
+   "material": "metal"
+  },
+  "tech10_2": {
+   "material": "metal"
+  },
+  "tech10_3": {
+   "material": "metal"
+  },
+  "tech10_4": {
+   "material": "metal"
+  },
+  "tech10_7": {
+   "material": "metal"
+  },
+  "tech11_2": {
+   "material": "metal"
+  },
+  "tech12_1": {
+   "material": "metal"
+  },
+  "tech14_1": {
+   "material": "metal"
+  },
+  "tech_32bord": {
+   "material": "metal"
+  },
+  "tech_64_bord": {
+   "material": "metal"
+  },
+  "tech_64_bordb": {
+   "material": "metal"
+  },
+  "techlight_01": {
+   "material": "metal"
+  },
+  "techp_2": {
+   "material": "metal"
+  },
+  "tek_la10": {
+   "material": "metal"
+  },
+  "tek_la32_quad": {
+   "material": "metal"
+  },
+  "tek_la9b": {
+   "material": "metal"
+  },
+  "tele_top": {
+   "material": "metal"
+  },
+  "tlight07": {
+   "material": "metal"
+  },
+  "twall1_1": {
+   "material": "metal"
+  },
+  "twall2_1": {
+   "material": "metal"
+  },
+  "twall2_3": {
+   "material": "metal"
+  },
+  "tyr_07": {
+   "material": "metal"
+  },
+  "tyr_09": {
+   "material": "metal"
+  },
+  "tyr_15": {
+   "material": "metal"
+  },
+  "window01_4": {
+   "material": "paint"
+  },
+  "wir_la2": {
+   "material": "metal"
+  },
+  "wir_la4": {
+   "material": "metal"
+  },
+  "wiz1_4": {
+   "material": "stone"
+  },
+  "wizmet1_1": {
+   "material": "metal"
+  },
+  "wmet2_1": {
+   "material": "metal",
+   "n_source": "estimate",
+   "own_maps": true
+  },
+  "wmet2_4": {
+   "material": "metal"
+  },
+  "wood1_7": {
+   "material": "wood"
+  },
+  "woodflr1_4": {
+   "material": "wood"
+  },
+  "wswamp1_4": {
+   "material": "stone"
+  },
+  "wswamp2_1": {
+   "material": "stone"
+  }
+ },
+ "materials": {
+  "metal": {
+   "s_metal": 0.2,
+   "s_metal_tint": 0.8,
+   "specularity_mean": 3.5
+  },
+  "copper": {
+   "specularity_mean": 3.0
+  },
+  "stone": {
+   "specularity_mean": 3.0
+  },
+  "wood": {
+   "specularity_mean": 2.2
+  },
+  "rust": {
+   "specularity_mean": 2.5
+  }
+ }
+}

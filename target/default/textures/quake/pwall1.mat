@@ -1,10 +1,11 @@
 {
 	diffusemap quake/pwall1
-	specularity 2.00
+	specularity 8.10
 	parallax 2.54
 	{
 		texture quake/pwall1_luma
 		blend src_alpha one
 		pulse 0.24
 	}
+	surface "metal"
 }

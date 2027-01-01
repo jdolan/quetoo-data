@@ -1,10 +1,11 @@
 {
 	diffusemap evil/e6tekmtlrflr
 	roughness 0.98
-	specularity 0.95
+	specularity 6.94
 	parallax 0.00
 	{
 		texture evil/e6tekmtlrflr_h_glow
 		blend src_alpha one
 	}
+	surface "metal"
 }

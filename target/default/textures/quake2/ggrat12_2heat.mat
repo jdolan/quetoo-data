@@ -2,10 +2,11 @@
 	diffusemap quake2/ggrat12_2heat
 	normalmap quake2/grate2_7_norm
 	roughness 2.02
-	specularity 1.51
+	specularity 9.46
 	parallax 3.99
 	{
 		texture quake2/glowedge256
 		blend src_alpha one
 	}
+	surface "metal"
 }

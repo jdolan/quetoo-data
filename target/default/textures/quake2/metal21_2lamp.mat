@@ -1,11 +1,12 @@
 {
 	diffusemap quake2/metal21_2lamp
 	roughness 1.20
-	specularity 2.00
+	specularity 10.79
 	parallax 0.00
 	{
 		texture quake2/metal21_2lampfx
 		blend src_alpha one
 		color 2.00 2.00 2.00 1.00
 	}
+	surface "metal"
 }

@@ -1,10 +1,11 @@
 {
 	diffusemap quake2/lightstrip
 	roughness 2.59
-	specularity 1.30
+	specularity 9.71
 	parallax 0.00
 	{
 		texture quake2/lightstripfx
 		blend src_alpha one
 	}
+	surface "metal"
 }

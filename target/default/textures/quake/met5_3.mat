@@ -1,11 +1,12 @@
 {
 	diffusemap quake/met5_3
 	roughness 1.85
-	specularity 1.33
+	specularity 9.96
 	parallax 3.00
 	{
 		texture quake/met5_3_luma
 		blend src_alpha one
 		pulse 0.35
 	}
+	surface "metal"
 }

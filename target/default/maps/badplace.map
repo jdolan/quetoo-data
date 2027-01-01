@@ -5,7 +5,7 @@
 "classname" "worldspawn"
 "items" "quake"
 "_tb_textures" "textures/common;textures/prototype;textures/quake"
-"ambient" "0.25"
+"ambient" "0.126"
 "message" "^7The ^4Bad ^8Place^7"
 "min_clients" "4"
 "model" "*0"
@@ -7801,7 +7801,7 @@
 {
 "classname" "light"
 "color" "0.6 0.28 0.56"
-"intensity" "2"
+"intensity" "1.006"
 "origin" "408 312 200"
 "radius" "999"
 "team" "sky"
@@ -7811,7 +7811,7 @@
 {
 "classname" "light"
 "color" "1.0 0.8 0.25"
-"intensity" "2"
+"intensity" "1.006"
 "origin" "424 312 200"
 "radius" "360"
 "team" "yellow"
@@ -7821,7 +7821,7 @@
 {
 "classname" "light"
 "color" "1 1 1"
-"intensity" "1.666"
+"intensity" "0.838"
 "origin" "440 312 200"
 "radius" "375"
 "team" "white"
@@ -7831,7 +7831,7 @@
 {
 "classname" "light"
 "color" "1 0.2 0"
-"intensity" "2.5"
+"intensity" "1.257"
 "origin" "488 312 200"
 "radius" "650"
 "team" "lava"
@@ -8181,7 +8181,7 @@
 // entity 74
 {
 "classname" "light"
-"intensity" "2"
+"intensity" "1.006"
 "origin" "624 80 -180"
 "radius" "200"
 "style" "mmamammmmammamamaaamammma"
@@ -8195,6 +8195,7 @@
 "style" "zzyyxxwwvvuuttssrrqqppqqrrssttuuvvwwxyyx"
 "team" "cross"
 "team_master" "1"
+"intensity" "0.503"
 }
 // entity 76
 {

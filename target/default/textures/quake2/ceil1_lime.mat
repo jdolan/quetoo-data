@@ -3,7 +3,7 @@
 	normalmap quake2/ceil1_norm
 	specularmap quake2/ceil1_spec
 	roughness 1.33
-	specularity 3.50
+	specularity 2.45
 	parallax 0.00
 	{
 		texture quake2/ceil1_limefx
@@ -13,4 +13,5 @@
 		color 0.75 1.00 0.00 1.00
 		flare flare_2
 	}
+	surface "metal"
 }

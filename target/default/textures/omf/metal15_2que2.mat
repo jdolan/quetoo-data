@@ -1,11 +1,12 @@
 {
 	diffusemap omf/metal15_2que2
 	roughness 2.40
-	specularity 1.70
+	specularity 10.19
 	parallax 2.00
 	
 	{
 		texture omf/metal15_2que2_fx
 		blend src_alpha one
 	}
+	surface "metal"
 }
