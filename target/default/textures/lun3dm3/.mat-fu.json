@@ -1,0 +1,25 @@
+{
+ "normal_convention": "DirectX",
+ "height_convention": "Heightmap",
+ "generate_height": true,
+ "tiling": true,
+ "gloss": true,
+ "params": {
+  "n_source": "keep",
+  "d_low": 1.0,
+  "d_high": 0.0,
+  "d_cutoff": 0.1,
+  "s_gloss_vary": 3.0,
+  "s_gloss_detail": 0.08
+ },
+ "textures": {
+  "metpan_caution": {
+   "material": "paint",
+   "s_metal_vary": 2.0,
+   "s_metal": 0.2
+  },
+  "floor1stripe": {
+   "material": "metal"
+  }
+ }
+}
