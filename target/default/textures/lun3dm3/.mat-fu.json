@@ -25,19 +25,27 @@
    "material": "paint"
   },
   "concrete0dark": {
-   "material": "concrete"
+   "material": "concrete",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.4
   },
   "dmetsupport1": {
    "material": "metal"
   },
   "floor1": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "floor1stripe": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "floor2": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "lite1": {
    "material": "metal"
@@ -46,7 +54,9 @@
    "material": "metal"
   },
   "metglu": {
-   "material": "concrete"
+   "material": "concrete",
+   "s_reflect": 0.25,
+   "specularity_mean": 1.4
   },
   "metglu2": {
    "material": "concrete"

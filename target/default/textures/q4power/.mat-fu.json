@@ -34,10 +34,14 @@
    "material": "rust"
   },
   "hexflr2": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "light_r1": {
-   "material": "metal"
+   "material": "metal",
+   "s_reflect": 0.25,
+   "specularity_mean": 2.45
   },
   "mech1": {
    "material": "metal"

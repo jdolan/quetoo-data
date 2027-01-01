@@ -4,7 +4,7 @@
 {
 "classname" "worldspawn"
 "_tb_textures" "textures/aerowalk;textures/common;textures/effects;textures/padbase;textures/q4power;textures/quake2"
-"ambient" ".5"
+"ambient" "0.331"
 "message" "Aerowalk"
 "min_clients" "4"
 "model" "*0"
@@ -9234,7 +9234,7 @@
 {
 "classname" "light"
 "color" "0.184 0.8 1"
-"intensity" "1.666"
+"intensity" "1.101"
 "origin" "128 -112 176"
 "radius" "450"
 }
@@ -9286,12 +9286,13 @@
 "_size" "24"
 "light" "100"
 "origin" "-320.000000 264.000000 248.000000"
+"intensity" "0.661"
 }
 // entity 62
 {
 "classname" "light"
 "color" ".9 .9 1"
-"intensity" "0.75"
+"intensity" "0.496"
 "origin" "-344 -552 840"
 "radius" "2000"
 "team" "sky"
@@ -9327,7 +9328,7 @@
 {
 "classname" "light"
 "color" "0.58 0.85 1"
-"intensity" "2.5"
+"intensity" "1.653"
 "origin" "-344 -536 840"
 "radius" "325"
 "team" "thin_cyan"
@@ -9366,7 +9367,7 @@
 {
 "classname" "light"
 "color" "0.3 0.7 1"
-"intensity" "3"
+"intensity" "1.983"
 "origin" "-344 -520 840"
 "radius" "120"
 "team" "sm_blue"
@@ -9375,14 +9376,14 @@
 // entity 74
 {
 "classname" "light"
-"intensity" "3"
+"intensity" "1.983"
 "origin" "-464 -612 412"
 "team" "thin_cyan"
 }
 // entity 75
 {
 "classname" "light"
-"intensity" "3"
+"intensity" "1.983"
 "origin" "-600 -480 412"
 "team" "thin_cyan"
 }
@@ -9432,7 +9433,7 @@
 {
 "classname" "light"
 "color" "0 0.75 1"
-"intensity" "2"
+"intensity" "1.322"
 "origin" "-424 -472 840"
 "radius" "300"
 "style" "mnopqrstuvwxyzyxwvutsrqponm"
@@ -9505,7 +9506,7 @@
 {
 "classname" "light"
 "color" "0.2 0.5 1"
-"intensity" "2.5"
+"intensity" "1.653"
 "origin" "-376 -296 152"
 "team" "thin_blue"
 "team_master" "1"
@@ -9634,7 +9635,7 @@
 {
 "classname" "light"
 "color" ".3 .6 1"
-"intensity" "3"
+"intensity" "1.983"
 "origin" "-192 -96 -24"
 "radius" "240"
 "style" "zv"

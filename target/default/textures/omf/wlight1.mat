@@ -1,7 +1,7 @@
 {
 	diffusemap omf/wlight1
 	roughness 5.46
-	specularity 1.70
+	specularity 10.91
 	parallax 2.03
 	{
 		texture omf/wlight1fx
@@ -12,4 +12,5 @@
 		scale.s 1.100
 		flare flare_1
 	}
+	surface "metal"
 }

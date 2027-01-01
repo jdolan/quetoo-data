@@ -1,7 +1,7 @@
 {
 	diffusemap gehenna/light4
 	roughness 1.06
-	specularity 2.37
+	specularity 8.30
 	parallax 2.46
 	{
 		texture gehenna/light4_fx
@@ -11,4 +11,5 @@
 		color 1.00 1.00 1.00 1.00
 		flare flare_2
 	}
+	surface "metal"
 }

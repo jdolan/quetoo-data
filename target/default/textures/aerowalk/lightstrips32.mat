@@ -1,11 +1,12 @@
 {
 	diffusemap aerowalk/lightstrips32
 	roughness 1.35
-	specularity 1.74
+	specularity 10.28
 	parallax 0.00
 	{
 		texture aerowalk/lightstrips32_glow
 		scroll.t 2.000
 		emissive 1.00
 	}
+	surface "metal"
 }
