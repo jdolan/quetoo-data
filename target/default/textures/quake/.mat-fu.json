@@ -17,13 +17,14 @@
   "h_freq_cutoff": 0.1,
   "h_freq_low_gain": 0.35,
   "d_gain": 12.0,
-  "d_glow_above": 0.3
+  "d_glow_above": 0.3,
+  "s_tint": 0.8
  },
  "textures": {
   "cop1_1": {
    "material": "copper",
-   "specularity": 3.0,
-   "parallax": 2.5
+   "parallax": 2.5,
+   "specularity_mean": 3.0
   },
   "city4_1": {
    "material": "stone"
@@ -48,8 +49,8 @@
   },
   "wizmet1_2": {
    "material": "metal",
-   "specularity": 1.79,
-   "parallax": 2.96
+   "parallax": 2.96,
+   "specularity_mean": 1.79
   },
   "wizwood1_2": {
    "material": "wood"
@@ -60,9 +61,9 @@
   "afloor1_4": {
    "material": "stone",
    "s_gloss": 0.55,
-   "specularity": 3.9,
    "s_gloss_detail": 0.4,
-   "parallax": 4.5
+   "parallax": 4.5,
+   "specularity_mean": 3.9
   },
   "rock3_8": {
    "material": "stone"
@@ -74,25 +75,25 @@
   },
   "adoor03_6": {
    "material": "stone",
-   "specularity": 2.7,
-   "parallax": 1.5
+   "parallax": 1.5,
+   "specularity_mean": 2.7
   },
   "afloor1_3": {
    "material": "stone",
    "s_gloss": 0.55,
-   "specularity": 4.0,
    "s_gloss_detail": 0.4,
-   "parallax": 4.5
+   "parallax": 4.5,
+   "specularity_mean": 4.0
   },
   "city1_4": {
    "material": "stone",
    "parallax": 4.3,
-   "specularity": 1.0
+   "specularity_mean": 1.0
   },
   "city2_3": {
    "material": "stone",
-   "specularity": 4.0,
-   "parallax": 3.0
+   "parallax": 3.0,
+   "specularity_mean": 4.0
   },
   "city2_5": {
    "material": "stone"
@@ -100,12 +101,12 @@
   "city2_6": {
    "material": "stone",
    "parallax": 4.0,
-   "specularity": 1.0
+   "specularity_mean": 1.0
   },
   "city3_4": {
    "material": "stone",
-   "specularity": 3.5,
-   "parallax": 3.0
+   "parallax": 3.0,
+   "specularity_mean": 3.5
   },
   "city8_2": {
    "material": "stone"
@@ -118,8 +119,8 @@
   },
   "wswamp2_3": {
    "material": "stone",
-   "specularity": 3.0,
-   "parallax": 2.96
+   "parallax": 2.96,
+   "specularity_mean": 3.0
   },
   "button+0": {
    "material": "copper"
@@ -135,8 +136,8 @@
   },
   "cop1_7": {
    "material": "copper",
-   "specularity": 3.0,
-   "parallax": 3.0
+   "parallax": 3.0,
+   "specularity_mean": 3.0
   },
   "cop1_trim1a": {
    "material": "copper"
@@ -177,21 +178,21 @@
   },
   "metal1_7": {
    "material": "metal",
-   "specularity": 4.8,
-   "parallax": 1.97
+   "parallax": 1.97,
+   "specularity_mean": 4.8
   },
   "metal2_2": {
    "material": "metal"
   },
   "metal2_3": {
    "material": "metal",
-   "specularity": 3.5,
-   "parallax": 3.5
+   "parallax": 3.5,
+   "specularity_mean": 3.5
   },
   "metal2_4": {
    "material": "metal",
-   "specularity": 3.8,
-   "parallax": 3.8
+   "parallax": 3.8,
+   "specularity_mean": 3.8
   },
   "metal4_4f": {
    "material": "metal"
@@ -458,8 +459,8 @@
   },
   "metal4_4": {
    "material": "metal",
-   "specularity": 1.2,
-   "parallax": 3.0
+   "parallax": 3.0,
+   "specularity_mean": 1.2
   },
   "metal4_4d": {
    "material": "metal"
@@ -780,6 +781,12 @@
   },
   "wswamp2_1": {
    "material": "stone"
+  }
+ },
+ "materials": {
+  "metal": {
+   "s_metal": 0.2,
+   "s_metal_tint": 0.8
   }
  }
 }
