@@ -1,6 +1,7 @@
 {
 	diffusemap quake/dem4_1
 	normalmap quake/dem4_4_norm
+	specularmap quake/dem4_4_spec
 	roughness 0.99
 	parallax 2.02
 	{
@@ -8,4 +9,5 @@
 		lighting 1.50
 		emissive 1.00
 	}
+	specularity 1.80
 }

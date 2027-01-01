@@ -5,7 +5,7 @@
 {
 "classname" "worldspawn"
 "_tb_textures" "textures/common;textures/effects;textures/quake"
-"ambient" "0.33"
+"ambient" "0.16"
 "author" "Remake by jdolan"
 "items" "quake"
 "message" "^1Claustro^8phobopolis^7"
@@ -14060,7 +14060,7 @@
 {
 "classname" "light"
 "color" "1 .9 1"
-"intensity" "2.4"
+"intensity" "1.16"
 "origin" "-752 44 272"
 "radius" "320"
 "team" "x"
@@ -14076,7 +14076,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "2"
+"intensity" "0.967"
 "origin" "-736 -240 208"
 "radius" "180"
 "team" "rune"
@@ -14175,7 +14175,7 @@
 // entity 129
 {
 "classname" "light"
-"intensity" "2"
+"intensity" "0.967"
 "origin" "688 864 -40"
 "radius" "400"
 "team" "rune"
@@ -14256,7 +14256,7 @@
 {
 "classname" "light"
 "color" "1.0 0.8 1.0"
-"intensity" "1.5"
+"intensity" "0.725"
 "origin" "464 -568 48"
 "radius" "200"
 "team" "cross"
@@ -14339,7 +14339,7 @@
 {
 "classname" "light"
 "color" "1.0 0.3 0.2"
-"intensity" "4"
+"intensity" "1.7"
 "origin" "-336 -184 -72"
 "radius" "360"
 "team" "lava"
@@ -14457,7 +14457,7 @@
 {
 "classname" "light"
 "color" ".7 .4 .7"
-"intensity" "2"
+"intensity" "0.967"
 "origin" "-476 -128 572"
 "radius" "768"
 "team" "sun"
@@ -14578,6 +14578,7 @@
 "origin" "236 244 -12"
 "team" "water"
 "team_master" "1"
+"intensity" "0.483"
 }
 // entity 194
 {
@@ -14715,7 +14716,7 @@
 {
 "classname" "light"
 "color" "1 .4 .4"
-"intensity" "1.4"
+"intensity" "0.677"
 "origin" "-380 160 48"
 "radius" "150"
 "style" "zzyyxxwwvvuuttuuvvwwxxyy"
