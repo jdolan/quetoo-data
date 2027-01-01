@@ -6,7 +6,7 @@
 "classname" "worldspawn"
 "items" "quake2"
 "_tb_textures" "textures/common;textures/decals;textures/effects;textures/prototype;textures/quake2"
-"ambient" "0.15"
+"ambient" "0.093"
 "message" "The WareHouse"
 "min_clients" "8"
 "model" "*0"
@@ -17331,12 +17331,14 @@
 "classname" "light"
 "color" "1 0 0"
 "origin" "-1112 1056 40"
+"intensity" "0.617"
 }
 // entity 173
 {
 "classname" "light"
 "color" "1 0 0"
 "origin" "928 -1056 708"
+"intensity" "0.617"
 }
 // entity 174
 {
@@ -18017,6 +18019,7 @@
 "radius" "250"
 "targetname" ""
 "_tb_layer" "4"
+"intensity" "0.617"
 }
 // entity 214
 {
@@ -18049,7 +18052,7 @@
 // entity 218
 {
 "classname" "light"
-"intensity" "0.6"
+"intensity" "0.37"
 "origin" "512.000000 0.000000 416.000000"
 "radius" "250"
 "targetname" ""
@@ -18209,6 +18212,7 @@
 "radius" "750"
 "targetname" "lt_BigWhite"
 "_tb_layer" "4"
+"intensity" "0.617"
 }
 // entity 241
 {
@@ -18217,6 +18221,7 @@
 "radius" "750"
 "targetname" "lt_BigWhite"
 "_tb_layer" "4"
+"intensity" "0.617"
 }
 // entity 242
 {
@@ -18225,6 +18230,7 @@
 "radius" "750"
 "targetname" "lt_BigWhite"
 "_tb_layer" "4"
+"intensity" "0.617"
 }
 // entity 243
 {
@@ -19161,7 +19167,7 @@
 // entity 376
 {
 "classname" "light"
-"intensity" ".333"
+"intensity" "0.205"
 "origin" "160 -72 672"
 "team" "lg_white"
 "_tb_layer" "4"
@@ -19178,7 +19184,7 @@
 {
 "classname" "light"
 "color" "1 0.85 0.25"
-"intensity" "2"
+"intensity" "1.234"
 "origin" "-56 40 776"
 "radius" "180"
 "team" "thin_yellow"
@@ -19189,7 +19195,7 @@
 {
 "classname" "light"
 "color" "1 1 1"
-"intensity" ".666"
+"intensity" "0.411"
 "origin" "-40 40 776"
 "radius" "750"
 "style" "zy"
@@ -19201,7 +19207,7 @@
 {
 "classname" "light"
 "color" "1 0.9 0.7"
-"intensity" "1.666"
+"intensity" "1.028"
 "origin" "-24 40 776"
 "radius" "400"
 "team" "sq_white"
@@ -19212,7 +19218,7 @@
 {
 "classname" "light"
 "color" "1 .9 .7"
-"intensity" "2"
+"intensity" "1.234"
 "origin" "-8 40 776"
 "radius" "240"
 "team" "sm_white"
@@ -19223,7 +19229,7 @@
 {
 "classname" "light"
 "color" "1 .9 .7"
-"intensity" "2"
+"intensity" "1.234"
 "origin" "-8 24 776"
 "radius" "200"
 "team" "sm_white2"
@@ -19234,7 +19240,7 @@
 {
 "classname" "light"
 "color" "0.25 0.85 1"
-"intensity" "1.8"
+"intensity" "1.11"
 "origin" "8 40 776"
 "radius" "250"
 "team" "sm_blue"
@@ -19245,7 +19251,7 @@
 {
 "classname" "light"
 "color" "1 0.6 0"
-"intensity" "3"
+"intensity" "1.85"
 "origin" "24 40 776"
 "radius" "200"
 "team" "sm_orange"
@@ -19256,7 +19262,7 @@
 {
 "classname" "light"
 "color" "1 1 1"
-"intensity" "0.666"
+"intensity" "0.411"
 "origin" "40 40 776"
 "radius" "2000"
 "team" "sky"
@@ -19267,7 +19273,7 @@
 {
 "classname" "light"
 "color" "0.25 0.85 1"
-"intensity" "3"
+"intensity" "1.85"
 "origin" "8 24 776"
 "radius" "200"
 "team" "sm_blue2"

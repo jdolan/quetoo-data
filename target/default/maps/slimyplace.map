@@ -6,7 +6,7 @@
 "classname" "worldspawn"
 "items" "quake2"
 "_tb_textures" "textures/common;textures/decals;textures/effects;textures/quake2"
-"ambient" "0.2"
+"ambient" "0.119"
 "message" "The Slimy Place"
 "min_clients" "6"
 "model" "*0"
@@ -9577,7 +9577,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-736 496 128"
 "radius" "150"
 }
@@ -9585,7 +9585,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-608 496 128"
 "radius" "150"
 }
@@ -9593,7 +9593,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-480 496 128"
 "radius" "150"
 }
@@ -9601,7 +9601,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-576 -768 128"
 "radius" "150"
 }
@@ -9609,7 +9609,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-448 -768 128"
 "radius" "150"
 }
@@ -9617,7 +9617,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-320 -768 128"
 "radius" "150"
 }
@@ -9625,7 +9625,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-544 608 -124"
 "radius" "150"
 }
@@ -9641,6 +9641,7 @@
 "color" "1 0.6 0.2"
 "origin" "-208 864 208"
 "radius" "400"
+"intensity" "0.595"
 }
 // entity 77
 {
@@ -9652,7 +9653,7 @@
 {
 "classname" "light"
 "color" "1 0.6 0.2"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "84 -160 64"
 "radius" "400"
 "team" "bigyeller"
@@ -9662,7 +9663,7 @@
 {
 "classname" "light"
 "color" "1 0.6 0.2"
-"intensity" "1.5"
+"intensity" "0.893"
 "origin" "-416 656 208"
 "radius" "300"
 "team" "lilyeller"
@@ -9688,12 +9689,13 @@
 "origin" "320 -400 -20"
 "team" "greenish"
 "team_master" "1"
+"intensity" "0.595"
 }
 // entity 83
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-544 472 -104"
 "radius" "150"
 }
@@ -9701,7 +9703,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-416 472 -104"
 "radius" "150"
 }
@@ -9709,7 +9711,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-288 472 -104"
 "radius" "150"
 }
@@ -9717,7 +9719,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-688 112 -104"
 "radius" "150"
 }
@@ -9725,7 +9727,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-528 112 -104"
 "radius" "150"
 }
@@ -9733,7 +9735,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "596 32 -104"
 "radius" "150"
 }
@@ -9741,7 +9743,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "596 160 -104"
 "radius" "150"
 }
@@ -9749,7 +9751,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "600 288 -104"
 "radius" "150"
 }
@@ -9757,7 +9759,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-804 32 88"
 "radius" "150"
 }
@@ -9765,7 +9767,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "-804 96 88"
 "radius" "150"
 }
@@ -9786,6 +9788,7 @@
 "classname" "light"
 "color" "1 0.6 0.2"
 "origin" "224 -160 4"
+"intensity" "0.595"
 }
 // entity 96
 {
@@ -9984,7 +9987,7 @@
 {
 "classname" "light"
 "color" "0.75  1 0"
-"intensity" "2"
+"intensity" "1.191"
 "origin" "256 64 -104"
 "radius" "150"
 }
