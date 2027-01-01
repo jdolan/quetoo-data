@@ -5,7 +5,7 @@
 {
 "classname" "worldspawn"
 "_tb_textures" "textures/common;textures/decals;textures/effects;textures/prototype;textures/quake;textures/quake2;textures/quake3/sfx;textures/quake3/skin"
-"ambient" "0.2 0.175 0.025"
+"ambient" "0.096 0.084 0.012"
 "author" "Skies912"
 "hook" "1"
 "items" "quake"
@@ -23753,14 +23753,14 @@
 // entity 213
 {
 "classname" "light"
-"intensity" "0.5"
+"intensity" "0.24"
 "origin" "-544 0 -128"
 "team" "red_rune"
 }
 // entity 214
 {
 "classname" "light"
-"intensity" "0.5"
+"intensity" "0.24"
 "origin" "-544 0 64"
 "team" "red_rune"
 }
@@ -25407,7 +25407,7 @@
 "color" "1 0.9 0.6"
 "style" "wxyzzyxw"
 "radius" "200"
-"intensity" "0.333"
+"intensity" "0.16"
 }
 // entity 268
 {
@@ -25604,7 +25604,7 @@
 "origin" "40 872 776"
 "color" "1 0.25 0"
 "drift" "0.5"
-"intensity" "3"
+"intensity" "1.442"
 "radius" "325"
 "style" "zyxwuuwxyz"
 "team" "lava"
@@ -25758,7 +25758,7 @@
 "classname" "light"
 "origin" "-544 -144 -336"
 "color" "1 0.9 0.6"
-"intensity" "2"
+"intensity" "0.961"
 "radius" "300"
 "team" "med_yellow"
 }
@@ -25767,7 +25767,7 @@
 "classname" "light"
 "origin" "-544 144 -336"
 "color" "1 0.9 0.6"
-"intensity" "2"
+"intensity" "0.961"
 "radius" "300"
 "team" "med_yellow"
 }
@@ -25966,7 +25966,7 @@
 "classname" "light"
 "origin" "-1056 0 -424"
 "team" "flame"
-"intensity" "0.5"
+"intensity" "0.24"
 }
 // entity 304
 {
@@ -27971,7 +27971,7 @@
 {
 "classname" "light"
 "color" "0.95686275 0.6509804 0.27450982"
-"intensity" "0.75"
+"intensity" "0.36"
 "origin" "0 416 720"
 "_tb_layer" "4311"
 }
@@ -27979,7 +27979,7 @@
 {
 "classname" "light"
 "color" "0.95686275 0.6509804 0.27450982"
-"intensity" "0.75"
+"intensity" "0.36"
 "origin" "0 -416 720"
 "_tb_layer" "4311"
 }
@@ -28008,7 +28008,7 @@
 {
 "classname" "light"
 "color" "1 0.9000076 0.7000076"
-"intensity" "2"
+"intensity" "0.961"
 "origin" "-1792 576 430"
 "radius" "350"
 "_tb_layer" "4311"
@@ -28016,7 +28016,7 @@
 // entity 326
 {
 "classname" "light"
-"intensity" "0.85"
+"intensity" "0.408"
 "origin" "-1824 576 664"
 "team" "sky"
 "_tb_layer" "4311"
@@ -28146,7 +28146,7 @@
 {
 "classname" "light"
 "color" "1 0.5000076 0"
-"intensity" "2"
+"intensity" "0.961"
 "origin" "16 912 42"
 "radius" "225"
 "team" "sm_orange"
@@ -28162,7 +28162,7 @@
 // entity 346
 {
 "classname" "light"
-"intensity" "0.66"
+"intensity" "0.317"
 "origin" "-1344 0 824"
 "team" "sky"
 "_tb_layer" "4311"
@@ -28220,7 +28220,7 @@
 {
 "classname" "light"
 "color" "0.5 0.75 1"
-"intensity" "6"
+"intensity" "2.883"
 "origin" "1052 56 352"
 "radius" "110"
 "team" "sm_blue"
@@ -28230,7 +28230,7 @@
 {
 "classname" "light"
 "color" "0.5 0.75 1"
-"intensity" "6"
+"intensity" "2.883"
 "origin" "1052 -56 352"
 "radius" "110"
 "team" "sm_blue"
@@ -28302,7 +28302,7 @@
 // entity 365
 {
 "classname" "light"
-"intensity" "3"
+"intensity" "1.442"
 "origin" "-896 1304 48"
 "radius" "250"
 "team" "med_white"
@@ -28355,7 +28355,7 @@
 // entity 372
 {
 "classname" "light"
-"intensity" "0.66"
+"intensity" "0.317"
 "origin" "-576 1216 360"
 "radius" "999"
 "team" "sky"
@@ -28364,7 +28364,7 @@
 // entity 373
 {
 "classname" "light"
-"intensity" "0.66"
+"intensity" "0.317"
 "origin" "-384 1216 360"
 "team" "sky"
 "_tb_layer" "4311"
@@ -28372,7 +28372,7 @@
 // entity 374
 {
 "classname" "light"
-"intensity" "0.66"
+"intensity" "0.317"
 "origin" "-192 1216 360"
 "team" "sky"
 "_tb_layer" "4311"
@@ -28381,7 +28381,7 @@
 {
 "classname" "light"
 "color" "1 0.9000076 0.7000076"
-"intensity" "2"
+"intensity" "0.961"
 "origin" "-576 1334 48"
 "radius" "125"
 "_tb_layer" "4311"
@@ -28390,7 +28390,7 @@
 {
 "classname" "light"
 "color" "1 0.9000076 0.7000076"
-"intensity" "2"
+"intensity" "0.961"
 "origin" "-192 1334 48"
 "radius" "125"
 "_tb_layer" "4311"
@@ -28399,7 +28399,7 @@
 {
 "classname" "light"
 "color" "1 0.9000076 0.7000076"
-"intensity" "2"
+"intensity" "0.961"
 "origin" "-576 1098 48"
 "radius" "125"
 "_tb_layer" "4311"
@@ -28408,7 +28408,7 @@
 {
 "classname" "light"
 "color" "1 0.9000076 0.7000076"
-"intensity" "2"
+"intensity" "0.961"
 "origin" "-192 1098 48"
 "radius" "125"
 "_tb_layer" "4311"
@@ -28455,14 +28455,14 @@
 // entity 384
 {
 "classname" "light"
-"intensity" "0.66"
+"intensity" "0.317"
 "origin" "-928 1184 568"
 "_tb_layer" "4311"
 }
 // entity 385
 {
 "classname" "light"
-"intensity" "0.66"
+"intensity" "0.317"
 "origin" "-1184 1056 568"
 "_tb_layer" "4311"
 }
@@ -28476,7 +28476,7 @@
 // entity 387
 {
 "classname" "light"
-"intensity" "0.4"
+"intensity" "0.192"
 "origin" "-1344 -384 632"
 "team" "sky"
 "_tb_layer" "4311"
@@ -28506,7 +28506,7 @@
 {
 "classname" "light"
 "color" "1 0.2500038 0"
-"intensity" "1.35"
+"intensity" "0.649"
 "origin" "0 784 368"
 "radius" "450"
 "style" "mmnqnnmqqtqzppmnnt"
@@ -28550,7 +28550,7 @@
 // entity 397
 {
 "classname" "light"
-"intensity" "3"
+"intensity" "1.442"
 "origin" "-896 1128 48"
 "radius" "250"
 "team" "med_white"
@@ -28879,7 +28879,7 @@
 {
 "classname" "light"
 "color" "1 0.09411765 0"
-"intensity" "2"
+"intensity" "0.961"
 "origin" "40 792 776"
 "radius" "350"
 "style" "mzqqmmgzzgmmgzmggzg"
@@ -28891,7 +28891,7 @@
 {
 "classname" "light"
 "color" "1 0.5 0"
-"intensity" "2"
+"intensity" "0.961"
 "origin" "-40 792 776"
 "radius" "350"
 "style" "qqzqzz"
@@ -28903,7 +28903,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "1.75"
+"intensity" "0.841"
 "origin" "-40 808 776"
 "radius" "150"
 "team" "red_rune"
@@ -28914,7 +28914,7 @@
 {
 "classname" "light"
 "color" "1 0.9 0.6"
-"intensity" "1.5"
+"intensity" "0.721"
 "origin" "-40 824 776"
 "radius" "525"
 "team" "lg_white"
@@ -28925,7 +28925,7 @@
 {
 "classname" "light"
 "color" "1 0.9 0.6"
-"intensity" "2.85"
+"intensity" "1.369"
 "origin" "-40 840 776"
 "radius" "450"
 "team" "med_white"
@@ -28936,7 +28936,7 @@
 {
 "classname" "light"
 "color" "1 0.9 0.7"
-"intensity" "2.5"
+"intensity" "1.201"
 "origin" "-40 856 776"
 "radius" "300"
 "team" "sm_white"
@@ -28947,7 +28947,7 @@
 {
 "classname" "light"
 "color" "1 0.75 0.5"
-"intensity" "1"
+"intensity" "0.481"
 "origin" "-40 872 776"
 "radius" "2000"
 "team" "sky"
@@ -28958,7 +28958,7 @@
 {
 "classname" "light"
 "color" "1 0.5 0"
-"intensity" "2"
+"intensity" "0.961"
 "origin" "40 808 776"
 "radius" "450"
 "style" "mmnmmommommnonmmonqnmmo"

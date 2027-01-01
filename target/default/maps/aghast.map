@@ -6,7 +6,7 @@
 "classname" "worldspawn"
 "ash" "0.5"
 "_tb_textures" "textures/common;textures/decals;textures/effects;textures/prototype;textures/quake"
-"ambient" "0.75"
+"ambient" "0.363"
 "author" "Vondur"
 "items" "quake"
 "message" "^3Aghast^7 by ^1Vondur^7"
@@ -6220,6 +6220,7 @@
 "color" "0.9 0.7 0.5"
 "origin" "336 176 312"
 "radius" "180"
+"intensity" "0.484"
 }
 // entity 50
 {
@@ -6275,6 +6276,7 @@
 "origin" "968 -192 64"
 "radius" "150"
 "wait" "0.8"
+"intensity" "0.484"
 }
 // entity 59
 {
@@ -6295,6 +6297,7 @@
 "origin" "-176 -768 288"
 "radius" "240"
 "wait" "2"
+"intensity" "0.484"
 }
 // entity 62
 {
@@ -6715,6 +6718,7 @@
 "color" "1.0 0.9 0.6"
 "origin" "320 496 8"
 "radius" "160"
+"intensity" "0.484"
 }
 // entity 109
 {
@@ -6750,7 +6754,7 @@
 {
 "classname" "light"
 "color" "1.0 0.9 0.6"
-"intensity" "2"
+"intensity" "0.967"
 "origin" "448 688 164"
 "radius" "160"
 }
@@ -6927,7 +6931,7 @@
 {
 "classname" "light"
 "color" "1.0 0.65 0.65"
-"intensity" ".666"
+"intensity" "0.322"
 "origin" "488 -360 456"
 "radius" "2048"
 "team" "sky"
@@ -6937,7 +6941,7 @@
 {
 "classname" "light"
 "color" "1.0 0.9 0.6"
-"intensity" "2"
+"intensity" "0.967"
 "origin" "472 -360 456"
 "radius" "225"
 "team" "med_yellow"
@@ -6948,7 +6952,7 @@
 "classname" "light"
 "color" "1 0.7 0.2"
 "drift" "1"
-"intensity" "2.5"
+"intensity" "1.209"
 "origin" "408 -360 456"
 "radius" "380"
 "style" "mmnmmommommnonmmonqnmmo"
@@ -6960,7 +6964,7 @@
 "classname" "light"
 "color" "1.0 0.9 0.6"
 "drift" "1"
-"intensity" "1.5"
+"intensity" "0.725"
 "origin" "456 -360 456"
 "radius" "300"
 "style" "zyxwvutsrqponmlmnopqrstuvwxyz"
@@ -6971,7 +6975,7 @@
 {
 "classname" "light"
 "color" "1.0 0.8 0.7"
-"intensity" "1.5"
+"intensity" "0.725"
 "origin" "408 -344 456"
 "radius" "200"
 "style" "qqzqzz"
@@ -6982,7 +6986,7 @@
 {
 "classname" "light"
 "color" "0.9 0.7 0.5"
-"intensity" "1.5"
+"intensity" "0.725"
 "origin" "440 -360 456"
 "radius" "225"
 "team" "large2"

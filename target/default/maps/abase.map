@@ -5,7 +5,7 @@
 {
 "classname" "worldspawn"
 "_tb_textures" "textures/common;textures/decals;textures/effects;textures/evil;textures/padbase;textures/prototype;textures/quake"
-"ambient" "0.125"
+"ambient" "0.069"
 "author" "Skies912 - Remake of DM3 from Quake 1"
 "games" "dm tdm"
 "items" "quake"
@@ -16654,7 +16654,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "2"
+"intensity" "1.11"
 "origin" "972 896 96"
 "radius" "150"
 "style" "mmmmddddd"
@@ -18985,7 +18985,7 @@
 {
 "classname" "light"
 "color" "1 0.33 0"
-"intensity" "2"
+"intensity" "1.11"
 "origin" "-480 704 20"
 "radius" "48"
 "style" "mmzz"
@@ -19112,7 +19112,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "2"
+"intensity" "1.11"
 "origin" "-714 -96 192"
 "radius" "180"
 "style" "zy"
@@ -19342,7 +19342,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "4"
+"intensity" "2.221"
 "origin" "-664 1408 -168"
 "radius" "32"
 "style" "mmmmmmmmzzzzzzzz"
@@ -19352,7 +19352,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "4"
+"intensity" "2.221"
 "origin" "-576 1688 -168"
 "radius" "32"
 "style" "mmmmmmmmzzzzzzzz"
@@ -19362,7 +19362,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "4"
+"intensity" "2.221"
 "origin" "-664 1536 -168"
 "radius" "32"
 "style" "mmmmmmmmzzzzzzzz"
@@ -19372,7 +19372,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "4"
+"intensity" "2.221"
 "origin" "-664 1664 -168"
 "radius" "32"
 "style" "mmmmmmmmzzzzzzzz"
@@ -19382,7 +19382,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "4"
+"intensity" "2.221"
 "origin" "-576 1128 -168"
 "radius" "32"
 "style" "mmmmmmmmzzzzzzzz"
@@ -19555,7 +19555,7 @@
 "classname" "light"
 "origin" "256 -1536 52"
 "team" "tiny_yellow"
-"intensity" "1.5"
+"intensity" "0.833"
 "_tb_layer" "34"
 }
 // entity 347
@@ -19951,7 +19951,7 @@
 {
 "classname" "light"
 "color" "1 0 0"
-"intensity" "4"
+"intensity" "2.221"
 "origin" "56 -56 520"
 "radius" "32"
 "style" "mmmmmmmmzzzzzzzz"
@@ -19963,7 +19963,7 @@
 {
 "classname" "light"
 "color" "1 0.9 0.7"
-"intensity" "2.5"
+"intensity" "1.388"
 "origin" "-56 8 520"
 "radius" "300"
 "team" "sm_white"
@@ -19974,7 +19974,7 @@
 {
 "classname" "light"
 "color" "0.03 0.4 1"
-"intensity" "2.5"
+"intensity" "1.388"
 "origin" "-56 24 520"
 "radius" "200"
 "team" "sm_blue"
@@ -19985,7 +19985,7 @@
 {
 "classname" "light"
 "color" "0.28 0.78 1"
-"intensity" "3.5"
+"intensity" "1.943"
 "origin" "-56 40 520"
 "radius" "100"
 "team" "blue_strip"
@@ -19996,7 +19996,7 @@
 {
 "classname" "light"
 "color" "1 0.95 0.55"
-"intensity" "3"
+"intensity" "1.665"
 "origin" "-56 -8 520"
 "radius" "350"
 "team" "sm_yellow"
@@ -20007,7 +20007,7 @@
 {
 "classname" "light"
 "color" "1 0.95 0.55"
-"intensity" "3"
+"intensity" "1.665"
 "origin" "-56 -24 520"
 "radius" "350"
 "team" "tiny_yellow"
@@ -20018,7 +20018,7 @@
 {
 "classname" "light"
 "color" "1 0.95 0.55"
-"intensity" "2"
+"intensity" "1.11"
 "origin" "-56 -40 520"
 "radius" "425"
 "team" "long_yellow"
@@ -20028,7 +20028,7 @@
 // entity 383
 {
 "classname" "light"
-"intensity" "1.75"
+"intensity" "0.972"
 "origin" "-56 -56 520"
 "radius" "999"
 "team" "sky"
