@@ -786,7 +786,20 @@
  "materials": {
   "metal": {
    "s_metal": 0.2,
-   "s_metal_tint": 0.8
+   "s_metal_tint": 0.8,
+   "specularity_mean": 3.5
+  },
+  "copper": {
+   "specularity_mean": 3.0
+  },
+  "stone": {
+   "specularity_mean": 3.0
+  },
+  "wood": {
+   "specularity_mean": 2.2
+  },
+  "rust": {
+   "specularity_mean": 2.5
   }
  }
 }
