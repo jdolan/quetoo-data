@@ -6,7 +6,7 @@
 "classname" "worldspawn"
 "items" "quake2"
 "_tb_textures" "textures/common;textures/decals;textures/effects;textures/prototype;textures/quake2"
-"ambient" "0.125"
+"ambient" "0.081"
 "message" "^1The ^3Frag ^1Pipe^7"
 "min_clients" "6"
 "model" "*0"
@@ -13146,7 +13146,7 @@
 {
 "classname" "light"
 "color" "1.0 0.7 0.3"
-"intensity" "2"
+"intensity" "1.289"
 "origin" "1856 1404 148"
 "radius" "200"
 "team" "lt_SmOrange_decor"
@@ -13185,7 +13185,7 @@
 {
 "classname" "light"
 "color" "1 0.8 0.4"
-"intensity" "1.5"
+"intensity" "0.967"
 "origin" "1064 568 720"
 "radius" "800"
 "team" "lt_sky"
@@ -13279,7 +13279,7 @@
 {
 "classname" "light"
 "color" "1.0 0.3 0.1"
-"intensity" "2"
+"intensity" "1.289"
 "origin" "480.000000 1072.000000 72.000000"
 "radius" "360"
 "style" "zutqrstwxyyzzzzytuvyz"
@@ -14056,7 +14056,7 @@
 {
 "classname" "light"
 "color" "1 0.69803923 0.29803923"
-"intensity" "2"
+"intensity" "1.289"
 "origin" "960 168 400"
 "radius" "280"
 "team" "lt_SmOrange_area"
@@ -14232,6 +14232,7 @@
 "classname" "light"
 "color" "0.8 1 0.5"
 "origin" "1548 1324 32"
+"intensity" "0.644"
 }
 // entity 186
 {
