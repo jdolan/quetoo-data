@@ -1,8 +1,9 @@
 {
 	diffusemap quake2/wlight1
-	roughness 1.50
-	specularity 8.27
+	roughness 2.00
+	specularity 5.00
 	parallax 4.00
+	surface "metal"
 	{
 		texture quake2/wlight1fx
 		blend src_alpha one
@@ -12,5 +13,4 @@
 		scale.s 1.100
 		flare flare_1
 	}
-	surface "metal"
 }

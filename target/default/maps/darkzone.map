@@ -6,9 +6,9 @@
 "classname" "worldspawn"
 "_tb_textures" "textures/common;textures/quake;textures/quake"
 "ambient" "0.131"
+"author" "Remake by jdolan"
 "items" "quake"
 "message" "^1T^7he ^1D^7arker ^1Z^7one"
-"author" "Remake by jdolan"
 "min_clients" "4"
 "sky" "sky1"
 "version" "1.0.6"
@@ -5265,7 +5265,6 @@
 {
 "classname" "func_door_secret"
 "angle" "180"
-"model" "*1"
 "sounds" "1"
 "spawnflags" "5"
 // brush 0
@@ -6174,26 +6173,26 @@
 {
 "classname" "light"
 "color" ".8 .6 .7"
+"intensity" "0.874"
 "origin" "-592 0 -224"
 "style" "zyxwvutuvwxy"
+"target" "tele6"
 "team" "tele"
 "team_master" "1"
-"intensity" "0.874"
-"target" "tele6"
 }
 // entity 83
 {
 "classname" "light"
 "origin" "0 0 32"
-"team" "tele"
 "target" "tele4"
+"team" "tele"
 }
 // entity 84
 {
 "classname" "light"
 "origin" "-776 -688 112"
-"team" "tele"
 "target" "tele5"
+"team" "tele"
 }
 // entity 85
 {
@@ -6914,8 +6913,8 @@
 {
 "classname" "light"
 "origin" "-824 240 192"
-"team" "tele"
 "target" "tele5"
+"team" "tele"
 }
 // entity 108
 {
@@ -7503,10 +7502,10 @@
 // entity 131
 {
 "classname" "func_bob"
-"speed" "6"
-"velocity" "0 0 -12"
 "portal" "p4"
+"speed" "6"
 "targetname" "tele4"
+"velocity" "0 0 -12"
 // brush 0
 {
 ( -12 40 96 ) ( -12 32 96 ) ( -12 40 -32 ) quake/cop1_1 [ 0 1 0 0 ] [ 0 0 -1 32 ] 180 0.25 0.25
@@ -7556,10 +7555,10 @@
 // entity 132
 {
 "classname" "func_bob"
-"speed" "6"
-"velocity" "0 0 -12"
-"targetname" "tele6"
 "portal" "p6"
+"speed" "6"
+"targetname" "tele6"
+"velocity" "0 0 -12"
 // brush 0
 {
 ( -604 40 -152 ) ( -604 32 -152 ) ( -604 40 -280 ) quake/cop1_1 [ 0 1 0 0 ] [ 0 0 -1 64 ] 180 0.25 0.25
@@ -7609,10 +7608,10 @@
 // entity 133
 {
 "classname" "func_bob"
-"speed" "6"
-"velocity" "0 0 -12"
-"targetname" "tele5"
 "portal" "p4"
+"speed" "6"
+"targetname" "tele5"
+"velocity" "0 0 -12"
 // brush 0
 {
 ( -864 232 128 ) ( -864 248 128 ) ( -864 232 256 ) quake/cop1_1 [ 0 1 0 -192 ] [ 0 0 -1 160 ] 180 0.25 0.25
@@ -7662,10 +7661,10 @@
 // entity 134
 {
 "classname" "func_bob"
-"speed" "6"
-"velocity" "0 0 -12"
 "portal" "p5"
+"speed" "6"
 "targetname" "tele4"
+"velocity" "0 0 -12"
 // brush 0
 {
 ( -788 -648 176 ) ( -788 -656 176 ) ( -788 -648 48 ) quake/cop1_1 [ 0 1 0 -64 ] [ 0 0 -1 96 ] 90 0.25 0.25
@@ -7715,23 +7714,23 @@
 // entity 135
 {
 "classname" "info_null"
+"angle" "30"
 "origin" "-712 -672 84"
 "targetname" "p4"
-"angle" "30"
 }
 // entity 136
 {
 "classname" "info_null"
+"angle" "0"
 "origin" "72 0 32"
 "targetname" "p6"
-"angle" "0"
 }
 // entity 137
 {
 "classname" "info_null"
+"angle" "270"
 "origin" "-824 168 192"
 "targetname" "p5"
-"angle" "270"
 }
 // entity 138
 {

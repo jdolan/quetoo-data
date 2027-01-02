@@ -8,7 +8,6 @@
 "items" "quake2"
 "message" "The Edge"
 "min_clients" "8"
-"model" "*0"
 "sky" "dragonheart"
 "version" "1.0.9"
 // brush 0
@@ -18364,7 +18363,6 @@
 {
 "classname" "func_plat"
 "height" "258"
-"model" "*1"
 "spawnflags" "1"
 "speed" "200"
 // brush 0
@@ -18426,7 +18424,6 @@
 {
 "classname" "func_plat"
 "lip" "14"
-"model" "*2"
 "spawnflags" "1"
 "speed" "300"
 // brush 0
@@ -20119,11 +20116,11 @@
 {
 "classname" "light"
 "color" "1 .9 .5"
+"intensity" "0.65"
 "origin" "188 380 320"
 "radius" "300"
 "team" "bigslutz"
 "team_master" "1"
-"intensity" "0.65"
 }
 // entity 118
 {
@@ -22648,7 +22645,6 @@
 "classname" "trigger_hurt"
 "_tb_layer" "4"
 "dmg" "2"
-"model" "*3"
 "spawnflags" "8"
 // brush 0
 {

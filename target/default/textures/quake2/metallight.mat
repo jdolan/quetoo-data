@@ -1,11 +1,11 @@
 {
 	diffusemap quake2/metallight
-	roughness 3.61
-	specularity 9.15
+	roughness 1.10
+	specularity 5.00
 	parallax 3.33
+	surface "metal"
 	{
 		texture quake2/metallightfx
 		blend src_alpha one
 	}
-	surface "metal"
 }

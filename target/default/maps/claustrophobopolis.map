@@ -10,7 +10,6 @@
 "items" "quake"
 "message" "^1Claustro^8phobopolis^7"
 "min_clients" "6"
-"model" "*0"
 "sky" "sky1"
 "version" "1.0.12"
 // brush 0
@@ -13001,13 +13000,12 @@
 // entity 2
 {
 "classname" "func_door"
+"ai_hint" "trap"
 "angle" "180"
-"model" "*1"
 "sounds" "1"
 "speed" "250"
 "targetname" "t1"
 "team" "lava_doors"
-"ai_hint" "trap"
 // brush 0
 {
 ( -768 8 0 ) ( -768 -160 0 ) ( -768 8 -16 ) quake/mmetal1_2 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
@@ -13021,13 +13019,12 @@
 // entity 3
 {
 "classname" "func_door"
+"ai_hint" "trap"
 "angle" "0"
-"model" "*2"
 "sounds" "1"
 "speed" "250"
 "targetname" "t1"
 "team" "lava_doors"
-"ai_hint" "trap"
 // brush 0
 {
 ( -476 64 -4 ) ( -476 -384 -4 ) ( -476 -384 -16 ) quake/mmetal1_2 [ 0 1 0 0 ] [ 0 0 -1 -12 ] 0 0.25 0.25
@@ -13042,7 +13039,6 @@
 {
 "classname" "func_button"
 "angle" "90"
-"model" "*3"
 "sounds" "1"
 "target" "t1"
 // brush 0
@@ -13058,13 +13054,12 @@
 // entity 5
 {
 "classname" "func_door"
+"ai_hint" "trap"
 "angle" "270"
-"model" "*4"
 "sounds" "1"
 "speed" "250"
 "targetname" "t1"
 "team" "lava_doors2"
-"ai_hint" "trap"
 "wait" "4"
 // brush 0
 {
@@ -13079,14 +13074,13 @@
 // entity 6
 {
 "classname" "func_door"
+"ai_hint" "trap"
 "angle" "90"
 "lip" "0"
-"model" "*5"
 "spawnflags" "4"
 "speed" "250"
 "targetname" "t1"
 "team" "lava_doors2"
-"ai_hint" "trap"
 "wait" "4"
 // brush 0
 {
@@ -13101,7 +13095,6 @@
 // entity 7
 {
 "classname" "trigger_teleporter"
-"model" "*6"
 "target" "t2"
 // brush 0
 {
@@ -13123,14 +13116,13 @@
 // entity 9
 {
 "classname" "func_door"
+"ai_hint" "trap"
 "angle" "0"
 "dmg" "1000"
-"model" "*7"
 "sounds" "1"
 "spawnflags" "4"
 "speed" "200"
 "targetname" "t3"
-"ai_hint" "trap"
 // brush 0
 {
 ( -1064 128 0 ) ( -1064 -112 0 ) ( -1064 -112 -144 ) quake/metalt2_1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
@@ -13145,7 +13137,6 @@
 {
 "classname" "func_button"
 "angle" "90"
-"model" "*8"
 "sounds" "1"
 "target" "t1"
 // brush 0
@@ -13161,14 +13152,13 @@
 // entity 11
 {
 "classname" "func_door"
+"ai_hint" "trap"
 "angle" "180"
 "dmg" "1000"
-"model" "*9"
 "sounds" "1"
 "spawnflags" "4"
 "speed" "200"
 "targetname" "t3"
-"ai_hint" "trap"
 // brush 0
 {
 ( -24 64 256 ) ( -24 -160 256 ) ( -24 -160 0 ) quake/altar1_1 [ 0 1 0 110.875 ] [ 0 0 -1 0.375 ] 0 0.439293 0.436813
@@ -13188,7 +13178,6 @@
 // entity 13
 {
 "classname" "func_door"
-"model" "*10"
 "sounds" "1"
 "speed" "200"
 "targetname" "t6"
@@ -13206,7 +13195,6 @@
 // entity 14
 {
 "classname" "func_door"
-"model" "*11"
 "sounds" "1"
 "speed" "200"
 "targetname" "t6"
@@ -13300,7 +13288,6 @@
 {
 "classname" "func_door"
 "angle" "270"
-"model" "*12"
 "sounds" "1"
 "spawnflags" "1"
 "speed" "200"
@@ -13320,7 +13307,6 @@
 {
 "classname" "func_button"
 "angle" "270"
-"model" "*13"
 "sounds" "1"
 "spawnflags" "1"
 "target" "t10"
@@ -13353,7 +13339,6 @@
 {
 "classname" "func_door"
 "lip" "64"
-"model" "*14"
 "sounds" "1"
 "speed" "300"
 "targetname" "t11"
@@ -13371,7 +13356,6 @@
 // entity 35
 {
 "classname" "func_button"
-"model" "*15"
 "sounds" "1"
 "target" "t11"
 // brush 0
@@ -13412,7 +13396,6 @@
 "classname" "func_door"
 "angle" "90"
 "lip" "-8"
-"model" "*16"
 "sounds" "1"
 "spawnflags" "1"
 "speed" "200"
@@ -13432,7 +13415,6 @@
 "classname" "func_door"
 "angle" "270"
 "lip" "-8"
-"model" "*17"
 "sounds" "1"
 "spawnflags" "1"
 "speed" "200"
@@ -13451,7 +13433,6 @@
 {
 "classname" "func_button"
 "angle" "270"
-"model" "*18"
 "sounds" "1"
 "target" "t9"
 // brush 0
@@ -13492,7 +13473,6 @@
 // entity 47
 {
 "classname" "func_train"
-"model" "*19"
 "speed" "40"
 "target" "t12"
 // brush 0
@@ -13528,7 +13508,6 @@
 {
 "classname" "func_door"
 "angle" "180"
-"model" "*20"
 "sounds" "1"
 "targetname" "t15"
 // brush 0
@@ -13545,7 +13524,6 @@
 {
 "classname" "func_door"
 "angle" "0"
-"model" "*21"
 "sounds" "1"
 "targetname" "t15"
 // brush 0
@@ -13561,7 +13539,6 @@
 // entity 53
 {
 "classname" "trigger_multiple"
-"model" "*22"
 "target" "t15"
 // brush 0
 {
@@ -13601,7 +13578,6 @@
 // entity 59
 {
 "classname" "func_train"
-"model" "*23"
 "speed" "40"
 "target" "t16"
 // brush 0
@@ -13633,7 +13609,6 @@
 "classname" "func_door"
 "angle" "270"
 "lip" "-8"
-"model" "*24"
 "sounds" "1"
 "targetname" "t18"
 // brush 0
@@ -13651,7 +13626,6 @@
 "classname" "func_button"
 "angle" "270"
 "health" "1"
-"model" "*25"
 "sounds" "1"
 "target" "t18"
 // brush 0
@@ -13667,7 +13641,6 @@
 // entity 64
 {
 "classname" "func_plat"
-"model" "*26"
 "sounds" "1"
 // brush 0
 {
@@ -13716,7 +13689,6 @@
 {
 "classname" "func_button"
 "angle" "0"
-"model" "*27"
 "sounds" "1"
 "target" "t3"
 "wait" "5"
@@ -13734,7 +13706,6 @@
 {
 "classname" "func_button"
 "angle" "0"
-"model" "*28"
 "sounds" "1"
 "target" "t3"
 "wait" "5"
@@ -13751,7 +13722,6 @@
 // entity 70
 {
 "classname" "func_plat"
-"model" "*29"
 "sounds" "1"
 // brush 0
 {
@@ -13811,7 +13781,6 @@
 // entity 76
 {
 "classname" "trigger_teleporter"
-"model" "*30"
 "target" "t2"
 // brush 0
 {
@@ -13832,7 +13801,6 @@
 // entity 78
 {
 "classname" "trigger_teleporter"
-"model" "*31"
 "target" "t7"
 // brush 0
 {
@@ -13904,7 +13872,6 @@
 // entity 89
 {
 "classname" "trigger_teleporter"
-"model" "*32"
 "target" "t14"
 // brush 0
 {
@@ -14042,7 +14009,6 @@
 {
 "classname" "func_button"
 "angle" "270"
-"model" "*33"
 "sounds" "1"
 "spawnflags" "1"
 "target" "t6"
@@ -14255,87 +14221,53 @@
 // entity 142
 {
 "classname" "light"
-"color" "1.0 0.8 1.0"
-"intensity" "0.931"
-"origin" "464 -568 48"
-"radius" "200"
-"team" "cross"
-"team_master" "1"
-}
-// entity 143
-{
-"classname" "light"
 "origin" "496 -784 112"
 "team" "x"
 }
-// entity 144
+// entity 143
 {
 "classname" "light"
 "origin" "464 -1432 112"
 "team" "x"
 }
-// entity 145
+// entity 144
 {
 "classname" "light"
 "origin" "-908 -496 272"
 "team" "x"
 }
-// entity 146
+// entity 145
 {
 "classname" "light"
 "origin" "-48 -496 272"
 "team" "x"
 }
-// entity 147
-{
-"classname" "light"
-"origin" "-376 176 336"
-"team" "cross"
-}
-// entity 148
+// entity 146
 {
 "classname" "light"
 "origin" "-496 572 208"
 "team" "rune"
 }
-// entity 149
+// entity 147
 {
 "classname" "light"
 "origin" "-704 572 212"
 "team" "rune"
 }
-// entity 150
-{
-"classname" "light"
-"origin" "-584 224 208"
-"team" "cross"
-}
-// entity 151
-{
-"classname" "light"
-"origin" "-160 588 176"
-"team" "cross"
-}
-// entity 152
+// entity 148
 {
 "classname" "light"
 "origin" "-24 1176 48"
 "team" "x"
 }
-// entity 153
+// entity 149
 {
 "classname" "light"
 "origin" "440 1176 -48"
 "radius" "420"
 "team" "x"
 }
-// entity 154
-{
-"classname" "light"
-"origin" "468 480 144"
-"team" "cross"
-}
-// entity 155
+// entity 150
 {
 "classname" "light"
 "color" "1.0 0.3 0.2"
@@ -14345,375 +14277,351 @@
 "team" "lava"
 "team_master" "1"
 }
-// entity 156
+// entity 151
 {
 "classname" "light"
 "origin" "-592 -176 -64"
 "team" "lava"
 }
-// entity 157
+// entity 152
 {
 "classname" "light"
 "origin" "-480 136 -64"
 "team" "lava"
 }
-// entity 158
+// entity 153
 {
 "classname" "light"
 "origin" "-480 -464 -72"
 "team" "lava"
 }
-// entity 159
+// entity 154
 {
 "classname" "light"
 "origin" "-248 -800 -96"
 "team" "lava"
 }
-// entity 160
+// entity 155
 {
 "classname" "light"
 "origin" "312 -816 -80"
 "team" "lava"
 }
-// entity 161
+// entity 156
 {
 "classname" "light"
 "origin" "312 -600 -80"
 "team" "lava"
 }
-// entity 162
+// entity 157
 {
 "classname" "light"
 "origin" "0 -1320 -8"
 "team" "lava"
 }
-// entity 163
+// entity 158
 {
 "classname" "light"
 "origin" "264 -1248 0"
 "team" "lava"
 }
-// entity 164
+// entity 159
 {
 "classname" "light"
 "origin" "148 -1392 0"
 "team" "lava"
 }
-// entity 165
+// entity 160
 {
 "classname" "light"
 "origin" "800 -1036 76"
 "team" "lava"
 }
-// entity 166
+// entity 161
 {
 "classname" "light"
 "origin" "-640 384 -88"
 "team" "lava"
 }
-// entity 167
+// entity 162
 {
 "classname" "light"
 "origin" "-48 736 -176"
 "team" "lava"
 }
-// entity 168
+// entity 163
 {
 "classname" "light"
 "origin" "-40 864 -176"
 "team" "lava"
 }
-// entity 169
+// entity 164
 {
 "classname" "light"
 "origin" "224 1032 -152"
 "team" "lava"
 }
-// entity 170
+// entity 165
 {
 "classname" "light"
 "origin" "-864 -136 48"
 "team" "rune"
 }
-// entity 171
-{
-"classname" "light"
-"origin" "-864 60 176"
-"team" "cross"
-}
-// entity 172
-{
-"classname" "light"
-"origin" "-96 60 176"
-"team" "cross"
-}
-// entity 173
+// entity 166
 {
 "classname" "light"
 "origin" "-96 -136 56"
 "team" "rune"
 }
-// entity 174
+// entity 167
 {
 "classname" "light"
 "origin" "-480 -128 564"
 "radius" "1200"
 "team" "sun"
 }
-// entity 175
+// entity 168
 {
 "classname" "light"
 "origin" "-492 -480 396"
 "team" "sun"
 }
-// entity 176
+// entity 169
 {
 "classname" "light"
 "origin" "-228 -800 276"
 "team" "sun"
 }
-// entity 177
+// entity 170
 {
 "classname" "light"
 "origin" "304 -700 276"
 "team" "sun"
 }
-// entity 178
+// entity 171
 {
 "classname" "light"
 "origin" "0 -1260 404"
 "team" "sun"
 }
-// entity 179
+// entity 172
 {
 "classname" "light"
 "origin" "596 -1260 404"
 "team" "sun"
 }
-// entity 180
+// entity 173
 {
 "classname" "light"
 "origin" "320 -296 312"
 "team" "sun"
 }
-// entity 181
+// entity 174
 {
 "classname" "light"
 "origin" "592 -696 404"
 "team" "sun"
 }
-// entity 182
+// entity 175
 {
 "classname" "light"
 "origin" "416 480 304"
 "team" "sun"
 }
-// entity 183
+// entity 176
 {
 "classname" "light"
 "origin" "256 704 308"
 "team" "sun"
 }
-// entity 184
+// entity 177
 {
 "classname" "light"
 "origin" "32 788 252"
 "team" "sun"
 }
-// entity 185
+// entity 178
 {
 "classname" "light"
+"color" ".7 .4 .7"
+"intensity" "1.024"
 "origin" "-196 832 244"
+"radius" "768"
 "team" "sun"
 "team_master" "1"
-"color" ".7 .4 .7"
-"radius" "768"
-"intensity" "1.024"
 }
-// entity 186
+// entity 179
 {
 "classname" "light"
 "origin" "160 476 240"
 "team" "sun"
 }
-// entity 187
+// entity 180
 {
 "classname" "light"
 "origin" "368 508 16"
 "team" "rune"
 }
-// entity 188
+// entity 181
 {
 "classname" "light"
 "origin" "368 452 16"
 "team" "rune"
 }
-// entity 189
+// entity 182
 {
 "classname" "light"
 "origin" "-28 1060 244"
 "team" "sun"
 }
-// entity 190
+// entity 183
 {
 "classname" "light"
 "origin" "200 1184 244"
 "team" "sun"
 }
-// entity 191
+// entity 184
 {
 "classname" "light"
 "origin" "448 1048 244"
 "team" "sun"
 }
-// entity 192
+// entity 185
 {
 "classname" "light"
 "origin" "228 240 300"
 "team" "sun"
 }
-// entity 193
+// entity 186
 {
 "classname" "light"
 "color" ".6 .6 .9"
+"intensity" "0.466"
 "origin" "236 244 -12"
 "team" "water"
 "team_master" "1"
-"intensity" "0.466"
 }
-// entity 194
+// entity 187
 {
 "classname" "light"
 "origin" "92 496 -16"
 "team" "water"
 }
-// entity 195
+// entity 188
 {
 "classname" "light"
 "origin" "-304 212 572"
 "team" "sun"
 }
-// entity 196
+// entity 189
 {
 "classname" "light"
 "origin" "-280 376 572"
 "team" "sun"
 }
-// entity 197
+// entity 190
 {
 "classname" "light"
 "origin" "-440 524 360"
 "team" "sun"
 }
-// entity 198
+// entity 191
 {
 "classname" "light"
 "origin" "-692 528 356"
 "team" "sun"
 }
-// entity 199
+// entity 192
 {
 "classname" "light"
 "origin" "-864 384 492"
 "team" "sun"
 }
-// entity 200
+// entity 193
 {
 "classname" "light"
 "origin" "-676 388 572"
 "team" "sun"
 }
-// entity 201
-{
-"classname" "light"
-"origin" "-920 176 368"
-"team" "cross"
-}
-// entity 202
+// entity 194
 {
 "classname" "light"
 "origin" "-760 -148 572"
 "team" "sun"
 }
-// entity 203
+// entity 195
 {
 "classname" "light"
 "origin" "-480 208 292"
 "team" "sun"
 }
-// entity 204
+// entity 196
 {
 "classname" "light"
 "origin" "-256 216 80"
 "team" "lava"
 }
-// entity 205
+// entity 197
 {
 "classname" "light"
 "origin" "-204 -156 572"
 "team" "sun"
 }
-// entity 206
+// entity 198
 {
 "classname" "light"
 "origin" "304 -956 276"
 "team" "sun"
 }
-// entity 207
+// entity 199
 {
 "classname" "light"
 "origin" "360 780 116"
 "team" "rune"
 }
-// entity 208
+// entity 200
 {
 "classname" "light"
 "origin" "720 -1040 144"
 "team" "rune"
 }
-// entity 209
+// entity 201
 {
 "classname" "light"
 "origin" "368 -1296 336"
 "team" "sun"
 }
-// entity 210
+// entity 202
 {
 "classname" "light"
 "origin" "176 -1264 336"
 "team" "sun"
 }
-// entity 211
+// entity 203
 {
 "classname" "light"
 "origin" "-384 -608 52"
 "team" "gowithchrist"
 }
-// entity 212
+// entity 204
 {
 "classname" "light"
 "origin" "0 -1464 112"
 "team" "gowithchrist"
 }
-// entity 213
+// entity 205
 {
 "classname" "light"
 "origin" "528 -1016 144"
 "team" "gowithchrist"
 }
-// entity 214
+// entity 206
 {
 "classname" "light"
 "origin" "80 680 -112"
 "team" "gowithchrist"
 }
-// entity 215
-{
-"classname" "light"
-"origin" "144 808 -80"
-"team" "cross"
-}
-// entity 216
+// entity 207
 {
 "classname" "light"
 "color" "1 .4 .4"
@@ -14724,140 +14632,139 @@
 "team" "gowithchrist"
 "team_master" "1"
 }
-// entity 217
+// entity 208
 {
 "classname" "light"
 "origin" "320 -336 176"
 "team" "gowithchrist"
 }
-// entity 218
+// entity 209
 {
 "classname" "light"
 "origin" "-864 56 56"
 "team" "gowithchrist"
 }
-// entity 219
+// entity 210
 {
 "classname" "light"
 "origin" "-96 56 56"
 "team" "gowithchrist"
 }
-// entity 220
+// entity 211
 {
 "classname" "light"
 "origin" "-760 -208 368"
 "team" "rune"
 }
-// entity 221
+// entity 212
 {
 "classname" "light"
 "origin" "-752 -48 368"
 "team" "rune"
 }
-// entity 222
+// entity 213
 {
 "classname" "light"
 "origin" "-208 -48 368"
 "team" "rune"
 }
-// entity 223
+// entity 214
 {
 "classname" "light"
 "origin" "-208 -208 368"
 "team" "rune"
 }
-// entity 224
+// entity 215
 {
 "classname" "light"
 "origin" "-816 -240 208"
 "team" "rune"
 }
-// entity 225
+// entity 216
 {
 "classname" "light"
 "origin" "-664 224 568"
 "team" "sun"
 }
-// entity 226
+// entity 217
 {
 "classname" "light"
 "origin" "432 -1088 144"
 "team" "gowithchrist"
 }
-// entity 227
+// entity 218
 {
 "classname" "light"
 "origin" "384 -1408 4"
 "team" "lava"
 }
-// entity 228
+// entity 219
 {
 "classname" "light"
 "origin" "296 864 304"
 "team" "sun"
 }
-// entity 229
+// entity 220
 {
 "classname" "ammo_quake_bolts"
 "origin" "-336 528 176"
 }
-// entity 230
+// entity 221
 {
 "classname" "weapon_quake_nailgun"
 "origin" "-608 528 176"
 }
-// entity 231
+// entity 222
 {
 "classname" "ammo_quake_nails"
 "origin" "-656 528 176"
 }
-// entity 232
+// entity 223
 {
 "classname" "ammo_quake_nails"
 "origin" "-560 528 176"
 }
-// entity 233
+// entity 224
 {
 "classname" "ammo_quake_nails"
 "origin" "416 896 112"
 }
-// entity 234
+// entity 225
 {
 "classname" "ammo_quake_nails"
 "origin" "-480 -832 16"
 }
-// entity 235
+// entity 226
 {
 "classname" "ammo_quake_nails"
 "origin" "-512 -800 16"
 }
-// entity 236
+// entity 227
 {
 "classname" "ammo_quake_nails"
 "origin" "448 864 112"
 }
-// entity 237
+// entity 228
 {
 "classname" "ammo_quake_nails"
 "angle" "270"
 "origin" "848 -992 112"
 }
-// entity 238
+// entity 229
 {
 "classname" "weapon_quake_supernailgun"
 "angle" "270"
 "origin" "864 -1040 112"
 }
-// entity 239
+// entity 230
 {
 "classname" "ammo_quake_nails"
 "angle" "270"
 "origin" "848 -1088 112"
 }
-// entity 240
+// entity 231
 {
 "classname" "func_bob"
-"model" "*34"
 "velocity" "-352 0 0"
 // brush 0
 {
@@ -14869,7 +14776,7 @@
 ( -256 -160 320 ) ( -256 -88 320 ) ( -256 -88 288 ) quake/met5_1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
 }
 }
-// entity 241
+// entity 232
 {
 "classname" "misc_dust"
 // brush 0
@@ -14881,7 +14788,7 @@
 ( -672 64 256 ) ( -768 -32 256 ) ( -768 -32 384 ) common/dust [ 0.7071067811865476 0.7071067811865476 0 0 ] [ 0 0 -1 0 ] 90 0.25 0.25
 }
 }
-// entity 242
+// entity 233
 {
 "classname" "misc_dust"
 // brush 0
@@ -14893,7 +14800,7 @@
 ( -192 64 288 ) ( -192 64 289 ) ( -192 65 288 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
 }
 }
-// entity 243
+// entity 234
 {
 "classname" "misc_dust"
 // brush 0
@@ -14905,7 +14812,7 @@
 ( -32 -464 288 ) ( -32 -464 289 ) ( -32 -463 288 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 0.25 0.25
 }
 }
-// entity 244
+// entity 235
 {
 "classname" "misc_dust"
 // brush 0
@@ -14917,7 +14824,7 @@
 ( -928 -416 256 ) ( -832 -512 256 ) ( -832 -512 384 ) common/dust [ -0.7071067811865476 0.7071067811865476 0 0 ] [ 0 0 -1 0 ] 270 0.25 0.25
 }
 }
-// entity 245
+// entity 236
 {
 "classname" "misc_dust"
 // brush 0
@@ -14929,7 +14836,7 @@
 ( 448 -928 80 ) ( 448 -928 81 ) ( 448 -927 80 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
 }
 }
-// entity 246
+// entity 237
 {
 "classname" "misc_dust"
 // brush 0
@@ -14942,7 +14849,7 @@
 ( 544 -736 160 ) ( 544 -736 161 ) ( 544 -735 160 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 0.25 0.25
 }
 }
-// entity 247
+// entity 238
 {
 "classname" "misc_dust"
 // brush 0
@@ -14955,7 +14862,7 @@
 ( 496 -1344 160 ) ( 496 -1344 161 ) ( 496 -1343 160 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 270 0.25 0.25
 }
 }
-// entity 248
+// entity 239
 {
 "classname" "misc_dust"
 // brush 0
@@ -14967,7 +14874,7 @@
 ( 0 1216 48 ) ( 0 1120 48 ) ( 0 1120 176 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 90 0.25 0.25
 }
 }
-// entity 249
+// entity 240
 {
 "classname" "misc_dust"
 // brush 0
@@ -14979,94 +14886,88 @@
 ( 480 1152 -80 ) ( 480 1152 -16 ) ( 416 1216 -16 ) common/dust [ -0.7071067811865476 0.7071067811865476 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
 }
 }
-// entity 250
-{
-"classname" "light"
-"origin" "120 784 -80"
-"team" "cross"
-}
-// entity 251
+// entity 241
 {
 "classname" "light"
 "origin" "168 -720 48"
 "team" "rune"
 }
-// entity 252
+// entity 242
 {
 "classname" "light"
 "origin" "-764 32 48"
 "team" "rune"
 }
-// entity 253
+// entity 243
 {
 "classname" "light"
 "origin" "-764 -144 48"
 "team" "rune"
 }
-// entity 254
+// entity 244
 {
 "classname" "light"
 "origin" "-336 -496 176"
 "team" "rune"
 }
-// entity 255
+// entity 245
 {
 "classname" "light"
 "origin" "-624 -496 176"
 "team" "rune"
 }
-// entity 256
+// entity 246
 {
 "classname" "light"
 "origin" "192 -1568 400"
 "team" "sun"
 }
-// entity 257
+// entity 247
 {
 "classname" "light"
 "origin" "96 -1568 400"
 "team" "sun"
 }
-// entity 258
+// entity 248
 {
 "classname" "light"
 "origin" "304 -448 272"
 "team" "sun"
 }
-// entity 259
+// entity 249
 {
 "classname" "light"
 "origin" "432 128 304"
 "team" "sun"
 }
-// entity 260
+// entity 250
 {
 "classname" "light"
 "origin" "416 672 304"
 "team" "sun"
 }
-// entity 261
+// entity 251
 {
 "classname" "info_null"
+"angle" "0"
 "origin" "-864 -448 164"
 "targetname" "p1"
-"angle" "0"
 }
-// entity 262
+// entity 252
 {
 "classname" "info_null"
-"origin" "-880 -128 368"
 "angle" "0"
+"origin" "-880 -128 368"
 "targetname" "p3"
 }
-// entity 263
+// entity 253
 {
 "classname" "info_null"
-"origin" "-480 0 52"
 "angle" "270"
+"origin" "-480 0 52"
 "targetname" "p2"
 }
-// entity 264
+// entity 254
 {
 "classname" "misc_portal"
 "portal" "p1"
@@ -15080,7 +14981,7 @@
 ( 288 -1696 416 ) ( 288 -1664 416 ) ( 288 -1664 64 ) common/caulk [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
 }
 }
-// entity 265
+// entity 255
 {
 "classname" "misc_portal"
 "portal" "p2"
@@ -15094,7 +14995,7 @@
 ( -64 -192 112 ) ( -64 -176 112 ) ( -64 -176 -144 ) common/caulk [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
 }
 }
-// entity 266
+// entity 256
 {
 "classname" "misc_portal"
 "portal" "p3"
@@ -15108,7 +15009,7 @@
 ( 768 832 0 ) ( 768 896 0 ) ( 768 896 -64 ) common/caulk [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
 }
 }
-// entity 267
+// entity 257
 {
 "classname" "misc_portal"
 "portal" "p2"
@@ -15122,13 +15023,13 @@
 ( -832 -192 112 ) ( -832 -176 112 ) ( -832 -176 -144 ) common/caulk [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
 }
 }
-// entity 268
+// entity 258
 {
 "classname" "func_group"
-"_tb_type" "_tb_layer"
-"_tb_name" "Clip Brushes"
 "_tb_id" "1"
 "_tb_layer_sort_index" "0"
+"_tb_name" "Clip Brushes"
+"_tb_type" "_tb_layer"
 // brush 0
 {
 ( -32 -1136 64 ) ( -32 -1424 64 ) ( -32 -1424 -32 ) common/clip [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.125 0.125 0 1 0
@@ -15157,13 +15058,13 @@
 ( -220 160 160 ) ( -220 264 160 ) ( -220 264 144 ) common/clip [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
 }
 }
-// entity 269
+// entity 259
 {
 "classname" "func_group"
-"_tb_type" "_tb_layer"
-"_tb_name" "Sky Brushes"
 "_tb_id" "2"
 "_tb_layer_sort_index" "1"
+"_tb_name" "Sky Brushes"
+"_tb_type" "_tb_layer"
 // brush 0
 {
 ( 160 -384 176 ) ( 160 -384 288 ) ( 160 -512 288 ) common/sky [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
@@ -15570,13 +15471,13 @@
 ( 96 696 352 ) ( 96 896 352 ) ( 96 896 256 ) common/sky [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
 }
 }
-// entity 270
+// entity 260
 {
 "classname" "func_group"
-"_tb_type" "_tb_layer"
-"_tb_name" "Lava"
 "_tb_id" "3"
 "_tb_layer_sort_index" "2"
+"_tb_name" "Lava"
+"_tb_type" "_tb_layer"
 // brush 0
 {
 ( 96 -1056 -16 ) ( 96 -1056 96 ) ( 96 -1472 96 ) quake/lava1 [ 0 1 0 -142 ] [ 0 0 -1 0 ] 0 0.5 0.5
@@ -15695,20 +15596,20 @@
 ( 384 -936 0 ) ( 384 -536 0 ) ( 384 -536 -16 ) quake/lava1 [ 0 1 0 -142 ] [ 0 0 -1 0 ] 0 0.5 0.5
 }
 }
-// entity 271
+// entity 261
 {
 "classname" "func_group"
-"_tb_type" "_tb_layer"
-"_tb_name" "Dust"
 "_tb_id" "5"
-"_tb_layer_sort_index" "4"
 "_tb_layer_hidden" "1"
+"_tb_layer_sort_index" "4"
+"_tb_name" "Dust"
+"_tb_type" "_tb_layer"
 }
-// entity 272
+// entity 262
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( -288 232 144 ) ( -288 233 144 ) ( -288 232 145 ) common/dust [ 0 1 0 32 ] [ 0 0 -1 0 ] 0 0.25 0.25
@@ -15719,11 +15620,11 @@
 ( -224 264 160 ) ( -224 264 161 ) ( -224 265 160 ) common/dust [ 0 1 0 32 ] [ 0 0 -1 0 ] 0 0.25 0.25
 }
 }
-// entity 273
+// entity 263
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( -544 440 544 ) ( -544 176 544 ) ( -544 176 528 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
@@ -15734,11 +15635,11 @@
 ( -416 120 544 ) ( -416 384 544 ) ( -416 384 528 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
 }
 }
-// entity 274
+// entity 264
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( -704 624 544 ) ( -704 360 544 ) ( -704 360 528 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
@@ -15749,11 +15650,11 @@
 ( -576 304 544 ) ( -576 568 544 ) ( -576 568 528 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
 }
 }
-// entity 275
+// entity 265
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( -384 -560 528 ) ( -384 -824 528 ) ( -384 -824 512 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 -32 ] 0 0.5 0.5 0 1 0
@@ -15764,11 +15665,11 @@
 ( -96 -848 528 ) ( -96 -584 528 ) ( -96 -584 512 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 -32 ] 0 0.5 0.5 0 1 0
 }
 }
-// entity 276
+// entity 266
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( -32 -960 568 ) ( -32 -1224 568 ) ( -32 -1224 552 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
@@ -15779,11 +15680,11 @@
 ( 32 -1248 568 ) ( 32 -984 568 ) ( 32 -984 552 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
 }
 }
-// entity 277
+// entity 267
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( 112 -768 584 ) ( 112 -1032 584 ) ( 112 -1032 568 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 32 ] 0 0.5 0.5 0 1 0
@@ -15794,11 +15695,11 @@
 ( 448 -1200 584 ) ( 448 -936 584 ) ( 448 -936 568 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 32 ] 0 0.5 0.5 0 1 0
 }
 }
-// entity 278
+// entity 268
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( 704 -720 576 ) ( 704 -984 576 ) ( 704 -984 560 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
@@ -15809,11 +15710,11 @@
 ( 832 -1000 576 ) ( 832 -736 576 ) ( 832 -736 560 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
 }
 }
-// entity 279
+// entity 269
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( 32 1488 328 ) ( 32 1224 328 ) ( 32 1224 312 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
@@ -15826,11 +15727,11 @@
 ( 384 1168 328 ) ( 384 1432 328 ) ( 384 1432 312 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
 }
 }
-// entity 280
+// entity 270
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( -64 1128 304 ) ( -64 864 304 ) ( -64 864 288 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
@@ -15841,11 +15742,11 @@
 ( 0 800 304 ) ( 0 1064 304 ) ( 0 1064 288 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
 }
 }
-// entity 281
+// entity 271
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( 248 -504 528 ) ( 248 -768 528 ) ( 248 -768 512 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 32 ] 0 0.5 0.5 0 1 0
@@ -15856,11 +15757,11 @@
 ( 376 -808 528 ) ( 376 -544 528 ) ( 376 -544 512 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 32 ] 0 0.5 0.5 0 1 0
 }
 }
-// entity 282
+// entity 272
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( -800 64 32 ) ( -800 -384 32 ) ( -800 -384 0 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
@@ -15871,7 +15772,7 @@
 ( -208 -384 32 ) ( -208 64 32 ) ( -208 64 0 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
 }
 }
-// entity 283
+// entity 273
 {
 "classname" "misc_dust"
 "_tb_layer" "5"
@@ -15885,7 +15786,7 @@
 ( -448 256 288 ) ( -448 256 289 ) ( -448 257 288 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
 }
 }
-// entity 284
+// entity 274
 {
 "classname" "misc_dust"
 "_tb_layer" "5"
@@ -16195,4 +16096,20 @@
 ( 328 -920 576 ) ( -248 -920 576 ) ( -248 -920 560 ) common/dust [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
 ( 32 -1040 576 ) ( 32 -776 576 ) ( 32 -776 560 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 0 1 0
 }
+}
+// entity 275
+{
+"classname" "light"
+"color" "1 .8 1"
+"intensity" "2"
+"origin" "-632 72 352"
+"radius" "200"
+"team" "christ"
+"team_master" "1"
+}
+// entity 276
+{
+"classname" "light"
+"origin" "-332 72 352"
+"team" "christ"
 }

@@ -3,11 +3,16 @@
 	roughness 2.00
 	specularity 8.93
 	parallax 2.25
+	surface "metal"
 	{
 		texture quake/light3_7_luma
 		blend src_alpha one
-		pulse 0.50
-		emissive 1.00
+		color 0.50 0.50 0.50 1.00
 	}
-	surface "metal"
+	{
+		texture quake/light3_7_luma
+		blend src_alpha one
+		light.radius 200.00
+		light.intensity 1.50
+	}
 }

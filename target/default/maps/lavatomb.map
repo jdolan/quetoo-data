@@ -4,12 +4,11 @@
 // entity 0
 {
 "classname" "worldspawn"
-"items" "quake2"
 "_tb_textures" "textures/common;textures/quake2"
 "ambient" "0.225"
+"items" "quake2"
 "message" "Lava Tomb"
 "min_clients" "8"
-"model" "*0"
 "sky" "dragonheart"
 // brush 0
 {
@@ -15642,7 +15641,6 @@
 // entity 1
 {
 "classname" "trigger_multiple"
-"model" "*1"
 "target" "t3"
 // brush 0
 {
@@ -15657,7 +15655,6 @@
 // entity 2
 {
 "classname" "trigger_multiple"
-"model" "*2"
 "target" "t5"
 // brush 0
 {
@@ -15672,7 +15669,6 @@
 // entity 3
 {
 "classname" "trigger_multiple"
-"model" "*3"
 "target" "t1"
 // brush 0
 {
@@ -15688,7 +15684,6 @@
 {
 "classname" "func_door"
 "angle" "-2"
-"model" "*4"
 "sounds" "1"
 "speed" "100"
 "targetname" "t2"
@@ -15840,7 +15835,6 @@
 {
 "classname" "func_door"
 "angle" "-2"
-"model" "*5"
 "sounds" "1"
 "speed" "100"
 "targetname" "t4"
@@ -15992,7 +15986,6 @@
 {
 "classname" "func_door"
 "angle" "-2"
-"model" "*6"
 "sounds" "1"
 "speed" "100"
 "targetname" "t6"
@@ -16143,7 +16136,6 @@
 // entity 7
 {
 "classname" "trigger_multiple"
-"model" "*7"
 "target" "quaddoor"
 // brush 0
 {
@@ -16160,7 +16152,6 @@
 "classname" "func_door"
 "angle" "270"
 "lip" "-32"
-"model" "*8"
 "sounds" "1"
 "speed" "40"
 "targetname" "quaddoor"
@@ -16177,7 +16168,6 @@
 // entity 9
 {
 "classname" "func_door_rotating"
-"model" "*9"
 "origin" "-384 -304 -388"
 "rotation" "-30"
 "sounds" "1"
@@ -16206,7 +16196,6 @@
 // entity 10
 {
 "classname" "trigger_multiple"
-"model" "*10"
 "target" "getdownbitch"
 "wait" "2"
 // brush 0
@@ -16498,7 +16487,6 @@
 "classname" "func_door"
 "angle" "270"
 "lip" "12"
-"model" "*11"
 "speed" "50"
 "targetname" "t7"
 // brush 0
@@ -16525,7 +16513,6 @@
 "classname" "func_door"
 "angle" "90"
 "lip" "12"
-"model" "*12"
 "sounds" "1"
 "speed" "50"
 "targetname" "t7"
@@ -16552,7 +16539,6 @@
 {
 "classname" "trigger_multiple"
 "delay" "1"
-"model" "*13"
 "target" "t7"
 "wait" "5"
 // brush 0
@@ -16569,7 +16555,6 @@
 {
 "classname" "func_door"
 "lip" "-8"
-"model" "*14"
 // brush 0
 {
 ( -192 8448 8064 ) ( -192 -7936 8064 ) ( -192 8448 -8320 ) quake2/pilr03_3 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 1 0 0
@@ -16584,7 +16569,6 @@
 {
 "classname" "func_door"
 "lip" "-8"
-"model" "*15"
 // brush 0
 {
 ( -512 8448 8064 ) ( -512 -7936 8064 ) ( -512 8448 -8320 ) quake2/pilr03_3 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5 1 0 0
@@ -16599,7 +16583,6 @@
 {
 "classname" "func_rotating"
 "dmg" "0"
-"model" "*16"
 "origin" "192 -416 -424"
 "spawnflags" "7"
 "speed" "20"
@@ -17493,9 +17476,9 @@
 // entity 145
 {
 "classname" "light"
+"intensity" "0.681"
 "origin" "-224 400 144"
 "tea m" "sun"
-"intensity" "0.681"
 }
 // entity 146
 {
@@ -18097,15 +18080,14 @@
 // entity 243
 {
 "classname" "func_group"
-"_tb_type" "_tb_group"
-"_tb_name" "Unnamed"
 "_tb_id" "4"
 "_tb_linked_group_id" "{1c03e3ca-20a3-4295-9a62-0bb6e51ac1c7}"
+"_tb_name" "Unnamed"
+"_tb_type" "_tb_group"
 }
 // entity 244
 {
 "classname" "func_wall"
-"model" "*17"
 "_tb_group" "4"
 // brush 0
 {
@@ -18506,11 +18488,11 @@
 // entity 246
 {
 "classname" "func_group"
-"_tb_type" "_tb_layer"
-"_tb_name" "Clip"
 "_tb_id" "1"
-"_tb_layer_sort_index" "0"
 "_tb_layer_hidden" "1"
+"_tb_layer_sort_index" "0"
+"_tb_name" "Clip"
+"_tb_type" "_tb_layer"
 // brush 0
 {
 ( 352 8448 8064 ) ( 352 -7936 8064 ) ( 352 8448 -8320 ) common/ladder [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25 0 0 0
@@ -18816,11 +18798,11 @@
 // entity 247
 {
 "classname" "func_group"
-"_tb_type" "_tb_layer"
-"_tb_name" "Sky"
 "_tb_id" "2"
-"_tb_layer_sort_index" "1"
 "_tb_layer_hidden" "1"
+"_tb_layer_sort_index" "1"
+"_tb_name" "Sky"
+"_tb_type" "_tb_layer"
 // brush 0
 {
 ( -480 -992 -128 ) ( -480 -1064 -192 ) ( -480 -992 -304 ) common/sky [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
@@ -19239,17 +19221,17 @@
 // entity 248
 {
 "classname" "func_group"
-"_tb_type" "_tb_layer"
-"_tb_name" "Dust"
 "_tb_id" "5"
-"_tb_layer_sort_index" "3"
 "_tb_layer_hidden" "1"
+"_tb_layer_sort_index" "3"
+"_tb_name" "Dust"
+"_tb_type" "_tb_layer"
 }
 // entity 249
 {
 "classname" "misc_dust"
-"type" "embers"
 "_tb_layer" "5"
+"type" "embers"
 // brush 0
 {
 ( 0 -736 -448 ) ( 0 -735 -448 ) ( 0 -736 -447 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25

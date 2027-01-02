@@ -1,8 +1,11 @@
 {
 	diffusemap quake/light3_8
 	roughness 1.50
-	parallax 3.50
+	specularity 3.70
+	parallax 2.40
+	surface "metal"
 	{
+		color 1.00 1.00 1.00 1.00
 		scale.s 0.500
 		scale.t 0.500
 		flare flare_1
@@ -10,8 +13,7 @@
 	{
 		texture quake/light3_8_luma
 		blend src_alpha one
-		lighting 1.00
+		lighting 2.00
+		emissive 1.00
 	}
-	specularity 9.24
-	surface "metal"
 }

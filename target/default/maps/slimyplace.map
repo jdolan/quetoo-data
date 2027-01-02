@@ -4,12 +4,11 @@
 // entity 0
 {
 "classname" "worldspawn"
-"items" "quake2"
 "_tb_textures" "textures/common;textures/decals;textures/effects;textures/quake2"
 "ambient" "0.119"
+"items" "quake2"
 "message" "The Slimy Place"
 "min_clients" "6"
-"model" "*0"
 "sky" "white"
 // brush 0
 {
@@ -8201,12 +8200,11 @@
 // entity 3
 {
 "classname" "func_door"
+"ai_hint" "trap"
 "angle" "-2"
 "lip" "8"
-"model" "*1"
 "speed" "350"
 "targetname" "itsatrap"
-"ai_hint" "trap"
 // brush 0
 {
 ( -808 380 -312 ) ( -808 388 -144 ) ( -808 380 -144 ) quake2/lead1_3 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
@@ -9531,7 +9529,6 @@
 {
 "classname" "func_button"
 "angle" "0"
-"model" "*2"
 "target" "itsatrap"
 "wait" "5"
 // brush 0
@@ -9639,9 +9636,9 @@
 {
 "classname" "light"
 "color" "1 0.6 0.2"
+"intensity" "0.595"
 "origin" "-208 864 208"
 "radius" "400"
-"intensity" "0.595"
 }
 // entity 77
 {
@@ -9686,10 +9683,10 @@
 {
 "classname" "light"
 "color" "0.6 1.0 0.2"
+"intensity" "0.595"
 "origin" "320 -400 -20"
 "team" "greenish"
 "team_master" "1"
-"intensity" "0.595"
 }
 // entity 83
 {
@@ -9787,8 +9784,8 @@
 {
 "classname" "light"
 "color" "1 0.6 0.2"
-"origin" "224 -160 4"
 "intensity" "0.595"
+"origin" "224 -160 4"
 }
 // entity 96
 {
@@ -10040,10 +10037,10 @@
 // entity 136
 {
 "classname" "func_group"
-"_tb_type" "_tb_layer"
-"_tb_name" "Clip Brushes"
 "_tb_id" "3"
 "_tb_layer_sort_index" "1"
+"_tb_name" "Clip Brushes"
+"_tb_type" "_tb_layer"
 // brush 0
 {
 ( 800 268 -20 ) ( 800 288 -24 ) ( 800 288 -20 ) common/clip [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
@@ -10138,10 +10135,10 @@
 // entity 137
 {
 "classname" "func_group"
-"_tb_type" "_tb_layer"
-"_tb_name" "Slime"
 "_tb_id" "4"
 "_tb_layer_sort_index" "2"
+"_tb_name" "Slime"
+"_tb_type" "_tb_layer"
 // brush 0
 {
 ( -876 360 -312 ) ( -876 408 -162 ) ( -876 360 -162 ) quake2/slime0 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.5 0.5
@@ -10567,16 +10564,16 @@
 // entity 138
 {
 "classname" "func_group"
-"_tb_type" "_tb_layer"
-"_tb_name" "Dust"
 "_tb_id" "5"
 "_tb_layer_sort_index" "3"
+"_tb_name" "Dust"
+"_tb_type" "_tb_layer"
 }
 // entity 139
 {
 "classname" "misc_dust"
-"type" "fizz"
 "_tb_layer" "5"
+"type" "fizz"
 // brush 0
 {
 ( -80 -80 -224 ) ( -80 -20 -124 ) ( -80 -80 -124 ) common/dust [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25

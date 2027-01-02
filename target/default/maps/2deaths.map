@@ -11,7 +11,6 @@
 "mapversion" "220"
 "message" "Another Place of Two Deaths"
 "min_clients" "4"
-"model" "*0"
 "sky" "sky1"
 "version" "1.0.4"
 // brush 0
@@ -5898,7 +5897,6 @@
 {
 "classname" "func_wall"
 "_tb_group" "12"
-"model" "*1"
 // brush 0
 {
 ( 60 192 -18 ) ( 64 188 -18 ) ( 64 188 -24 ) quake/cop1_1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
@@ -6045,7 +6043,6 @@
 {
 "classname" "func_wall"
 "_tb_group" "12"
-"model" "*2"
 // brush 0
 {
 ( -64 -60 -18 ) ( -64 -62 -16 ) ( -64 -64 -16 ) quake/cop1_1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
@@ -7962,7 +7959,6 @@
 {
 "classname" "func_wall"
 "_tb_group" "33"
-"model" "*3"
 // brush 0
 {
 ( 584 -360 -8 ) ( 584 -344 -8 ) ( 584 -344 120 ) quake/cop1_1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
@@ -8091,7 +8087,6 @@
 {
 "classname" "func_wall"
 "_tb_group" "33"
-"model" "*4"
 // brush 0
 {
 ( 584 -360 -8 ) ( 584 -344 -8 ) ( 584 -344 120 ) quake/cop1_1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 0.25 0.25
@@ -8208,7 +8203,6 @@
 "classname" "func_door"
 "angle" "0"
 "lip" "8"
-"model" "*5"
 "sounds" "1"
 "spawnflags" "1"
 "speed" "150"
@@ -9476,7 +9470,6 @@
 "angle" "-2"
 "dmg" "999"
 "lip" "24"
-"model" "*6"
 "sounds" "1"
 "speed" "75"
 "targetname" "dr2"
@@ -9630,7 +9623,6 @@
 // entity 62
 {
 "classname" "trigger_teleporter"
-"model" "*7"
 "target" "tele1"
 // brush 0
 {
@@ -10440,7 +10432,6 @@
 "_tb_group" "50"
 "angle" "-2"
 "lip" "2"
-"model" "*8"
 "target" "dr1"
 "wait" "6"
 // brush 0
@@ -11661,7 +11652,6 @@
 "_tb_group" "58"
 "angle" "180"
 "lip" "2"
-"model" "*9"
 "target" "dr2"
 // brush 0
 {
@@ -20159,7 +20149,6 @@
 // entity 318
 {
 "classname" "func_wall"
-"model" "*10"
 "portal" "tele1"
 // brush 0
 {

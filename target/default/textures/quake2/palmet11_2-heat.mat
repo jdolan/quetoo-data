@@ -1,11 +1,12 @@
 {
 	diffusemap quake2/palmet11_2-heat
 	normalmap quake2/palmet11_2_norm
-	specularity 8.74
-	parallax 0.00
+	roughness 1.50
+	specularity 6.00
+	parallax 3.00
+	surface "metal"
 	{
 		texture quake2/glowedge
 		blend src_alpha one
 	}
-	surface "metal"
 }
