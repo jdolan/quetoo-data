@@ -961,9 +961,9 @@
 	frag_limit(integer) : "The frag limit; unset, 30"
 	capture_limit(integer) : "The capture limit, in CTF; unset, 8"
 	time_limit(float) : "The time limit in minutes; unset, 20"
-	rain(float) : "How hard it rains, from 0, not at all, to 1, a downpour, as g_rain; unset, 0. It falls wherever the sky is open above, hides the distance and overcasts the sky"
-	snow(float) : "How hard it snows, from 0, not at all, to 1, a blizzard, as g_snow; unset, 0. It falls wherever the sky is open above, hides the distance and overcasts the sky"
-	ash(float) : "How thickly ash falls, from 0, not at all, to 1, as from a burning city, as g_ash; unset, 0. It falls wherever the sky is open above, hides the distance and overcasts the sky"
+	rain(float) : "How hard it rains, from 0, not at all, through 1, a downpour, to 3, as g_rain; unset, 0. It falls wherever the sky is open above, hides the distance and overcasts the sky"
+	snow(float) : "How hard it snows, from 0, not at all, through 1, a blizzard, to 3, as g_snow; unset, 0. It falls wherever the sky is open above, hides the distance and overcasts the sky"
+	ash(float) : "How thickly ash falls, from 0, not at all, through 1, as from a burning city, to 3, as g_ash; unset, 0. It falls wherever the sky is open above, hides the distance and overcasts the sky"
 	time(string) : "The time of day, HH:MM in 24 hours, as g_time. Unset, the light_sun stands where the map aims it, and the sky is as it is painted. Set, the sun is where the map aims it at that time, and drawn in the sky, and the day turns it along its path from there"
 	season(choices) : "The season, which sets the sun's path, as g_season" : "summer" =
 	[
